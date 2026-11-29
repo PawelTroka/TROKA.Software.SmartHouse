@@ -1,18 +1,18 @@
 import * as THREE from '../vendor/three.module.js';
-import {OrbitControls} from '../vendor/OrbitControls.js?v=1.41.0';
-import {buildArchitecture} from './interior-architecture.js?v=1.41.0';
-import {containsPoint,modelTools,ringBounds} from './interior-geometry.js?v=1.41.0';
-import {interiorEnvironment,interiorMaterials} from './interior-materials.js?v=1.41.0';
-import {roomPose,walkGeometry} from './interior-navigation.js?v=1.41.0';
-import {WALK_COMFORT,walkDelta,walkLook,walkFrameSeconds} from './walk-motion.js?v=1.41.0';
-import {renderBudget} from './render-quality.js?v=1.41.0';
-import {createArchitecturalRenderer} from './architectural-renderer.js?v=1.41.0';
-import {onSurfaceAssetsChanged,projectArchitecturalMaterialUVs,surfaceAssetDiagnostics} from './material-assets.js?v=1.41.0';
-import {createInteriorTaskLights,setInteriorLampMaterials} from './interior-lighting.js?v=1.41.0';
-import {createInteriorDimensionOverlay} from './scene-interior-dimensions.js?v=1.41.0';
-import {createEquipmentLabelOverlay} from './scene-equipment-labels.js?v=1.41.0';
-import {createMirrorReflections} from './scene-mirrors.js?v=1.41.0';
-import {createFramePerformance,createAdaptiveMotionQuality} from './frame-performance.js?v=1.41.0';
+import {OrbitControls} from '../vendor/OrbitControls.js?v=1.42.0';
+import {buildArchitecture} from './interior-architecture.js?v=1.42.0';
+import {containsPoint,modelTools,ringBounds} from './interior-geometry.js?v=1.42.0';
+import {interiorEnvironment,interiorMaterials} from './interior-materials.js?v=1.42.0';
+import {roomPose,walkGeometry} from './interior-navigation.js?v=1.42.0';
+import {WALK_COMFORT,walkDelta,walkLook,walkFrameSeconds} from './walk-motion.js?v=1.42.0';
+import {renderBudget} from './render-quality.js?v=1.42.0';
+import {createArchitecturalRenderer} from './architectural-renderer.js?v=1.42.0';
+import {onSurfaceAssetsChanged,projectArchitecturalMaterialUVs,surfaceAssetDiagnostics} from './material-assets.js?v=1.42.0';
+import {createInteriorTaskLights,setInteriorLampMaterials} from './interior-lighting.js?v=1.42.0';
+import {createInteriorDimensionOverlay} from './scene-interior-dimensions.js?v=1.42.0';
+import {createEquipmentLabelOverlay} from './scene-equipment-labels.js?v=1.42.0';
+import {createMirrorReflections} from './scene-mirrors.js?v=1.42.0';
+import {createFramePerformance,createAdaptiveMotionQuality} from './frame-performance.js?v=1.42.0';
 
 const walkKeys=new Map([['KeyW','forward'],['ArrowUp','forward'],['KeyS','back'],['ArrowDown','back'],['KeyA','left'],['ArrowLeft','left'],['KeyD','right'],['ArrowRight','right']]);
 const DEFAULTS={view:'dollhouse',styleId:'current',roomId:null,showChanges:false,showFurniture:true,showCeiling:true,showDimensions:true};
@@ -137,9 +137,9 @@ export function createInteriorScene(container,callbacks={}) {
     if(old.quality!==state.quality){adaptiveQuality.reset();performanceTiming.reset();}
     const sharedRoom=!!callbacks.getExteriorContext&&state.view==='room';
     state.showStairs=!sharedRoom;
-    const changedModel=changedPlan||old.styleId!==state.styleId||old.showChanges!==state.showChanges||
+    const changedModel=changedPlan||old.materialSignature!==state.materialSignature||old.styleId!==state.styleId||old.showChanges!==state.showChanges||
       (!!callbacks.getExteriorContext&&((old.view==='room')!==(state.view==='room')));
-    if(changedModel){model?.dispose();if(!finishes||activeStyle!==state.styleId){finishes?.dispose();finishes=interiorMaterials(state.styleId);activeStyle=state.styleId;}
+    if(changedModel){model?.dispose();if(!finishes||activeStyle!==(state.materialSignature||state.styleId)){finishes?.dispose();finishes=interiorMaterials(state.style||state.styleId);activeStyle=state.materialSignature||state.styleId;}
       const localPlan=callbacks.getExteriorContext?{...plan,outdoor:plan.outdoor.filter(p=>p.kind==='landing'),fixtures:sharedRoom?plan.fixtures.filter(f=>f.kind!=='car'):plan.fixtures}:plan;
       model=buildArchitecture(localPlan,{...state,showOutdoor:true,showExterior:true,showStairs:!sharedRoom},tools,finishes);world.add(model.root);projectArchitecturalMaterialUVs(model.root);clear=walkGeometry(plan);meshCount=0;model.root.traverse(o=>{if(o.isMesh)meshCount++;});
       taskLighting?.dispose();taskLighting=createInteriorTaskLights((plan.interiorLights||[]).map(s=>({...s,elevation:plan.elevation})),finishes.style.palette.light);world.add(taskLighting.root);

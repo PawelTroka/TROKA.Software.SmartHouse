@@ -81,8 +81,8 @@ test('finished footprints identify true obstacles and preserve intended joins',(
   assert.match(dimensionScheduleMarkup(dimensions),/outside parcel/);
 });
 
-test('the column-free canopy keeps its roof extent without invisible posts in any output',()=>{
-  const {data,s}=sternicza,layout=terraceCover(s,data);
+test('the archived column-free canopy keeps its roof extent without invisible posts in any output',()=>{
+  const {data}=sternicza,s={...sternicza.s,supportedTerraceCover:false},layout=terraceCover(s,data);
   const posts=canopySupportBounds(s,data),shadows=prepareSunGeometry(s,data).occluders;
   const plan=terraceCoverPlanMarkup(layout,{X:x=>x,Y:y=>y,scale:1});
   const material=new THREE.MeshBasicMaterial(),mesh=createTerraceCoverGroup(layout,{wood:material,metal:material,stone:material});

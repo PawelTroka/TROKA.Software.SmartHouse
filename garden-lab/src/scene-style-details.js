@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three.module.js';
-import {toWorld} from './orientation.js?v=1.41.0';
-import {projectArchitecturalMaterialUVs} from './material-assets.js?v=1.41.0';
-import {beveledBoxGeometry,cushionGeometry,cushionPipingGeometry,wovenPanelGeometry} from './detailed-geometry.js?v=1.41.0';
+import {toWorld} from './orientation.js?v=1.42.0';
+import {projectArchitecturalMaterialUVs} from './material-assets.js?v=1.42.0';
+import {beveledBoxGeometry,cushionGeometry,cushionPipingGeometry,wovenPanelGeometry} from './detailed-geometry.js?v=1.42.0';
 
 // Clip joints in local metres against both the terrace perimeter and the actual
 // tub opening. A joint that crosses an opening becomes two independent strokes.
@@ -361,7 +361,7 @@ export function createStyledDining(style,m,r,options) {
   }
   const kit=assembly('styled-dining-'+style.recipe.furniture,r,{...options,upholsteryMaterials:[m.linen,m.fabricAccent??m.styleAccent]});
   const {width:w,length:l}=r,form=style.recipe.furniture;
-  const composition=style.construction?.dining??'long-six',round=composition==='round-four';
+  const composition=r.terraceDining?(r.seats===4?'terrace-four':'terrace-six'):(style.construction?.dining??'long-six'),round=composition==='round-four';
   const tw=round?Math.min(1.05,w*.38,l*.42):Math.min(composition==='club-banquette'?1.55:composition==='crossback-six'?1.90:2.08,w*(composition==='crossback-six'?.54:.62));
   const tl=round?tw:Math.min(.84,l*.31),tableHeight=composition==='low-banquette'?.65:.70;
   base(kit,form,m,tw,tl,tableHeight,(w-tw)/2,(l-tl)/2);
@@ -401,7 +401,11 @@ export function createStyledDining(style,m,r,options) {
     }
   };
   let seats;
-  if(round){
+  if(r.terraceDining){
+    const fractions=r.seats===4?[-.25,.25]:[-.34,0,.34];
+    for(const sign of [-1,1])for(const fraction of fractions)chair(w/2+tw*fraction,l/2+sign*(tl/2+cl*.67),0,-sign);
+    seats=fractions.length*2;
+  }else if(round){
     for(const [fx,fy]of [[1,0],[-1,0],[0,1],[0,-1]])chair(w/2-fx*(tw/2+cl*.67),l/2-fy*(tl/2+cl*.67),fx,fy);
     seats=4;
   }else if(composition==='crossback-six'){
@@ -476,6 +480,7 @@ export function createStyledCanopyTrim(style,m,b) {
  * Low planted vessels and table details carry no analytical screening credit. */
 export function createStyledResortPiece(style,m,r,options={}){
   if(r.kind==='lounger')return createStyledLounger(style,m,r,options);
+  if(r.kind==='dining'){const group=createStyledDining(style,m,r,options);group.name=r.id;group.userData.resortPiece={id:r.id,kind:r.kind,side:r.side};return group;}
   const kit=assembly('resort-'+r.id,r,{...options,upholsteryMaterials:[m.linen,m.fabricAccent??m.styleAccent]});
   const {box,cushion,drum,bar}=kit,{width:w,length:l}=r,form=style.recipe.furniture;
   const accent=m.fabricAccent??m.styleAccent??m.linen;

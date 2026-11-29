@@ -271,7 +271,7 @@ try{
   if(runsGroup('garden-living'))await verifyGardenLiving({page,el,stats,sceneVisible,style,shot,exportDesign,check,report,details,settledInfo,ready});
   if(runsGroup('styles')){
   const options=await el('#designStyle option').evaluateAll(nodes=>nodes.map(n=>n.value));
-  assert.equal(new Set(options).size,35);for(const id of minimalIds)assert.ok(options.includes(id),id+' must be selectable');assert.ok(options.includes('current'));assert.ok(options.includes('coastal'));assert.ok(options.includes('beach-house'));
+  assert.equal(new Set(options).size,36);assert.ok(options.includes('custom'));for(const id of minimalIds)assert.ok(options.includes(id),id+' must be selectable');assert.ok(options.includes('current'));assert.ok(options.includes('coastal'));assert.ok(options.includes('beach-house'));
   assert.equal(await el('#basementGarageEnabled').isChecked(),true);
   assert.equal((await settledInfo()).garageVehicles,2,'The fresh scene must contain two actual vehicles');
   await el('#style-open').click();assert.equal(await el('#style-search').evaluate(e=>e===document.activeElement),true);
@@ -286,7 +286,7 @@ try{
   await el('#style-search').fill('');assert.equal(await el('#style-grid button:visible').count(),4);
   await page.keyboard.press('Escape');await el('#style-dialog').waitFor({state:'hidden'});
   assert.ok(await el('#style-open').evaluate(e=>e===document.activeElement));
-  check('All 35 choices are accessible; Beach House has its own searchable entry, Coastal retains Hamptons and seaside aliases, and filtering/focus return work');
+  check('All 36 choices including Custom are accessible; Beach House has its own searchable entry, Coastal retains Hamptons and seaside aliases, and filtering/focus return work');
 
   await el('button[data-mode="orbit"]').click();await details();
   await el('#renderQuality').selectOption('eco');await sceneVisible();
@@ -325,7 +325,7 @@ try{
   const reference=await houseScope(false),selectedShots=new Map(),selectedInfo=new Map(),geometrySignatures=new Set(),windowPatterns=new Set(),gardenSchemes=new Set();
   const sharedPrivateGarden=before.settings.privateGardenSeating===true&&before.settings.summerPoolLayout===true;
   assert.equal(await el('#styleHouseFinish').isDisabled(),true);
-  const sweep=options.filter(id=>id!=='current'&&(scenarioGroup==='all'||minimalIds.has(id)===(scenarioGroup==='styles-minimal')));
+  const sweep=options.filter(id=>id!=='current'&&id!=='custom'&&(scenarioGroup==='all'||minimalIds.has(id)===(scenarioGroup==='styles-minimal')));
   assert.equal(sweep.length,scenarioGroup==='all'?34:scenarioGroup==='styles-minimal'?12:22);
   for(const id of sweep){
     await style(id);

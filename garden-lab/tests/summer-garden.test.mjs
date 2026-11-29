@@ -7,7 +7,7 @@ import {getSiteProfile} from '../src/sites.js';
 import {getScreeningLayouts} from '../src/screening-layouts.js';
 import {getTreeType,TREE_CATALOG} from '../src/tree-catalog.js';
 import {replaceTreeSpecies} from '../src/tree-selection.js';
-import {SUMMER_POOL,SUMMER_POOL_V137,summerGardenFurniture,optimizedScreeningTrees,CURRENT_SUMMER_TREE_POSITIONS,CLOSE_GROVE_TREE_POSITIONS,BOUNDARY_PINE_TREE_POSITIONS,LEGACY_SUMMER_TREE_POSITIONS,V136_SUMMER_TREE_POSITIONS,restoreCloseGrovePreset,restoreBoundaryPinePreset} from '../src/summer-garden.js';
+import {SUMMER_POOL,SUMMER_POOL_V137,summerGardenFurniture,optimizedScreeningTrees,CURRENT_SUMMER_TREE_POSITIONS,CLOSE_GROVE_TREE_POSITIONS,BOUNDARY_PINE_TREE_POSITIONS,PRIORITY_BOUNDARY_PINE_TREE_POSITIONS,LEGACY_SUMMER_TREE_POSITIONS,V136_SUMMER_TREE_POSITIONS,restoreCloseGrovePreset,restoreBoundaryPinePreset} from '../src/summer-garden.js';
 import {gardenProgram,poolBounds} from '../src/garden-program.js';
 import {gardenFurniture,terraceStairs,rectCorners,rectanglesOverlap} from '../src/layout.js';
 import {footprintFit,overlapArea} from '../src/footprint-fit.js';
@@ -143,7 +143,7 @@ test('new species presets clear the rear pool and species changes preserve custo
 });
 
 test('close-grove adoption recognizes only the complete known pine triplets and preserves specimen identity',()=>{
-  assert.deepEqual(optimizedScreeningTrees().map(t=>[t.x,t.y]),BOUNDARY_PINE_TREE_POSITIONS);
+  assert.deepEqual(optimizedScreeningTrees().map(t=>[t.x,t.y]),PRIORITY_BOUNDARY_PINE_TREE_POSITIONS);
   assert.ok(Math.abs(Math.hypot(13-14.2,34.1-32.5)-2)<1e-8,'The historical close pair remains exactly 2 m apart');
   for(const preset of [LEGACY_SUMMER_TREE_POSITIONS,V136_SUMMER_TREE_POSITIONS]){
     const trees=preset['austrian-pine-tall'].map(([x,y],i)=>({...optimizedScreeningTrees()[i],id:`owned-${i}`,x,y,height:9+i/10,unitPrice:60000+i})).reverse();
@@ -186,7 +186,7 @@ test('boundary-pine adoption moves only the recognized nearest specimen and leav
   assert.equal(restoreBoundaryPinePreset(snapshot.slice(0,2)),null);
   assert.equal(restoreBoundaryPinePreset(snapshot.map((t,i)=>i===1?{...t,typeId:'white-fir-9m'}:t)),null);
   assert.equal(restoreBoundaryPinePreset(restored),null,'Adoption is idempotent');
-  const pine=optimizedScreeningTrees()[1],p=poolBounds(DEFAULTS,data),volume=screeningTreeVolumes({...DEFAULTS,screeningTrees:[pine]},data)[0];
+  const pine={...optimizedScreeningTrees()[1],x:BOUNDARY_PINE_TREE_POSITIONS[1][0],y:BOUNDARY_PINE_TREE_POSITIONS[1][1]},p=poolBounds(DEFAULTS,data),volume=screeningTreeVolumes({...DEFAULTS,screeningTrees:[pine]},data)[0];
   assert.ok(volume.plantable);
   assert.ok(closestBoundary([[pine.x,pine.y]],data,'left').distance>1);
   assert.ok(closestBoundary([[pine.x,pine.y]],data,'left').distance<1.02);

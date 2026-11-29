@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
  * emitted by the actual drawn scene. No app state or private renderer hooks. */
 export async function verifyGardenLiving({page,el,sceneVisible,style,shot,exportDesign,check,report,details,settledInfo,ready}){
   const timeout=120000,trees=s=>s.settings.screeningTrees.map(t=>[t.x,t.y]);
-  const expectedTrees=[[13,34.1],[19.3,32.25],[17.6,34.9]];
+  const expectedTrees=[[12.81,37.25],[19.31,32.33],[17.06,36.94]];
   const sceneInfo=async()=>{
     const info=await settledInfo();
     for(const key of ['boundaryFence','gardenPaths','coldPlunge','gardenLighting','spaCovers','slidingDoors'])info[key]=JSON.parse(info[key]);
@@ -14,7 +14,7 @@ export async function verifyGardenLiving({page,el,sceneVisible,style,shot,export
   const homeControls=async open=>{if((await el('#home-controls').getAttribute('open')!==null)!==open)await el('#home-controls > summary').click({timeout});};
   const doors=async(key,value)=>{await homeControls(true);await el(`[data-door-control="${key}"][data-door-value="${value}"]`).click({timeout});};
   const baseline=await exportDesign();assert.deepEqual(trees(baseline),expectedTrees);
-  assert.equal(baseline.schemaVersion,37);assert.equal(baseline.settings.perimeterFenceEnabled,true);
+  assert.equal(baseline.schemaVersion,38);assert.equal(baseline.settings.perimeterFenceEnabled,true);
   assert.equal(baseline.gardenLayout.pool.length,6.5);assert.equal(baseline.gardenLayout.pool.width,3.2);
   assert.equal(baseline.gardenLayout.pool.x,15.5);assert.equal(baseline.gardenLayout.pool.y,24.5);
   assert.equal(baseline.gardenLayout.sunbeds.length,3);
@@ -35,7 +35,7 @@ export async function verifyGardenLiving({page,el,sceneVisible,style,shot,export
   assert.equal(first.gardenLighting.routeFixtures,6);assert.equal(first.gardenLighting.gateFixtures,2);
   assert.equal(first.gardenLighting.routeShadowMaps,0);assert.ok(first.gardenLighting.lights<=30);
   await shot('garden-living-day-overview','#scene-host canvas');
-  check('The actual WebGL scene contains restored planting, the compact pool, a connected five-destination route, recessed plunge and a batched 2.2 m boundary');
+  check('The actual WebGL scene contains the boundary-priority trio, the compact pool, a connected five-destination route, recessed plunge and a batched 2.2 m boundary');
 
   for(const sides of [2,3,1]){
     await el('#poolSunbedSides').selectOption(String(sides));
@@ -68,10 +68,16 @@ export async function verifyGardenLiving({page,el,sceneVisible,style,shot,export
     await style(id);info=await sceneInfo();const design=await exportDesign();
     assert.equal(info.boundaryFence.styleId,id);assert.equal(design.boundaryFence.style.id,id);
     assert.deepEqual(trees(design),expectedTrees);assert.equal(design.settings.pedestrianGateOpen,false);assert.equal(design.settings.garageGateOpen,false);
-    fenceStyles.push({id,pattern:design.boundaryFence.style.pattern,material:design.boundaryFence.style.material});
+    const fenceStyle=design.boundaryFence.style,finish=fenceStyle.finish;
+    assert.equal(fenceStyle.pattern,'vertical');assert.equal(fenceStyle.material,'metal');assert.ok(finish);
+    const actual=info.boundaryFence.materials.find(m=>m.finish?.textureKey===finish.textureKey);
+    assert.ok(actual?.hasMap&&actual.hasNormalMap&&actual.hasRoughnessMap,'Actual fence has all three finish channels');
+    assert.equal(actual.color,finish.color,'Rendered fence uses the selected pigment');
+    fenceStyles.push({id,pattern:fenceStyle.pattern,material:fenceStyle.material,color:actual.color,texture:actual.finish.textureKey});
     await shot('front-gates-'+id+'-closed','#scene-host canvas');
   }
-  assert.equal(new Set(fenceStyles.map(s=>s.pattern)).size,2);
+  assert.equal(new Set(fenceStyles.map(s=>s.color)).size,2,'Presets retain different real fence pigments');
+  assert.equal(new Set(fenceStyles.map(s=>s.texture)).size,2,'Presets retain different fabrication textures');
   // Inspect the separate pedestrian leaf directly; the wider frontage camera
   // is centred on the garage opening and cannot show both entrances in detail.
   const frontageAssumptions=el('#assumption-controls').locator('..');

@@ -129,6 +129,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('#observer-readout')?.textContent.includes('above balcony deck'));
   const balconyExport=await exported();assert.equal(balconyExport.summary.observer.surface,'balcony');
   assert.equal(balconyExport.settings.terraceCoverType,'balcony');assert.equal(balconyExport.settings.canopyEnabled,true);
+  assert.equal(balconyExport.terraceCover.supportSystem,'two-corner-columns');assert.equal(balconyExport.terraceCover.supports.length,2);
   assert.equal(balconyExport.terraceCover.access,null);assert.deepEqual(balconyExport.terraceCover.accesses,[]);
   assert.equal(balconyExport.terraceCover.accessFits,false);
   assert.ok(balconyExport.interiors.floors.first.walls.every(wall=>wall.openings.every(opening=>opening.type!=='balcony-door')));

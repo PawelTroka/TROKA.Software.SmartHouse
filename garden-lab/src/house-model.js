@@ -1,10 +1,10 @@
 /** Shared architectural coordinates. All renderers consume these same plans.
  * The drawing is registered without scaling to the middle of the surveyed
  * street wall. The source survey remains attached for provenance/comparison. */
-import {getInteriorPlan,INTERIOR_DIMENSIONS} from './interior-plan.js?v=1.41.0';
-import {garagePlanFrame} from './garage-ramp.js?v=1.41.0';
-import {renovatePlanOpenings} from './renovation-architecture.js?v=1.41.0';
-import {applyLivingCinema} from './living-cinema.js?v=1.41.0';
+import {getInteriorPlan,INTERIOR_DIMENSIONS} from './interior-plan.js?v=1.42.0';
+import {garagePlanFrame} from './garage-ramp.js?v=1.42.0';
+import {renovatePlanOpenings} from './renovation-architecture.js?v=1.42.0';
+import {applyLivingCinema,applyOnWallSurrounds} from './living-cinema.js?v=1.42.0';
 const num=(n,f)=>Number.isFinite(Number(n))?Number(n):f;
 export function houseModelFrame(data,settings={}){
   const house=data?.site?.house,source=house?.sourceFootprint||house?.footprint;
@@ -23,14 +23,14 @@ export function houseModelFrame(data,settings={}){
 export function houseModelKey(settings={}){
   return JSON.stringify(['designStyle','interiorLayout','floorHeight','firstFloorRise','atticRise','basementGarageEnabled',
     'garageClearHeight','garageExtraDepth','garageSlabThickness','garageInsideRun','garageRampWidth','garageBottomApron',
-    'terraceWidth','terraceDepth','hstOpen','balconyOpen','officeCoworking','officeGuestBedOpen','gymBenchParked','livingCinemaLayout','bathroomPrivacyGlazing','canopyEnabled','terraceCoverType','canopyDepth','canopyWidth'].map(k=>settings[k]));
+    'terraceWidth','terraceDepth','hstOpen','balconyOpen','officeCoworking','officeGuestBedOpen','gymBenchParked','livingCinemaLayout','bathroomPrivacyGlazing','alcoholFreeKitchen','onWallSurrounds','customStyleEnabled','customMaterials','canopyEnabled','terraceCoverType','canopyDepth','canopyWidth'].map(k=>settings[k]));
 }
 export function getHouseFloorPlan({floor='ground',settings={},data}={}){
   const layout=settings.designStyle&&settings.designStyle!=='current'?'renovation':'existing';
   const converted=floor==='basement'&&settings.basementGarageEnabled===true;
   const garageFrame=converted&&data?garagePlanFrame(settings,data):null;
   // The garage is an independently selected engineering study, in both views.
-  let plan=getInteriorPlan({floor,layout:converted?'renovation':layout,styleId:settings.designStyle||'current',officeCoworking:settings.officeCoworking,officeGuestBedOpen:settings.officeGuestBedOpen,gymBenchParked:settings.gymBenchParked,livingCinemaLayout:settings.livingCinemaLayout,bathroomPrivacyGlazing:settings.bathroomPrivacyGlazing,garageVariant:converted?'two-car':'cellar',garageSettings:{...settings,...(garageFrame?.architecturalGarageBounds?{architecturalGarageBounds:garageFrame.architecturalGarageBounds}:{})}});
+  let plan=getInteriorPlan({floor,layout:converted?'renovation':layout,styleId:settings.designStyle||'current',officeCoworking:settings.officeCoworking,officeGuestBedOpen:settings.officeGuestBedOpen,gymBenchParked:settings.gymBenchParked,livingCinemaLayout:settings.livingCinemaLayout,bathroomPrivacyGlazing:settings.bathroomPrivacyGlazing,alcoholFreeKitchen:settings.alcoholFreeKitchen,secondaryDishwasherWidth:settings.secondaryDishwasherWidth,garageVariant:converted?'two-car':'cellar',garageSettings:{...settings,...(garageFrame?.architecturalGarageBounds?{architecturalGarageBounds:garageFrame.architecturalGarageBounds}:{})}});
   const first=num(settings.firstFloorRise,3.05),attic=num(settings.atticRise,5.75);
   const basement=settings.basementGarageEnabled===true?-(num(settings.garageClearHeight,2.3)+num(settings.garageExtraDepth,0)+num(settings.garageSlabThickness,.25)):-2;
   const levels={ground:0,first,attic,basement:floor==='basement'?plan.elevation:basement};
@@ -77,7 +77,8 @@ export function getHouseFloorPlan({floor='ground',settings={},data}={}){
     if(floor==='first'&&settings.canopyEnabled&&settings.terraceCoverType==='balcony')plan.outdoor.push(platform('balcony',num(settings.canopyWidth,10.77),num(settings.canopyDepth,4)));
   }
   plan.modelSource='shared-house';
-  return renovatePlanOpenings(plan,{styleId:settings.designStyle||'current',hstOpen:settings.hstOpen,balconyOpen:settings.balconyOpen});
+  plan=renovatePlanOpenings(plan,{styleId:settings.designStyle||'current',hstOpen:settings.hstOpen,balconyOpen:settings.balconyOpen});
+  return settings.onWallSurrounds===true?applyOnWallSurrounds(plan):plan;
 }
 
 /** Storey-specific facades. The same aperture dimensions cut the 3D walls and

@@ -1,45 +1,48 @@
-import {createStateModel,STATE_VERSION} from './state.js?v=1.41.0';
-import {createModelFullscreen} from './model-fullscreen.js?v=1.41.0';
-import {SITE_OPTIONS,DEFAULT_SITE_ID,resolveSiteId,getSiteProfile} from './sites.js?v=1.41.0';
-import {COST_FIELDS,COST_DEFAULTS,estimateCosts} from './costs.js?v=1.41.0';
-import {buildingFields,getBuildingTargets,buildingAssumptions,applyBuildingOverrides} from './buildings.js?v=1.41.0';
-import {renderBudget,renderPriceSources,renderTreePriceSources,renderGardenPriceSources} from './budget-view.js?v=1.41.0';
-import {createTreeControls} from './tree-controls.js?v=1.41.0';
-import {createPrivacyControls} from './privacy-controls.js?v=1.41.0';
-import {createPavilionControls} from './pavilion-controls.js?v=1.41.0';
-import {createGarageControls} from './garage-controls.js?v=1.41.0';
-import {observerForPreset,analyzeVisibility,terraceGroundReference,spaLayoutWarnings,jacuzziBounds,frontHedgeLayout,boundaryAccessLayout,hedgeSegments,privacyStructures,terraceCover,spaLevels} from './geometry.js?v=1.41.0';
-import {renderPlan,renderSection} from './diagrams.js?v=1.41.0';
-import {sunForSettings,sanitizeSolarDate} from './solar.js?v=1.41.0';
-import {analyzeSunlight} from './shade.js?v=1.41.0';
-import {renderSunReadouts,renderSunMap} from './sun-view.js?v=1.41.0';
-import {gardenProgram,poolBounds} from './garden-program.js?v=1.41.0';
-import {gardenFurniture} from './layout.js?v=1.41.0';
-import {renderGardenLayoutWarning} from './garden-warnings.js?v=1.41.0';
-import {boundaryFenceLayout} from './boundary-fence.js?v=1.41.0';
-import {getScreeningLayouts} from './screening-layouts.js?v=1.41.0';
-import {PICTURED_TREES,matchesPicturedTrees,applyPicturedTrees,matchesExcelsaTrees,applyExcelsaTrees} from './reference-planting.js?v=1.41.0';
-import {gardenDimensions} from './dimensions.js?v=1.41.0';
-import {interiorDimensions} from './interior-dimensions.js?v=1.41.0';
-import {UPPER_FLOOR_PRESETS,upperFloorPreset} from './viewpoints.js?v=1.41.0';
-import {houseAppearanceLayout} from './house-appearance.js?v=1.41.0';
-import {houseRenovationSummary} from './house-renovation.js?v=1.41.0';
-import {renderNightReadouts} from './night-view.js?v=1.41.0';
-import {getDesignStyle} from './design-styles.js?v=1.41.0';
-import {createStudioControls} from './studio-controls.js?v=1.41.0';
-import {getRenovationArchitecture} from './renovation-architecture.js?v=1.41.0';
-import {createDesignHistory} from './design-history.js?v=1.41.0';
-import {evaluateDesignChecks} from './design-checks.js?v=1.41.0';
-import {renderDesignReview} from './design-review.js?v=1.41.0';
-import {changePresentationSettings} from './studio-state.js?v=1.41.0';
-import {applyPlanExterior,planRegistrationSummary} from './plan-exterior.js?v=1.41.0';
-import {getInteriorPlan,INTERIOR_SOURCES,INTERIOR_DIMENSIONS,INTERIOR_CHANGES} from './interior-plan.js?v=1.41.0';
-import {getHouseFloorPlan} from './house-model.js?v=1.41.0';
-import {existingVegetationSummary} from './existing-vegetation.js?v=1.41.0';
-import {mountSeaView} from './sea-view.js?v=1.41.0';
-import {fillCinemaOptions,syncCinemaControls,renderKitchenSchedule} from './home-fitout-controls.js?v=1.41.0';
+import {createStateModel,STATE_VERSION} from './state.js?v=1.42.0';
+import {createModelFullscreen} from './model-fullscreen.js?v=1.42.0';
+import {SITE_OPTIONS,DEFAULT_SITE_ID,resolveSiteId,getSiteProfile} from './sites.js?v=1.42.0';
+import {COST_FIELDS,COST_DEFAULTS,estimateCosts} from './costs.js?v=1.42.0';
+import {buildingFields,getBuildingTargets,buildingAssumptions,applyBuildingOverrides} from './buildings.js?v=1.42.0';
+import {renderBudget,renderPriceSources,renderTreePriceSources,renderGardenPriceSources} from './budget-view.js?v=1.42.0';
+import {createTreeControls} from './tree-controls.js?v=1.42.0';
+import {createPrivacyControls} from './privacy-controls.js?v=1.42.0';
+import {createPavilionControls} from './pavilion-controls.js?v=1.42.0';
+import {createGarageControls} from './garage-controls.js?v=1.42.0';
+import {observerForPreset,analyzeVisibility,terraceGroundReference,spaLayoutWarnings,jacuzziBounds,frontHedgeLayout,boundaryAccessLayout,hedgeSegments,privacyStructures,terraceCover,spaLevels} from './geometry.js?v=1.42.0';
+import {renderPlan,renderSection} from './diagrams.js?v=1.42.0';
+import {sunForSettings,sanitizeSolarDate} from './solar.js?v=1.42.0';
+import {analyzeSunlight} from './shade.js?v=1.42.0';
+import {renderSunReadouts,renderSunMap} from './sun-view.js?v=1.42.0';
+import {gardenProgram,poolBounds} from './garden-program.js?v=1.42.0';
+import {gardenFurniture,terraceStairs} from './layout.js?v=1.42.0';
+import {renderGardenLayoutWarning} from './garden-warnings.js?v=1.42.0';
+import {boundaryFenceLayout} from './boundary-fence.js?v=1.42.0';
+import {getScreeningLayouts} from './screening-layouts.js?v=1.42.0';
+import {PICTURED_TREES,matchesPicturedTrees,applyPicturedTrees,matchesExcelsaTrees,applyExcelsaTrees} from './reference-planting.js?v=1.42.0';
+import {gardenDimensions} from './dimensions.js?v=1.42.0';
+import {interiorDimensions} from './interior-dimensions.js?v=1.42.0';
+import {UPPER_FLOOR_PRESETS,upperFloorPreset} from './viewpoints.js?v=1.42.0';
+import {houseAppearanceLayout} from './house-appearance.js?v=1.42.0';
+import {houseRenovationSummary} from './house-renovation.js?v=1.42.0';
+import {renderNightReadouts} from './night-view.js?v=1.42.0';
+import {getDesignStyle} from './design-styles.js?v=1.42.0';
+import {createStudioControls} from './studio-controls.js?v=1.42.0';
+import {getRenovationArchitecture} from './renovation-architecture.js?v=1.42.0';
+import {createDesignHistory} from './design-history.js?v=1.42.0';
+import {evaluateDesignChecks} from './design-checks.js?v=1.42.0';
+import {renderDesignReview} from './design-review.js?v=1.42.0';
+import {changePresentationSettings} from './studio-state.js?v=1.42.0';
+import {applyPlanExterior,planRegistrationSummary} from './plan-exterior.js?v=1.42.0';
+import {getInteriorPlan,INTERIOR_SOURCES,INTERIOR_DIMENSIONS,INTERIOR_CHANGES} from './interior-plan.js?v=1.42.0';
+import {getHouseFloorPlan} from './house-model.js?v=1.42.0';
+import {existingVegetationSummary} from './existing-vegetation.js?v=1.42.0';
+import {mountSeaView} from './sea-view.js?v=1.42.0';
+import {resortTerraceLayout} from './resort-garden.js?v=1.42.0';
+import {terraceAudioLayout} from './terrace-living.js?v=1.42.0';
+import {fillCinemaOptions,syncCinemaControls,renderKitchenSchedule} from './home-fitout-controls.js?v=1.42.0';
 
 const $=id=>document.getElementById(id);
+const terraceLivingSummary=(s,d)=>resortTerraceLayout(d,s,jacuzziBounds(s,d),terraceStairs({...d.site.terrace,y:d.site.rearMidpoint[1]},s.terraceDepth,terraceGroundReference(s,d).drop,s,d));
 fillCinemaOptions($('livingCinemaLayout'));
 renderKitchenSchedule($('kitchen-equipment-schedule'));
 const selectedSiteId=resolveSiteId(location.search,location.hash);
@@ -98,7 +101,7 @@ function readSaved(suffix=''){
   for(const version of Array.from({length:STATE_VERSION-6},(_,index)=>STATE_VERSION-1-index)){
     const previousSite=safeRead(`garden-lab-${profile.id}-v${version}${suffix}`,null);
     if(previousSite&&typeof previousSite==='object'&&!Array.isArray(previousSite)&&previousSite.siteId===profile.id){
-      const restored=migrateSavedState(previousSite,version,{restoreCurrentGarageProposal:!suffix,adoptResortUpdate:!suffix,adoptGardenRefinement:!suffix,adoptInteractiveLiving:!suffix,adoptCleanLiving:!suffix,adoptCinemaKitchen:!suffix,adoptPrivacyFeedback:!suffix});
+      const restored=migrateSavedState(previousSite,version,{restoreCurrentGarageProposal:!suffix,adoptResortUpdate:!suffix,adoptGardenRefinement:!suffix,adoptInteractiveLiving:!suffix,adoptCleanLiving:!suffix,adoptCinemaKitchen:!suffix,adoptPrivacyFeedback:!suffix,adoptOutdoorLiving:!suffix});
       if(!suffix)openedDesign=previousSite.basementGarageEnabled!==true&&restored.basementGarageEnabled
         ?'Opened saved design · two-car garage restored':'Opened earlier saved design';
       return restored;
@@ -106,7 +109,7 @@ function readSaved(suffix=''){
   }
   if(profile.id===DEFAULT_SITE_ID)for(const version of [5,4,3,2,1]){
     const saved=safeRead(`sternicza-garden-lab-v${version}${suffix}`,null);
-    if(saved&&typeof saved==='object'&&!Array.isArray(saved)){if(!suffix)openedDesign='Opened earlier saved design';return migrateSavedState(saved,version,{adoptPrivacyFeedback:!suffix});}
+    if(saved&&typeof saved==='object'&&!Array.isArray(saved)){if(!suffix)openedDesign='Opened earlier saved design';return migrateSavedState(saved,version,{adoptPrivacyFeedback:!suffix,adoptOutdoorLiving:!suffix});}
   }
   return suffix?null:sanitizeState(DEFAULTS);
 }
@@ -223,7 +226,7 @@ function renderSiteDetails(){
     <h3>Orientation</h3><p>The rear garden axis is ${fmt(profile.rearBearing,2)}° true (${esc(profile.rearBearingLabel)}). Looking from the house into the garden, left is ${esc(profile.sideLabels.left)} (${esc(profile.leftBearingLabel)}) and right is ${esc(profile.sideLabels.right)} (${esc(profile.rightBearingLabel)}). Plans keep ${esc(site.planTopLabel||'the street')} at the top and show true north.</p>
     <h3>Upper-floor views</h3><p>Eight views compare first-floor bedroom/office and ${profile.id==='nadmorska-17'?'tower-level concept':'second-floor (strych)'} outlooks toward the garden and street, seated or standing. First-floor and strych levels initially use +3.00 m and +6.00 m above the living floor. Both are editable assumptions, not surveyed storey heights. Eye offsets are 1.20 m seated and 1.65 m standing. ${profile.id==='sternicza-11'?'First-floor cameras sit just outside the rendered photo-informed front windows or proposed rear openings. Attic viewpoints remain conceptual. Other conceptual window positions sit 0.25 m outside the façade centre':'The conceptual window positions sit 0.25 m outside the centre of the mapped garden-facing or street-facing façade'}${site.streetView?.facade==='right'?' (the right/NE side on this corner property)':''}, so the camera and sightline calculations use the same unblocked point. Actual room positions, window frames, dormers and roof openings are not known; those may restrict the available view.</p>
     <h3>Garden after dark</h3><p>Preview night moves the local clock to 23:30 on the selected date. Warm tree, path and terrace accents, small hanging lanterns on the inner hedge sides, soft pool/spa light and selected neighbouring window panes fade in with the calculated solar elevation. Selected layouts can also include dining or path pendants. Pendants and hedge lanterns have separate switches and dimmers under the garden master switch; the independent supports and hanging shades are visible in daylight. Pendants follow their selected seating or path locations; hedge lanterns follow the planted spans, leaving access gaps clear. Neighbouring windows have their own switch and brightness controls; window activity selects a repeatable subset of illustrative openings, including across the street. ${profile.id==='sternicza-11'?'Building 4h’s observed blank garden walls stay blank.':''} The pattern is a scenario, not evidence of actual occupancy or surveyed lighting. These visual brightness controls do not represent lux or an electrical design, and do not change geometric screening percentages.</p>
-    ${profile.id==='sternicza-11'?'<h3>Photo-informed house and terrace cover</h3><p>The supplied street photograph informs cream plaster, the brick basement plinth, white window frames, the raised entrance and roof finishes. The mapped footprint stays fixed. Reference roof planes fit the mapped height samples. The photographed street-right cross-gable overrides conflicting samples locally; its dimensions remain estimated, and the same adjusted roof drives shadows. Windows and concealed elevations are approximate. Rear living-room glazing, the balcony access door and the widened garage with side-return entrance stairs are proposed alterations. <a href="./data/house-appearance.json" target="_blank" rel="noopener noreferrer">House evidence and assumptions ↗</a></p><p>The optional balcony replaces the canopy. Its finished deck follows the first-floor height, as a column-free cantilever concept with an illustrative 0.25 m slab and 1.10 m clear-glass guards. Connections, backspan and structural section need engineering. Opaque members enter the privacy and shade calculations; clear guard glazing does not. A separate installed quote is required. Pool eye level is measured above the actual modeled water surface.</p>':''}
+    ${profile.id==='sternicza-11'?'<h3>Photo-informed house and terrace cover</h3><p>The supplied street photograph informs cream plaster, the brick basement plinth, white window frames, the raised entrance and roof finishes. The mapped footprint stays fixed. Reference roof planes fit the mapped height samples. The photographed street-right cross-gable overrides conflicting samples locally; its dimensions remain estimated, and the same adjusted roof drives shadows. Windows and concealed elevations are approximate. Rear living-room glazing, the balcony access door and the widened garage with side-return entrance stairs are proposed alterations. <a href="./data/house-appearance.json" target="_blank" rel="noopener noreferrer">House evidence and assumptions ↗</a></p><p>The optional balcony replaces the canopy. Its finished deck follows the first-floor height, with two minimal outer metal columns, an illustrative edge beam, 0.25 m slab and 1.10 m clear-glass guards. Member sizes, connections, bracing and foundations need structural design. Opaque members enter the privacy and shade calculations; clear guard glazing does not. A separate installed quote is required. Pool eye level is measured above the actual modeled water surface.</p>':''}
     <h3>Sun and shade</h3><p>The sun uses ${fmt(profile.latitude,6)}° N, ${fmt(profile.longitude,6)}° E with NOAA/Meeus equations and Europe/Warsaw local time, including daylight saving. Grid north is corrected to true north. Date, time and sun path are saved with each scenario.</p>
     <p>The shade map traces rays from outdoor samples on a 1 m grid. It includes modeled house roofs, neighbouring buildings, opaque hedges, added screening trees, enabled existing canopy envelopes, selected canopy or opaque balcony members, active sauna walls and roof, and local terrain. Sauna glazing is transparent to the rays. Pool and jacuzzi water use their rendered elevations. Percentages describe direct-sun sample points at the selected moment; they are not daily sunlight hours or irradiance. Unmapped vegetation, decorative planting, clouds, diffuse light and reflections are excluded. Existing canopy envelopes use the selected season and can be excluded with their analysis switch; reconstructed stems receive no numerical screening credit. Night is distinguished from architectural shade.</p>
     <h3>Dimensions</h3><p>Turn on Dimensions for subtle measurement lines in the model, plan and sightline views, plus interior room sizes, areas, headroom, furniture footprints and window/door openings. Interior labels follow the current room and floor, and hide behind opaque walls. Boundary gaps are the shortest horizontal distances to the mapped parcel edges; pool gaps include its coping. Heights and drops follow the current design and terrain levels. These are model dimensions, not a construction survey or approved building setbacks.</p><h3>Costs and saved designs</h3><p>Thuja counts follow each selected hedge length and planting spacing. Added screening trees use referenced nursery purchase sizes and plant prices; edited larger specimens require a custom quote. Delivery, lifting, planting and establishment are separate editable amounts. Soil quantities exclude the proposed terrace, pool, active spa footprints and any retained garage. Custom balconies, pergolas and local privacy screens require separate installed quotes; zero remains unquoted even when planning allowances are enabled. Whole-garden planning allowances cover spa installations and garden finishes where enabled; entering a positive installed quote replaces the corresponding estimate. Published product prices are benchmarks, not received site quotations. Rates, supplier quotes, transport, drainage and retaining allowances are editable. This is a planning budget, not an engineered earthwork design. Each property keeps its own trees, settings and scenario A. Shared links and exports include the property identity. Existing Sternicza links remain readable.</p>
@@ -330,9 +333,13 @@ function syncControls(){
   $('home-cinema').hidden=settings.designStyle==='current';
   $('home-kitchen').hidden=settings.designStyle==='current';
   syncCinemaControls($('livingCinemaLayout'),$('living-cinema-note'),settings);
+  const scheduleKey=String(settings.alcoholFreeKitchen)+':'+String(settings.secondaryDishwasherWidth),scheduleHost=$('kitchen-equipment-schedule');
+  if(scheduleHost.dataset.schedule!==scheduleKey){renderKitchenSchedule(scheduleHost,settings);scheduleHost.dataset.schedule=scheduleKey;}
+  $('terraceAudioEnabled').checked=settings.terraceAudioEnabled===true;
+  $('terrace-audio-control').hidden=profile.id!==DEFAULT_SITE_ID||settings.designStyle==='current';
   $('home-gym').hidden=profile.id!==DEFAULT_SITE_ID||!settings.basementGarageEnabled||!getHouseFloorPlan({floor:'basement',settings,data:data||baseData}).fixtures.some(f=>f.id==='gym-bench');
   $('boundary-fence-summary').textContent=fence.enabled
-    ?`${fence.style.infillName} · ${fmt(fence.height,2)} m above local ground. Pedestrian opening ${fmt(fence.quantities.pedestrianGateWidth,2)} m · garage opening ${fmt(fence.quantities.garageGateWidth,2)} m.`
+    ?`${fence.style.infillName} · ${fmt(fence.height,2)} m above local ground.${settings.metalPalisadeFence?' At least 35% open area, counting posts and rails.':''} Pedestrian opening ${fmt(fence.quantities.pedestrianGateWidth,2)} m · garage opening ${fmt(fence.quantities.garageGateWidth,2)} m.`
     :'Perimeter fence hidden.';
   const styleQuoteField=document.querySelector('[data-field="costStyleUpgradeQuote"]');
   if(styleQuoteField)styleQuoteField.hidden=settings.designStyle==='current';
@@ -415,7 +422,7 @@ function syncControls(){
     :spa
     ?`Proposed ${fmt(settings.terraceWidth??baseData.site.terrace.width,1)} m wide terrace, with a 2.2 × 2.2 m jacuzzi built into the outer-right edge and an overflow-style garden-facing lip.`
     :`Proposed ${fmt(settings.terraceWidth??baseData.site.terrace.width,1)} m wide terrace, with a 2.2 × 2.2 m built-in jacuzzi on the right when looking out.`;
-  if(tub.centered)$('terrace-proposal').textContent=`${fmt(settings.terraceWidth??baseData.site.terrace.width,2)} m terrace with a ${fmt(tub.width,2)} × ${fmt(tub.length,2)} m centered spa. Clear paths on both sides connect the house, seating and garden.`;
+  if(tub.centered)$('terrace-proposal').textContent=`${fmt(settings.terraceWidth??baseData.site.terrace.width,2)} m terrace with a ${fmt(tub.width,2)} × ${fmt(tub.length,2)} m centered spa. Clear paths on both sides connect the house, seating and garden.${settings.terraceLivingLayout?' Sunbeds occupy the far left; dining and chairs the far right, looking out from the house.':''}`;
   $('summer-layout-controls').hidden=profile.id!==DEFAULT_SITE_ID;
   $('hst-controls').hidden=profile.id!==DEFAULT_SITE_ID||settings.designStyle==='current';
   $('balcony-controls').hidden=$('hst-controls').hidden;
@@ -593,8 +600,14 @@ function update(){
     ?'Current retains the original first-floor windows; choose a renovation style to add balcony access'
     :balconyAccess?(cover.accesses.length===3?'three new rear room doors connect to the deck':'a new rear access door is proposed'):'rear access does not fit the selected deck or roof';
   $('terrace-cover-summary').textContent=cover.type==='balcony'
-    ?`${fmt(cover.width,1)} × ${fmt(cover.depth,1)} m · ${fmt(cover.deckArea,1)} m² column-free first-floor balcony concept. Finished deck +${fmt(settings.firstFloorRise,2)} m above the terrace, with ${fmt(cover.clearBelow,2)} m clear below the slab. 1.10 m clear-glass guard; ${balconyAccessText}. Concealed cantilever connections, waterproofing and drainage require project design and a separate quote.`
-    :`${fmt(cover.width,1)} × ${fmt(cover.depth,1)} m column-free canopy concept; roof underside +${fmt(settings.canopyHeight,2)} m above the terrace. The fascia extends ${fmt(settings.fasciaDepth,2)} m below it. Concealed cantilever connections require project design.`;
+    ?`${fmt(cover.width,1)} × ${fmt(cover.depth,1)} m · ${fmt(cover.deckArea,1)} m² ${cover.supports.length===2?'first-floor balcony with two slim outer columns':'first-floor cantilever balcony concept'}. Finished deck +${fmt(settings.firstFloorRise,2)} m above the terrace, with ${fmt(cover.clearBelow,2)} m clear below the slab. 1.10 m clear-glass guard; ${balconyAccessText}. Column sections, the edge beam, foundations, waterproofing and drainage require structural design and a separate quote.`
+    :`${fmt(cover.width,1)} × ${fmt(cover.depth,1)} m ${cover.supports.length===2?'canopy with two slim outer columns':'cantilever canopy concept'}; roof underside +${fmt(settings.canopyHeight,2)} m above the terrace. The fascia extends ${fmt(settings.fasciaDepth,2)} m below it. Supports, connections and foundations require project design.`;
+  const terraceLiving=terraceLivingSummary(settings,data);
+  if(settings.terraceLivingLayout&&settings.designStyle!=='current')cover.warnings.push(...(terraceLiving.warnings||[]));
+  $('viewport').dataset.terraceLiving=JSON.stringify(terraceLiving);
+  const terraceAudio=terraceAudioLayout(cover,jacuzziBounds(settings,data),settings.terraceAudioEnabled&&settings.designStyle!=='current');
+  cover.warnings.push(...(terraceAudio.warnings||[]));
+  $('viewport').dataset.terraceAudio=JSON.stringify(terraceAudio);
   $('terrace-cover-warning').hidden=!cover.enabled||!cover.warnings.length;
   $('terrace-cover-warning').textContent=cover.warnings.join(' ');
   $('viewport').dataset.terraceCover=cover.enabled?cover.type:'none';
@@ -647,7 +660,7 @@ async function syncInteriorWorkspace(){
   $('interior-open').setAttribute('aria-expanded',String(enabled));
   if(!enabled){interiorWorkspace?.setVisible(false);return;}
   if(!interiorWorkspace){
-    if(!interiorWorkspacePromise)interiorWorkspacePromise=import('./interior-workspace.js?v=1.41.0').then(({createInteriorWorkspace})=>{
+    if(!interiorWorkspacePromise)interiorWorkspacePromise=import('./interior-workspace.js?v=1.42.0').then(({createInteriorWorkspace})=>{
       interiorWorkspace=createInteriorWorkspace($('interior-host'),{settings,onChange:changeInterior,onWalk:beginWalk,onClose:()=>changeInterior({interiorEnabled:false}),onStatus:toast,getData:()=>data,getExteriorContext:(floor,view)=>scene?.createInteriorContext?.(floor,view),getContextKey:()=>scene?.getInteriorContextKey?.()||''});
       modelFullscreen.register($('interior-host'),{button:$('interior-host').querySelector('[data-iw="fullscreen"]')});
       return interiorWorkspace;
@@ -843,7 +856,7 @@ document.querySelectorAll('[data-look-yaw]').forEach(button=>button.addEventList
   scene?.update(settings,observer,analysis,data);syncControls();showMode();persist();
 }));
 document.querySelectorAll('button[data-mode]').forEach(b=>b.addEventListener('click',()=>{settings.mode=b.dataset.mode;syncControls();showMode(true);persist();}));
-for(const key of ['hedgeFullPerimeter','raiseNewHedges','canopyEnabled','removeGarage','showRays','showDimensions','includeHighFeatures','buyNewThujas','costUsePlanningAllowances','jacuzziOverflow','summerPoolLayout','jacuzziCentered','perimeterFenceEnabled','pedestrianGateOpen','garageGateOpen'])$(key).addEventListener('change',e=>{settings=sanitizeState({...settings,[key]:e.target.checked});showingA=false;$('scenario').value='custom';syncControls();update();});
+for(const key of ['hedgeFullPerimeter','raiseNewHedges','canopyEnabled','removeGarage','showRays','showDimensions','includeHighFeatures','buyNewThujas','costUsePlanningAllowances','jacuzziOverflow','summerPoolLayout','jacuzziCentered','terraceAudioEnabled','perimeterFenceEnabled','pedestrianGateOpen','garageGateOpen'])$(key).addEventListener('change',e=>{settings=sanitizeState({...settings,[key]:e.target.checked});showingA=false;$('scenario').value='custom';syncControls();update();});
 for(const key of ['existingVegetation','existingCanopyAnalysis'])$(key).addEventListener('change',e=>{settings=sanitizeState({...settings,[key]:e.target.checked});showingA=false;syncControls();update();});
 $('existingLeafMode').addEventListener('change',e=>{settings=sanitizeState({...settings,existingLeafMode:e.target.value});showingA=false;syncControls();update();});
 $('walk-start').addEventListener('click',()=>beginWalk({floor:$('walk-location').value}));
@@ -925,7 +938,7 @@ $('export').addEventListener('click',()=>{
   // A range input can still have a scheduled geometry/budget update. Export one
   // coherent snapshot of the latest settings and their derived calculations.
   clearTimeout(updateTimer);update();
-  const content={schemaVersion:STATE_VERSION,project:`${profile.label} · Garden Lab`,siteId:profile.id,site:{address:profile.address,parcels:baseData.site.parcels,coordinates:baseData.coordinates,sources:baseData.sources,limitations:baseData.limitations},exportedAt:new Date().toISOString(),settings,existingNature:profile.id===DEFAULT_SITE_ID?{...existingVegetationSummary(baseData,settings),sources:baseData.existingVegetation?.sources||[],limitations:baseData.existingVegetation?.limitations||[]}:null,seaView:seaView?.exportSummary?.()??null,designPresentation:{...getDesignStyle(settings.designStyle),houseFinishPreview:settings.styleHouseFinish,houseRenovation:houseRenovationSummary(data,settings,getDesignStyle(settings.designStyle)),architecturalOpenings:profile.id===DEFAULT_SITE_ID?{styleRecipe:getRenovationArchitecture(settings.designStyle),livingCinemaLayout:settings.livingCinemaLayout,source:'Actual shared floor plans',floors:Object.fromEntries(['ground','first'].map(floor=>[floor,getHouseFloorPlan({floor,settings,data}).walls.filter(w=>w.exterior).map(w=>({id:w.id,a:w.a,b:w.b,openings:w.openings}))]))}:getRenovationArchitecture(settings.designStyle),gardenArrangement:gardenProgram(settings,data).renovation||null,scope:'Complete coordinated renovation within the retained house envelope: replacement and repositioned windows, furniture layouts, interior joinery, photographic surface materials, facade assemblies, and coordinated garden arrangements. Current restores the original drawing layout. Both viewers share the same house, openings, decks and actual garden context. Structural feasibility and installed costs still require project-specific verification.'},designChecks,dimensions:gardenDimensions({...settings,showDimensions:true},data),interiors:profile.id===DEFAULT_SITE_ID?{sources:INTERIOR_SOURCES,dimensions:INTERIOR_DIMENSIONS,measurements:Object.fromEntries(['basement','ground','first','attic'].map(floor=>[floor,interiorDimensions(getHouseFloorPlan({floor,settings,data})).map(({id,kind,title,text,metrics,datum})=>({id,kind,title,text,metrics,datum}))])),changes:INTERIOR_CHANGES,registration:planRegistrationSummary(data),selected:getHouseFloorPlan({floor:settings.interiorFloor,settings,data}),floors:Object.fromEntries(['basement','ground','first','attic'].map(floor=>[floor,getHouseFloorPlan({floor,settings,data})])),style:settings.designStyle,note:'Drawing reconstruction and annotated renovation proposal. The photographs may predate the current house; geometry, structural removals and equipment loads require verification.'}:null,gardenLayout:(()=>{const p=gardenProgram(settings,data),f=gardenFurniture(data,settings);return {pool:p.pool,coldPlunge:p.coldPlunge,firepit:p.firepit,levels:spaLevels(settings,data),sunbeds:f.sunbeds||f.loungers,dining:f.diningVisible===false?null:f.dining||null,diningVisible:Boolean(f.dining)&&f.diningVisible!==false,furniture:f.resort?.items||f.sunbeds||[],restingPads:f.resort?.pads||[],pathNetwork:f.pathNetwork||null};})(),boundaryFence:(()=>{const b=boundaryFenceLayout(settings,data);return {enabled:b.enabled,height:b.height,style:b.style,quantities:b.quantities,gates:b.gates,segments:b.segments};})(),cornerPavilion:pavilionControls?.exportSummary()??null,privacyStructures:(()=>{const layout=privacyStructures(settings,data);return {footprints:layout.footprints,warnings:layout.warnings,foliageAssumption:settings.privacyPergolaEnabled&&settings.privacyPergolaFoliage?'Ideal dense established planting on two pergola sides':'No opaque pergola foliage'};})(),basementGarage:garageControls?.exportSummary()??null,terraceCover:(()=>{const c=terraceCover(settings,data);return {type:c.type,enabled:c.enabled,bounds:c.bounds,area:c.deckArea,deckTopZ:c.deckTopZ,undersideZ:c.undersideZ,minimumCoveredHeight:c.minimumCoveredHeight,guardHeight:c.guardHeight,access:c.access,accesses:c.accesses||[],accessFits:c.type!=='balcony'||(c.accessFits??Boolean(houseAppearanceLayout(data,settings).balconyDoor)),warnings:c.warnings,assumptions:c.assumptions};})(),costEstimate,solar:sun?{date:sun.date,requestedMinutes:sun.minutes,resolvedMinutes:sun.resolvedMinutes,utcISO:sun.utcISO,timeZone:sun.timeZone,latitude:sun.latitude,longitude:sun.longitude,timeNote:sun.timeNote,azimuth:sun.azimuth,elevation:sun.elevation,sunriseMinutes:sun.sunriseMinutes,sunsetMinutes:sun.sunsetMinutes}:null,sunlight:shade?{status:shade.status,cellSize:shade.cellSize,zones:shade.zones,method:shade.method,limitations:shade.limitations}:null,buildingAdjustments:baseData?buildingAssumptions(baseData,settings).filter(b=>b.active):[],summary:analysis?{observer,visible:analysis.visible,total:analysis.total,blockedPercent:analysis.blockedPercent,worstRequiredHedge:analysis.worstRequiredHedge}:null,note:'A sampled planning model, not a survey, sunlight-hours study or whole-property privacy guarantee.'};
+  const content={schemaVersion:STATE_VERSION,project:`${profile.label} · Garden Lab`,siteId:profile.id,site:{address:profile.address,parcels:baseData.site.parcels,coordinates:baseData.coordinates,sources:baseData.sources,limitations:baseData.limitations},exportedAt:new Date().toISOString(),settings,existingNature:profile.id===DEFAULT_SITE_ID?{...existingVegetationSummary(baseData,settings),sources:baseData.existingVegetation?.sources||[],limitations:baseData.existingVegetation?.limitations||[]}:null,seaView:seaView?.exportSummary?.()??null,designPresentation:{...getDesignStyle(settings),houseFinishPreview:settings.styleHouseFinish,houseRenovation:houseRenovationSummary(data,settings,getDesignStyle(settings)),architecturalOpenings:profile.id===DEFAULT_SITE_ID?{styleRecipe:getRenovationArchitecture(settings.designStyle),livingCinemaLayout:settings.livingCinemaLayout,source:'Actual shared floor plans',floors:Object.fromEntries(['ground','first'].map(floor=>[floor,getHouseFloorPlan({floor,settings,data}).walls.filter(w=>w.exterior).map(w=>({id:w.id,a:w.a,b:w.b,openings:w.openings}))]))}:getRenovationArchitecture(settings.designStyle),gardenArrangement:gardenProgram(settings,data).renovation||null,scope:'Complete coordinated renovation within the retained house envelope: replacement and repositioned windows, furniture layouts, interior joinery, photographic surface materials, facade assemblies, and coordinated garden arrangements. Current restores the original drawing layout. Both viewers share the same house, openings, decks and actual garden context. Structural feasibility and installed costs still require project-specific verification.'},designChecks,dimensions:gardenDimensions({...settings,showDimensions:true},data),interiors:profile.id===DEFAULT_SITE_ID?{sources:INTERIOR_SOURCES,dimensions:INTERIOR_DIMENSIONS,measurements:Object.fromEntries(['basement','ground','first','attic'].map(floor=>[floor,interiorDimensions(getHouseFloorPlan({floor,settings,data})).map(({id,kind,title,text,metrics,datum})=>({id,kind,title,text,metrics,datum}))])),changes:INTERIOR_CHANGES,registration:planRegistrationSummary(data),selected:getHouseFloorPlan({floor:settings.interiorFloor,settings,data}),floors:Object.fromEntries(['basement','ground','first','attic'].map(floor=>[floor,getHouseFloorPlan({floor,settings,data})])),style:settings.designStyle,note:'Drawing reconstruction and annotated renovation proposal. The photographs may predate the current house; geometry, structural removals and equipment loads require verification.'}:null,gardenLayout:(()=>{const p=gardenProgram(settings,data),f=gardenFurniture(data,settings);return {pool:p.pool,coldPlunge:p.coldPlunge,firepit:p.firepit,levels:spaLevels(settings,data),sunbeds:f.sunbeds||f.loungers,dining:f.diningVisible===false?null:f.dining||null,diningVisible:Boolean(f.dining)&&f.diningVisible!==false,furniture:f.resort?.items||f.sunbeds||[],restingPads:f.resort?.pads||[],pathNetwork:f.pathNetwork||null,terraceLiving:terraceLivingSummary(settings,data)};})(),boundaryFence:(()=>{const b=boundaryFenceLayout(settings,data);return {enabled:b.enabled,height:b.height,style:b.style,quantities:b.quantities,gates:b.gates,segments:b.segments,projectedCoverage:b.projectedCoverage||null};})(),cornerPavilion:pavilionControls?.exportSummary()??null,privacyStructures:(()=>{const layout=privacyStructures(settings,data);return {footprints:layout.footprints,warnings:layout.warnings,foliageAssumption:settings.privacyPergolaEnabled&&settings.privacyPergolaFoliage?'Ideal dense established planting on two pergola sides':'No opaque pergola foliage'};})(),basementGarage:garageControls?.exportSummary()??null,terraceCover:(()=>{const c=terraceCover(settings,data);return {type:c.type,enabled:c.enabled,bounds:c.bounds,area:c.deckArea,deckTopZ:c.deckTopZ,undersideZ:c.undersideZ,minimumCoveredHeight:c.minimumCoveredHeight,guardHeight:c.guardHeight,access:c.access,accesses:c.accesses||[],accessFits:c.type!=='balcony'||(c.accessFits??Boolean(houseAppearanceLayout(data,settings).balconyDoor)),supports:c.supports,supportSystem:c.supportSystem,warnings:c.warnings,assumptions:c.assumptions,audio:terraceAudioLayout(c,jacuzziBounds(settings,data),settings.terraceAudioEnabled&&settings.designStyle!=='current')};})(),costEstimate,solar:sun?{date:sun.date,requestedMinutes:sun.minutes,resolvedMinutes:sun.resolvedMinutes,utcISO:sun.utcISO,timeZone:sun.timeZone,latitude:sun.latitude,longitude:sun.longitude,timeNote:sun.timeNote,azimuth:sun.azimuth,elevation:sun.elevation,sunriseMinutes:sun.sunriseMinutes,sunsetMinutes:sun.sunsetMinutes}:null,sunlight:shade?{status:shade.status,cellSize:shade.cellSize,zones:shade.zones,method:shade.method,limitations:shade.limitations}:null,buildingAdjustments:baseData?buildingAssumptions(baseData,settings).filter(b=>b.active):[],summary:analysis?{observer,visible:analysis.visible,total:analysis.total,blockedPercent:analysis.blockedPercent,worstRequiredHedge:analysis.worstRequiredHedge}:null,note:'A sampled planning model, not a survey, sunlight-hours study or whole-property privacy guarantee.'};
   const url=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`${profile.id}-scenario.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Scenario exported');
 });
 $('about-open').addEventListener('click',()=>$('about').showModal());
@@ -945,7 +958,7 @@ try{
   fetch(new URL('../data/tree-sources.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Tree price sources unavailable');return r.json();}).then(renderTreePriceSources).catch(()=>{$('tree-price-date').textContent='Supplier references are available in each tree preset.';});
   fetch(new URL('../data/garden-budget-sources.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Garden price sources unavailable');return r.json();}).then(renderGardenPriceSources).catch(()=>{$('garden-price-date').textContent='Garden supplier references and estimate assumptions are documented in the repository.';});
   try{
-    const {createScene}=await import('./scene.js?v=1.41.0');
+    const {createScene}=await import('./scene.js?v=1.42.0');
     scene=createScene($('scene-host'),data,{onPerformanceInfo:stats=>studioControls?.performanceInfo(stats),onWalkState:updateWalkStatus,onExitWalk:()=>{settings.mode='orbit';syncControls();showMode(true);persist();},onPick:moveObserver,onCameraChange:angles=>{if(angles){if(Number.isFinite(angles.lookYaw))settings.lookYaw=angles.lookYaw;if(Number.isFinite(angles.lookPitch))settings.lookPitch=angles.lookPitch;syncLookDirections();}}});
     if(scene.rendererType==='svg'){$('sun-renderer-note').hidden=false;$('sun-renderer-note').textContent='This browser uses the lightweight 3D view. Night surface lighting and cast shadows need WebGL; simplified glowing windows and fixture markers remain available. Open Sun & shade for calculated shadows.';}
     if(scene.available===false){settings.mode='plan';toast('3D is unavailable in this browser. Plan and sightline views still work.');}

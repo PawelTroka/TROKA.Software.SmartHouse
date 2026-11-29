@@ -167,8 +167,8 @@ try{
   await page.goto(base+'/?site=sternicza-11',{waitUntil:'domcontentloaded',timeout:remaining()});
   await q('#loading').waitFor({state:'hidden',timeout:remaining()});assert.equal(await q('meta[name="application-version"]').getAttribute('content'),version);
   await q('#designStyle').selectOption(STYLE,{timeout:remaining()});await sceneReady();
-  const initial=await exportDesign();assert.equal(initial.schemaVersion,37);assert.equal(initial.settings.poolSunbedSides,2);
-  assert.deepEqual(initial.settings.screeningTrees.map(t=>[t.x,t.y]),[[13,34.1],[19.3,32.25],[17.6,34.9]]);
+  const initial=await exportDesign();assert.equal(initial.schemaVersion,38);assert.equal(initial.settings.poolSunbedSides,2);
+  assert.deepEqual(initial.settings.screeningTrees.map(t=>[t.x,t.y]),[[12.81,37.25],[19.31,32.33],[17.06,36.94]]);
   const pool=initial.gardenLayout.pool,beds=initial.gardenLayout.sunbeds;
   near(pool.x,15.5);near(pool.y,24.5);near(pool.width,3.2);near(pool.length,6.5);assert.equal(beds.length,3);
   assert.deepEqual(beds.map(b=>b.poolEdge),['garden','garden','garden']);
@@ -190,7 +190,7 @@ try{
   report.exported={schema:initial.schemaVersion,trees:initial.settings.screeningTrees,pool,sunbeds:beds,dining:initial.gardenLayout.dining,pathNetwork:initial.gardenLayout.pathNetwork,kitchenWindow:sinkWindow,saunaWindow:sauna};
   const response=await page.request.get(new URL('./data/site-data.json',page.url()).href,{timeout:remaining()});assert.ok(response.ok());
   const sourceData=await response.json();frame=houseModelFrame(sourceData,initial.settings);
-  await check('Fresh Scandinavian defaults preserve two pines, restore only the boundary pine, align three chaises side by side, remove the right-hand dining zone and export the actual bathroom privacy apertures');
+  await check('Fresh Scandinavian defaults retain the boundary-priority trio, align three chaises side by side, remove the right-hand dining zone and export the actual bathroom privacy apertures');
   if(selectedGroups.includes('garden')){
     await q('#viewer button[data-mode="plan"]').click({timeout:remaining()});await q('#plan-host svg').waitFor({state:'visible',timeout:remaining()});await shot('garden-two-edge-loungers-and-boundary-pine','#plan-host','plan');
     await q('#viewer button[data-mode="orbit"]').click({timeout:remaining()});await q('#showDimensions').uncheck({timeout:remaining()});

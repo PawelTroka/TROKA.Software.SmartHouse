@@ -66,8 +66,8 @@ test('the appliance tower has correct clear openings and the four-door fridge st
     near(bounds.max.z-bounds.min.z,.905,2e-4);near(bounds.max.y,1.830,2e-4);
     assert.ok(bounds.max.x<=fridge.x+fridge.width/2,'fridge body uses its rear allowance without entering the wall');
     assert.ok(bounds.min.z>=fridge.z-fridge.depth/2&&bounds.max.z<=fridge.z+fridge.depth/2);
-    near((.560*(.090-4*.003))*1e4,luxuryKitchenSummary().clearances.wineVentFreeAreaCm2);
-    assert.ok(luxuryKitchenSummary().clearances.wineVentFreeAreaCm2>=KITCHEN_APPLIANCE_REFERENCES.wineCooler.minimumVentAreaCm2);
+    near((.560*(.090-4*.003))*1e4,luxuryKitchenSummary({alcoholFreeKitchen:false}).clearances.wineVentFreeAreaCm2);
+    assert.ok(luxuryKitchenSummary({alcoholFreeKitchen:false}).clearances.wineVentFreeAreaCm2>=KITCHEN_APPLIANCE_REFERENCES.wineCooler.minimumVentAreaCm2);
   }finally{model.dispose();}
 });
 

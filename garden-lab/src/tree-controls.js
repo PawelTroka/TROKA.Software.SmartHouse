@@ -1,9 +1,10 @@
-import {TREE_CATALOG, getTreeType, screeningTreeLabel} from './tree-catalog.js?v=1.41.0';
-import {createScreeningTree, screeningTreeVolumes, suggestTreePosition, TREE_LIMITS} from './screening-trees.js?v=1.41.0';
-import {screeningTreeUnitPrice} from './costs.js?v=1.41.0';
-import {analyzeFacadeVisibility} from './facade-visibility.js?v=1.41.0';
-import {surroundingBuildings,buildingViewLabel,isAcrossStreet,defaultViewBuilding,gazeAtBuilding} from './neighborhood.js?v=1.41.0';
-import {replaceTreeSpecies,applyTreeEdit,treeTaxLabel} from './tree-selection.js?v=1.41.0';
+import {TREE_CATALOG, getTreeType, screeningTreeLabel} from './tree-catalog.js?v=1.42.0';
+import {createScreeningTree, screeningTreeVolumes, suggestTreePosition, TREE_LIMITS} from './screening-trees.js?v=1.42.0';
+import {screeningTreeUnitPrice} from './costs.js?v=1.42.0';
+import {analyzeFacadeVisibility} from './facade-visibility.js?v=1.42.0';
+import {surroundingBuildings,buildingViewLabel,isAcrossStreet,defaultViewBuilding,gazeAtBuilding} from './neighborhood.js?v=1.42.0';
+import {replaceTreeSpecies,applyTreeEdit,treeTaxLabel} from './tree-selection.js?v=1.42.0';
+import {PRIORITY_BOUNDARY_PINE_TREE_POSITIONS} from './summer-garden.js?v=1.42.0';
 
 const treeLabel = screeningTreeLabel;
 const money = value => `${Math.round(value).toLocaleString('en-GB')} PLN`;
@@ -62,6 +63,10 @@ export function createTreeControls({getSettings, getData, getObserver, getAnalys
   const speciesNote=document.createElement('p');speciesNote.className='muted';
   speciesNote.textContent='Changing species can load its earlier three-tree planting preset while the current preset is unedited. Custom positions stay in place. Changing the pool, garden style or gates never moves trees.';
   $('tree-type').after(speciesNote);
+  const boundaryPriorityNote=document.createElement('p');boundaryPriorityNote.className='field-note';boundaryPriorityNote.id='boundary-priority-note';
+  boundaryPriorityNote.innerHTML='All three pines are near the boundary. In the fixed full-width balcony study this improves dining and firepit screening, while jacuzzi screening changes from 93% to 83%. Select “Previous 1.41 pines” in the scenario menu to compare. <a href="./docs/priority-pines-1.42.md" target="_blank" rel="noopener noreferrer">View the screening comparison</a>';
+  speciesNote.after(boundaryPriorityNote);
+
 
   function selectedTree() { return (getSettings().screeningTrees || []).find(tree => tree.id === selectedId); }
   function changeTrees(trees) {
@@ -240,6 +245,9 @@ export function createTreeControls({getSettings, getData, getObserver, getAnalys
     $('tree-editor').hidden=!selectedId;
     $('tree-empty').hidden=trees.length>0;
     $('tree-count').textContent=`${trees.length} / 12`;
+    boundaryPriorityNote.hidden=state.siteId!=='sternicza-11'||trees.length!==3||!PRIORITY_BOUNDARY_PINE_TREE_POSITIONS.every(([x,y])=>
+      trees.some(tree=>tree.typeId==='austrian-pine-tall'&&tree.enabled!==false&&Math.abs(tree.x-x)<1e-6&&Math.abs(tree.y-y)<1e-6&&
+        tree.height===9.5&&tree.crownWidth===5&&tree.crownDepth===5&&tree.crownBase===2.5));
     $('tree-add').disabled=trees.length>=12;
     $('tree-add-group').disabled=trees.length>9;
     $('tree-duplicate').disabled=trees.length>=12;

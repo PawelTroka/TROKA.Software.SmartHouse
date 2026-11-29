@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {DESIGN_STYLES} from '../src/design-styles.js';
+import {DESIGN_STYLES,getDesignStyle} from '../src/design-styles.js';
 import {getStyleMaterialSamples,MATERIAL_ASSETS} from '../src/material-catalogue.js';
 import {captureStyleMaterials,calibratedSamplePixel} from '../scripts/prepare-style-material-swatches.mjs';
 
@@ -18,6 +18,7 @@ test('every cached style swatch matches the actual production pigment, source an
       const record=byKey.get(`${style.id}/${interior?'interior':'exterior'}/${material.role}`);
       assert.ok(record);assert.equal(record.sourceId,material.sourceId);
       assert.equal(record.sourceFile,material.sourceFile);assert.equal(record.colorMode,material.colorMode);
+      assert.deepEqual(record.variant||null,material.variant||null,record.key+' actual fabrication recipe');
       // Linear-light conversions can differ by one floating-point rounding
       // step across runtimes; keep the tolerance far below an 8-bit colour step.
       assert.equal(record.pigment.length,material.pigment.length,record.key);
@@ -30,7 +31,7 @@ test('every cached style swatch matches the actual production pigment, source an
   assert.equal(getStyleMaterialSamples('current',{interior:true})[2].asset,'floor','The original indoor floor remains timber');
 });
 
-test('linen/velvet use the selected warm, aqua and plum colours while native wood retains its photograph',()=>{
+test('linen, velvet and timber retain the selected colours and photographed grain with distinct authored finishes',()=>{
   const fabric=id=>byKey.get(id+'/exterior/fabric');
   const coastal=fabric('coastal'),bali=fabric('hidden-bali'),palm=fabric('palm-springs'),party=fabric('party-club');
   assert.ok(coastal.meanSrgb[0]>220&&coastal.meanSrgb[1]>coastal.meanSrgb[2]+3);
@@ -39,7 +40,8 @@ test('linen/velvet use the selected warm, aqua and plum colours while native woo
   assert.ok(party.meanSrgb[0]>party.meanSrgb[1]+25&&party.meanSrgb[2]>party.meanSrgb[1]+12);
   for(const record of [coastal,bali,palm,party])assert.ok(record.stdSrgb.some(v=>v>1),'Real texture variation must survive colouring');
   const native=captureStyleMaterials('hidden-bali').find(s=>s.role==='wood');
-  assert.equal(native.colorMode,'natural');assert.deepEqual(calibratedSamplePixel([145,91,57],native),[145,91,57]);
+  assert.equal(native.colorMode,'palette');assert.equal(native.variant.color,getDesignStyle('hidden-bali').materials.timber.color);
+  assert.equal(native.asset,'teak');assert.ok(native.variant.textureKey.includes('hidden-bali/timber'),'The photographed teak receives the selected fabrication texture and authored stain');
   const mean=MATERIAL_ASSETS[bali.asset].mean.map(value=>Math.round(255*(value<=.0031308?12.92*value:1.055*value**(1/2.4)-.055)));
   const calibrated=calibratedSamplePixel(mean,bali);
   assert.ok(calibrated[0]>calibrated[2]+15&&calibrated.every(v=>v>180));

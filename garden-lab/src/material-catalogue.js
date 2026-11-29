@@ -1,11 +1,12 @@
 // DOM-free material selection used by the scene and the comparison catalogue.
 // These are representative renovation finishes, not photos of the existing house.
-import {MATERIAL_ASSETS} from './material-asset-data.js?v=1.41.0';
-import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.41.0';
-import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.41.0';
-import {getDesignStyle} from './design-styles.js?v=1.41.0';
-import {STYLE_MATERIAL_SWATCHES} from './style-material-swatches.js?v=1.41.0';
-import {MINIMAL_STYLE_DEFINITIONS} from './minimal-style-definitions.js?v=1.41.0';
+import {getStyleFinish} from './style-finishes.js?v=1.42.0';
+import {MATERIAL_ASSETS} from './material-asset-data.js?v=1.42.0';
+import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.42.0';
+import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.42.0';
+import {getDesignStyle} from './design-styles.js?v=1.42.0';
+import {STYLE_MATERIAL_SWATCHES} from './style-material-swatches.js?v=1.42.0';
+import {MINIMAL_STYLE_DEFINITIONS} from './minimal-style-definitions.js?v=1.42.0';
 export {MATERIAL_ASSETS};
 
 const finish=(asset,label,options={})=>Object.freeze({asset,label,...options});
@@ -86,10 +87,10 @@ export function getInteriorMaterialFinishes(styleId){
 /** Four actual samples per style; optional `interior` gives indoor materials.
  * Stable plain records keep the catalogue independent from WebGL and image IO. */
 export function getStyleMaterialSamples(styleOrId,{interior=false,calibrated=true}={}){
-  const id=getDesignStyle(typeof styleOrId==='string'?styleOrId:styleOrId?.id).id;
+  const style=getDesignStyle(styleOrId),id=style.id;
   const exterior=getExteriorSurfaceSpec(id),inside=getInteriorMaterialFinishes(id);
   const decorate=sample=>{
-    if(!calibrated)return sample;
+    if(!calibrated||style.isCustom)return sample;
     const preview=STYLE_MATERIAL_SWATCHES[`${id}/${interior?'interior':'exterior'}/${sample.role}`];
     if(!preview)throw new Error(`Missing calibrated material preview: ${id}/${sample.role}`);
     return {...sample,sourceUrl:sample.url,url:new URL('../assets/materials/style-swatches/'+preview.file,import.meta.url).href,
@@ -100,8 +101,10 @@ export function getStyleMaterialSamples(styleOrId,{interior=false,calibrated=tru
       url:new URL('../assets/materials/'+(spec.preview||spec.files.diffuse),import.meta.url).href};
   }).map(decorate);
   const choices=interior?inside:{wall:exterior.wall,wood:exterior.wood,floor:exterior.paving,fabric:exterior.fabric};
+  const categories=interior?{wall:'wall',wood:'joinery',floor:'floor',fabric:'fabric'}:{wall:'facade',wood:'timber',floor:'terrace',fabric:'outdoorFabric'};
   return ['wall','wood','floor','fabric'].map(role=>{
-    const selection=getMaterialForFinish(choices[role],{seams:role!=='wood'&&!(role==='floor'&&!interior)});
-    return {role,...selection,finish:choices[role],label:selection?.label||choices[role].replaceAll('-',' ')};
+    const variant=getStyleFinish(style,categories[role]),finish=variant?.material||choices[role];
+    const selection=getMaterialForFinish(finish,{seams:role!=='wood'&&!(role==='floor'&&!interior)});
+    return {role,...selection,finish,variant,label:variant?.label||selection?.label||finish.replaceAll('-',' ')};
   }).map(decorate);
 }

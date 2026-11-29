@@ -2,8 +2,8 @@
  * Site-specific design starting points. Coordinates are local mapped metres.
  * This module contains data only; it does not choose positions at page load.
  */
-import {getTreeType} from './tree-catalog.js?v=1.41.0';
-import {optimizedScreeningTrees,BOUNDARY_TREE_POSITIONS} from './summer-garden.js?v=1.41.0';
+import {getTreeType} from './tree-catalog.js?v=1.42.0';
+import {optimizedScreeningTrees,BOUNDARY_TREE_POSITIONS,BOUNDARY_PINE_TREE_POSITIONS} from './summer-garden.js?v=1.42.0';
 
 const treesFrom = rows => Object.freeze(rows.map((row,index) => {
   const type=getTreeType(row.typeId);
@@ -325,9 +325,12 @@ const poolGroveLayouts=Object.freeze([
 const summerSettings=Object.freeze({...poolGroveSettings,summerPoolLayout:true,poolSunbedSides:2,edgeAlignedSunbeds:true,terraceDepth:4});
 export const STERNICZA_SUMMER_TREES=Object.freeze(optimizedScreeningTrees('austrian-pine-tall').map(Object.freeze));
 const summerLayouts=Object.freeze([
-  Object.freeze({id:'default',label:'Austrian pines · left-boundary screening · default',
-    note:'The nearest 9.5 m Austrian pine returns toward the left boundary beside the pool’s far corner; the other two stay in place. The 3.2 × 6.5 m pool has parallel sunbeds along its garden-facing and near edges. Modeled crowns are 5 m wide; foliage has gaps and the nearest crown overhangs the boundary. Actual planting and maintenance clearances need confirmation.',
+  Object.freeze({id:'default',label:'Austrian pines · boundary-priority trio · default',
+    note:'Three 9.5 m pines, with unchanged 5 m crowns, stand approximately 0.76–1.00 m inside the rear and left boundaries. A bounded 23-view study prioritises living-room and jacuzzi use. Moving every tree to an edge improves terrace dining and firepit screening but reduces the sampled jacuzzi result from about 93% to 83%; it does not improve every view. All three crowns overhang the parcel. The 1 m hardscape allowance is illustrative; root balls, pool works and neighbouring clearance need confirmation. Compare Previous 1.41 placement to inspect the tradeoff.',
     settings:summerSettings,trees:STERNICZA_SUMMER_TREES}),
+  Object.freeze({id:'previous-1.41-pines',label:'Previous 1.41 pines · stronger jacuzzi screen',
+    note:'Retains the exact prior three-pine positions on the same current pool, terrace and furniture plan. In the fixed 23-view comparison these protect the jacuzzi better, while the new boundary trio protects terrace dining and the firepit better. The earlier inner/rear trunks sit 2.71–3.90 m from the boundary. Sizes, quotes, real-foliage limitations and planting checks are unchanged.',
+    settings:summerSettings,trees:treesFrom(BOUNDARY_PINE_TREE_POSITIONS.map(([x,y])=>({typeId:'austrian-pine-tall',x,y})))}),
   ...Object.keys(BOUNDARY_TREE_POSITIONS).filter(id=>id!=='austrian-pine-tall').map(typeId=>{
     const type=getTreeType(typeId);return Object.freeze({id:typeId,label:`${type.label} · boundary trio`,
       note:'Uses this species’ catalogue height and crown dimensions in a boundary arrangement fitted around the pool. Changing species applies these preset positions. Narrower or lower trees can leave more of PCK3 visible; compare each view. Check crown overlap and boundary overhang for the actual specimens.',

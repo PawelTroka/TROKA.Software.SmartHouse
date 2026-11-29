@@ -2,7 +2,17 @@
 
 An interactive, browser-only garden privacy and sunlight simulator for **Sternicza 11 and Konrada Korzeniowskiego 40 in Brzeźno, and Nadmorska 17 in Jelitkowo**. Each property uses its own mapped plot, house, neighbourhood, terrain, proposals and saved scenarios.
 
-**[Open Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.41.0)** · **[Open Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.41.0)** · **[Open Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.41.0)**
+**[Open Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.42.0)** · **[Open Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.42.0)** · **[Open Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.42.0)**
+
+## Terrace, boundary and personal finishes · 1.42.0
+
+The full-width renovation terrace has two aligned sunbeds at the far left, a six-chair dining table at the far right and a central jacuzzi with clear access. Two minimal outer balcony columns and an illustrative edge beam replace the unsupported concept. Column speakers aim at the jacuzzi, with a separate overhead pair. The wine cooler becomes closed storage drawers. Cinema layouts A and D each gain one feasible on-wall surround; layout B keeps stands because its available walls do not meet the clearance and angle checks.
+
+The 2.20 m all-metal fence uses vertical profiles and matching gates, targeting 64.95% solid projected area while counting posts and rails. The three default pines are 0.76–1.00 m from the mapped boundary. Their new arrangement improves terrace dining and firepit screening but reduces modeled jacuzzi screening; the previous 1.41 arrangement remains a named comparison.
+
+All 34 renovation presets now have distinct authored finishes across 19 categories. **Custom renovation** lets you choose material, colour and texture per category while retaining a selected base architecture. Schema **38** preserves historical geometry and deliberate planting edits and carries custom choices through A/B, undo, sharing and export.
+
+[Release details](docs/outdoor-living-1.42.md) · [Fence and legal sources](docs/metal-boundary-1.42.md) · [Pine comparison](docs/priority-pines-1.42.md) · [Custom finishes](docs/custom-finishes-1.42.md)
 
 ## Garden seating and bathroom privacy · 1.41.0
 

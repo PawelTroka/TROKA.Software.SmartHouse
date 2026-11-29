@@ -8,7 +8,7 @@ const withoutFeedback=state=>Object.fromEntries(Object.entries(state)
   .filter(([key])=>!['privateGardenSeating','bathroomPrivacyGlazing'].includes(key)));
 
 test('new Sternicza designs adopt private seating and bathroom glazing without moving the chosen garden',()=>{
-  assert.equal(STATE_VERSION,37);
+  assert.equal(STATE_VERSION,38);
   assert.equal(model.DEFAULTS.privateGardenSeating,true);
   assert.equal(model.DEFAULTS.bathroomPrivacyGlazing,true);
   assert.equal(model.DEFAULTS.poolSunbedSides,2,'The default retains three actual sunbeds');
@@ -18,6 +18,7 @@ test('new Sternicza designs adopt private seating and bathroom glazing without m
 
 test('archived links retain the previous seating and clear bathroom, while active adoption changes only the two refinements',()=>{
   const saved=model.sanitizeState({...model.DEFAULTS,privateGardenSeating:false,bathroomPrivacyGlazing:false,
+    terraceLivingLayout:false,supportedTerraceCover:false,terraceAudioEnabled:false,alcoholFreeKitchen:false,onWallSurrounds:false,metalPalisadeFence:false,
     poolSunbedSides:3,designStyle:'scandinavian',livingCinemaLayout:'left-media',showEquipmentLabels:false,
     hedgeLeft:5.3,nightGardenIntensity:27,showDimensions:false});
   const snapshot=structuredClone(saved);
@@ -41,7 +42,7 @@ test('current independent choices survive saving and sharing without being adopt
       poolSunbedSides:1,designStyle:'hidden-bali'});
     const share=model.encodeState(state);
     assert.deepEqual(model.decodeState(share),state);
-    assert.deepEqual(model.migrateSavedState(state,37,{adoptPrivacyFeedback:true}),state);
+    assert.deepEqual(model.migrateSavedState(state,STATE_VERSION,{adoptPrivacyFeedback:true}),state);
     if(!privateGardenSeating)assert.equal(new URLSearchParams(share).get('privateGardenSeating'),'false');
     if(!bathroomPrivacyGlazing)assert.equal(new URLSearchParams(share).get('bathroomPrivacyGlazing'),'false');
   }

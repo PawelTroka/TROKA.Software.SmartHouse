@@ -1,9 +1,11 @@
-import {DESIGN_STYLES,getDesignStyle,designStyleSearchText} from './design-styles.js?v=1.41.0';
-import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.41.0';
-import {getResortDesignIntent} from './resort-design-intents.js?v=1.41.0';
-import {getStyleMaterialSamples} from './material-catalogue.js?v=1.41.0';
-import {getRenovationArchitecture} from './renovation-architecture.js?v=1.41.0';
-import {getRenovationGardenRecipe} from './renovation-garden.js?v=1.41.0';
+import {paintCustomMaterialPreview} from './style-material-preview.js?v=1.42.0';
+import {createCustomStyleControls} from './custom-style-controls.js?v=1.42.0';
+import {DESIGN_STYLES,getDesignStyle,designStyleSearchText} from './design-styles.js?v=1.42.0';
+import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.42.0';
+import {getResortDesignIntent} from './resort-design-intents.js?v=1.42.0';
+import {getStyleMaterialSamples} from './material-catalogue.js?v=1.42.0';
+import {getRenovationArchitecture} from './renovation-architecture.js?v=1.42.0';
+import {getRenovationGardenRecipe} from './renovation-garden.js?v=1.42.0';
 
 const $=id=>document.getElementById(id);
 const text=(tag,value,className)=>{const node=document.createElement(tag);node.textContent=value;if(className)node.className=className;return node;};
@@ -15,7 +17,8 @@ function materialBoard(style,{interior=false}={}){
     const item=document.createElement('span');item.className='material-sample';item.dataset.material=sample.asset;
     const picture=document.createElement('img');picture.src=sample.url;picture.alt=sample.label||sample.asset;
     picture.loading='lazy';picture.decoding='async';picture.width=160;picture.height=112;
-    item.append(picture,text('span',sample.label||sample.asset,'material-sample-label'));
+    if(style.isCustom)paintCustomMaterialPreview(picture,sample);
+    item.append(picture,text('span',sample.variant?sample.label.split(' · ').slice(1).join(' · '):sample.label||sample.asset,'material-sample-label'));
     board.append(item);
   }
   return board;
@@ -27,6 +30,8 @@ export function createStudioControls({getSettings,onChange,onMoment,onInspect,on
   let lastTrigger=null,stats=null,renderedStyle=null;
   $('style-catalogue-description').textContent=`Explore ${DESIGN_STYLES.filter(style=>style.id!=='current').length} complete designs for your home and garden, plus the original house.`;
   for(const style of DESIGN_STYLES){const option=text('option',style.label);option.value=style.id;selector.append(option);}
+  const customOption=text('option','Custom renovation');customOption.value='custom';selector.append(customOption);
+  const customControls=createCustomStyleControls({host:$('design-studio'),getSettings,onChange});
   for(const value of [...new Set(DESIGN_STYLES.map(style=>style.family))]){const option=text('option',value);option.value=value;family.append(option);}
   const cards=new Map();
   for(const style of DESIGN_STYLES){
@@ -44,7 +49,12 @@ export function createStudioControls({getSettings,onChange,onMoment,onInspect,on
     for(const style of DESIGN_STYLES){const show=(!family.value||family.value===style.family)&&designStyleSearchText(style).includes(query);cards.get(style.id).hidden=!show;if(show)count++;}
     $('style-result-count').textContent=`${count} ${count===1?'design':'designs'}`;$('style-empty').hidden=count!==0;
   }
-  function choose(id){onChange({designStyle:id,styleHouseFinish:id!=='current'});status.textContent=id==='current'?'Current house restored with its original layout.':`${getDesignStyle(id).label} applied to the windows, façades, rooms, furnishings and garden. The camera and light stay in place for comparison.`;}
+  function choose(id){
+    const custom=id==='custom',current=getSettings();
+    const base=custom?(current.designStyle==='current'?'hidden-bali':current.designStyle):id;
+    onChange({designStyle:base,customStyleEnabled:custom,styleHouseFinish:base!=='current'});
+    status.textContent=custom?'Custom renovation opened. Choose your base architecture and edit each finish below.':base==='current'?'Current house restored with its original layout.':`${getDesignStyle(base).label} applied to the windows, façades, rooms, furnishings and garden. The camera and light stay in place for comparison.`;
+  }
   function open(event){lastTrigger=event?.currentTarget||$('style-open');search.value='';family.value='';filter();dialog.showModal();search.focus();}
   $('style-open').addEventListener('click',open);
   $('style-close').addEventListener('click',()=>dialog.close());
@@ -60,7 +70,7 @@ export function createStudioControls({getSettings,onChange,onMoment,onInspect,on
   for(const button of document.querySelectorAll('[data-studio-moment]'))button.addEventListener('click',()=>onMoment(button.dataset.studioMoment));
   for(const button of document.querySelectorAll('[data-studio-inspect]'))button.addEventListener('click',()=>onInspect?.(button.dataset.studioInspect));
   function sync(){
-    const s=getSettings(),style=getDesignStyle(s.designStyle);selector.value=style.id;
+    const s=getSettings(),style=getDesignStyle(s);selector.value=s.customStyleEnabled&&style.id!=='current'?'custom':style.id;customControls.sync();
     $('styleHouseFinish').checked=s.styleHouseFinish;$('styleHouseFinish').disabled=style.id==='current';
     $('studio-house-scope').textContent=style.id==='current'?'House · Original layout':'House · Complete renovation';
     $('studio-house-scope').dataset.renovated=String(style.id!=='current'&&s.styleHouseFinish===true);
@@ -75,9 +85,9 @@ export function createStudioControls({getSettings,onChange,onMoment,onInspect,on
       'Choose a spa garden programme to use the coordinated pool, dining, lounge and planting arrangement.';
     $('renderQuality').value=s.renderQuality;$('sceneMotion').checked=s.sceneMotion;
     $('design-studio').dataset.style=style.id;
-    if(renderedStyle!==style.id){
-      renderedStyle=style.id;
-      $('studio-style-family').textContent=style.family;
+    if(renderedStyle!==(style.materialSignature||style.id)){
+      renderedStyle=style.materialSignature||style.id;
+      $('studio-style-family').textContent=style.isCustom?'Custom · '+style.family:style.family;
       $('studio-style-description').textContent=style.description;
       const intent=getResortDesignIntent(style.id);
       $('studio-living').hidden=style.id==='current';
@@ -91,7 +101,7 @@ export function createStudioControls({getSettings,onChange,onMoment,onInspect,on
         const row=document.createElement('div');row.append(text('h4',interior?'Inside the house':'House and garden'),materialBoard(style,{interior}));return row;
       }));
       $('studio-bespoke').textContent=style.bespoke||'Finish recipes illustrate a design direction. Select material specifications and installed quotes before budgeting a renovation.';
-      for(const [id,card]of cards)card.setAttribute('aria-pressed',String(id===style.id));
+      for(const [id,card]of cards)card.setAttribute('aria-pressed',String(id===style.id&&!style.isCustom));
     }
     if(stats)performanceInfo(stats);
   }
@@ -120,7 +130,7 @@ export function createStudioControls({getSettings,onChange,onMoment,onInspect,on
     // Counts come from the actual scene batches, so browser acceptance can
     // verify corrected elevations and resolved roofs without a second model.
     for(const key of ['contextFacades','contextBalconies','contextEnvelopes'])host.dataset[key]=JSON.stringify(value[key]||{});
-    for(const key of ['boundaryFence','gardenPaths','coldPlunge','gardenLighting','spaCovers','slidingDoors','interiorDimensions','gardenDimensions','equipmentLabels','livingCinema','luxuryKitchen','performanceTiming','gpuSubmission','gpuPhases','adaptiveQuality','sceneOptimization','mirrors'])host.dataset[key]=JSON.stringify(value[key]||null);
+    for(const key of ['terraceCover','terraceAudio','terraceLiving','boundaryFence','gardenPaths','coldPlunge','gardenLighting','spaCovers','slidingDoors','interiorDimensions','gardenDimensions','equipmentLabels','livingCinema','luxuryKitchen','performanceTiming','gpuSubmission','gpuPhases','adaptiveQuality','sceneOptimization','mirrors'])host.dataset[key]=JSON.stringify(value[key]||null);
     $('render-quality-status').textContent=value.rendererType==='webgl'?`${value.quality==='eco'?'Eco':value.quality==='high'?'High detail':'Automatic'} · ${Number(value.scenePixelRatio??value.pixelRatio??1).toFixed(2)}× scene scale`:'Lightweight renderer';
     $('render-statistics').textContent=value.rendererType==='webgl'?`${(value.calls||0).toLocaleString()} draw calls · ${(value.triangles||0).toLocaleString()} triangles · ${value.sceneBufferWidth??value.bufferWidth??0} × ${value.sceneBufferHeight??value.bufferHeight??0} scene buffer${value.contactShading?' · Contact shading':''}`:'Surface lighting and material depth require WebGL. Plan and calculations remain available.';
     $('render-motion-status').textContent=getSettings().sceneMotion?(value.motionActive?'Gentle water movement is active.':'Motion pauses while the scene is hidden, in a diagram, or when reduced motion is preferred.'):'The scene rests between interactions.';

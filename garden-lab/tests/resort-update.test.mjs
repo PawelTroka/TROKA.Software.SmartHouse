@@ -36,7 +36,8 @@ test('the spa stays at the deck centroid in both axes when deck dimensions chang
     assert.ok(tub.x0-t.x>=.6&&t.x+t.width-tub.x1>=.6);
     assert.ok(tub.y0-data.site.rearMidpoint[1]>=.6&&data.site.rearMidpoint[1]+terraceDepth-tub.y1>=.6);
     for(const terraceCoverType of ['canopy','balcony']){
-      const cover=terraceCover({...s,terraceCoverType,canopyEnabled:true},data);
+      // The archived resort proposal used a column-free cover; the current two-column option is tested separately.
+      const cover=terraceCover({...s,terraceCoverType,canopyEnabled:true,supportedTerraceCover:false},data);
       assert.equal(cover.supportSystem,'cantilever');assert.deepEqual(cover.supports,[]);
     }
   }

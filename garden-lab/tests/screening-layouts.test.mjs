@@ -13,11 +13,11 @@ const korzData=JSON.parse(readFileSync(new URL('../data/korzeniowskiego-40.json'
 const sternicza=createStateModel(getSiteProfile('sternicza-11',sterniczaData));
 const korz=createStateModel(getSiteProfile('korzeniowskiego-40',korzData));
 
-test('fresh Sternicza returns the nearest Austrian pine to the left boundary while Korzeniowskiego stays tree-free',()=>{
+test('fresh Sternicza uses the boundary-priority trio while Korzeniowskiego stays tree-free',()=>{
   assert.equal(sternicza.DEFAULTS.gardenProgram,'spa-pool-grove');
   assert.equal(korz.DEFAULTS.gardenProgram,'classic');
   assert.deepEqual(sternicza.DEFAULTS.screeningTrees,STERNICZA_SUMMER_TREES);
-  assert.deepEqual(sternicza.DEFAULTS.screeningTrees.map(t=>[t.x,t.y]),[[13,34.1],[19.3,32.25],[17.6,34.9]]);
+  assert.deepEqual(sternicza.DEFAULTS.screeningTrees.map(t=>[t.x,t.y]),[[12.81,37.25],[19.31,32.33],[17.06,36.94]]);
   assert.ok(sternicza.DEFAULTS.screeningTrees.every(t=>t.typeId==='austrian-pine-tall'&&t.height===9.5&&t.crownWidth===5&&t.crownDepth===5));
   assert.deepEqual(korz.DEFAULTS.screeningTrees,[]);
   assert.deepEqual(sternicza.sanitizeState().screeningTrees,sternicza.DEFAULTS.screeningTrees);
@@ -27,7 +27,8 @@ test('fresh Sternicza returns the nearest Austrian pine to the left boundary whi
   const edgeTrees=sternicza.DEFAULTS.screeningTrees.map((tree,i)=>i===0?{...tree,x:19.3,y:30.2}:tree);
   assert.ok(screeningTreeVolumes({...sternicza.DEFAULTS,screeningTrees:edgeTrees},sterniczaData).some(volume=>!volume.crownInside),'Moving a broad crown to the edge still reports its actual overhang');
   const defaultLayout=getScreeningLayouts('sternicza-11','summer')[0];
-  assert.match(defaultLayout.note,/other two stay in place/);
+  assert.match(defaultLayout.note,/reduces the sampled jacuzzi result/);
+  assert.deepEqual(getScreeningLayouts('sternicza-11','summer').find(l=>l.id==='previous-1.41-pines').trees.map(t=>[t.x,t.y]),[[13,34.1],[19.3,32.25],[17.6,34.9]]);
   assert.match(defaultLayout.note,/overhang/i);
   assert.deepEqual(sternicza.decodeState('v=29&site=sternicza-11').screeningTrees,STERNICZA_EXCELSA_TREES);
   const reference=getScreeningLayouts('sternicza-11').find(layout=>layout.id==='reference-pines');
@@ -52,6 +53,7 @@ test('v7 shared trees and saved A retain independent geometry, quotes and season
     const custom=createScreeningTree('broad-hornbeam',{id:'my-old-tree',x:14,y:26});
     Object.assign(custom,{crownWidth:3.2,crownDepth:2.4,rotation:37,unitPrice:24149,enabled:false});
     const publishedDefaults={...model.DEFAULTS,privateGardenSeating:false,bathroomPrivacyGlazing:false,sceneMotion:false,styleGardenLayout:false,basementGarageEnabled:false,poolFreeboard:.02,garageSlabThickness:.25,firstFloorRise:3,atticRise:6,terraceCoverType:'canopy',
+      terraceLivingLayout:false,supportedTerraceCover:false,terraceAudioEnabled:false,alcoholFreeKitchen:false,onWallSurrounds:false,metalPalisadeFence:false,
       ...(model.DEFAULTS.siteId==='sternicza-11'?{terraceDepth:4.2,canopyDepth:4.2,canopyHeight:2.7,canopyEnabled:false,jacuzziOverflow:false}:{}),
       nightWindowActivity:35,nightPendantIntensity:65,nightHedgeIntensity:55};
     const saved={...publishedDefaults,hedgeFullPerimeter:false,hedgeFront:0,gardenProgram:'classic',screeningTrees:[custom],treeLeafMode:'leaf-off',hedgeLeft:2.8,hedgeRight:5.2,
