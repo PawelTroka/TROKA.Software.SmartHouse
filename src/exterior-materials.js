@@ -1,11 +1,14 @@
 import * as THREE from '../vendor/three.module.js';
-import {applyPhotographicSurface} from './material-assets.js?v=1.40.0';
-import {getMaterialForFinish} from './material-catalogue.js?v=1.40.0';
+import {getDesignStyle} from './design-styles.js?v=1.42.0';
+import {getStyleFinish} from './style-finishes.js?v=1.42.0';
+import {createFinishVariantPixels} from './style-texture-variants.js?v=1.42.0';
+import {applyPhotographicSurface} from './material-assets.js?v=1.42.0';
+import {getMaterialForFinish} from './material-catalogue.js?v=1.42.0';
 
 // Finish specifications describe construction, grain and reflectance. They are
 // independent of palette colours and keep the original/current materials intact.
-import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.40.0';
-export {EXTERIOR_SURFACES,getExteriorSurfaceSpec,getBalconyGuardRecipe} from './exterior-recipes.js?v=1.40.0';
+import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.42.0';
+export {EXTERIOR_SURFACES,getExteriorSurfaceSpec,getBalconyGuardRecipe} from './exterior-recipes.js?v=1.42.0';
 const woodTypes=new Set(['oak','ash','walnut','teak','cedar','silvered-wood','charred-wood','reclaimed-wood','weatherboard','whitewashed-oak','painted-wood','painted-weatherboard']);
 const fabricTypes=new Set(['linen','washed-linen','woven','boucle','canvas','velvet','vinyl','leather','wool','fine']);
 const metalTypes=new Set(['bronze','brass','anodized','chrome','painted-steel','blackened-steel','zinc','standing-seam']);
@@ -125,7 +128,21 @@ function own(material,textures){
   else material.addEventListener('dispose',()=>{for(const texture of owned.get(material)||[])texture.dispose();owned.delete(material);});
   owned.set(material,textures);
 }
+export function exteriorCategoryForRole(role,style){
+  if(role==='door'&&style?.id==='coastal')return 'frames';
+  if(role==='fence'||role==='boundaryMetal')return 'fence';
+  if(['wall','houseWall','plaster'].includes(role))return 'facade';
+  if(role==='roof')return 'roof';
+  if(['wood','woodLight','timber','door'].includes(role))return 'timber';
+  if(['linen','fabric','upholstery'].includes(role))return 'outdoorFabric';
+  if(['frame','houseFrame','rail','hstFrame'].includes(role))return 'frames';
+  if(['metal','styleAccent'].includes(role))return 'metal';
+  return 'terrace';
+}
 export function exteriorFinishForRole(style,role){
+  const custom=getStyleFinish(getDesignStyle(style),exteriorCategoryForRole(role,getDesignStyle(style)));
+  if(custom)return custom.material;
+
   const s=getExteriorSurfaceSpec(style);if(!s)return null;
   const id=typeof style==='string'?style:style?.id;
   if(id==='coastal'&&['frame','houseFrame','rail','hstFrame','door'].includes(role))return 'painted-wood';
@@ -149,13 +166,16 @@ export function exteriorPhotographicMapping(style,role,spec){
   return {metric:false,repeat:wood?[8*width/spec.meters[0],length/spec.meters[1]]:[length/spec.meters[0],8*width/spec.meters[1]]};
 }
 
-/** Mutate an already-owned material, preserving its colour and transparency.
+/** Mutate an owned material with the resolved finish pigment, preserving transparency.
  * All generated maps are released on material.dispose(), including replacements. */
 export function applyExteriorSurface(material,style,role,{svgMode=false,seams=role!=='deck'}={}){
+  style=getDesignStyle(style);
+  const variant=getStyleFinish(style,exteriorCategoryForRole(role,style));
   const finish=exteriorFinishForRole(style,role);if(!finish||!material)return material;
   const previous=material.userData.photographicTint;
   if(previous&&material.color.toArray().every((v,i)=>Math.abs(v-previous.scaled[i])<1e-9))material.color.fromArray(previous.base);
   delete material.userData.photographicTint;delete material.userData.photographicSurface;delete material.userData.metricTexture;
+  if(variant){material.color.set(variant.color);material.userData.styleFinish=variant;}
   const metal=metalTypes.has(finish),fabric=fabricTypes.has(finish),polished=['porcelain','terrazzo','vinyl'].includes(finish);
   material.roughness=finish==='chrome'?.20:finish==='brass'?.29:finish==='anodized'?.34:metal?.46:polished?.34:fabric?.91:woodTypes.has(finish)?.64:.86;
   material.metalness=finish==='chrome'?.88:['brass','bronze','zinc','standing-seam','anodized'].includes(finish)?.62:finish==='blackened-steel'?.45:0;
@@ -164,11 +184,14 @@ export function applyExteriorSurface(material,style,role,{svgMode=false,seams=ro
     // colour map must not paint a second, contradictory grid over that bond.
     const specimen=getMaterialForFinish(finish,{seams:seams&&(!woodTypes.has(finish)||['wall','houseWall','plaster'].includes(role))});
     const photographic=specimen&&!specimen.proceduralBond?applyPhotographicSurface(material,specimen.asset,{
-      ...exteriorPhotographicMapping(style,role,specimen),colorMode:specimen.colorMode,
-      normalStrength:specimen.normalStrength}):null;
+      ...exteriorPhotographicMapping(style,role,specimen),colorMode:variant?'palette':specimen.colorMode,
+      normalStrength:variant?.normalStrength??specimen.normalStrength,roughness:variant?.roughness??1,variant}):null;
     if(photographic)own(material,photographic);
     else{
-      const {size,color,normals,roughness}=exteriorSurfacePixels(finish,256,{seams});
+      const source=exteriorSurfacePixels(finish,256,{seams});
+      const size=source.size,color=variant?createFinishVariantPixels(source.color,size,size,variant,'diffuse').data:source.color,
+        normals=variant?createFinishVariantPixels(source.normals,size,size,variant,'nor_gl').data:source.normals,
+        roughness=variant?createFinishVariantPixels(source.roughness,size,size,variant,'rough').data:source.roughness;
       const map=dataTexture(color,size,true),normal=dataTexture(normals,size),rough=dataTexture(roughness,size);
       own(material,[map,normal,rough]);material.map=map;material.normalMap=normal;material.roughnessMap=rough;
       material.bumpMap=null;material.normalScale=new THREE.Vector2(metal?.24:fabric?.28:.60,metal?.24:fabric?.28:.60);
@@ -178,6 +201,7 @@ export function applyExteriorSurface(material,style,role,{svgMode=false,seams=ro
   if(woodTypes.has(finish)&&['wood','woodLight','timber','door','frame','houseFrame'].includes(role)){
     material.userData.woodGrainAxis=getMaterialForFinish(finish,{seams:false})?.grainAxis;
   }
+  if(variant){material.roughness=variant.roughness;material.metalness=variant.metalness;}
   material.userData.exteriorFinish=finish;material.userData.exteriorRole=role;material.needsUpdate=true;
   return material;
 }

@@ -1,9 +1,12 @@
 import * as THREE from '../vendor/three.module.js';
-import {applyPhotographicSurface,deferPhotographicSurface} from './material-assets.js?v=1.40.0';
-import {exteriorSurfacePixels} from './exterior-materials.js?v=1.40.0';
-import {getDesignStyle} from './design-styles.js?v=1.40.0';
-import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.40.0';
-import {getInteriorMaterialFinishes,getMaterialForFinish} from './material-catalogue.js?v=1.40.0';
+import {applyPhotographicSurface,deferPhotographicSurface,cancelDeferredPhotographicSurface} from './material-assets.js?v=1.42.0';
+import {exteriorSurfacePixels} from './exterior-materials.js?v=1.42.0';
+import {getStyleFinish} from './style-finishes.js?v=1.42.0';
+import {createFinishVariantPixels} from './style-texture-variants.js?v=1.42.0';
+import {getDesignStyle} from './design-styles.js?v=1.42.0';
+import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.42.0';
+import {getInteriorMaterialFinishes,getMaterialForFinish} from './material-catalogue.js?v=1.42.0';
+import {createReflectivePrivacyGlassMaterials} from './privacy-glazing.js?v=1.42.0';
 
 const mix=(a,b,t)=>new THREE.Color(a).lerp(new THREE.Color(b),t);
 function pattern(width,height,draw,repeatX=1,repeatY=1) {
@@ -154,6 +157,7 @@ export function interiorMaterials(styleId,{svgMode=false}={}) {
     painted:make('#f5f4eb',.58,coastal?{map:wallMap,bumpMap:wallMap,bumpScale:.002}:{}),lampShade:make('#f4eddb',.92,{map:linen,side:THREE.DoubleSide,emissive:'#e8dec7',emissiveIntensity:.08}),
     ceramic:physical('#fcf9eb',.2,{metalness:0,clearcoat:.22,clearcoatRoughness:.12}),water:make('#a8c6bf',.12,{metalness:.17}),glass:physical('#eef8f7',.06,{transparent:true,opacity:.14,depthWrite:false,metalness:0,ior:1.5,reflectivity:.5,side:THREE.DoubleSide}),
     privacyGlass:physical('#dbe7e3',.82,{transparent:true,opacity:.78,depthWrite:false,metalness:0,ior:1.5,reflectivity:.25,side:THREE.DoubleSide}),
+    ...createReflectivePrivacyGlassMaterials(THREE),
     leaf:make('#52694c',.8),leafLight:make('#829573',.76),pot:make(mix(p.accent,'#ca9378',.43),.8),paper:make('#e5dcc4'),art:make('#ffffff',.8,{map:map(artwork(p))}),
     glow:make(p.light,.5,{emissive:p.light,emissiveIntensity:.55}),addition:make('#539a80'),removed:make('#c35844'),
     concrete:make('#aca99d',.94,{map:stoneMap}),brick:make('#aa8169',.93,{map:tileMap}),plinth:make('#5b635b',.88),rubber:make('#373d39',.96,{map:stoneMap}),
@@ -247,6 +251,34 @@ export function interiorMaterials(styleId,{svgMode=false}={}) {
     if(interiorRecipe.upholstery==='leather'){
       m.fabric.clearcoat=.12;m.fabric.clearcoatRoughness=.38;
       m.accent.clearcoat=.12;m.accent.clearcoatRoughness=.38;
+    }
+  }
+  if(!current){
+    // One finish catalogue drives the scene, the editor and the preview boards.
+    // Shared architectural roles use the same category; unrelated equipment,
+    // glass, water and plants retain their physically meaningful materials.
+    const categories={wall:['wall'],ceiling:['ceiling','trim','painted'],joinery:['wood','oak','cane'],
+      floor:[m.floor?'floor':'boards'],wetFloor:['tiles','slate'],stone:['stone'],cabinet:['cabinet','lacquer'],
+      fabric:['fabric','accent'],linen:['linen','duvet','lampShade'],rug:['rug'],ceramic:['ceramic']};
+    for(const [category,names]of Object.entries(categories))for(const name of names){
+      const material=m[name],finish=getStyleFinish(style,category);if(!material||!finish)continue;
+      cancelDeferredPhotographicSurface(material);material.color.set(finish.color);
+      material.userData.styleFinish=finish;material.userData.metricTexture=true;
+      material.roughness=finish.roughness;material.metalness=finish.metalness;
+      const spec=getMaterialForFinish(finish.material,{seams:!['joinery','stone','cabinet'].includes(category)});
+      if(spec&&!spec.proceduralBond){
+        photographic(material,spec.asset,{normalStrength:finish.normalStrength,colorMode:'palette',roughness:finish.roughness,variant:finish});
+        if(category==='joinery'||category==='cabinet')material.userData.woodGrainAxis=spec.grainAxis;
+      }else if(!svgMode){
+        const source=exteriorSurfacePixels(finish.material,256,{seams:category==='wetFloor'});
+        for(const [property,channel,key]of [['map','diffuse','color'],['normalMap','nor_gl','normals'],['roughnessMap','rough','roughness']]){
+          const pixels=createFinishVariantPixels(source[key],256,256,finish,channel),texture=new THREE.DataTexture(pixels.data,256,256,THREE.RGBAFormat);
+          texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=true;
+          texture.colorSpace=property==='map'?THREE.SRGBColorSpace:THREE.NoColorSpace;texture.needsUpdate=true;material[property]=map(texture);
+        }
+        material.bumpMap=null;material.normalScale=new THREE.Vector2(finish.normalStrength,finish.normalStrength);
+      }
+      material.needsUpdate=true;
     }
   }
   const architecturalFloor=m.floor||m.boards;

@@ -1,5 +1,5 @@
-import {footprintFit} from './footprint-fit.js?v=1.40.0';
-import {facadePoint,houseAppearanceLayout} from './house-appearance.js?v=1.40.0';
+import {footprintFit} from './footprint-fit.js?v=1.42.0';
+import {facadePoint,houseAppearanceLayout} from './house-appearance.js?v=1.42.0';
 /**
  * One finite terrace-cover model for drawing, shade and sightlines. Dimensions
  * are proposals, in local metres; z is absolute elevation. A balcony replaces
@@ -7,7 +7,7 @@ import {facadePoint,houseAppearanceLayout} from './house-appearance.js?v=1.40.0'
  */
 export const TERRACE_COVER_DEFAULTS=Object.freeze({terraceCoverType:'canopy'});
 export const TERRACE_COVER_TYPES=Object.freeze(['canopy','balcony']);
-export const TERRACE_COVER_GEOMETRY_KEYS=Object.freeze(['terraceCoverType','firstFloorRise']);
+export const TERRACE_COVER_GEOMETRY_KEYS=Object.freeze(['terraceCoverType','firstFloorRise','supportedTerraceCover','terraceAudioEnabled']);
 export const BALCONY_ASSUMPTIONS=Object.freeze({deckThickness:.25,guardHeight:1.10,
   columnWidth:.18,beamDepth:.24,beamWidth:.24,guardPostWidth:.045,glassThickness:.014});
 
@@ -95,8 +95,8 @@ export function terraceCoverLayout(settings={},data,context={}){
     result.assumptions.push('Column-free cantilever canopy concept. The house connection, backspan and structure need an engineer; no freestanding columns are modelled.');
     result.assumptions.push('The canopy is a roof proposal, without an occupiable floor or guardrail. Its height is measured above the living terrace.');
   }else{
-    const a=BALCONY_ASSUMPTIONS,deckBottom=topZ-a.deckThickness,beamBottom=deckBottom;
-    add('slab','slab','Cantilever balcony deck',x0,y0,x1,y1,deckBottom,topZ);
+    const a=BALCONY_ASSUMPTIONS,deckBottom=topZ-a.deckThickness,beamBottom=deckBottom-(settings.supportedTerraceCover===true?a.beamDepth:0);
+    add('slab','slab',settings.supportedTerraceCover===true?'Supported balcony deck':'Cantilever balcony deck',x0,y0,x1,y1,deckBottom,topZ);
     result.supportSystem='cantilever';
     const railHalf=a.guardPostWidth/2,railTop=topZ+a.guardHeight;
     const edges=[['front',[x0+.035,y1-.035],[x1-.035,y1-.035]],
@@ -154,6 +154,17 @@ export function terraceCoverLayout(settings={},data,context={}){
       'Guard glazing is treated as clear: it gives no opaque privacy or shade credit. Only the actual slab and guard rails are counted; there are no support columns or downstand front beam.');
     if(width<2||depth<1.5)result.warnings.push('The selected balcony is narrow or shallow. Check a usable door landing and circulation before treating it as an occupiable layout.');
     if(beamBottom-floorZ<2.2)result.warnings.push('The proposed balcony underside leaves less than 2.20 m above the terrace. Check the floor level and structure.');
+  }
+  if(settings.supportedTerraceCover===true){
+    const a=BALCONY_ASSUMPTIONS,w=a.columnWidth,inset=.025,end=type==='balcony'?topZ-a.deckThickness:topZ;
+    support('right-corner-post',x0+inset,y1-w-inset,x0+inset+w,y1-inset,end);
+    support('left-corner-post',x1-inset-w,y1-w-inset,x1-inset,y1-inset,end);
+    if(type==='balcony')add('front-edge-beam','beam','Balcony front edge beam',x0,y1-a.beamWidth,x1,y1,end-a.beamDepth,end);
+    result.supportSystem='two-corner-columns';result.columnWidth=w;
+    result.minimumCoveredHeight=end-(type==='balcony'?a.beamDepth:fascia)-floorZ;
+    result.assumptions=result.assumptions.filter(s=>!/column-free|no support columns/i.test(s));
+    result.assumptions.unshift('Two 180 mm outer metal columns and an illustrative balcony edge beam support the terrace cover. These are visual reservations, not engineered member sizes or proof of structural adequacy; spans, connections, bracing, foundations and the retained house require structural design.');
+    result.assumptions.push('The actual columns and beam participate in the sightline, shade and circulation geometry. Clear balcony glazing provides no opaque screening credit.');
   }
   result.footprints.push({id:`terrace-${type}`,group:'terrace-cover',type,label:type==='balcony'?'First-floor balcony':'Terrace canopy',
     x:x0,y:y0,width,length:depth,baseZ:result.undersideZ,topZ,area:width*depth});

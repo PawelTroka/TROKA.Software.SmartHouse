@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "release": "1.42.0",
+  "status": "passed",
+  "sourceCommit": "e87ed9a0ff154a3480a95c07dd3604a76d3b2885",
+  "sourceTree": "7a1b6b216405be57e1adc8cb100d00db3d3f42a4",
+  "mergedCommit": "d013b1cc389d9dc484bbfbd4a9ec504e6ed766ee",
+  "pullRequest": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/pull/44",
+  "ci": {
+    "runId": 46310925027,
+    "attempt": 2,
+    "conclusion": "success",
+    "url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027",
+    "jobCount": 26,
+    "passedJobs": 26
+  },
+  "jobs": [
+    {
+      "id": 141505798246,
+      "name": "Walking performance · living",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505799128,
+      "name": "Architectural rendering comparison",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505799298,
+      "name": "Living fit-outs · guests",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505799655,
+      "name": "Motion MSAA diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505799694,
+      "name": "Interior layouts, materials and mobile walkthrough",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505799823,
+      "name": "Cinema and kitchen · kitchen",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505799885,
+      "name": "Covers and glazing · interiors",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505799996,
+      "name": "Measured neighbourhood and sea-height browser checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505800117,
+      "name": "Design studio · garden-living",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505800128,
+      "name": "Design studio · properties",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505800289,
+      "name": "Design studio · styles",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505800412,
+      "name": "WebGL regression · nadmorska",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505824295,
+      "name": "Terrace, metal fence and custom finishes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505825883,
+      "name": "Living fit-outs · architecture",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505826231,
+      "name": "Opaque foliage coverage fidelity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505832514,
+      "name": "Corner pavilion alternatives and mobile checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505835459,
+      "name": "Geometry, build and WebGL browser checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505835941,
+      "name": "Covers and glazing · garden",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505838009,
+      "name": "Walking performance · garden",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505838829,
+      "name": "WebGL regression · garage",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505839140,
+      "name": "Cinema and kitchen · layouts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505839728,
+      "name": "Design studio · controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505840717,
+      "name": "GPU phase diagnostic",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505844309,
+      "name": "Design studio · styles-minimal",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505844493,
+      "name": "WebGL regression · sternicza",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141505844931,
+      "name": "Living fit-outs · office-basement",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "unitTests": {
+    "passed": 1086,
+    "failed": 0,
+    "sourceJobId": 141496981323
+  },
+  "refinementBrowser": {
+    "checksPassed": 8,
+    "screenshots": 6,
+    "artifactId": 15329459753
+  },
+  "outdoorBrowser": {
+    "status": "passed",
+    "checksPassed": 5,
+    "elapsedMs": 266929,
+    "artifactId": 15329649306,
+    "report": "browser-report.json"
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "pageWidth": 390,
+    "pageScrollWidth": 390,
+    "editorWidth": 330,
+    "editorScrollWidth": 330,
+    "categories": 19,
+    "controls": 80,
+    "minimumControlHeight": 44,
+    "selectionsPreserved": true
+  },
+  "build": {
+    "tree": "2b591cd350d5eb316b95f3e34e94bc7047228e1c",
+    "files": 701,
+    "allFileBlobsMatchTestedSource": true,
+    "reviewDirectory": "review-outdoor-living-1-42"
+  },
+  "materials": {
+    "presets": 34,
+    "categories": 19,
+    "authoredFinishes": 646,
+    "minimumCategoryDeltaE76": 3.2,
+    "actualDiffuseNormalRoughnessUniquenessVerified": true,
+    "swatchCount": 280,
+    "swatchBytes": 988143
+  },
+  "performance": {
+    "currentAcceptance": "passed",
+    "originalThresholdsUnchanged": true,
+    "retests": 1,
+    "history": "performance-summary.json",
+    "rawReports": "walking-performance-evidence.zip",
+    "priorFailuresRetained": true,
+    "diagnosticPullRequestClosedWithoutMerge": 45,
+    "interpretation": "The original living acceptance passed on its one unchanged retest. A separate same-host 1.41/1.42 pair retained inadequate samples for both versions and cannot establish equivalence or a speedup. SwiftShader results do not predict user-device FPS."
+  },
+  "visualReview": {
+    "desktop": [
+      "terrace-columns-audio-and-seating.png",
+      "front-metal-fence-and-gates.png",
+      "custom-metal-fence.png",
+      "custom-finish-controls.png"
+    ],
+    "mobile": "custom-finish-controls-mobile.png",
+    "result": "reviewed"
+  },
+  "designLimits": [
+    "Fence rules are a general local design basis, not parcel-specific approval.",
+    "Balcony sections and audio positions remain concepts requiring structural and installation design.",
+    "Tree results are sampled rays through ideal crown envelopes, including explicit clipped/foliage sensitivity cases.",
+    "Material families and photographic substrates can recur with distinct authored finishes."
+  ]
+}

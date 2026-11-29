@@ -1,9 +1,9 @@
-import { DESIGN_STYLES, getDesignStyle } from './design-styles.js?v=1.40.0';
-import { getInteriorPlan, INTERIOR_CHANGES } from './interior-plan.js?v=1.40.0';
-import { drawInteriorPlan, correspondingRoom } from './interior-plan-view.js?v=1.40.0';
-import {getHouseFloorPlan,houseModelKey} from './house-model.js?v=1.40.0';
-import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.40.0';
-import {fillCinemaOptions,syncCinemaControls,renderKitchenSchedule} from './home-fitout-controls.js?v=1.40.0';
+import { DESIGN_STYLES, getDesignStyle } from './design-styles.js?v=1.42.0';
+import { getInteriorPlan, INTERIOR_CHANGES } from './interior-plan.js?v=1.42.0';
+import { drawInteriorPlan, correspondingRoom } from './interior-plan-view.js?v=1.42.0';
+import {getHouseFloorPlan,houseModelKey} from './house-model.js?v=1.42.0';
+import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.42.0';
+import {fillCinemaOptions,syncCinemaControls,renderKitchenSchedule} from './home-fitout-controls.js?v=1.42.0';
 
 const FLOORS = {ground:'Ground floor', first:'First floor', basement:'Basement', attic:'Attic'};
 const VIEWS = {dollhouse:'Dollhouse', plan:'Floor plan', room:'Eye level'};
@@ -153,7 +153,7 @@ export function createInteriorWorkspace(container, {settings:initial = {}, onCha
   function loadScene() {
     if (scene || sceneLoad || sceneError) return;
     const token = generation;
-    sceneLoad = import('./scene-interior.js?v=1.40.0').then(({createInteriorScene}) => {
+    sceneLoad = import('./scene-interior.js?v=1.42.0').then(({createInteriorScene}) => {
       if (token !== generation || !visible || state.interiorView === 'plan') return;
       const viewer = createInteriorScene(q('canvas'),{
         getExteriorContext,
@@ -202,11 +202,11 @@ export function createInteriorWorkspace(container, {settings:initial = {}, onCha
     if (sceneError) {setStatus('3D is unavailable on this device. Showing the floor plan.',true); return;}
     if (!scene) {setStatus('Opening the 3D view…'); loadScene(); return;}
     const contextKey=getContextKey?.()||'';
-    const key = [planKey,style.id,view,room?.id,state.interiorFurniture !== false,!!state.interiorChanges,state.showDimensions!==false,state.showEquipmentLabels!==false,contextKey,state.renderQuality].join('|');
+    const key = [planKey,style.materialSignature||style.id,view,room?.id,state.interiorFurniture !== false,!!state.interiorChanges,state.showDimensions!==false,state.showEquipmentLabels!==false,contextKey,state.renderQuality].join('|');
     try {
       if (lastSceneKey !== key) {
         scene.setVisible(true);
-        scene.update(plan,{styleId:style.id,view,roomId:room?.id,showFurniture:state.interiorFurniture !== false,showDimensions:state.showDimensions!==false,showEquipmentLabels:state.showEquipmentLabels!==false,showChanges:!!state.interiorChanges && plan.layout === 'renovation',showCeiling:view === 'room',contextKey,quality:state.renderQuality,hstOpen:state.hstOpen,balconyOpen:state.balconyOpen});
+        scene.update(plan,{styleId:style.id,style,materialSignature:style.materialSignature||style.id,view,roomId:room?.id,showFurniture:state.interiorFurniture !== false,showDimensions:state.showDimensions!==false,showEquipmentLabels:state.showEquipmentLabels!==false,showChanges:!!state.interiorChanges && plan.layout === 'renovation',showCeiling:view === 'room',contextKey,quality:state.renderQuality,hstOpen:state.hstOpen,balconyOpen:state.balconyOpen});
         scene.resize(); lastSceneKey = key;
       }
       setStatus('');
@@ -221,7 +221,7 @@ export function createInteriorWorkspace(container, {settings:initial = {}, onCha
       planKey = key; centre = null; zoom = 1;
     }
     room = plan.rooms.find(r => r.id === state.interiorRoomId) || plan.rooms[0];
-    style = getDesignStyle(state.designStyle);
+    style = getDesignStyle(state);
   }
 
   function syncSchedule() {

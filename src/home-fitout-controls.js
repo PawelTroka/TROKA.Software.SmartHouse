@@ -1,5 +1,5 @@
-import {LIVING_CINEMA_LAYOUTS,getLivingCinemaLayout} from './living-cinema.js?v=1.40.0';
-import {luxuryKitchenSchedule} from './luxury-kitchen.js?v=1.40.0';
+import {LIVING_CINEMA_LAYOUTS,getLivingCinemaLayout} from './living-cinema.js?v=1.42.0';
+import {luxuryKitchenSchedule} from './luxury-kitchen.js?v=1.42.0';
 
 export function fillCinemaOptions(select){
   select.replaceChildren(...LIVING_CINEMA_LAYOUTS.map(layout=>new Option(`${layout.letter} · ${layout.label}${layout.recommended?' · Recommended':''}`,layout.id)),new Option('Earlier saved arrangement','legacy'));
@@ -14,9 +14,9 @@ export function syncCinemaControls(select,note,state){
 }
 
 /** A fixed, readable inventory remains available when labels are hidden. */
-export function renderKitchenSchedule(host){
+export function renderKitchenSchedule(host,settings={}){
   const list=document.createElement('dl');list.className='kitchen-equipment-schedule';
-  for(const item of luxuryKitchenSchedule()){
+  for(const item of luxuryKitchenSchedule(settings)){
     const row=document.createElement('div'),title=document.createElement('dt'),detail=document.createElement('dd');
     title.textContent=item.label;
     detail.textContent=item.detail;

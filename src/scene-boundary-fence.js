@@ -1,14 +1,14 @@
 import * as THREE from '../vendor/three.module.js';
-import {boundaryMemberFaces} from './boundary-fence.js?v=1.40.0';
-import {applyExteriorSurface} from './exterior-materials.js?v=1.40.0';
-import {getMaterialForFinish} from './material-catalogue.js?v=1.40.0';
+import {boundaryMemberFaces} from './boundary-fence.js?v=1.42.0';
+import {applyExteriorSurface} from './exterior-materials.js?v=1.42.0';
+import {getMaterialForFinish} from './material-catalogue.js?v=1.42.0';
 
 /** Metric infill is merged by finish, including the shadow-casting slats.
  * Hundreds of repeat battens create a handful of draw calls, not one each. */
 export function createBoundaryFenceGroup(layout,materials,{svgMode=false}={}){
   const group=new THREE.Group();group.name='proposed-boundary-fence';
   group.userData={enabled:layout.enabled,height:layout.height,styleId:layout.style.id,infillName:layout.style.infillName,memberCount:layout.members.length,
-    gateStates:layout.gates.map(g=>({id:g.id,open:g.open,width:g.clearWidth})),quantities:layout.quantities};
+    gateStates:layout.gates.map(g=>({id:g.id,open:g.open,width:g.clearWidth})),quantities:layout.quantities,projectedCoverage:layout.projectedCoverage??null};
   if(!layout.enabled)return group;
   const buckets=new Map();
   for(const m of layout.members){
@@ -19,7 +19,11 @@ export function createBoundaryFenceGroup(layout,materials,{svgMode=false}={}){
     const source=key.replace('-light',''),base=materials[source]||materials.stone||materials.metal;
     const charredTimber=layout.style.id==='nordic-blackwood'&&source==='wood';
     let material=base;
-    if(charredTimber){
+    if(layout.style.metalPalisade){
+      material=new THREE.MeshStandardMaterial({color:layout.style.palette.frame,roughness:.46,metalness:.45});
+      material.userData.transient=true;
+      applyExteriorSurface(material,layout.style.designStyle,'fence',{svgMode,seams:false});
+    }else if(charredTimber){
       // Match the house's charcoal-stained cedar, rather than its warm cedar
       // joinery. Each batten is modelled, so use the same seam-free wall finish.
       material=new THREE.MeshStandardMaterial({color:layout.style.palette.houseWall,roughness:.78});
@@ -34,7 +38,7 @@ export function createBoundaryFenceGroup(layout,materials,{svgMode=false}={}){
         if(charredTimber&&material.userData.woodGrainAxis==='u')uvs.push(height,along);else uvs.push(along,height);}
     }
     const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.computeVertexNormals();
-    if(charredTimber)geometry.userData.architecturalMetricUVs=true;
+    if(charredTimber||layout.style.metalPalisade)geometry.userData.architecturalMetricUVs=true;
     const mesh=new THREE.Mesh(geometry,material);mesh.name='boundary-fence-'+key;mesh.castShadow=true;mesh.receiveShadow=true;
     if(svgMode)mesh.renderOrder=2;group.add(mesh);
   }

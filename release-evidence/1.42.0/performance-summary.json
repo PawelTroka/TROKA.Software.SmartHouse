@@ -1,0 +1,1217 @@
+{
+  "schemaVersion": 1,
+  "release": "1.42.0",
+  "selectedGateStatus": "failed",
+  "source": {
+    "repository": "PawelTroka/TROKA.Software.SmartHouse",
+    "pullRequest": 44,
+    "workflowRunNumber": 94,
+    "workflowRunId": 46310925027,
+    "workflowRunUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027",
+    "pullRequestHeadSha": "e87ed9a0ff154a3480a95c07dd3604a76d3b2885",
+    "testedMergeSha": "7dfc0277d53f8eab5af0cd2555c66103a1ffdf89",
+    "baselineCommitSha": "66c096a94b6ada93e015a98bce07b4b3a643f933",
+    "measurements": "Copied without rounding from the uploaded browser-report.json artifacts. Functional totals and artifact IDs are from completed job logs."
+  },
+  "functionalChecks": {
+    "jobId": 141496981323,
+    "jobUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/job/141496981323",
+    "status": "passed",
+    "unitTests": {
+      "tests": 1086,
+      "passed": 1086,
+      "failed": 0
+    },
+    "refinementBrowser": {
+      "status": "passed",
+      "checks": 8,
+      "screenshots": 6
+    },
+    "artifactId": 15329459753,
+    "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/artifacts/15329459753"
+  },
+  "measurementContract": {
+    "capturePolicy": {
+      "minimumSamples": 32,
+      "warmupMinimumMs": 4000,
+      "warmupLimitMs": 30000,
+      "captureLimitMs": 60000,
+      "initializationLimitMs": 60000,
+      "stableBufferMinimumFrames": 12,
+      "stableBufferFrameSource": "public-rendered-frame-counter",
+      "stableBufferMinimumMs": 1500,
+      "shuttleHalfWidthM": 0.35,
+      "discardedInitialIntervals": 0,
+      "regressionEnforced": true
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 1
+    },
+    "fixture": "The same published 1.39 Share fixture is replayed on baseline and candidate in one Chromium process per route. Candidate legacy uses legacy cinema/labels off; candidate current uses right-media cinema/labels on. This is the frozen comparison fixture, not a sweep of every new 1.42 outdoor feature.",
+    "qualificationRule": "For a sample-limited baseline, each candidate must verify navigation, collect at least 32 RAF observations and 32 renderer frames within the 60000 ms capture cap, and exceed 32*1000/baseline renderer observation elapsedMs frames/second. Completion/settling checks remain required.",
+    "rafSummaryUnits": "p50, p95, p99 and mean are milliseconds; onePercentLowFps is RAF-derived and is not renderer throughput. Null tails are withheld because sample adequacy failed."
+  },
+  "routes": [
+    {
+      "route": "garden",
+      "jobId": 141496981250,
+      "jobUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/job/141496981250",
+      "artifactId": 15330291562,
+      "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/artifacts/15330291562",
+      "artifactReport": "browser-report.json",
+      "status": "passed",
+      "controlStatus": "sample-limited",
+      "host": {
+        "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+        "logicalCpus": 4,
+        "chromium": "141.0.7390.37",
+        "webgl": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "canvasSamples": 4,
+          "sampleCountContext": "baseline-1.39-idle-default-framebuffer"
+        }
+      },
+      "thresholdsAndResult": {
+        "enforced": true,
+        "method": "control-qualification-throughput",
+        "p95LimitMs": null,
+        "pairedRendererFloorFps": null,
+        "throughputFloorFps": 0.5318874858509614,
+        "legacyPass": true,
+        "currentPass": true,
+        "interpretation": "Adequate candidates exceed the renderer rate needed for the time-capped control to qualify; directional evidence only."
+      },
+      "comparison": {
+        "status": "sample-limited-control-directional-comparison",
+        "sampleAdequacy": {
+          "baseline": false,
+          "candidateLegacy": true,
+          "candidateCurrent": true
+        },
+        "initialPoseDeltaM": 0,
+        "initialYawDelta": 0,
+        "meanFrameTimeReductionPercent": null,
+        "p95ReductionPercent": null,
+        "onePercentLowFpsChangePercent": null,
+        "rafInterpretation": "Deferred callbacks remain in RAF statistics; renderer throughput is reported separately and RAF percentage reductions are withheld."
+      },
+      "cases": [
+        {
+          "case": "baseline-1.39",
+          "status": "sample-limited-control",
+          "sampleAdequate": false,
+          "navigationVerified": true,
+          "rendererThroughput": {
+            "frames": 6,
+            "elapsedMs": 60163.10000000005,
+            "framesPerSecond": 0.09972890359705526,
+            "source": "public-rendered-frame-counter"
+          },
+          "sampleLimitation": "60000 ms cap reached before 32 RAF and rendered frames (5 RAF / 6 rendered)",
+          "rafSummary": {
+            "samples": 5,
+            "mean": 9622.960000000001,
+            "p95": null,
+            "onePercentLowFps": null
+          },
+          "gpuInitialization": {
+            "status": "passed",
+            "elapsedMs": 11045.199999999983,
+            "maximumMs": 60000,
+            "errors": []
+          },
+          "capture": {
+            "metMinimum": false,
+            "reason": "time-cap",
+            "elapsedMs": 60070.700000000026,
+            "samples": 5,
+            "renderedFrames": 6,
+            "renderPath": "legacy-canvas",
+            "scenePixelRatio": 1
+          },
+          "settledAfterCaptured": true
+        },
+        {
+          "case": "candidate-legacy",
+          "status": "passed",
+          "sampleAdequate": true,
+          "navigationVerified": true,
+          "rendererThroughput": {
+            "frames": 32,
+            "elapsedMs": 49198.5,
+            "framesPerSecond": 0.6504263341362033,
+            "source": "public-rendered-frame-counter"
+          },
+          "rafSummary": {
+            "samples": 2181,
+            "mean": 22.549885373681807,
+            "p95": 16.80000000000291,
+            "onePercentLowFps": 2.0529856944224125
+          },
+          "gpuInitialization": {
+            "status": "passed",
+            "elapsedMs": 7013.5,
+            "maximumMs": 60000,
+            "errors": []
+          },
+          "capture": {
+            "metMinimum": true,
+            "reason": "minimums-met",
+            "elapsedMs": 48659.40000000002,
+            "samples": 2153,
+            "renderedFrames": 32,
+            "renderPath": "motion-target",
+            "scenePixelRatio": 0.54
+          },
+          "settledAfterCaptured": true
+        },
+        {
+          "case": "candidate-current",
+          "status": "passed",
+          "sampleAdequate": true,
+          "navigationVerified": true,
+          "rendererThroughput": {
+            "frames": 32,
+            "elapsedMs": 43779.39999999991,
+            "framesPerSecond": 0.7309373815081994,
+            "source": "public-rendered-frame-counter"
+          },
+          "rafSummary": {
+            "samples": 2148,
+            "mean": 20.30488826815643,
+            "p95": 16.80000000000291,
+            "onePercentLowFps": 3.142946941341167
+          },
+          "gpuInitialization": {
+            "status": "passed",
+            "elapsedMs": 6011.099999999977,
+            "maximumMs": 60000,
+            "errors": []
+          },
+          "capture": {
+            "metMinimum": true,
+            "reason": "minimums-met",
+            "elapsedMs": 43230.39999999991,
+            "samples": 2124,
+            "renderedFrames": 32,
+            "renderPath": "motion-target",
+            "scenePixelRatio": 0.54
+          },
+          "settledAfterCaptured": true
+        }
+      ],
+      "pageErrors": [],
+      "recordedFailures": []
+    },
+    {
+      "route": "living",
+      "jobId": 141496981318,
+      "jobUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/job/141496981318",
+      "artifactId": 15329823366,
+      "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/artifacts/15329823366",
+      "artifactReport": "browser-report.json",
+      "status": "failed",
+      "controlStatus": "sample-limited",
+      "host": {
+        "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+        "logicalCpus": 4,
+        "chromium": "141.0.7390.37",
+        "webgl": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "canvasSamples": 4,
+          "sampleCountContext": "baseline-1.39-idle-default-framebuffer"
+        }
+      },
+      "thresholdsAndResult": {
+        "enforced": true,
+        "method": "control-qualification-throughput",
+        "p95LimitMs": null,
+        "pairedRendererFloorFps": null,
+        "throughputFloorFps": 0.5316851094939022,
+        "legacyPass": false,
+        "currentPass": false,
+        "interpretation": "Adequate candidates exceed the renderer rate needed for the time-capped control to qualify; directional evidence only."
+      },
+      "comparison": {
+        "status": "sample-limited-control-directional-comparison",
+        "sampleAdequacy": {
+          "baseline": false,
+          "candidateLegacy": false,
+          "candidateCurrent": false
+        },
+        "initialPoseDeltaM": 0,
+        "initialYawDelta": 0,
+        "meanFrameTimeReductionPercent": null,
+        "p95ReductionPercent": null,
+        "onePercentLowFpsChangePercent": null,
+        "rafInterpretation": "Deferred callbacks remain in RAF statistics; renderer throughput is reported separately and RAF percentage reductions are withheld."
+      },
+      "cases": [
+        {
+          "case": "baseline-1.39",
+          "status": "sample-limited-control",
+          "sampleAdequate": false,
+          "navigationVerified": true,
+          "rendererThroughput": {
+            "frames": 3,
+            "elapsedMs": 60186,
+            "framesPerSecond": 0.04984547901505333,
+            "source": "public-rendered-frame-counter"
+          },
+          "sampleLimitation": "60000 ms cap reached before 32 RAF and rendered frames (2 RAF / 3 rendered)",
+          "rafSummary": {
+            "samples": 2,
+            "mean": 18124.25,
+            "p95": null,
+            "onePercentLowFps": null
+          },
+          "gpuInitialization": {
+            "status": "passed",
+            "elapsedMs": 10014.899999999994,
+            "maximumMs": 60000,
+            "errors": []
+          },
+          "capture": {
+            "metMinimum": false,
+            "reason": "time-cap",
+            "elapsedMs": 60037.20000000001,
+            "samples": 2,
+            "renderedFrames": 3,
+            "renderPath": "legacy-canvas",
+            "scenePixelRatio": 1
+          },
+          "settledAfterCaptured": true
+        },
+        {
+          "case": "candidate-legacy",
+          "status": "failed",
+          "sampleAdequate": false,
+          "navigationVerified": true,
+          "rendererThroughput": {
+            "frames": 26,
+            "elapsedMs": 60630.70000000001,
+            "framesPerSecond": 0.4288256609275498,
+            "source": "public-rendered-frame-counter"
+          },
+          "sampleLimitation": "60000 ms cap reached before 32 RAF and rendered frames (1689 RAF / 26 rendered)",
+          "failure": "60000 ms cap reached before 32 RAF and rendered frames (1689 RAF / 26 rendered)",
+          "rafSummary": {
+            "samples": 1689,
+            "mean": 33.75630550621669,
+            "p95": null,
+            "onePercentLowFps": null
+          },
+          "gpuInitialization": {
+            "status": "passed",
+            "elapsedMs": 11015.899999999965,
+            "maximumMs": 60000,
+            "errors": []
+          },
+          "capture": {
+            "metMinimum": false,
+            "reason": "time-cap",
+            "elapsedMs": 60054.70000000001,
+            "samples": 1689,
+            "renderedFrames": 26,
+            "renderPath": "motion-target",
+            "scenePixelRatio": 0.54
+          },
+          "settledAfterCaptured": true
+        },
+        {
+          "case": "candidate-current",
+          "status": "failed",
+          "sampleAdequate": false,
+          "navigationVerified": true,
+          "rendererThroughput": {
+            "frames": 26,
+            "elapsedMs": 60612.69999999995,
+            "framesPerSecond": 0.42895300819795223,
+            "source": "public-rendered-frame-counter"
+          },
+          "sampleLimitation": "60000 ms cap reached before 32 RAF and rendered frames (1442 RAF / 26 rendered)",
+          "failure": "page.waitForFunction: Timeout 120000ms exceeded.",
+          "rafSummary": {
+            "samples": 1442,
+            "mean": 42.02330097087378,
+            "p95": null,
+            "onePercentLowFps": null
+          },
+          "gpuInitialization": {
+            "status": "passed",
+            "elapsedMs": 11520,
+            "maximumMs": 60000,
+            "errors": []
+          },
+          "capture": {
+            "metMinimum": false,
+            "reason": "time-cap",
+            "elapsedMs": 60065.5,
+            "samples": 1419,
+            "renderedFrames": 26,
+            "renderPath": "motion-target",
+            "scenePixelRatio": 0.54
+          },
+          "settledAfterCaptured": false
+        }
+      ],
+      "pageErrors": [],
+      "recordedFailures": [
+        {
+          "case": "candidate-legacy",
+          "route": "living",
+          "stage": "sample-adequacy",
+          "message": "60000 ms cap reached before 32 RAF and rendered frames (1689 RAF / 26 rendered)"
+        },
+        {
+          "case": "candidate-current",
+          "route": "living",
+          "stage": "sample-adequacy",
+          "message": "60000 ms cap reached before 32 RAF and rendered frames (1442 RAF / 26 rendered)"
+        },
+        {
+          "case": "candidate-current",
+          "route": "living",
+          "stage": "capture-or-review",
+          "message": "page.waitForFunction: Timeout 120000ms exceeded."
+        },
+        {
+          "case": "comparison",
+          "route": "living",
+          "stage": "regression",
+          "message": "Candidate legacy/current failed control-qualification-throughput acceptance; inspect sample adequacy and observed rates."
+        }
+      ]
+    }
+  ],
+  "interpretation": {
+    "garden": "Passed unchanged acceptance gates. Both candidates met the renderer sample minimum and exceeded the baseline qualification rate.",
+    "living": "Failed unchanged acceptance gates. Both candidates rendered 26 frames before the capture cap and missed the qualification rate. Candidate current additionally timed out after capture while waiting for the scene to settle; initialization and navigation had succeeded.",
+    "timeoutLocation": "The living current case has capture data and navigationVerified=true but no after snapshot. In the frozen harness, the next page.waitForFunction is settled(page) after capture and key release. This locates the timeout, but does not by itself identify its cause."
+  },
+  "limitations": [
+    "These are shared-host Chromium/SwiftShader measurements, not measurements on the user's GPU; absolute rates must not be generalized to user hardware.",
+    "Both controls were time-capped and sample-limited. Baseline p95, 1% low and percentage speedup claims are withheld.",
+    "RAF callbacks and actual renderer submissions are different measurements. Responsive deferred RAFs do not satisfy the renderer sample-count gate.",
+    "The living failure is an observed acceptance failure, not an Actions cancellation or a reported page exception. Even with two independent 1.42 living failures, the available 1.41 comparison uses a different host model; these records cannot isolate material cost from host variability.",
+    "Living and garden ran on different CPU models; their absolute rates are not a controlled cross-route comparison.",
+    "GPU fence completion bounds include queued work, browser status visibility and polling delays; they are not isolated GPU render durations or input-to-photon times.",
+    "No acceptance thresholds, source code or timeouts were changed. Exactly one authorized unchanged-source production living retest is appended separately; initial failures are retained."
+  ],
+  "historicalDiagnosticComparison": {
+    "records": [
+      {
+        "label": "1.41 green",
+        "route": "living",
+        "runId": 46106367197,
+        "runNumber": 92,
+        "headSha": "5d78cc4bb017960169e62173b0dace85c4ba7bf4",
+        "jobId": 140863981138,
+        "artifactId": 15248141222,
+        "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46106367197/artifacts/15248141222",
+        "status": "passed",
+        "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+        "logicalCpus": 4,
+        "cases": [
+          {
+            "case": "baseline-1.39",
+            "status": "sample-limited-control",
+            "rendererThroughput": {
+              "frames": 4,
+              "elapsedMs": 60296.29999999999,
+              "framesPerSecond": 0.06633906226418537,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-legacy",
+            "status": "passed",
+            "rendererThroughput": {
+              "frames": 32,
+              "elapsedMs": 53114.90000000002,
+              "framesPerSecond": 0.602467480876364,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-current",
+            "status": "passed",
+            "rendererThroughput": {
+              "frames": 32,
+              "elapsedMs": 54686.39999999991,
+              "framesPerSecond": 0.5851546271102148,
+              "source": "public-rendered-frame-counter"
+            }
+          }
+        ]
+      },
+      {
+        "label": "1.41 green",
+        "route": "garden",
+        "runId": 46106367197,
+        "runNumber": 92,
+        "headSha": "5d78cc4bb017960169e62173b0dace85c4ba7bf4",
+        "jobId": 140863947139,
+        "artifactId": 15248585994,
+        "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46106367197/artifacts/15248585994",
+        "status": "passed",
+        "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+        "logicalCpus": 4,
+        "cases": [
+          {
+            "case": "baseline-1.39",
+            "status": "sample-limited-control",
+            "rendererThroughput": {
+              "frames": 8,
+              "elapsedMs": 60297.90000000002,
+              "framesPerSecond": 0.13267460392484642,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-legacy",
+            "status": "passed",
+            "rendererThroughput": {
+              "frames": 32,
+              "elapsedMs": 48991.79999999999,
+              "framesPerSecond": 0.6531705305785868,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-current",
+            "status": "passed",
+            "rendererThroughput": {
+              "frames": 32,
+              "elapsedMs": 43855.09999999998,
+              "framesPerSecond": 0.7296756819617335,
+              "source": "public-rendered-frame-counter"
+            }
+          }
+        ]
+      },
+      {
+        "label": "1.42 superseded",
+        "route": "living",
+        "runId": 46309584297,
+        "runNumber": 93,
+        "headSha": "52777219d8ea474a93fde8978171738a1ad09365",
+        "jobId": 141492723092,
+        "artifactId": 15330176126,
+        "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46309584297/artifacts/15330176126",
+        "status": "failed",
+        "cpuModel": "AMD EPYC 7763 64-Core Processor",
+        "logicalCpus": 4,
+        "cases": [
+          {
+            "case": "baseline-1.39",
+            "status": "sample-limited-control",
+            "rendererThroughput": {
+              "frames": 5,
+              "elapsedMs": 60234.799999999974,
+              "framesPerSecond": 0.0830084934290477,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-legacy",
+            "status": "failed",
+            "rendererThroughput": {
+              "frames": 20,
+              "elapsedMs": 60581.20000000001,
+              "framesPerSecond": 0.3301354215499197,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-current",
+            "status": "failed",
+            "rendererThroughput": {
+              "frames": 18,
+              "elapsedMs": 60495.80000000005,
+              "framesPerSecond": 0.29754131691786845,
+              "source": "public-rendered-frame-counter"
+            }
+          }
+        ]
+      },
+      {
+        "label": "1.42 final QA",
+        "route": "living",
+        "runId": 46310925027,
+        "runNumber": 94,
+        "headSha": "e87ed9a0ff154a3480a95c07dd3604a76d3b2885",
+        "jobId": 141496981318,
+        "artifactId": 15329823366,
+        "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/artifacts/15329823366",
+        "status": "failed",
+        "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+        "logicalCpus": 4,
+        "cases": [
+          {
+            "case": "baseline-1.39",
+            "status": "sample-limited-control",
+            "rendererThroughput": {
+              "frames": 3,
+              "elapsedMs": 60186,
+              "framesPerSecond": 0.04984547901505333,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-legacy",
+            "status": "failed",
+            "rendererThroughput": {
+              "frames": 26,
+              "elapsedMs": 60630.70000000001,
+              "framesPerSecond": 0.4288256609275498,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-current",
+            "status": "failed",
+            "rendererThroughput": {
+              "frames": 26,
+              "elapsedMs": 60612.69999999995,
+              "framesPerSecond": 0.42895300819795223,
+              "source": "public-rendered-frame-counter"
+            }
+          }
+        ]
+      },
+      {
+        "label": "1.42 final QA",
+        "route": "garden",
+        "runId": 46310925027,
+        "runNumber": 94,
+        "headSha": "e87ed9a0ff154a3480a95c07dd3604a76d3b2885",
+        "jobId": 141496981250,
+        "artifactId": 15330291562,
+        "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/artifacts/15330291562",
+        "status": "passed",
+        "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+        "logicalCpus": 4,
+        "cases": [
+          {
+            "case": "baseline-1.39",
+            "status": "sample-limited-control",
+            "rendererThroughput": {
+              "frames": 6,
+              "elapsedMs": 60163.10000000005,
+              "framesPerSecond": 0.09972890359705526,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-legacy",
+            "status": "passed",
+            "rendererThroughput": {
+              "frames": 32,
+              "elapsedMs": 49198.5,
+              "framesPerSecond": 0.6504263341362033,
+              "source": "public-rendered-frame-counter"
+            }
+          },
+          {
+            "case": "candidate-current",
+            "status": "passed",
+            "rendererThroughput": {
+              "frames": 32,
+              "elapsedMs": 43779.39999999991,
+              "framesPerSecond": 0.7309373815081994,
+              "source": "public-rendered-frame-counter"
+            }
+          }
+        ]
+      }
+    ],
+    "livingFixtureEqual1_41To1_42": true,
+    "livingDiagnostics": [
+      {
+        "case": "baseline-1.39",
+        "beforePoseEqual": true,
+        "before1_41": {
+          "calls": "558",
+          "triangles": "1186938",
+          "geometries": "756",
+          "textures": "88",
+          "surfaceAssetsRequested": "45",
+          "surfaceAssetsLoaded": "45",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "legacy-canvas",
+          "sceneBufferWidth": 1280,
+          "sceneBufferHeight": 584,
+          "motionSamples": null,
+          "scenePixelRatio": 1
+        },
+        "before1_42": {
+          "calls": "558",
+          "triangles": "1186938",
+          "geometries": "756",
+          "textures": "88",
+          "surfaceAssetsRequested": "45",
+          "surfaceAssetsLoaded": "45",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "legacy-canvas",
+          "sceneBufferWidth": 1280,
+          "sceneBufferHeight": 584,
+          "motionSamples": null,
+          "scenePixelRatio": 1
+        },
+        "motion1_41": {
+          "calls": "563",
+          "triangles": "1187302",
+          "geometries": "756",
+          "textures": "88",
+          "surfaceAssetsRequested": "45",
+          "surfaceAssetsLoaded": "45",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "legacy-canvas",
+          "sceneBufferWidth": 1280,
+          "sceneBufferHeight": 584,
+          "motionSamples": null,
+          "scenePixelRatio": 1
+        },
+        "motion1_42": {
+          "calls": "564",
+          "triangles": "1187314",
+          "geometries": "756",
+          "textures": "88",
+          "surfaceAssetsRequested": "45",
+          "surfaceAssetsLoaded": "45",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "legacy-canvas",
+          "sceneBufferWidth": 1280,
+          "sceneBufferHeight": 584,
+          "motionSamples": null,
+          "scenePixelRatio": 1
+        }
+      },
+      {
+        "case": "candidate-legacy",
+        "beforePoseEqual": true,
+        "before1_41": {
+          "calls": "501",
+          "triangles": "1192020",
+          "geometries": "815",
+          "textures": "90",
+          "surfaceAssetsRequested": "45",
+          "surfaceAssetsLoaded": "45",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "ao-composer",
+          "sceneBufferWidth": 1280,
+          "sceneBufferHeight": 584,
+          "motionSamples": 0,
+          "scenePixelRatio": 1
+        },
+        "before1_42": {
+          "calls": "501",
+          "triangles": "1192020",
+          "geometries": "815",
+          "textures": "110",
+          "surfaceAssetsRequested": "77",
+          "surfaceAssetsLoaded": "77",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "ao-composer",
+          "sceneBufferWidth": 1280,
+          "sceneBufferHeight": 584,
+          "motionSamples": 0,
+          "scenePixelRatio": 1
+        },
+        "motion1_41": {
+          "calls": "502",
+          "triangles": "826092",
+          "geometries": "815",
+          "textures": "91",
+          "surfaceAssetsRequested": "45",
+          "surfaceAssetsLoaded": "45",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "motion-target",
+          "sceneBufferWidth": 691,
+          "sceneBufferHeight": 315,
+          "motionSamples": 0,
+          "scenePixelRatio": 0.54
+        },
+        "motion1_42": {
+          "calls": "506",
+          "triangles": "826516",
+          "geometries": "815",
+          "textures": "111",
+          "surfaceAssetsRequested": "77",
+          "surfaceAssetsLoaded": "77",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "motion-target",
+          "sceneBufferWidth": 691,
+          "sceneBufferHeight": 315,
+          "motionSamples": 0,
+          "scenePixelRatio": 0.54
+        }
+      },
+      {
+        "case": "candidate-current",
+        "beforePoseEqual": true,
+        "before1_41": {
+          "calls": "608",
+          "triangles": "1299538",
+          "geometries": "929",
+          "textures": "93",
+          "surfaceAssetsRequested": "45",
+          "surfaceAssetsLoaded": "45",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "ao-composer",
+          "sceneBufferWidth": 1280,
+          "sceneBufferHeight": 584,
+          "motionSamples": 0,
+          "scenePixelRatio": 1
+        },
+        "before1_42": {
+          "calls": "608",
+          "triangles": "1299538",
+          "geometries": "929",
+          "textures": "113",
+          "surfaceAssetsRequested": "77",
+          "surfaceAssetsLoaded": "77",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "ao-composer",
+          "sceneBufferWidth": 1280,
+          "sceneBufferHeight": 584,
+          "motionSamples": 0,
+          "scenePixelRatio": 1
+        },
+        "motion1_41": {
+          "calls": "608",
+          "triangles": "932745",
+          "geometries": "931",
+          "textures": "94",
+          "surfaceAssetsRequested": "45",
+          "surfaceAssetsLoaded": "45",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "motion-target",
+          "sceneBufferWidth": 691,
+          "sceneBufferHeight": 315,
+          "motionSamples": 0,
+          "scenePixelRatio": 0.54
+        },
+        "motion1_42": {
+          "calls": "604",
+          "triangles": "933947",
+          "geometries": "930",
+          "textures": "114",
+          "surfaceAssetsRequested": "77",
+          "surfaceAssetsLoaded": "77",
+          "surfaceAssetsFailed": "0",
+          "shadowUpdates": "2",
+          "renderPath": "motion-target",
+          "sceneBufferWidth": 691,
+          "sceneBufferHeight": 315,
+          "motionSamples": 0,
+          "scenePixelRatio": 0.54
+        }
+      }
+    ],
+    "findings": [
+      "The same frozen Share fixture and initial poses are present in CI92, CI93 and CI94 living reports.",
+      "Initial draw calls, triangles and geometry counts are identical across 1.41 and both 1.42 living runs. Each candidate has 20 additional GPU textures and 32 additional surface-cache records in 1.42. The surface asset diagnostic includes derived texture variants; this is not a count of 32 new downloaded source images.",
+      "Candidate moving renders use the same 691x315 single-sample target at scale 0.54. Their draw-call and triangle snapshots vary slightly with the measured walking positions.",
+      "Green 1.41 living and both green garden runs use Intel Xeon 6975P-C. Failed CI93 living uses AMD EPYC 7763; failed CI94 living uses AMD EPYC 9V74.",
+      "The two garden runs have near-identical measured candidate rates on the same CPU model. The living rates therefore remain confounded by different host models and the changed material workload.",
+      "Two independent 1.42 living failures are retained. A simple successful retry would not itself establish the cause; an unchanged-gate, same-host 1.41/1.42 comparison can test the material-cost hypothesis."
+    ]
+  },
+  "sameRunnerDiagnostic": {
+    "diagnosticOnly": true,
+    "productionAcceptance": false,
+    "pullRequest": 45,
+    "runNumber": 95,
+    "runId": 46313192387,
+    "jobId": 141504039960,
+    "harnessHeadSha": "4cc55e95910192c2e8b4a7d7d449bd90756c7af4",
+    "artifactId": 15330971459,
+    "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46313192387/artifacts/15330971459",
+    "fixtureSource": {
+      "commit": "66c096a94b6ada93e015a98bce07b4b3a643f933",
+      "version": "1.39.0"
+    },
+    "published": {
+      "commit": "d72d3b469906d68cf78f25579e3efe610955bd2a",
+      "version": "1.41.0",
+      "layout": "legacy"
+    },
+    "candidate": {
+      "commit": "e87ed9a0ff154a3480a95c07dd3604a76d3b2885",
+      "version": "1.42.0",
+      "layout": "legacy"
+    },
+    "status": "failed",
+    "host": {
+      "cpuModel": "AMD EPYC 7763 64-Core Processor",
+      "logicalCpus": 4,
+      "chromium": "141.0.7390.37",
+      "webgl": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "canvasSamples": 4,
+        "sampleCountContext": "published-1.41-legacy-idle-default-framebuffer"
+      }
+    },
+    "comparison": {
+      "status": "sample-limited-diagnostic",
+      "sampleAdequacy": {
+        "published": false,
+        "candidate": false
+      },
+      "initialPoseDeltaM": 0,
+      "initialYawDelta": 0,
+      "initialScene": {
+        "published": {
+          "calls": "501",
+          "triangles": "1192020",
+          "geometries": "815",
+          "textures": "90"
+        },
+        "candidate": {
+          "calls": "501",
+          "triangles": "1192020",
+          "geometries": "815",
+          "textures": "110"
+        }
+      },
+      "observedRendererThroughput": {
+        "published": {
+          "frames": 19,
+          "elapsedMs": 60539.899999999965,
+          "framesPerSecond": 0.313842606281147,
+          "source": "public-rendered-frame-counter"
+        },
+        "candidate": {
+          "frames": 20,
+          "elapsedMs": 60642,
+          "framesPerSecond": 0.3298044259753966,
+          "source": "public-rendered-frame-counter"
+        }
+      },
+      "observedThroughputRatio": null,
+      "regression": {
+        "enforced": true,
+        "method": "unchanged-paired-raf-p95-and-renderer-throughput-allowance",
+        "p95LimitMs": null,
+        "pairedRendererFloorFps": null,
+        "pass": false
+      }
+    },
+    "cases": [
+      {
+        "case": "published-1.41-legacy",
+        "status": "failed",
+        "sampleAdequate": false,
+        "navigationVerified": true,
+        "rendererThroughput": {
+          "frames": 19,
+          "elapsedMs": 60539.899999999965,
+          "framesPerSecond": 0.313842606281147,
+          "source": "public-rendered-frame-counter"
+        },
+        "gpuInitialization": {
+          "status": "passed",
+          "elapsedMs": 24284.79999999999
+        },
+        "warmup": {
+          "reason": "time-cap",
+          "elapsedMs": 30111.79999999999,
+          "renderedFrames": 4,
+          "motionSamples": 4,
+          "scenePixelRatio": 0.54
+        },
+        "motionBuffers": [
+          {
+            "width": 691,
+            "height": 315,
+            "pixels": 217665,
+            "renderPath": "motion-target",
+            "scenePixelRatio": 0.54,
+            "motionSamples": 0,
+            "canvasSamples": 4,
+            "motionSupported": true,
+            "motionUnsupportedReason": null,
+            "frames": 1023
+          },
+          {
+            "width": 691,
+            "height": 315,
+            "pixels": 217665,
+            "renderPath": "motion-target",
+            "scenePixelRatio": 0.54,
+            "motionSamples": 4,
+            "canvasSamples": 4,
+            "motionSupported": true,
+            "motionUnsupportedReason": null,
+            "frames": 65
+          }
+        ],
+        "restoration": {
+          "status": "passed",
+          "movingPath": "motion-target",
+          "restingPath": "ao-composer"
+        },
+        "settledAfterCaptured": true
+      },
+      {
+        "case": "candidate-1.42-legacy",
+        "status": "failed",
+        "sampleAdequate": false,
+        "navigationVerified": true,
+        "rendererThroughput": {
+          "frames": 20,
+          "elapsedMs": 60642,
+          "framesPerSecond": 0.3298044259753966,
+          "source": "public-rendered-frame-counter"
+        },
+        "gpuInitialization": {
+          "status": "passed",
+          "elapsedMs": 14081.300000000047
+        },
+        "warmup": {
+          "reason": "time-cap",
+          "elapsedMs": 30047.29999999999,
+          "renderedFrames": 5,
+          "motionSamples": 0,
+          "scenePixelRatio": 0.54
+        },
+        "motionBuffers": [
+          {
+            "width": 691,
+            "height": 315,
+            "pixels": 217665,
+            "renderPath": "motion-target",
+            "scenePixelRatio": 0.54,
+            "motionSamples": 0,
+            "canvasSamples": 4,
+            "motionSupported": true,
+            "motionUnsupportedReason": null,
+            "frames": 1208
+          }
+        ],
+        "restoration": {
+          "status": "passed",
+          "movingPath": "motion-target",
+          "restingPath": "ao-composer"
+        },
+        "settledAfterCaptured": true
+      }
+    ],
+    "failures": [
+      {
+        "case": "published-1.41-legacy",
+        "route": "living",
+        "stage": "sample-adequacy",
+        "message": "60000 ms cap reached before 32 RAF and rendered frames (1088 RAF / 19 rendered)"
+      },
+      {
+        "case": "candidate-1.42-legacy",
+        "route": "living",
+        "stage": "sample-adequacy",
+        "message": "60000 ms cap reached before 32 RAF and rendered frames (1208 RAF / 20 rendered)"
+      },
+      {
+        "case": "comparison",
+        "route": "living",
+        "stage": "diagnostic-comparison",
+        "message": "Same-runner pair failed original sample and comparison criteria; inspect both raw traces. This is not production acceptance."
+      }
+    ],
+    "pageErrors": [],
+    "interpretation": "Both pinned releases missed the unchanged 32-frame capture requirement on the same AMD EPYC7763 host. The candidate recorded 20 renderer frames versus 19 for the published release; both samples remain inadequate and no percentile, speedup or equivalence conclusion is made. This demonstrates that the published renderer can also fail on that host; it does not replace the original production acceptance gate.",
+    "caveat": "The capped warmup left the published case briefly at 4x MSAA for 65 of 1088 RAF capture observations before its normal switch to zero samples; candidate capture used zero samples throughout. One ordered pair and differing adaptation timing prevent a precise isolated material-cost estimate."
+  },
+  "selectedGateStatusScope": "Initial run94 attempt; retained unchanged.",
+  "latestOriginalAcceptanceStatus": "passed_after_one_unchanged_living_retest",
+  "retests": [
+    {
+      "route": "living",
+      "runId": 46310925027,
+      "runNumber": 94,
+      "jobId": 141505798246,
+      "jobUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/job/141505798246",
+      "sourceHeadSha": "e87ed9a0ff154a3480a95c07dd3604a76d3b2885",
+      "testedMergeSha": "7dfc0277d53f8eab5af0cd2555c66103a1ffdf89",
+      "artifactId": 15331451866,
+      "artifactUrl": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46310925027/artifacts/15331451866",
+      "status": "passed",
+      "sourceUnchanged": true,
+      "fixtureEqualsInitialAttempt": true,
+      "capturePolicyEqualsInitialAttempt": true,
+      "host": {
+        "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+        "logicalCpus": 4,
+        "chromium": "141.0.7390.37",
+        "webgl": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "canvasSamples": 4,
+          "sampleCountContext": "baseline-1.39-idle-default-framebuffer"
+        }
+      },
+      "thresholdsAndResult": {
+        "enforced": true,
+        "method": "control-qualification-throughput",
+        "p95LimitMs": null,
+        "pairedRendererFloorFps": null,
+        "throughputFloorFps": 0.5313125745082867,
+        "legacyPass": true,
+        "currentPass": true,
+        "interpretation": "Adequate candidates exceed the renderer rate needed for the time-capped control to qualify; directional evidence only."
+      },
+      "comparison": {
+        "status": "sample-limited-control-directional-comparison",
+        "sampleAdequacy": {
+          "baseline": false,
+          "candidateLegacy": true,
+          "candidateCurrent": true
+        },
+        "initialPoseDeltaM": 0,
+        "initialYawDelta": 0,
+        "meanFrameTimeReductionPercent": null,
+        "p95ReductionPercent": null,
+        "onePercentLowFpsChangePercent": null,
+        "rafInterpretation": "Deferred callbacks remain in RAF statistics; renderer throughput is reported separately and RAF percentage reductions are withheld."
+      },
+      "cases": [
+        {
+          "case": "baseline-1.39",
+          "status": "sample-limited-control",
+          "sampleAdequate": false,
+          "navigationVerified": true,
+          "rendererThroughput": {
+            "frames": 6,
+            "elapsedMs": 60228.20000000001,
+            "framesPerSecond": 0.09962110772030376,
+            "source": "public-rendered-frame-counter"
+          },
+          "sampleLimitation": "60000 ms cap reached before 32 RAF and rendered frames (5 RAF / 6 rendered)",
+          "rafSummary": {
+            "samples": 5,
+            "mean": 10892.899999999998,
+            "p95": null,
+            "onePercentLowFps": null
+          },
+          "gpuInitialization": {
+            "status": "passed",
+            "elapsedMs": 7763.1999999999825,
+            "maximumMs": 60000,
+            "errors": []
+          },
+          "capture": {
+            "metMinimum": false,
+            "reason": "time-cap",
+            "elapsedMs": 60115.70000000001,
+            "samples": 5,
+            "renderedFrames": 6,
+            "renderPath": "legacy-canvas",
+            "scenePixelRatio": 1
+          },
+          "restoration": {},
+          "settledAfterCaptured": true
+        },
+        {
+          "case": "candidate-legacy",
+          "status": "passed",
+          "sampleAdequate": true,
+          "navigationVerified": true,
+          "rendererThroughput": {
+            "frames": 32,
+            "elapsedMs": 54036.59999999998,
+            "framesPerSecond": 0.5921912185444682,
+            "source": "public-rendered-frame-counter"
+          },
+          "rafSummary": {
+            "samples": 2076,
+            "mean": 25.66531791907515,
+            "p95": 16.80000000000291,
+            "onePercentLowFps": 1.198924393544075
+          },
+          "gpuInitialization": {
+            "status": "passed",
+            "elapsedMs": 8513,
+            "maximumMs": 60000,
+            "errors": []
+          },
+          "capture": {
+            "metMinimum": true,
+            "reason": "minimums-met",
+            "elapsedMs": 53418,
+            "samples": 2046,
+            "renderedFrames": 32,
+            "renderPath": "motion-target",
+            "scenePixelRatio": 0.54
+          },
+          "restoration": {
+            "status": "passed",
+            "movingPath": "motion-target",
+            "restingPath": "ao-composer"
+          },
+          "settledAfterCaptured": true
+        },
+        {
+          "case": "candidate-current",
+          "status": "passed",
+          "sampleAdequate": true,
+          "navigationVerified": true,
+          "rendererThroughput": {
+            "frames": 32,
+            "elapsedMs": 55521.30000000005,
+            "framesPerSecond": 0.5763553807277563,
+            "source": "public-rendered-frame-counter"
+          },
+          "rafSummary": {
+            "samples": 1786,
+            "mean": 30.9058790593505,
+            "p95": 16.80000000000291,
+            "onePercentLowFps": 0.8477449983045099
+          },
+          "gpuInitialization": {
+            "status": "passed",
+            "elapsedMs": 9265,
+            "maximumMs": 60000,
+            "errors": []
+          },
+          "capture": {
+            "metMinimum": true,
+            "reason": "minimums-met",
+            "elapsedMs": 55047.90000000002,
+            "samples": 1773,
+            "renderedFrames": 32,
+            "renderPath": "motion-target",
+            "scenePixelRatio": 0.54
+          },
+          "restoration": {
+            "status": "passed",
+            "movingPath": "motion-target",
+            "restingPath": "ao-composer"
+          },
+          "settledAfterCaptured": true
+        }
+      ],
+      "recordedFailures": [],
+      "pageErrors": [],
+      "interpretation": "One authorized retest of the unchanged original living acceptance passed on Intel Xeon6975P-C. Both candidates met the same32-frame minimum and exceeded the unchanged control-qualification threshold. This result is separate from the retained failed AMD attempts and the sample-limited same-runner diagnostic; no device-independent FPS or speedup conclusion follows."
+    }
+  ],
+  "finalInterpretation": "The original final-head garden gate and all functional checks passed. The living gate passed one authorized unchanged-source retest on Intel6975P-C after two failed AMD attempts were investigated. An isolated same-host pair also showed published1.41 missing the same sample minimum on AMD7763, without observed candidate slowdown. All failures and inadequate-sample limitations remain preserved; the diagnostic itself did not pass acquisition and is not release acceptance.",
+  "finalReleaseGateStatus": "passed"
+}

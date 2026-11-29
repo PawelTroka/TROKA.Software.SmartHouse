@@ -1,10 +1,18 @@
 /** One metric boundary proposal shared by the plan, renderer, physical walk and rays.
  * Coordinates use site x/y and absolute elevation z. No planting is edited here. */
-import {frontHedgeLayout,gardenGroundAt} from './geometry.js?v=1.40.0';
-import {getDesignStyle} from './design-styles.js?v=1.40.0';
+import {frontHedgeLayout,gardenGroundAt} from './geometry.js?v=1.42.0';
+import {getDesignStyle} from './design-styles.js?v=1.42.0';
+import {getStyleFinish} from './style-finishes.js?v=1.42.0';
+import {boundaryProjectedCoverage} from './boundary-projection.js?v=1.42.0';
+export {boundaryProjectedCoverage} from './boundary-projection.js?v=1.42.0';
 
 export const BOUNDARY_HEIGHT=2.2;
-export const BOUNDARY_GEOMETRY_KEYS=Object.freeze(['perimeterFenceEnabled','pedestrianGateOpen','garageGateOpen']);
+export const BOUNDARY_MIN_OPEN_FRACTION=.35;
+export const BOUNDARY_MAX_SOLID_FRACTION=1-BOUNDARY_MIN_OPEN_FRACTION;
+// A 0.05 percentage-point geometric margin avoids rounding the model over the
+// local limit. Fabrication tolerances remain an installer/design task.
+export const BOUNDARY_DESIGN_SOLID_FRACTION=.6495;
+export const BOUNDARY_GEOMETRY_KEYS=Object.freeze(['perimeterFenceEnabled','metalPalisadeFence','pedestrianGateOpen','garageGateOpen']);
 const EPS=1e-8,INSET=.22;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
@@ -53,8 +61,13 @@ const RECIPES=Object.freeze({
   'tropical-minimal':['vertical','wood',.07,.11,.24,.21,'wood','Slender tropical hardwood screens'],
 });
 
-export function boundaryStyle(styleOrId='current'){
+export function boundaryStyle(styleOrId='current',{metalPalisade=false}={}){
   const style=typeof styleOrId==='object'?styleOrId:getDesignStyle(styleOrId);
+  // Gdańsk §6(1)(3),(5): 2.20 m / at least 35% projected open area.
+  // All upright profiles, frames and piers use the selected metal finish. The
+  // former style recipes remain available to archived designs, unchanged.
+  if(metalPalisade)return {id:style.id,label:style.label,pattern:'vertical',material:'metal',width:.06,pitch:.10,plinth:0,pier:.08,pierMaterial:'metal',
+    infillName:'Vertical metal profiles',palette:style.palette,lightInfill:false,cap:'flat',metalPalisade:true,designStyle:style,finish:getStyleFinish(style,'fence')};
   const [pattern,material,width,sourcePitch,sourcePlinth,pier,pierMaterial,infillName]=RECIPES[style.id]||RECIPES.current;
   // Keep the boundary visibly open; the independent hedges supply screening.
   // Retain the characteristic broad boards / paired battens, spacing them out
@@ -90,7 +103,7 @@ function blockBounds(members){return {min:[0,1,2].map(i=>Math.min(...members.map
 /** Height remains 2.20 m above the finished ground at every pier. Panels follow
  * grade between piers. A discrete garden-fill step remains a discrete step. */
 export function boundaryFenceLayout(settings={},data,{style:designStyle}={}){
-  const style=boundaryStyle(designStyle||settings.designStyle),enabled=(data?.site?.id||settings.siteId)==='sternicza-11'&&settings.perimeterFenceEnabled===true;
+  const style=boundaryStyle(designStyle||(settings.metalPalisadeFence?getDesignStyle(settings):settings.designStyle),{metalPalisade:settings.metalPalisadeFence===true}),enabled=(data?.site?.id||settings.siteId)==='sternicza-11'&&settings.perimeterFenceEnabled===true;
   const result={enabled,height:BOUNDARY_HEIGHT,inset:INSET,style,segments:[],posts:[],gates:[],members:[],solids:[],blocks:[],fixtures:[],
     quantities:{fenceLength:0,postCount:0,pedestrianGateWidth:0,garageGateWidth:0,height:BOUNDARY_HEIGHT}};
   if(!enabled)return result;
@@ -99,6 +112,7 @@ export function boundaryFenceLayout(settings={},data,{style:designStyle}={}){
   const openings=frontHedgeLayout({...settings,hedgeFront:Math.max(1,Number(settings.hedgeFront)||0)},data).openings;
   const emit=m=>{m.bounds=memberBounds(m);result.members.push(m);return m;};
   const physical=m=>result.solids.push({...m,physical:true});
+  const coverageSpans=[];
   const postMap=new Map();
   const post=(p,u,zone,id,asJamb=false)=>{
     const key=p.map(round).join('/');if(postMap.has(key))return postMap.get(key);
@@ -108,8 +122,46 @@ export function boundaryFenceLayout(settings={},data,{style:designStyle}={}){
     if(style.pierMaterial==='stone'||style.pierMaterial==='wall')emit(member(id+'-cap',a,b,size+.018,z+BOUNDARY_HEIGHT-.045,z+BOUNDARY_HEIGHT-.045,z+BOUNDARY_HEIGHT,z+BOUNDARY_HEIGHT,{part:'pier-cap',material:'stoneLight'}));
     return m;
   };
-  const panel=(id,a,b,baseA,baseB,{gate=false,gateId=null}={})=>{
+  const panel=(id,a,b,baseA,baseB,{gate=false,gateId=null,axisA=null,axisB=null,posts=[]}={})=>{
     const l=distance(a,b);if(l<.04)return;
+    if(style.metalPalisade){
+      const start=result.members.length,u=[(b[0]-a[0])/l,(b[1]-a[1])/l],slope=(baseB-baseA)/l;
+      const frame=.05,low=.055,top=BOUNDARY_HEIGHT,rodClearHeight=top-low-2*frame;
+      const put=(suffix,p,q,width,lowA,lowB,highA,highB,part)=>emit(member(id+'-'+suffix,p,q,width,lowA,lowB,highA,highB,{part,material:'metal',gateId}));
+      const zAt=(station,h)=>baseA+slope*station+h;
+      for(const [name,h]of [['lower',low],['upper',top-frame]])put(name+'-rail',a,b,.06,baseA+h,baseB+h,baseA+h+frame,baseB+h+frame,'panel-frame');
+      if(gate){
+        for(const [suffix,p,station]of [['start',a,0],['end',b,l]]){
+          const left=add(p,u.map(v=>-v*frame/2)),right=add(p,u.map(v=>v*frame/2));
+          put(suffix+'-stile',left,right,.07,zAt(station-frame/2,low),zAt(station+frame/2,low),zAt(station-frame/2,top),zAt(station+frame/2,top),'gate-frame');
+        }
+        // Handles project over the latch stile, so they cannot secretly consume
+        // an unaccounted opening. Both physical sides are still real geometry.
+        if(gateId==='front-pedestrian-opening')for(const face of [-1,1]){
+          const n=[-u[1],u[0]],p=add(b,n.map(v=>v*face*.07));
+          put('pull-'+face,add(p,u.map(v=>-v*.017)),add(p,u.map(v=>v*.017)),.025,zAt(l-.017,1.03),zAt(l+.017,1.03),zAt(l-.017,1.33),zAt(l+.017,1.33),'gate-handle');
+        }
+      }
+      const measuredA=axisA||add(a,u.map(v=>-v*frame/2)),measuredB=axisB||add(b,u.map(v=>v*frame/2));
+      const station=p=>(p[0]-a[0])*u[0]+(p[1]-a[1])*u[1];
+      const span={id,a:measuredA,b:measuredB,baseA:zAt(station(measuredA),0),baseB:zAt(station(measuredB),0),height:top};
+      const fixed=result.members.slice(start).concat(posts),fixedCoverage=boundaryProjectedCoverage(fixed,span);
+      // Solve against the union of the actual post/frame/handle silhouettes,
+      // not against the nominal ratio between a bar and its neighbour's gap.
+      const solidBudget=Math.max(0,fixedCoverage.totalArea*BOUNDARY_DESIGN_SOLID_FRACTION-fixedCoverage.solidArea);
+      const totalRodWidth=solidBudget/rodClearHeight,edge=gate?frame/2+.012:.012,usable=Math.max(.02,l-2*edge);
+      const count=Math.max(1,Math.ceil(totalRodWidth/style.width)),step=usable/count,width=Math.min(totalRodWidth/count,step-.008);
+      for(let i=0;i<count;i++){
+        const centre=edge+(i+.5)*step,left=centre-width/2,right=centre+width/2;
+        put('profile-'+i,at(a,b,left/l),at(a,b,right/l),.06,zAt(left,low),zAt(right,low),zAt(left,top),zAt(right,top),'infill');
+      }
+      const batch=result.members.slice(start),coverage=boundaryProjectedCoverage(batch.concat(posts),span);
+      const block={id,label:gate?'Entrance gate':'Boundary fence',members:batch,bounds:blockBounds(batch),coverage,coverageSpan:span,coveragePostIds:posts.map(p=>p.id)};
+      result.blocks.push(block);
+      if(!gate)coverageSpans.push({...coverage,...span,kind:'fixed-bay'});
+      physical(member(id+'-physical',a,b,.10,baseA,baseB,baseA+BOUNDARY_HEIGHT,baseB+BOUNDARY_HEIGHT,{part:gate?'gate-leaf':'fence-panel',gateId}));
+      return;
+    }
     const start=result.members.length,base=gate?.055:style.plinth,frame=.045,top=BOUNDARY_HEIGHT;
     const put=(suffix,p,q,width,lowA,lowB,highA,highB,material,part)=>emit(member(id+'-'+suffix,p,q,width,lowA,lowB,highA,highB,{part,material,gateId}));
     const level=(p,t,h)=>lerp(baseA,baseB,t)+h;
@@ -165,11 +217,14 @@ export function boundaryFenceLayout(settings={},data,{style:designStyle}={}){
         const lo=cuts[piece]+(piece>0?style.pier/2+.003:0),hi=cuts[piece+1]-(piece<cuts.length-2?style.pier/2+.003:0),count=Math.max(1,Math.ceil((hi-lo)/2.4));
         const zone=atDistance((lo+hi)/2)[1]<gradeStep?'front':'rear';
         for(let i=0;i<=count;i++){
-          const d=lerp(lo,hi,i/count),p=atDistance(d);post(p,u,zone,`${spanId}-pier-${piece}-${i}`,start>EPS&&i===0||end<length-EPS&&i===count);
+          const d=lerp(lo,hi,i/count),p=atDistance(d),startPost=post(p,u,zone,`${spanId}-pier-${piece}-${i}`,start>EPS&&i===0||end<length-EPS&&i===count);
           if(i===count)continue;
           const next=atDistance(lerp(lo,hi,(i+1)/count));
           const p0=add(p,u.map(v=>v*style.pier/2)),p1=add(next,u.map(v=>-v*style.pier/2));
-          if((p1[0]-p0[0])*u[0]+(p1[1]-p0[1])*u[1]>.04)panel(`${spanId}-bay-${piece}-${i}`,p0,p1,ground(p0,zone),ground(p1,zone));
+          if((p1[0]-p0[0])*u[0]+(p1[1]-p0[1])*u[1]>.04){
+            const endPost=style.metalPalisade?post(next,u,zone,`${spanId}-pier-${piece}-${i+1}`,end<length-EPS&&i+1===count):null;
+            panel(`${spanId}-bay-${piece}-${i}`,p0,p1,ground(p0,zone),ground(p1,zone),style.metalPalisade?{axisA:p,axisB:next,posts:[startPost,endPost]}:{});
+          }
         }
       }
     }
@@ -195,6 +250,14 @@ export function boundaryFenceLayout(settings={},data,{style:designStyle}={}){
       gate.pocketLength=leafWidth+.14;
     }
     for(const [i,leaf]of gate.leaves.entries())panel(`${gap.id}-leaf-${i+1}`,leaf.a,leaf.b,ground(leaf.a,'front'),ground(leaf.b,'front'),{gate:true,gateId:gap.id});
+    if(style.metalPalisade){
+      const a=add(gap.a,u.map(v=>-v*(style.pier/2+.015))),b=add(gap.b,u.map(v=>v*(style.pier/2+.015)));
+      const jambs=[a,b].map(p=>postMap.get(p.map(round).join('/'))).filter(Boolean);
+      const span={id:gap.id,a,b,baseA:ground(a,'front'),baseB:ground(b,'front'),height:BOUNDARY_HEIGHT};
+      const coverage=boundaryProjectedCoverage(result.members.filter(m=>m.gateId===gap.id).concat(jambs),span);
+      gate.coverage=coverage;coverageSpans.push({...coverage,...span,kind:'gate-opening',open});
+      gate.leafCoverage=result.blocks.filter(block=>block.members.some(m=>m.gateId===gap.id)).map(block=>block.coverage);
+    }
     result.gates.push(gate);result.quantities[pedestrian?'pedestrianGateWidth':'garageGateWidth']=width;
     const lampPier=add(pedestrian?gap.a:gap.b,u.map(v=>v*(pedestrian?-1:1)*(style.pier/2+.015)));
     const lamp=add(lampPier,n.map(v=>v*(style.pier/2+.012)));
@@ -204,6 +267,14 @@ export function boundaryFenceLayout(settings={},data,{style:designStyle}={}){
   const standalone=result.members.filter(m=>m.part.includes('pier'));
   for(const m of standalone)result.blocks.push({id:m.id,label:m.label,members:[m],bounds:m.bounds});
   result.quantities.postCount=result.posts.length;
+  if(style.metalPalisade){
+    result.projectedCoverage={method:'Exact union of orthographically projected member silhouettes within each post-axis span',
+      minimumRequiredOpenFraction:BOUNDARY_MIN_OPEN_FRACTION,maximumPermittedSolidFraction:BOUNDARY_MAX_SOLID_FRACTION,
+      targetSolidFraction:BOUNDARY_DESIGN_SOLID_FRACTION,
+      minimumOpenFraction:Math.min(...coverageSpans.map(s=>s.openFraction)),maximumSolidFraction:Math.max(...coverageSpans.map(s=>s.solidFraction)),
+      spans:coverageSpans,includes:['infill','posts','rails','gate frames','gate handles'],parcelComplianceVerified:false};
+    result.quantities.minimumOpenFraction=result.projectedCoverage.minimumOpenFraction;
+  }
   return result;
 }
 
@@ -241,7 +312,8 @@ export function firstBoundaryIntersection(observer,target,layout){
 /** Small plan overlay; every visible leaf is the same leaf used in 3D and walk. */
 export function boundaryPlanMarkup(layout,{X,Y,scale=1,labels=false}={}){
   if(!layout?.enabled)return '';
-  const p=layout.style.palette,colour=layout.style.material==='wood'?p.wood:p.frame;
+  const p={...layout.style.palette},colour=layout.style.finish?.color||(layout.style.material==='wood'?p.wood:p.frame);
+  if(layout.style.metalPalisade){p.edge=colour;p.frame=colour;}
   const line=(a,b,width,stroke,extra='')=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${stroke}" stroke-width="${width}" ${extra}/>`;
   return `<g class="boundary-fence-plan" aria-label="2.2 metre perimeter fence and entrance gates">${layout.segments.map(s=>line(s.a,s.b,Math.max(1.6,.09*scale),colour)).join('')}${layout.posts.map(m=>`<polygon points="${m.footprint.map(q=>`${X(q[0])},${Y(q[1])}`).join(' ')}" fill="${p.edge}" stroke="${p.frame}" stroke-width=".7"/>`).join('')}${layout.gates.map(g=>`<g aria-label="${g.label} · ${g.open?'open':'closed'} · ${g.width.toFixed(2)} m">${line(g.a,g.b,Math.max(.7,.025*scale),p.frame,'stroke-dasharray="3 3" opacity=".5"')}${g.leaves.map(l=>line(l.a,l.b,Math.max(2,.10*scale),colour)).join('')}${labels?`<text x="${X((g.a[0]+g.b[0])/2)}" y="${Y((g.a[1]+g.b[1])/2)-8}" text-anchor="middle" class="plan-label">${g.kind==='pedestrian'?'Gate':'Garage gate'} ${g.width.toFixed(2)} m</text>`:''}</g>`).join('')}</g>`;
 }

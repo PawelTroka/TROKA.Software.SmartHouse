@@ -1,7 +1,7 @@
 /** Versioned, reproducible garden proposals. Historical layouts remain literal.
  * Coordinates are mapped local metres, with x increasing toward PCK3/east.
  */
-import {getTreeType} from './tree-catalog.js?v=1.40.0';
+import {getTreeType} from './tree-catalog.js?v=1.42.0';
 
 // The current proposal follows the owner's left-edge pool preference. The
 // earlier transverse summer-sun study remains a separate historical record;
@@ -21,10 +21,13 @@ export function summerGardenFurniture(settings={},pool=summerPoolBounds(settings
   const p=pool;
   const bed=(x,y,width=.78,length=2,back='north')=>({x,y,width,length,back});
   const aligned=settings.edgeAlignedSunbeds!==false&&settings.rearCornerPool!==false;
-  const rows=[
-    // End-to-end chaises follow the inner long edge, rather than spreading
-    // two metres into the lawn. Their gap admits the lit pool approach. The
-    // near short-edge chaise completes the owner's compact L arrangement.
+  const privateSeating=settings.privateGardenSeating!==false;
+  // Every current chaise shares one head line and one foot line. Anchor the
+  // row beside the pool and add neighbours toward the garden, leaving the lit
+  // approach behind their feet. The stored side count remains compatible with
+  // historical designs, mapping 1 / 2 / 3 to 2 / 3 / 4 individual sunbeds.
+  const rows=privateSeating?[{side:'garden',beds:Array.from({length:sides+1},(_,i)=>
+    bed(Number((p.x-1.35-(sides-i)*1.10).toFixed(2)),p.y-.5))}]:[
     {side:'garden',beds:aligned?[-.5,2.9].map(dy=>bed(p.x-1.38,p.y+dy)):
       [-2.45,-1.35].map(dx=>bed(p.x+dx,p.y+3.55))},
     {side:'front',beds:[bed(p.x+.60,p.y-1.35,2,.78,'east')]},
@@ -34,7 +37,9 @@ export function summerGardenFurniture(settings={},pool=summerPoolBounds(settings
   ].slice(0,sides);
   const sunbeds=rows.flatMap(r=>r.beds.map(b=>({...b,poolEdge:r.side}))).map((b,i)=>({...b,id:`garden-sunbed-${i+1}`,kind:'lounger'}));
   return {loungers:sunbeds.map(b=>[b.x,b.y]),sunbeds,loungerSides:rows.map(r=>r.side),
-    dining:{x:1.85,y:25.8,width:3.8,length:3.4},
+    // The right-hand garden is deliberately left without a sitting zone.
+    dining:privateSeating?null:{x:1.85,y:25.8,width:3.8,length:3.4},
+    diningVisible:!privateSeating,
     path:[],
     beds:[{x:1.35,y:29.7,width:.62,length:3.5},{x:10.4,y:34.3,width:2.8,length:.65}]};
 }
@@ -86,8 +91,13 @@ export const CLOSE_GROVE_TREE_POSITIONS=Object.freeze([[13,34.1],[14.2,32.5],[17
 // x=19.30 is retained; y clears the current rearward pool coping by 1.02 m.
 // The other two pines, dimensions and mature crown assumptions stay unchanged.
 export const BOUNDARY_PINE_TREE_POSITIONS=Object.freeze([[13,34.1],[19.3,32.25],[17.6,34.9]].map(Object.freeze));
+// Version 1.42: bounded multi-view search at the owner's 0.5–1 m boundary
+// offsets. Preserve 1.39–1.41 above for archived links and explicit comparison.
+// Moving all crowns toward the edges improves dining/firepit coverage but
+// reduces jacuzzi coverage. See data/priority-pine-screening-1.42.json.
+export const PRIORITY_BOUNDARY_PINE_TREE_POSITIONS=Object.freeze([[12.81,37.25],[19.31,32.33],[17.06,36.94]].map(Object.freeze));
 export const CURRENT_SUMMER_TREE_POSITIONS=Object.freeze(Object.fromEntries(Object.entries(LEGACY_SUMMER_TREE_POSITIONS).map(([typeId,positions])=>{
-  if(typeId==='austrian-pine-tall')return [typeId,BOUNDARY_PINE_TREE_POSITIONS];
+  if(typeId==='austrian-pine-tall')return [typeId,PRIORITY_BOUNDARY_PINE_TREE_POSITIONS];
   let moved=0;
   return [typeId,Object.freeze(positions.map(([x,y])=>{
     const p=SUMMER_POOL,conflict=x>p.x-.53&&x<p.x+p.width+.53&&y>p.y-.53&&y<p.y+p.length+.53;
@@ -104,7 +114,8 @@ function presetIndices(trees,positions){
   return indices;
 }
 export const isSummerTreePreset=trees=>presetIndices(trees,CURRENT_SUMMER_TREE_POSITIONS)!==null||presetIndices(trees,BOUNDARY_TREE_POSITIONS)!==null||
-  presetIndices(trees,{'austrian-pine-tall':CLOSE_GROVE_TREE_POSITIONS})!==null;
+  presetIndices(trees,{'austrian-pine-tall':CLOSE_GROVE_TREE_POSITIONS})!==null||
+  presetIndices(trees,{'austrian-pine-tall':BOUNDARY_PINE_TREE_POSITIONS})!==null;
 
 /** Undo only a complete known 1.36 automatic relocation. Custom positions,
  * partial planting, stock dimensions, identities and quotes remain untouched. */
@@ -134,6 +145,16 @@ export function restoreBoundaryPinePreset(trees){
   const indices=presetIndices(trees,{'austrian-pine-tall':CLOSE_GROVE_TREE_POSITIONS});
   if(!indices)return null;
   return trees.map((tree,i)=>{const [x,y]=BOUNDARY_PINE_TREE_POSITIONS[indices[i]];return {...tree,x,y};});
+}
+
+/** Opt-in active-session adoption of the boundary-priority planting. Only a
+ * complete unedited 1.39–1.41 triplet qualifies. Specimen dimensions, quotes,
+ * enabled states, IDs and stored record order survive; manual moves do not. */
+export function restorePriorityBoundaryPinePreset(trees){
+  const indices=presetIndices(trees,{'austrian-pine-tall':BOUNDARY_PINE_TREE_POSITIONS});
+  if(!indices)return null;
+  const next=PRIORITY_BOUNDARY_PINE_TREE_POSITIONS;
+  return trees.map((tree,i)=>{const [x,y]=next[indices[i]];return {...tree,x,y};});
 }
 
 export function optimizedScreeningTrees(typeId='austrian-pine-tall',previous=[]){

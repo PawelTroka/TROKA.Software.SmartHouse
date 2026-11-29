@@ -1,5 +1,6 @@
 import * as THREE from '../vendor/three.module.js';
-import {MATERIAL_ASSETS} from './material-asset-data.js?v=1.40.0';
+import {createFinishVariantPixels,normalizeVariantPhotograph} from './style-texture-variants.js?v=1.42.0';
+import {MATERIAL_ASSETS} from './material-asset-data.js?v=1.42.0';
 export {MATERIAL_ASSETS};
 
 // Original 1K PBR files from Poly Haven, vendored for offline/self-hosted use.
@@ -94,9 +95,36 @@ function getSource(asset,channel,colorMode){
     // Texture clones in the second renderer share the Source but have their own
     // upload version. Mark every live clone, not only the first requesting map.
     for(const texture of record.handles)texture.needsUpdate=true;
+    for(const refresh of record.derivatives||[])refresh();
+    record.derivatives?.clear();
     trimIdleSources();notify();
-  },undefined,()=>{record.failed=true;trimIdleSources();notify();});
+  },undefined,()=>{record.failed=true;for(const refresh of record.derivatives||[])refresh();record.derivatives?.clear();trimIdleSources();notify();});
   return record;
+}
+
+// Derived 256 px sources share the existing photographic downloads. Runtime
+// work happens once on selection/loading, never during walking or each frame.
+function getVariantSource(asset,channel,colorMode,variant){
+  if(!variant)return getSource(asset,channel,colorMode);
+  const base=getSource(asset,channel,colorMode),key=base.key+'@'+variant.textureKey;
+  if(sources.has(key)){const record=sources.get(key);record.used=++sourceClock;return record;}
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+  const context=canvas.getContext('2d',{willReadFrequently:true});
+  const record={source:new THREE.Source(canvas),handles:new Set(),file:base.file,key,used:++sourceClock,bytes:256*256*4,loaded:base.loaded,failed:base.failed,variant:variant.textureKey};
+  const refresh=()=>{
+    context.drawImage(base.source.data,0,0,256,256);
+    const source=context.getImageData(0,0,256,256);
+    // The offline material inspector uses a tiny canvas stub. Real canvases
+    // always supply full pixels; inspector metadata still records the recipe.
+    if(source.data.length===256*256*4){
+      const pixels=createFinishVariantPixels(channel==='diffuse'?normalizeVariantPhotograph(source.data):source.data,256,256,variant,channel);
+      source.data.set(pixels.data);context.putImageData(source,0,0);
+    }
+    record.loaded=base.loaded;record.failed=base.failed;
+    for(const texture of record.handles)texture.needsUpdate=true;
+  };
+  refresh();if(!base.loaded&&!base.failed){base.derivatives??=new Set();base.derivatives.add(refresh);}
+  sources.set(key,record);trimIdleSources();return record;
 }
 
 class AssetTexture extends THREE.Texture{
@@ -115,19 +143,19 @@ class AssetTexture extends THREE.Texture{
 
 /** Three owned handles, sharing immutable decoded source images across renderers.
  * A DOM-free geometry/test run makes no Image objects or network requests. */
-export function createPhotographicMaps(name,{repeat,anisotropy=8,rotation=0,colorMode}={}){
+export function createPhotographicMaps(name,{repeat,anisotropy=8,rotation=0,colorMode,variant}={}){
   const spec=MATERIAL_ASSETS[name];
   if(!spec||!canLoad())return null;
   const maps={};
   for(const [key,channel] of [['map','diffuse'],['normalMap','nor_gl'],['roughnessMap','rough']]){
-    const texture=new AssetTexture(getSource(spec,channel,colorMode||spec.colorMode));
+    const texture=new AssetTexture(getVariantSource(spec,channel,colorMode||spec.colorMode,variant));
     texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
     texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;
     texture.generateMipmaps=true;texture.colorSpace=key==='map'?THREE.SRGBColorSpace:THREE.NoColorSpace;
     texture.anisotropy=Math.max(1,Math.min(8,anisotropy));
     texture.repeat.set(...(repeat||spec.meters.map(v=>1/v)));
     texture.rotation=rotation;
-    texture.userData.materialAsset={id:spec.id,channel,license:'CC0-1.0',meters:[...spec.meters]};
+    texture.userData.materialAsset={id:spec.id,channel,license:'CC0-1.0',meters:[...spec.meters],...(variant?{variant}: {})};
     texture.needsUpdate=true;maps[key]=texture;
   }
   return maps;
@@ -136,24 +164,26 @@ export function createPhotographicMaps(name,{repeat,anisotropy=8,rotation=0,colo
 /** A sample at the scan's measured mean maps to 0.8 in linear light.
  * Cap diffuse pigment reflectance at 0.8, so even the brightest photo sample
  * remains below one after the selected palette is applied. Metallic surfaces
- * do not use this calibration. Normal and roughness maps remain untouched. */
-export function calibratePhotographicTint(material,name,{colorMode}={}){
+ * do not use this calibration. Finish variants instead store bounded relative
+ * reflectance in their derived map and keep the exact authored pigment. */
+export function calibratePhotographicTint(material,name,{colorMode,variant}={}){
   const spec=MATERIAL_ASSETS[name];if(!spec)return;
   const previous=material.userData.photographicTint;
   const base=material.color.clone();
   if(previous&&material.color.toArray().every((v,i)=>Math.abs(v-previous.scaled[i])<1e-9))base.fromArray(previous.base);
-  if((colorMode||spec.colorMode)==='natural')material.color.setRGB(1,1,1);
+  if(variant)material.color.copy(base);
+  else if((colorMode||spec.colorMode)==='natural')material.color.setRGB(1,1,1);
   else material.color.setRGB(Math.min(neutralReflectance,base.r)/neutralReflectance,
     Math.min(neutralReflectance,base.g)/neutralReflectance,Math.min(neutralReflectance,base.b)/neutralReflectance);
   material.userData.photographicTint={base:base.toArray(),scaled:material.color.toArray()};
 }
 
 /** Caller owns the returned maps and must dispose them with the material. */
-export function applyPhotographicSurface(material,name,{tint=true,normalStrength=.5,roughness=1,repeat,metric=true,anisotropy=8,rotation=0,colorMode}={}){
-  const maps=createPhotographicMaps(name,{repeat,anisotropy,rotation,colorMode});if(!maps)return null;
+export function applyPhotographicSurface(material,name,{tint=true,normalStrength=.5,roughness=1,repeat,metric=true,anisotropy=8,rotation=0,colorMode,variant}={}){
+  const maps=createPhotographicMaps(name,{repeat,anisotropy,rotation,colorMode,variant});if(!maps)return null;
   Object.assign(material,maps);material.bumpMap=null;material.roughness=roughness;
   material.normalScale=new THREE.Vector2(normalStrength,normalStrength);
-  if(tint)calibratePhotographicTint(material,name,{colorMode});
+  if(tint)calibratePhotographicTint(material,name,{colorMode,variant});
   material.userData.photographicSurface=MATERIAL_ASSETS[name].id;
   material.userData.metricTexture=metric;
   material.needsUpdate=true;return Object.values(maps);
@@ -161,6 +191,8 @@ export function applyPhotographicSurface(material,name,{tint=true,normalStrength
 
 /** Interior material dictionaries contain optional furniture finishes. Load
  * only materials found on the built model, not every unused dictionary slot. */
+export function cancelDeferredPhotographicSurface(material){deferredSurfaces.delete(material);}
+
 export function deferPhotographicSurface(material,name,options,onCreated){
   if(!MATERIAL_ASSETS[name]||!canLoad())return false;
   deferredSurfaces.set(material,{name,options,onCreated});
