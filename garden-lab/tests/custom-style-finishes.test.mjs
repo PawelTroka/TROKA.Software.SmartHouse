@@ -41,6 +41,23 @@ test('custom material, colour and texture overrides survive saved/share state wi
   assert.notEqual(style.materialSignature,base.materialSignature);assert.equal(getDesignStyle({...restored,customStyleEnabled:false}),base);
 });
 
+test('curated textiles retain their physical construction while custom textures remain independent',()=>{
+  for(const style of DESIGN_STYLES)for(const finish of Object.values(style.materials||{})){
+    if(finish.family!=='fabric')continue;
+    const identity=finish.id+' · '+finish.material;
+    if(['leather','vinyl'].includes(finish.material))assert.ok(['grained','satin'].includes(finish.texture),identity);
+    else if(finish.material==='velvet')assert.equal(finish.texture,'velour',identity);
+    else if(finish.material==='boucle')assert.equal(finish.texture,'looped',identity);
+    else{
+      assert.notEqual(finish.texture,'grained',identity+' must not use a leather surface');
+      if(finish.material!=='wool')assert.notEqual(finish.texture,'velour',identity+' must retain its woven surface');
+    }
+  }
+  assert.equal(getStyleFinish(getDesignStyle('hidden-bali'),'outdoorFabric').texture,'basket-weave');
+  const custom=getDesignStyle({designStyle:'hidden-bali',customStyleEnabled:true,customMaterials:{outdoorFabric:{material:'woven',texture:'grained'}}});
+  assert.equal(getStyleFinish(custom,'outdoorFabric').texture,'grained','An explicit custom texture remains the user’s independent choice');
+});
+
 test('custom finish sanitizer permits only known categories, valid materials, colours and texture options',()=>{
   const invalid={facade:{material:'<script>',color:'red',texture:'fetch-me'},roof:{material:'standing-seam',color:'#AaBbCc',texture:'fine-brush',url:'https://evil.invalid'},fence:{material:'wood',color:'#fff'},anything:{color:'#000000'}};
   assert.deepEqual(sanitizeCustomMaterials(invalid),{roof:{material:'standing-seam',color:'#aabbcc',texture:'fine-brush'}});

@@ -62,10 +62,18 @@ export function materialFamily(material){
   if(['limewash','sand-render','smooth-render','clay-render','concrete','microcement','board-concrete'].includes(material))return 'plaster';
   return 'stone';
 }
+const fabricTextureIds=['plain-weave','basket-weave','twill-weave','slub-weave','looped','velour','grained'];
 export function texturesForMaterial(material){
+  // Fabric is the shader family, not a claim that leather, velvet and linen
+  // share a construction. Keep authored presets physically consistent while
+  // the custom editor still offers independent, explicitly chosen textures.
+  const textileIds=material==='leather'||material==='vinyl'?['grained','satin']:
+    material==='velvet'?['velour']:material==='boucle'?['looped']:
+    material==='wool'?fabricTextureIds.filter(id=>id!=='grained'):
+    fabricTextureIds.filter(id=>id!=='grained'&&id!=='velour');
   const family=materialFamily(material),ids=family==='wood'?['fine-grain','ribbon-grain','brushed-grain','cross-grain']:
     family==='metal'?['fine-brush','bead-blast','hammered','powder-coat','satin']:
-    family==='fabric'?['plain-weave','basket-weave','twill-weave','slub-weave','looped','velour','grained']:
+    family==='fabric'?textileIds:
     family==='plaster'?['fine-plaster','trowelled','raked','mineral-clouds','aggregate']:
     ['honed-veins','mineral-clouds','split-strata','pitted','aggregate','satin','fluted'];
   return MATERIAL_TEXTURES.filter(t=>ids.includes(t.id));
@@ -131,8 +139,12 @@ function baseMaterials(style){
 }
 function variant(style,category,material,color,index,textureOverride){
   const seed=hash(style.id+'/'+category.id+'/'+material),options=texturesForMaterial(material);
-  const texture=textureOverride||options[(index+STYLE_FINISH_CATEGORIES.indexOf(category))%options.length].id;
-  const family=materialFamily(material),textureSeed=hash(style.id+'/'+category.id+'/'+material+'/'+texture);
+  const family=materialFamily(material),ordinal=index+STYLE_FINISH_CATEGORIES.indexOf(category);
+  // Retain every already-compatible preset recipe so a catalogue correction
+  // does not reshuffle unrelated, valid finishes or their generated swatches.
+  const previous=family==='fabric'?fabricTextureIds[ordinal%fabricTextureIds.length]:options[ordinal%options.length].id;
+  const texture=textureOverride||(options.some(t=>t.id===previous)?previous:options[ordinal%options.length].id);
+  const textureSeed=hash(style.id+'/'+category.id+'/'+material+'/'+texture);
   const nominal=family==='metal'?.40:family==='fabric'?.89:family==='wood'?.61:family==='plaster'?.86:.55;
   return Object.freeze({id:style.id+'/'+category.id,category:category.id,material,color,texture,seed:textureSeed,
     label:`${style.label} · ${materialLabel(material)} · ${MATERIAL_TEXTURES.find(t=>t.id===texture).label}`,

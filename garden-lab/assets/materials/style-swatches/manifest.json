@@ -3,7 +3,7 @@
   "method": "Production material pigment + production photographicReflectance in linear light; source texture quantization and unique fabrication variants reproduced before pigment multiplication. Unlit albedo, no invented lighting.",
   "sampleCount": 280,
   "uniqueFiles": 280,
-  "totalBytes": 976656,
+  "totalBytes": 988143,
   "samples": [
     {
       "style": "current",
@@ -509,32 +509,32 @@
         "category": "outdoorFabric",
         "material": "boucle",
         "color": "#eee3c9",
-        "texture": "velour",
-        "seed": 4247258209,
-        "label": "Organic Modern · Boucle · Velour pile",
-        "textureKey": "organic-modern/outdoorFabric/boucle/velour/4247258209",
+        "texture": "looped",
+        "seed": 148988809,
+        "label": "Organic Modern · Boucle · Looped weave",
+        "textureKey": "organic-modern/outdoorFabric/boucle/looped/148988809",
         "family": "fabric",
         "frequency": 4,
-        "fineFrequency": 41,
-        "amplitude": 0.10899999999999999,
+        "fineFrequency": 44,
+        "amplitude": 0.08199999999999999,
         "roughness": 0.96,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "organic-modern/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "837023945c889d9c18ce_swatch.jpg",
-      "bytes": 3679,
-      "sha256": "5e4335f863bb966ebe807fab5143c1152e678f081b2eb022b80c7cc440b69ff0",
+      "file": "fb03a2a7a901bb4cf0e9_swatch.jpg",
+      "bytes": 4093,
+      "sha256": "62dd26a9a95d15bfa69d2e61a9062fa190b7b3ce9b3b54b1fb46341e724d824e",
       "meanSrgb": [
-        230.4916015625,
-        218.5822265625,
-        194.3003515625
+        230.0030078125,
+        218.0030078125,
+        194.0030078125
       ],
       "stdSrgb": [
-        4.026931768263222,
-        4.082330987612277,
-        3.94274252600967
+        4.307845170797961,
+        4.307845170797961,
+        4.307845170797421
       ]
     },
     {
@@ -729,32 +729,32 @@
         "category": "fabric",
         "material": "boucle",
         "color": "#e6d8bd",
-        "texture": "basket-weave",
-        "seed": 2255638629,
-        "label": "Organic Modern · Boucle · Basket weave",
-        "textureKey": "organic-modern/fabric/boucle/basket-weave/2255638629",
+        "texture": "looped",
+        "seed": 2128352903,
+        "label": "Organic Modern · Boucle · Looped weave",
+        "textureKey": "organic-modern/fabric/boucle/looped/2128352903",
         "family": "fabric",
-        "frequency": 8,
-        "fineFrequency": 45,
-        "amplitude": 0.091,
+        "frequency": 10,
+        "fineFrequency": 31,
+        "amplitude": 0.13599999999999998,
         "roughness": 0.918,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "organic-modern/interior/fabric",
       "viewMeters": 0.18,
-      "file": "80b776a7f03d532e0d2f_swatch.jpg",
-      "bytes": 3700,
-      "sha256": "5eba850f3ab75b3109c48022ea8d3e9aa4bb6518469b0e2aa0a6b719ab771e26",
+      "file": "aba6fc7a38e41c877bf1_swatch.jpg",
+      "bytes": 4607,
+      "sha256": "2cd2d2539f11fa74c10aeeb5c07629792d59dfe645d1af4d383ca8443b004da0",
       "meanSrgb": [
-        222.3255078125,
-        208.3220703125,
-        181.7205078125
+        220.955390625,
+        206.939921875,
+        180.549921875
       ],
       "stdSrgb": [
-        4.540428391297371,
-        4.545574471538901,
-        4.332820031991458
+        5.848581078232555,
+        5.870661961729368,
+        5.753213096296455
       ]
     },
     {
@@ -949,32 +949,32 @@
         "category": "outdoorFabric",
         "material": "woven",
         "color": "#f3e5d1",
-        "texture": "grained",
-        "seed": 4157179889,
-        "label": "Luxury Hidden Bali Resort · Woven · Grained leather",
-        "textureKey": "hidden-bali/outdoorFabric/woven/grained/4157179889",
+        "texture": "basket-weave",
+        "seed": 3062829320,
+        "label": "Luxury Hidden Bali Resort · Woven · Basket weave",
+        "textureKey": "hidden-bali/outdoorFabric/woven/basket-weave/3062829320",
         "family": "fabric",
-        "frequency": 4,
-        "fineFrequency": 50,
-        "amplitude": 0.064,
+        "frequency": 3,
+        "fineFrequency": 57,
+        "amplitude": 0.127,
         "roughness": 0.89,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "hidden-bali/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "f8b900fe73f70ee3694f_swatch.jpg",
-      "bytes": 2948,
-      "sha256": "cf980df407d797a56cb2540aadcd69eca38c42e55f7efd469b819f89c7105c98",
+      "file": "999b896076243e8e94e8_swatch.jpg",
+      "bytes": 3097,
+      "sha256": "7a95cf9e68b48bb8741ba3994341147eccd71ec46ceae49e8d418ead55c2060d",
       "meanSrgb": [
-        236.8865234375,
-        221.9865234375,
-        202.9865234375
+        234.0395703125,
+        219.7895703125,
+        201.0145703125
       ],
       "stdSrgb": [
-        2.614363499451288,
-        2.5203728533221397,
-        2.5203728533221397
+        6.209433710320796,
+        5.51083242660474,
+        5.142825574865665
       ]
     },
     {
@@ -2489,32 +2489,32 @@
         "category": "fabric",
         "material": "linen",
         "color": "#dbe5e8",
-        "texture": "velour",
-        "seed": 492821955,
-        "label": "Scandinavian · Linen · Velour pile",
-        "textureKey": "scandinavian/fabric/linen/velour/492821955",
+        "texture": "looped",
+        "seed": 2883736231,
+        "label": "Scandinavian · Linen · Looped weave",
+        "textureKey": "scandinavian/fabric/linen/looped/2883736231",
         "family": "fabric",
-        "frequency": 6,
-        "fineFrequency": 65,
-        "amplitude": 0.073,
+        "frequency": 10,
+        "fineFrequency": 26,
+        "amplitude": 0.118,
         "roughness": 0.8200000000000001,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "scandinavian/interior/fabric",
       "viewMeters": 0.18,
-      "file": "ceaca1af32a14fdd92fe_swatch.jpg",
-      "bytes": 2708,
-      "sha256": "0398dccf9a0d44bc607aa73f1c2082c97fa6bf469fe5294f979705f1bf722d24",
+      "file": "8740f971f2558939c432_swatch.jpg",
+      "bytes": 4059,
+      "sha256": "6315f80357777d328e90cb2057a95e8bd164c92d9bc13643ecef3cc0c11735f8",
       "meanSrgb": [
-        212.321953125,
-        222.321953125,
-        224.321953125
+        210.4915234375,
+        220.4915234375,
+        222.4915234375
       ],
       "stdSrgb": [
-        2.611695916507222,
-        2.611695916507222,
-        2.611695916507222
+        4.850661039784779,
+        4.850661039784779,
+        4.850661039784779
       ]
     },
     {
@@ -2929,32 +2929,32 @@
         "category": "fabric",
         "material": "linen",
         "color": "#d5cbb5",
-        "texture": "grained",
-        "seed": 345415062,
-        "label": "Japandi · Linen · Grained leather",
-        "textureKey": "japandi/fabric/linen/grained/345415062",
+        "texture": "plain-weave",
+        "seed": 2553627531,
+        "label": "Japandi · Linen · Plain weave",
+        "textureKey": "japandi/fabric/linen/plain-weave/2553627531",
         "family": "fabric",
-        "frequency": 9,
-        "fineFrequency": 56,
-        "amplitude": 0.127,
+        "frequency": 6,
+        "fineFrequency": 62,
+        "amplitude": 0.08199999999999999,
         "roughness": 0.834,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "japandi/interior/fabric",
       "viewMeters": 0.18,
-      "file": "ec1b53256a304d44aaeb_swatch.jpg",
-      "bytes": 3003,
-      "sha256": "d256ba6df2de0518691698bf307deaa64d588801cf5c040e21a74dd6b7cf3195",
+      "file": "4635da7debedc59c45ee_swatch.jpg",
+      "bytes": 3223,
+      "sha256": "45d91a193afb24db6923bb70fa0d2b1ad7c8caa1d4fd9ce1073314f95c1fff72",
       "meanSrgb": [
-        206.371640625,
-        195.971640625,
-        175.771640625
+        205.872578125,
+        195.562578125,
+        175.332578125
       ],
       "stdSrgb": [
-        2.7726215249915116,
-        2.588310645159912,
-        2.590118022571375
+        3.207841648331649,
+        3.0502417286618746,
+        3.046068353759119
       ]
     },
     {
@@ -3369,32 +3369,32 @@
         "category": "fabric",
         "material": "boucle",
         "color": "#ded8c4",
-        "texture": "plain-weave",
-        "seed": 143111257,
-        "label": "Organic Scandinavian · Boucle · Plain weave",
-        "textureKey": "organic-scandinavian/fabric/boucle/plain-weave/143111257",
+        "texture": "looped",
+        "seed": 2253746025,
+        "label": "Organic Scandinavian · Boucle · Looped weave",
+        "textureKey": "organic-scandinavian/fabric/boucle/looped/2253746025",
         "family": "fabric",
         "frequency": 4,
-        "fineFrequency": 46,
-        "amplitude": 0.091,
+        "fineFrequency": 50,
+        "amplitude": 0.118,
         "roughness": 0.932,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "organic-scandinavian/interior/fabric",
       "viewMeters": 0.18,
-      "file": "16ef278c2964c0e7ecd6_swatch.jpg",
-      "bytes": 4102,
-      "sha256": "fced8b19522c62f5b7f55f7faad08397a23150984273045dde11b5d0f91d9556",
+      "file": "3e5be4926b8cd48da22c_swatch.jpg",
+      "bytes": 4437,
+      "sha256": "a45a777c518015ff6161e3c2883507c973300443f481bdc692a1fcf2d3e805d1",
       "meanSrgb": [
-        214.88328125,
-        208.12328125,
-        189.00328125
+        214.004296875,
+        207.544296875,
+        188.274296875
       ],
       "stdSrgb": [
-        4.5908930077271535,
-        4.510495245358394,
-        4.5392546726746685
+        4.893895780650139,
+        4.822755984586573,
+        4.8381293491767865
       ]
     },
     {
@@ -3589,32 +3589,32 @@
         "category": "outdoorFabric",
         "material": "boucle",
         "color": "#d7cbb2",
-        "texture": "velour",
-        "seed": 3230174975,
-        "label": "Organic Japandi · Boucle · Velour pile",
-        "textureKey": "organic-japandi/outdoorFabric/boucle/velour/3230174975",
+        "texture": "looped",
+        "seed": 3285071235,
+        "label": "Organic Japandi · Boucle · Looped weave",
+        "textureKey": "organic-japandi/outdoorFabric/boucle/looped/3285071235",
         "family": "fabric",
-        "frequency": 10,
-        "fineFrequency": 55,
-        "amplitude": 0.1,
+        "frequency": 6,
+        "fineFrequency": 59,
+        "amplitude": 0.091,
         "roughness": 0.89,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "organic-japandi/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "f9680de34bef328faf6c_swatch.jpg",
-      "bytes": 3410,
-      "sha256": "e7034a190b999c5e1e14e5ece945c3003faf841ec978e7b61cee9ad393ac418e",
+      "file": "39c64cb97541ea11c387_swatch.jpg",
+      "bytes": 4024,
+      "sha256": "84c7af18428136d8ae97d3b05ef5c232f0e6c0441932081f1d31df867ec5e37d",
       "meanSrgb": [
-        208.266328125,
-        196.270703125,
-        172.101328125
+        207.2701171875,
+        195.2701171875,
+        171.2701171875
       ],
       "stdSrgb": [
-        3.437989594928332,
-        3.435351756824217,
-        3.3670343198557124
+        3.857233158951775,
+        3.857233158951775,
+        3.857233158951775
       ]
     },
     {
@@ -3809,32 +3809,32 @@
         "category": "fabric",
         "material": "boucle",
         "color": "#cfc6ab",
-        "texture": "basket-weave",
-        "seed": 1006688759,
-        "label": "Organic Japandi · Boucle · Basket weave",
-        "textureKey": "organic-japandi/fabric/boucle/basket-weave/1006688759",
+        "texture": "looped",
+        "seed": 2029173613,
+        "label": "Organic Japandi · Boucle · Looped weave",
+        "textureKey": "organic-japandi/fabric/boucle/looped/2029173613",
         "family": "fabric",
-        "frequency": 10,
-        "fineFrequency": 40,
-        "amplitude": 0.127,
+        "frequency": 8,
+        "fineFrequency": 33,
+        "amplitude": 0.13599999999999998,
         "roughness": 0.932,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "organic-japandi/interior/fabric",
       "viewMeters": 0.18,
-      "file": "90b6dc42e0283e81f5e6_swatch.jpg",
-      "bytes": 3776,
-      "sha256": "8e1a921245e022aff0269c76fae38aa7f98479a791fc63258ecf9ed3a7a38765",
+      "file": "4fba9fa01b31ac536503_swatch.jpg",
+      "bytes": 4341,
+      "sha256": "a98ecbc7e65b9bbb48626e1445ce6ccf4bc5f39a9685e4d8ff0857ca58c0481f",
       "meanSrgb": [
-        199.3815625,
-        190.06375,
-        163.57875
+        199.3146484375,
+        189.4181640625,
+        163.9931640625
       ],
       "stdSrgb": [
-        5.643168219944824,
-        4.958916999960928,
-        4.607421153693286
+        5.325089886403685,
+        5.305968608966086,
+        5.241718929173759
       ]
     },
     {
@@ -4469,32 +4469,32 @@
         "category": "outdoorFabric",
         "material": "velvet",
         "color": "#94697d",
-        "texture": "plain-weave",
-        "seed": 3256436823,
-        "label": "Luxury Contemporary Party Club · Velvet · Plain weave",
-        "textureKey": "party-club/outdoorFabric/velvet/plain-weave/3256436823",
+        "texture": "velour",
+        "seed": 3111685267,
+        "label": "Luxury Contemporary Party Club · Velvet · Velour pile",
+        "textureKey": "party-club/outdoorFabric/velvet/velour/3111685267",
         "family": "fabric",
-        "frequency": 10,
-        "fineFrequency": 25,
-        "amplitude": 0.127,
+        "frequency": 6,
+        "fineFrequency": 38,
+        "amplitude": 0.055,
         "roughness": 0.862,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "party-club/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "24b97a2f8250c3d696ac_swatch.jpg",
-      "bytes": 3772,
-      "sha256": "48bb23165863947a6b6dc51a0c8bb3b67d207dc3b5410d3a02e9d68f0a748230",
+      "file": "80711ec23dfad0598904_swatch.jpg",
+      "bytes": 3293,
+      "sha256": "db59d047bd890c0c05e3806e1fa3ff16e9b66ce958cb483e904516206ce074f7",
       "meanSrgb": [
-        142.395,
-        98.477890625,
-        118.9640625
+        144.0132421875,
+        98.9579296875,
+        119.8990234375
       ],
       "stdSrgb": [
-        3.6633731894252364,
-        3.9694019449455458,
-        3.735351271446067
+        2.220118511919846,
+        3.0480506723652105,
+        2.55468301288549
       ]
     },
     {
@@ -4689,32 +4689,32 @@
         "category": "fabric",
         "material": "velvet",
         "color": "#996b80",
-        "texture": "slub-weave",
-        "seed": 180160969,
-        "label": "Luxury Contemporary Party Club · Velvet · Slub weave",
-        "textureKey": "party-club/fabric/velvet/slub-weave/180160969",
+        "texture": "velour",
+        "seed": 646344473,
+        "label": "Luxury Contemporary Party Club · Velvet · Velour pile",
+        "textureKey": "party-club/fabric/velvet/velour/646344473",
         "family": "fabric",
         "frequency": 4,
-        "fineFrequency": 60,
-        "amplitude": 0.10899999999999999,
+        "fineFrequency": 30,
+        "amplitude": 0.064,
         "roughness": 0.848,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "party-club/interior/fabric",
       "viewMeters": 0.18,
-      "file": "dfcc5392d7f2ba2183c9_swatch.jpg",
-      "bytes": 3427,
-      "sha256": "865084712d2cdde8e9db0b564eb52e96369796430077b71b1d7ae417ff5070b7",
+      "file": "31bb38ff6ba857bf9e5f_swatch.jpg",
+      "bytes": 3110,
+      "sha256": "1176ddb826fae79dd63c002a93515ef9e1d0798485c4b62ed0d7b451e9399d08",
       "meanSrgb": [
-        147.979140625,
-        100.48203125,
-        122.26203125
+        149.0701953125,
+        101.01390625,
+        122.9325
       ],
       "stdSrgb": [
-        3.0830868073207056,
-        3.4769651276685876,
-        3.207950903462135
+        2.252748833226551,
+        2.849129865627547,
+        2.543476336630746
       ]
     },
     {
@@ -5553,32 +5553,32 @@
         "category": "fabric",
         "material": "washed-linen",
         "color": "#e9e8de",
-        "texture": "velour",
-        "seed": 3671388788,
-        "label": "Coastal · Washed Linen · Velour pile",
-        "textureKey": "coastal/fabric/washed-linen/velour/3671388788",
+        "texture": "basket-weave",
+        "seed": 2639902170,
+        "label": "Coastal · Washed Linen · Basket weave",
+        "textureKey": "coastal/fabric/washed-linen/basket-weave/2639902170",
         "family": "fabric",
-        "frequency": 7,
-        "fineFrequency": 62,
-        "amplitude": 0.064,
+        "frequency": 5,
+        "fineFrequency": 27,
+        "amplitude": 0.127,
         "roughness": 0.876,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "coastal/interior/fabric",
       "viewMeters": 0.18,
-      "file": "4a97ba59b7283956a690_swatch.jpg",
-      "bytes": 2665,
-      "sha256": "e7efa9e5d5c58d8809ab329f0dac2edd221743d7615386bd9033ecd49718c1d2",
+      "file": "e914b04c75ab7eb19c74_swatch.jpg",
+      "bytes": 3154,
+      "sha256": "3e03fc64cd6b39b38decb312bbd7629e72d5018e78a55b5e480426e7efece367",
       "meanSrgb": [
-        225.0409765625,
-        225.0409765625,
-        215.0409765625
+        222.8365234375,
+        222.8365234375,
+        212.8365234375
       ],
       "stdSrgb": [
-        2.5161200257190024,
-        2.5161200257190024,
-        2.5161200257190024
+        5.514203430778845,
+        5.514203430778845,
+        5.514203430778845
       ]
     },
     {
@@ -5993,32 +5993,32 @@
         "category": "fabric",
         "material": "washed-linen",
         "color": "#f2f1e5",
-        "texture": "grained",
-        "seed": 4042608126,
-        "label": "Beach House · Washed Linen · Grained leather",
-        "textureKey": "beach-house/fabric/washed-linen/grained/4042608126",
+        "texture": "twill-weave",
+        "seed": 66889127,
+        "label": "Beach House · Washed Linen · Twill weave",
+        "textureKey": "beach-house/fabric/washed-linen/twill-weave/66889127",
         "family": "fabric",
-        "frequency": 9,
-        "fineFrequency": 61,
-        "amplitude": 0.127,
+        "frequency": 10,
+        "fineFrequency": 47,
+        "amplitude": 0.073,
         "roughness": 0.89,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "beach-house/interior/fabric",
       "viewMeters": 0.18,
-      "file": "a28f930cb777f8269e30_swatch.jpg",
-      "bytes": 3236,
-      "sha256": "a71b1c74173248c3f40e077299a18d4aae64f258d0717b05f9ecffd510183042",
+      "file": "ba27eeb347db50b0c477_swatch.jpg",
+      "bytes": 3805,
+      "sha256": "0e9578e86084e672a305800e0be2b34c0f454ab3d059a93568053a19d249f59b",
       "meanSrgb": [
-        233.09890625,
-        233.09890625,
-        221.09890625
+        232.380546875,
+        232.380546875,
+        220.380546875
       ],
       "stdSrgb": [
-        3.036198083740985,
-        3.036198083740985,
-        3.036198083740985
+        3.7790474594698464,
+        3.7790474594698464,
+        3.7790474594698464
       ]
     },
     {
@@ -6433,32 +6433,32 @@
         "category": "fabric",
         "material": "leather",
         "color": "#dbcfb3",
-        "texture": "plain-weave",
-        "seed": 2627384791,
-        "label": "Gdańsk Brick Courtyard · Leather · Plain weave",
-        "textureKey": "gdansk-brick/fabric/leather/plain-weave/2627384791",
+        "texture": "satin",
+        "seed": 1199689075,
+        "label": "Gdańsk Brick Courtyard · Leather · Satin",
+        "textureKey": "gdansk-brick/fabric/leather/satin/1199689075",
         "family": "fabric",
-        "frequency": 10,
-        "fineFrequency": 33,
-        "amplitude": 0.055,
+        "frequency": 6,
+        "fineFrequency": 28,
+        "amplitude": 0.073,
         "roughness": 0.932,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "gdansk-brick/interior/fabric",
       "viewMeters": 0.18,
-      "file": "6fb76fe0f880d282b0e9_swatch.jpg",
-      "bytes": 8073,
-      "sha256": "467d6c6b89f9228bc9a17f3f20b509e3f4db682a4f48dcd461ad14916cbb57b6",
+      "file": "757b7ae30b2fe417fb49_swatch.jpg",
+      "bytes": 8581,
+      "sha256": "17fd65f33d99ec6b4e3a56592743cc3bbdaba94874465317421318cc3f539bb7",
       "meanSrgb": [
-        207.9728125,
-        192.8566796875,
-        157.3015625
+        206.89859375,
+        191.3290234375,
+        154.5796484375
       ],
       "stdSrgb": [
-        8.038270466328429,
-        8.740492955235828,
-        12.88522036321435
+        8.61454699316598,
+        9.317447585850665,
+        13.79507044659088
       ]
     },
     {
@@ -6653,32 +6653,32 @@
         "category": "outdoorFabric",
         "material": "linen",
         "color": "#d3ad6b",
-        "texture": "velour",
-        "seed": 3836867282,
-        "label": "Danish Mid-century · Linen · Velour pile",
-        "textureKey": "danish-midcentury/outdoorFabric/linen/velour/3836867282",
+        "texture": "looped",
+        "seed": 1186343014,
+        "label": "Danish Mid-century · Linen · Looped weave",
+        "textureKey": "danish-midcentury/outdoorFabric/linen/looped/1186343014",
         "family": "fabric",
-        "frequency": 5,
-        "fineFrequency": 65,
-        "amplitude": 0.064,
+        "frequency": 9,
+        "fineFrequency": 56,
+        "amplitude": 0.10899999999999999,
         "roughness": 0.848,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "danish-midcentury/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "847316af5694f58bee35_swatch.jpg",
-      "bytes": 2292,
-      "sha256": "0b7a48fbe7b4a64797ad2d1b15136592102c32a7ef2e42f3158dbfcee3536070",
+      "file": "ece655c7f1576e701429_swatch.jpg",
+      "bytes": 3126,
+      "sha256": "0f4dc791b91d0cc32e30e941dd7a68106949add308520ae816fc63600c058bd8",
       "meanSrgb": [
-        205.45890625,
-        167.50140625,
-        104.41140625
+        204.094140625,
+        166.171640625,
+        103.214140625
       ],
       "stdSrgb": [
-        2.079651876808782,
-        2.0108101346129725,
-        1.9601804502290343
+        3.0859885033364285,
+        3.0447047469092703,
+        3.039917255078462
       ]
     },
     {
@@ -7093,32 +7093,32 @@
         "category": "outdoorFabric",
         "material": "linen",
         "color": "#c6bba5",
-        "texture": "grained",
-        "seed": 456843747,
-        "label": "Finnish Sauna Terrace · Linen · Grained leather",
-        "textureKey": "finnish-sauna/outdoorFabric/linen/grained/456843747",
+        "texture": "plain-weave",
+        "seed": 2128547158,
+        "label": "Finnish Sauna Terrace · Linen · Plain weave",
+        "textureKey": "finnish-sauna/outdoorFabric/linen/plain-weave/2128547158",
         "family": "fabric",
-        "frequency": 6,
-        "fineFrequency": 26,
-        "amplitude": 0.073,
+        "frequency": 9,
+        "fineFrequency": 46,
+        "amplitude": 0.127,
         "roughness": 0.862,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "finnish-sauna/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "5fbe766eab25d46d04e5_swatch.jpg",
-      "bytes": 2666,
-      "sha256": "e908995aa0a402ef5c26cdebb0002bf464cd651bfde1f0234357dacc2989cbf2",
+      "file": "099927215f1d954bfad4_swatch.jpg",
+      "bytes": 3772,
+      "sha256": "940e1bdf4a8c08ce7d83cdde29883c5b0c6615adb8703bce2e9232e7ab030853",
       "meanSrgb": [
-        192.0580859375,
-        181.0580859375,
-        161.0580859375
+        190.221796875,
+        179.221796875,
+        159.221796875
       ],
       "stdSrgb": [
-        2.1619456136462762,
-        2.1619456136462762,
-        2.1619456136462762
+        4.205431000057044,
+        4.205431000057044,
+        4.205431000057044
       ]
     },
     {
@@ -7533,32 +7533,32 @@
         "category": "outdoorFabric",
         "material": "velvet",
         "color": "#e5cbbb",
-        "texture": "plain-weave",
-        "seed": 3450830894,
-        "label": "Riviera Art Deco · Velvet · Plain weave",
-        "textureKey": "riviera-deco/outdoorFabric/velvet/plain-weave/3450830894",
+        "texture": "velour",
+        "seed": 3203962912,
+        "label": "Riviera Art Deco · Velvet · Velour pile",
+        "textureKey": "riviera-deco/outdoorFabric/velvet/velour/3203962912",
         "family": "fabric",
-        "frequency": 9,
-        "fineFrequency": 47,
-        "amplitude": 0.091,
+        "frequency": 3,
+        "fineFrequency": 59,
+        "amplitude": 0.055,
         "roughness": 0.862,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "riviera-deco/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "43fa2e9fa96bd4ec33fb_swatch.jpg",
-      "bytes": 5462,
-      "sha256": "427f4c9d0d3303a28c9db1e1e552fea5c2f81f333bf61c650ff9a77aee2b995f",
+      "file": "b543cf17b9b6d70ce95f_swatch.jpg",
+      "bytes": 4969,
+      "sha256": "a73f056c4a83b281c5d2ece92d4d77e7a254a7a47e9dcb8ae1d5840b667271da",
       "meanSrgb": [
-        221.6707421875,
-        191.3100390625,
-        179.3092578125
+        223.1022265625,
+        192.5239453125,
+        180.2399609375
       ],
       "stdSrgb": [
-        4.583767580322089,
-        6.074929976322669,
-        5.100224435542565
+        3.6490231627679752,
+        5.4762388778256295,
+        4.275707726327375
       ]
     },
     {
@@ -7753,32 +7753,32 @@
         "category": "fabric",
         "material": "velvet",
         "color": "#dcc8b8",
-        "texture": "slub-weave",
-        "seed": 141153020,
-        "label": "Riviera Art Deco · Velvet · Slub weave",
-        "textureKey": "riviera-deco/fabric/velvet/slub-weave/141153020",
+        "texture": "velour",
+        "seed": 1755599552,
+        "label": "Riviera Art Deco · Velvet · Velour pile",
+        "textureKey": "riviera-deco/fabric/velvet/velour/1755599552",
         "family": "fabric",
-        "frequency": 7,
-        "fineFrequency": 34,
-        "amplitude": 0.13599999999999998,
+        "frequency": 3,
+        "fineFrequency": 46,
+        "amplitude": 0.1,
         "roughness": 0.932,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "riviera-deco/interior/fabric",
       "viewMeters": 0.18,
-      "file": "492ebacd4e889d8a8617_swatch.jpg",
-      "bytes": 5493,
-      "sha256": "8ec7ccc009e271c4893332d2608690e401bb0dd2ba35f03bd72732cc3725bd73",
+      "file": "a2b579c70a894c9540e6_swatch.jpg",
+      "bytes": 4902,
+      "sha256": "8851dc34ede12f057186602c76734fa238c2eff7dfd4e7753acd7bd47860fee1",
       "meanSrgb": [
-        211.8923828125,
-        187.6990234375,
-        175.0189453125
+        214.2221484375,
+        189.47703125,
+        176.702890625
       ],
       "stdSrgb": [
-        5.895557499376508,
-        7.332728366462629,
-        6.228744517367387
+        3.833709660265881,
+        5.39747660361053,
+        4.357241575158456
       ]
     },
     {
@@ -8633,32 +8633,32 @@
         "category": "fabric",
         "material": "canvas",
         "color": "#80a7a2",
-        "texture": "velour",
-        "seed": 1771130819,
-        "label": "Palm Springs Poolside · Canvas · Velour pile",
-        "textureKey": "palm-springs/fabric/canvas/velour/1771130819",
+        "texture": "slub-weave",
+        "seed": 1265340759,
+        "label": "Palm Springs Poolside · Canvas · Slub weave",
+        "textureKey": "palm-springs/fabric/canvas/slub-weave/1265340759",
         "family": "fabric",
-        "frequency": 6,
-        "fineFrequency": 25,
-        "amplitude": 0.13599999999999998,
+        "frequency": 10,
+        "fineFrequency": 26,
+        "amplitude": 0.127,
         "roughness": 0.862,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "palm-springs/interior/fabric",
       "viewMeters": 0.18,
-      "file": "b242980def0f24da80db_swatch.jpg",
-      "bytes": 2290,
-      "sha256": "c7a5f6532c9161db6c2f0bab5567aa9d02466d9485667c46c587818084e920cd",
+      "file": "4f171ea84a8ce8528af5_swatch.jpg",
+      "bytes": 3096,
+      "sha256": "2da558f42fb3290b6c0d11cec827e16a6ca93facb46160845025e0edb1049841",
       "meanSrgb": [
-        122.7751953125,
-        161.2555078125,
-        156.4280078125
+        121.8468359375,
+        160.2218359375,
+        155.4068359375
       ],
       "stdSrgb": [
-        2.3054897885217422,
-        2.8097884386999383,
-        2.5978004397837133
+        3.4132579498857005,
+        4.18652597678946,
+        3.920786969150262
       ]
     },
     {
@@ -9073,32 +9073,32 @@
         "category": "fabric",
         "material": "boucle",
         "color": "#d3b691",
-        "texture": "grained",
-        "seed": 3019999484,
-        "label": "Desert Modern · Boucle · Grained leather",
-        "textureKey": "desert-modern/fabric/boucle/grained/3019999484",
+        "texture": "looped",
+        "seed": 3373681449,
+        "label": "Desert Modern · Boucle · Looped weave",
+        "textureKey": "desert-modern/fabric/boucle/looped/3373681449",
         "family": "fabric",
-        "frequency": 7,
-        "fineFrequency": 28,
-        "amplitude": 0.10899999999999999,
+        "frequency": 4,
+        "fineFrequency": 55,
+        "amplitude": 0.064,
         "roughness": 0.89,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "desert-modern/interior/fabric",
       "viewMeters": 0.18,
-      "file": "c7979bb5540b98423b4c_swatch.jpg",
-      "bytes": 3553,
-      "sha256": "11e8e0ae25a12980c6481e1012d0052f3b841920a7b988a20af24bb3c38d0ae3",
+      "file": "328e5c1fdc186b2e66af_swatch.jpg",
+      "bytes": 3606,
+      "sha256": "7bd23624aeb4cd7bfcb78d0f5ad7d6bba6a1734fcf5223d2ab8d3fe8dcf6e049",
       "meanSrgb": [
-        204.14328125,
-        175.40703125,
-        140.61578125
+        203.9944140625,
+        175.2356640625,
+        140.5119140625
       ],
       "stdSrgb": [
-        3.4468987667757127,
-        3.553303559579935,
-        3.399487693336661
+        3.3265280864294136,
+        3.420133624895928,
+        3.3016707785778316
       ]
     },
     {
@@ -9733,32 +9733,32 @@
         "category": "outdoorFabric",
         "material": "canvas",
         "color": "#aaa395",
-        "texture": "velour",
-        "seed": 1781792473,
-        "label": "Industrial Loft Terrace · Canvas · Velour pile",
-        "textureKey": "industrial-loft/outdoorFabric/canvas/velour/1781792473",
+        "texture": "basket-weave",
+        "seed": 391542667,
+        "label": "Industrial Loft Terrace · Canvas · Basket weave",
+        "textureKey": "industrial-loft/outdoorFabric/canvas/basket-weave/391542667",
         "family": "fabric",
-        "frequency": 4,
-        "fineFrequency": 50,
-        "amplitude": 0.08199999999999999,
+        "frequency": 6,
+        "fineFrequency": 53,
+        "amplitude": 0.064,
         "roughness": 0.876,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "industrial-loft/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "64a2fcdf4c012c2674eb_swatch.jpg",
-      "bytes": 2139,
-      "sha256": "1cfcdf194c5dc7937c412cb6fcaf15515e64fd065901df24c49b93726ac6ce90",
+      "file": "fde0e17b4ba6f9c24f1e_swatch.jpg",
+      "bytes": 2458,
+      "sha256": "2f18e532e4e2a25080ecb53de50e01eddafaba227b3b3510b6d4e46690cd6b7c",
       "meanSrgb": [
-        165.0008984375,
-        157.9008984375,
-        144.4508984375
+        164.48015625,
+        157.52015625,
+        144.00015625
       ],
       "stdSrgb": [
-        2.0506761397911553,
-        1.84955209248339,
-        1.8882684625230652
+        2.616966273298856,
+        2.289118274704544,
+        2.407215710231507
       ]
     },
     {
@@ -9953,32 +9953,32 @@
         "category": "fabric",
         "material": "leather",
         "color": "#aa9f8f",
-        "texture": "basket-weave",
-        "seed": 3001589636,
-        "label": "Industrial Loft Terrace · Leather · Basket weave",
-        "textureKey": "industrial-loft/fabric/leather/basket-weave/3001589636",
+        "texture": "satin",
+        "seed": 2749139500,
+        "label": "Industrial Loft Terrace · Leather · Satin",
+        "textureKey": "industrial-loft/fabric/leather/satin/2749139500",
         "family": "fabric",
         "frequency": 7,
-        "fineFrequency": 50,
-        "amplitude": 0.13599999999999998,
+        "fineFrequency": 35,
+        "amplitude": 0.08199999999999999,
         "roughness": 0.9460000000000001,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "industrial-loft/interior/fabric",
       "viewMeters": 0.18,
-      "file": "2c7b683e988185841589_swatch.jpg",
-      "bytes": 6855,
-      "sha256": "1923339df27999952830c5d9c7779cf79dd309ab6efc76a76093ab5736676f46",
+      "file": "e7c12ce7463048f15e80_swatch.jpg",
+      "bytes": 7341,
+      "sha256": "11ff1aebd33e898cd1b81cf6208d65292a5f8ce8e8816cf2b10b91ff13de7796",
       "meanSrgb": [
-        160.316484375,
-        147.009453125,
-        124.72953125
+        161.016328125,
+        147.17953125,
+        123.4570703125
       ],
       "stdSrgb": [
-        7.502415870263362,
-        7.716874044159688,
-        10.573583819135036
+        6.8505051559965615,
+        7.280616588261799,
+        11.125180511656069
       ]
     },
     {
@@ -10173,32 +10173,32 @@
         "category": "outdoorFabric",
         "material": "linen",
         "color": "#e9e8dd",
-        "texture": "grained",
-        "seed": 1744985726,
-        "label": "Nordic Minimal · Linen · Grained leather",
-        "textureKey": "nordic-minimal/outdoorFabric/linen/grained/1744985726",
+        "texture": "twill-weave",
+        "seed": 4176100903,
+        "label": "Nordic Minimal · Linen · Twill weave",
+        "textureKey": "nordic-minimal/outdoorFabric/linen/twill-weave/4176100903",
         "family": "fabric",
-        "frequency": 9,
-        "fineFrequency": 42,
-        "amplitude": 0.1,
+        "frequency": 10,
+        "fineFrequency": 27,
+        "amplitude": 0.118,
         "roughness": 0.8200000000000001,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "nordic-minimal/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "a58c6f4897cc75dcdbd6_swatch.jpg",
-      "bytes": 3120,
-      "sha256": "bc131f4d0a345fed3fef41345872044880837e09d336fef97c1c490b304842d5",
+      "file": "193b0c8aa2d29753cb9e_swatch.jpg",
+      "bytes": 4521,
+      "sha256": "5ba5e14b07d806fe57a7f707cf3991f47d145c96480bce5b8bd65a5934daae4f",
       "meanSrgb": [
-        224.684375,
-        224.684375,
-        212.684375
+        221.8639453125,
+        221.8639453125,
+        210.0089453125
       ],
       "stdSrgb": [
-        2.7273051459957687,
-        2.7273051459957687,
-        2.7273051459957687
+        5.861484192122934,
+        5.861484192122934,
+        5.880180400624489
       ]
     },
     {
@@ -11493,32 +11493,32 @@
         "category": "outdoorFabric",
         "material": "boucle",
         "color": "#f1e7de",
-        "texture": "twill-weave",
-        "seed": 2976900734,
-        "label": "Soft Minimalism · Boucle · Twill weave",
-        "textureKey": "soft-minimal/outdoorFabric/boucle/twill-weave/2976900734",
+        "texture": "looped",
+        "seed": 4270241528,
+        "label": "Soft Minimalism · Boucle · Looped weave",
+        "textureKey": "soft-minimal/outdoorFabric/boucle/looped/4270241528",
         "family": "fabric",
-        "frequency": 9,
-        "fineFrequency": 48,
-        "amplitude": 0.13599999999999998,
+        "frequency": 3,
+        "fineFrequency": 40,
+        "amplitude": 0.1,
         "roughness": 0.848,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "soft-minimal/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "c6ea822fb9f7fdb03ba2_swatch.jpg",
-      "bytes": 4787,
-      "sha256": "12a089848558cd80de895363ae4d444a9d4bfb38c2870f2caeb421ddd166032d",
+      "file": "7228ec0e97459999a817_swatch.jpg",
+      "bytes": 4271,
+      "sha256": "8fa3f1d2bda603c406ed53c22e0a4ccd6d48e41403e841fa16b5a9e48426609c",
       "meanSrgb": [
-        230.2331640625,
-        220.2331640625,
-        211.2331640625
+        232.232109375,
+        222.232109375,
+        213.232109375
       ],
       "stdSrgb": [
-        5.997887791336274,
-        5.997887791336274,
-        5.997887791336274
+        4.749419397466903,
+        4.749419397466903,
+        4.749419397466903
       ]
     },
     {
@@ -11713,32 +11713,32 @@
         "category": "fabric",
         "material": "boucle",
         "color": "#f7edd9",
-        "texture": "velour",
-        "seed": 210624820,
-        "label": "Soft Minimalism · Boucle · Velour pile",
-        "textureKey": "soft-minimal/fabric/boucle/velour/210624820",
+        "texture": "looped",
+        "seed": 3857895092,
+        "label": "Soft Minimalism · Boucle · Looped weave",
+        "textureKey": "soft-minimal/fabric/boucle/looped/3857895092",
         "family": "fabric",
         "frequency": 7,
-        "fineFrequency": 54,
-        "amplitude": 0.10899999999999999,
+        "fineFrequency": 51,
+        "amplitude": 0.064,
         "roughness": 0.848,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "soft-minimal/interior/fabric",
       "viewMeters": 0.18,
-      "file": "b05174ceecfa2381b175_swatch.jpg",
-      "bytes": 3595,
-      "sha256": "8fb3af4190e658664f1b90d10b0c7bb0a05c131c3ac9e8e7de9c2bd48d63d701",
+      "file": "e24a1e8c87e0b4be1d25_swatch.jpg",
+      "bytes": 3929,
+      "sha256": "528a04746bd08e2638d5976b1fe87f73685302a4bf1d3ce0a74aed6f8f124e23",
       "meanSrgb": [
-        239.7230859375,
-        229.1055859375,
-        210.9780859375
+        239.7663671875,
+        228.8488671875,
+        210.8213671875
       ],
       "stdSrgb": [
-        4.184466980929159,
-        3.868258254343697,
-        3.948381324842041
+        3.9675423465195143,
+        3.918576885871716,
+        3.928164091633863
       ]
     },
     {
@@ -12153,13 +12153,13 @@
         "category": "fabric",
         "material": "washed-linen",
         "color": "#d6cbbc",
-        "texture": "grained",
-        "seed": 3716849846,
-        "label": "Belgian Minimalism · Washed Linen · Grained leather",
-        "textureKey": "belgian-minimal/fabric/washed-linen/grained/3716849846",
+        "texture": "basket-weave",
+        "seed": 2877564017,
+        "label": "Belgian Minimalism · Washed Linen · Basket weave",
+        "textureKey": "belgian-minimal/fabric/washed-linen/basket-weave/2877564017",
         "family": "fabric",
-        "frequency": 9,
-        "fineFrequency": 24,
+        "frequency": 4,
+        "fineFrequency": 59,
         "amplitude": 0.073,
         "roughness": 0.8200000000000001,
         "metalness": 0,
@@ -12167,18 +12167,18 @@
       },
       "key": "belgian-minimal/interior/fabric",
       "viewMeters": 0.18,
-      "file": "a8c0c16c5fe786fdd164_swatch.jpg",
-      "bytes": 2993,
-      "sha256": "701805ec620afb2b001be9236824180fd6cf38c5f76ae309d500a2691c5260c8",
+      "file": "f8ab1364f48e2d230668_swatch.jpg",
+      "bytes": 2892,
+      "sha256": "3a4b175e48052e47731a1e22a382484def615c6f2dd56e616914517cc973e275",
       "meanSrgb": [
-        208.2203125,
-        196.6553125,
-        182.5103125
+        207.1609765625,
+        196.1959765625,
+        181.8509765625
       ],
       "stdSrgb": [
-        2.7408329988059745,
-        2.5682593623585332,
-        2.579420337468295
+        3.9995781788620888,
+        3.1863587760088237,
+        3.413040682818721
       ]
     },
     {
@@ -12813,32 +12813,32 @@
         "category": "outdoorFabric",
         "material": "fine",
         "color": "#dcded3",
-        "texture": "velour",
-        "seed": 2320157370,
-        "label": "Glass & Stone Modern · Fine · Velour pile",
-        "textureKey": "glass-stone-modern/outdoorFabric/fine/velour/2320157370",
+        "texture": "slub-weave",
+        "seed": 329703106,
+        "label": "Glass & Stone Modern · Fine · Slub weave",
+        "textureKey": "glass-stone-modern/outdoorFabric/fine/slub-weave/329703106",
         "family": "fabric",
         "frequency": 5,
-        "fineFrequency": 55,
-        "amplitude": 0.118,
+        "fineFrequency": 50,
+        "amplitude": 0.064,
         "roughness": 0.862,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "glass-stone-modern/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "8f082f61374ec0f8d548_swatch.jpg",
-      "bytes": 2843,
-      "sha256": "198292449ab473370ad5f0a53b63a9c549adf8e0987d354506d5ef0a29267b79",
+      "file": "2e3629c451ea636960be_swatch.jpg",
+      "bytes": 3008,
+      "sha256": "c4f4e5df887dcbd6711be46bed557e519c245b6c1e212d627f7b71fae7876ebb",
       "meanSrgb": [
-        212.7290234375,
-        214.7290234375,
-        203.7290234375
+        212.9108984375,
+        214.9108984375,
+        203.9108984375
       ],
       "stdSrgb": [
-        3.3004097495728177,
-        3.3004097495728177,
-        3.3004097495728177
+        3.0821040863446343,
+        3.0821040863446343,
+        3.0821040863446343
       ]
     },
     {
@@ -13253,32 +13253,32 @@
         "category": "outdoorFabric",
         "material": "linen",
         "color": "#cbcbbc",
-        "texture": "grained",
-        "seed": 211818352,
-        "label": "Sculptural Concrete · Linen · Grained leather",
-        "textureKey": "sculptural-concrete/outdoorFabric/linen/grained/211818352",
+        "texture": "looped",
+        "seed": 2759059757,
+        "label": "Sculptural Concrete · Linen · Looped weave",
+        "textureKey": "sculptural-concrete/outdoorFabric/linen/looped/2759059757",
         "family": "fabric",
-        "frequency": 3,
-        "fineFrequency": 45,
-        "amplitude": 0.118,
+        "frequency": 8,
+        "fineFrequency": 34,
+        "amplitude": 0.127,
         "roughness": 0.848,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "sculptural-concrete/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "5a9538a2b322c4ee6e4a_swatch.jpg",
-      "bytes": 3073,
-      "sha256": "cd0c9c0664725b2979955dc165384a1672f3e91e57451d4017fc7eb265db3f9a",
+      "file": "332610bc0167c5b3cdc7_swatch.jpg",
+      "bytes": 4034,
+      "sha256": "072eea8d002a398a72623f234ec5f470ca493084c1b31520c7b0ff199bd0d7c9",
       "meanSrgb": [
-        195.43109375,
-        196.43109375,
-        182.43109375
+        193.9511328125,
+        194.9511328125,
+        180.9511328125
       ],
       "stdSrgb": [
-        2.675864706727947,
-        2.675864706727947,
-        2.675864706727947
+        4.424328458702445,
+        4.424328458702445,
+        4.424328458702445
       ]
     },
     {
@@ -13693,32 +13693,32 @@
         "category": "outdoorFabric",
         "material": "boucle",
         "color": "#f9edd5",
-        "texture": "plain-weave",
-        "seed": 395231832,
-        "label": "Organic Limestone · Boucle · Plain weave",
-        "textureKey": "organic-limestone/outdoorFabric/boucle/plain-weave/395231832",
+        "texture": "looped",
+        "seed": 1310587266,
+        "label": "Organic Limestone · Boucle · Looped weave",
+        "textureKey": "organic-limestone/outdoorFabric/boucle/looped/1310587266",
         "family": "fabric",
-        "frequency": 3,
-        "fineFrequency": 60,
-        "amplitude": 0.118,
+        "frequency": 5,
+        "fineFrequency": 38,
+        "amplitude": 0.055,
         "roughness": 0.8200000000000001,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "organic-limestone/exterior/fabric",
       "viewMeters": 0.18,
-      "file": "7e6a5a6573094794e514_swatch.jpg",
-      "bytes": 4557,
-      "sha256": "bb5ba460e16f05683be45e9707f25b93d4a2a9e42335ffe2c672442ace37d2b5",
+      "file": "b1cdfe14e8043944d3c0_swatch.jpg",
+      "bytes": 3934,
+      "sha256": "27a9a695f29c03f56edbe95e31bbfde09465a604808ab672d4f6e6bd817a6af7",
       "meanSrgb": [
-        239.526796875,
-        227.526796875,
-        203.551796875
+        241.055546875,
+        229.055546875,
+        205.055546875
       ],
       "stdSrgb": [
-        5.436334707547621,
-        5.436334707547621,
-        5.425955119491751
+        3.994894262639956,
+        3.994894262639956,
+        3.994894262639956
       ]
     },
     {
@@ -13913,32 +13913,32 @@
         "category": "fabric",
         "material": "boucle",
         "color": "#ebe5cf",
-        "texture": "slub-weave",
-        "seed": 1448243030,
-        "label": "Organic Limestone · Boucle · Slub weave",
-        "textureKey": "organic-limestone/fabric/boucle/slub-weave/1448243030",
+        "texture": "looped",
+        "seed": 2653515490,
+        "label": "Organic Limestone · Boucle · Looped weave",
+        "textureKey": "organic-limestone/fabric/boucle/looped/2653515490",
         "family": "fabric",
-        "frequency": 9,
-        "fineFrequency": 40,
-        "amplitude": 0.13599999999999998,
+        "frequency": 5,
+        "fineFrequency": 62,
+        "amplitude": 0.118,
         "roughness": 0.8200000000000001,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "organic-limestone/interior/fabric",
       "viewMeters": 0.18,
-      "file": "f05bc243fce9fe2bfa5b_swatch.jpg",
-      "bytes": 4137,
-      "sha256": "99f183cb2e5b0442b6834d963a28d86facc97592a051e8a3e7e4199feee2c817",
+      "file": "bb2cf3c26f25421824bc_swatch.jpg",
+      "bytes": 4311,
+      "sha256": "a74f21bd62bf2880ac5764062e4dae9add4d9e6da4a75ac48d064eaa7dc233ae",
       "meanSrgb": [
-        225.2313671875,
-        219.2654296875,
-        197.6957421875
+        225.9169140625,
+        219.9394140625,
+        197.9469140625
       ],
       "stdSrgb": [
-        5.919190889560134,
-        5.919233102226475,
-        5.535182697620199
+        4.490224957003057,
+        4.482252464629336,
+        4.479758539334472
       ]
     },
     {
@@ -14793,32 +14793,32 @@
         "category": "fabric",
         "material": "woven",
         "color": "#dfd9b8",
-        "texture": "velour",
-        "seed": 2762554449,
-        "label": "Bali Stone Sanctuary · Woven · Velour pile",
-        "textureKey": "bali-stone/fabric/woven/velour/2762554449",
+        "texture": "twill-weave",
+        "seed": 2300425405,
+        "label": "Bali Stone Sanctuary · Woven · Twill weave",
+        "textureKey": "bali-stone/fabric/woven/twill-weave/2300425405",
         "family": "fabric",
-        "frequency": 4,
-        "fineFrequency": 56,
-        "amplitude": 0.091,
+        "frequency": 8,
+        "fineFrequency": 47,
+        "amplitude": 0.127,
         "roughness": 0.848,
         "metalness": 0,
         "normalStrength": 0.42
       },
       "key": "bali-stone/interior/fabric",
       "viewMeters": 0.18,
-      "file": "c90a5b107c746bb2e0ce_swatch.jpg",
-      "bytes": 2671,
-      "sha256": "11539bac6f8a4340fbdaab6fc08c01a31a1c8c2586bcdd804505d3be87b8339b",
+      "file": "67449acad2725faf3d8c_swatch.jpg",
+      "bytes": 4312,
+      "sha256": "b8e41f433c77dc8439b7ef5fb86983e80f5fba9f7f1633d9f9e17ac1bcc9a6fb",
       "meanSrgb": [
-        216.4417578125,
-        210.4417578125,
-        178.4142578125
+        213.225625,
+        207.225625,
+        175.225625
       ],
       "stdSrgb": [
-        2.7952468088874705,
-        2.7952468088874705,
-        2.784427930883239
+        5.005617118235624,
+        5.005617118235624,
+        5.005617118235624
       ]
     },
     {
@@ -15233,13 +15233,13 @@
         "category": "fabric",
         "material": "washed-linen",
         "color": "#f4ebd1",
-        "texture": "grained",
-        "seed": 3945816284,
-        "label": "Tropical Minimal Resort · Washed Linen · Grained leather",
-        "textureKey": "tropical-minimal/fabric/washed-linen/grained/3945816284",
+        "texture": "slub-weave",
+        "seed": 1163889937,
+        "label": "Tropical Minimal Resort · Washed Linen · Slub weave",
+        "textureKey": "tropical-minimal/fabric/washed-linen/slub-weave/1163889937",
         "family": "fabric",
-        "frequency": 7,
-        "fineFrequency": 26,
+        "frequency": 4,
+        "fineFrequency": 44,
         "amplitude": 0.073,
         "roughness": 0.96,
         "metalness": 0,
@@ -15247,18 +15247,18 @@
       },
       "key": "tropical-minimal/interior/fabric",
       "viewMeters": 0.18,
-      "file": "e71bfa93d68c300f51e4_swatch.jpg",
-      "bytes": 3048,
-      "sha256": "feb6a6b226a0c230c2b17bf53a713d6ee313bb0526c7f5be10c50bbc52e9b0b5",
+      "file": "553f8967054e73226914_swatch.jpg",
+      "bytes": 3254,
+      "sha256": "733ba1489e867270a8bbc56eebd39a2debb72962179de0b3a276e32e0c305e15",
       "meanSrgb": [
-        237.536640625,
-        227.791640625,
-        202.706640625
+        236.2612890625,
+        227.3312890625,
+        201.9747265625
       ],
       "stdSrgb": [
-        2.7307252863661033,
-        2.620879288683472,
-        2.6285754748721994
+        4.053823607202775,
+        3.4505283645508706,
+        3.59935241617954
       ]
     }
   ]

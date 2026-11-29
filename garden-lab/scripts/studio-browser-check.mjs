@@ -286,7 +286,7 @@ try{
   await el('#style-search').fill('');assert.equal(await el('#style-grid button:visible').count(),4);
   await page.keyboard.press('Escape');await el('#style-dialog').waitFor({state:'hidden'});
   assert.ok(await el('#style-open').evaluate(e=>e===document.activeElement));
-  check('All 35 choices are accessible; Beach House has its own searchable entry, Coastal retains Hamptons and seaside aliases, and filtering/focus return work');
+  check('All 36 choices including Custom are accessible; Beach House has its own searchable entry, Coastal retains Hamptons and seaside aliases, and filtering/focus return work');
 
   await el('button[data-mode="orbit"]').click();await details();
   await el('#renderQuality').selectOption('eco');await sceneVisible();
@@ -325,7 +325,7 @@ try{
   const reference=await houseScope(false),selectedShots=new Map(),selectedInfo=new Map(),geometrySignatures=new Set(),windowPatterns=new Set(),gardenSchemes=new Set();
   const sharedPrivateGarden=before.settings.privateGardenSeating===true&&before.settings.summerPoolLayout===true;
   assert.equal(await el('#styleHouseFinish').isDisabled(),true);
-  const sweep=options.filter(id=>id!=='current'&&(scenarioGroup==='all'||minimalIds.has(id)===(scenarioGroup==='styles-minimal')));
+  const sweep=options.filter(id=>id!=='current'&&id!=='custom'&&(scenarioGroup==='all'||minimalIds.has(id)===(scenarioGroup==='styles-minimal')));
   assert.equal(sweep.length,scenarioGroup==='all'?34:scenarioGroup==='styles-minimal'?12:22);
   for(const id of sweep){
     await style(id);

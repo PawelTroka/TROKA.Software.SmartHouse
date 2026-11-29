@@ -195,6 +195,39 @@ try{
   assert.equal(await q('#custom-fence-material').inputValue(),finish.material);assert.equal(await q('#custom-fence-color').inputValue(),finish.color);assert.equal(await q('#custom-fence-texture').inputValue(),finish.texture);
   await ready({finish});const restoredRendered=await snapshot('restored');checkOutdoor(restored,restoredRendered);
   await check('Save A restores Custom after a preset switch, and Share + reload preserves its three finish choices, cinema layout, planting and rendered outdoor geometry');
+
+  // Inspect the existing public editor at phone width without another scene
+  // sweep. Opening both finish groups covers every category, including those
+  // initially hidden in the Interior disclosure, within the same deadline.
+  const formValues=()=>q('#custom-style-editor select, #custom-style-editor input').evaluateAll(nodes=>Object.fromEntries(nodes.map(node=>[node.id,node.value])));
+  const beforeMobile=await formValues();
+  await page.setViewportSize({width:390,height:844});
+  await q('#custom-style-editor').waitFor({state:'visible',timeout:remaining()});
+  await q('#custom-style-editor').scrollIntoViewIfNeeded({timeout:remaining()});
+  for(const group of await q('#custom-style-editor .custom-finish-group').all()){
+    if(await group.getAttribute('open')===null)await group.locator('summary').click({timeout:remaining()});
+  }
+  report.mobile=await q('#custom-style-editor').evaluate(editor=>{
+    const box=editor.getBoundingClientRect();
+    return {viewport:{width:innerWidth,height:innerHeight},page:{width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth},
+      editor:{left:box.left,right:box.right,width:editor.clientWidth,scrollWidth:editor.scrollWidth},categories:editor.querySelectorAll('[data-finish-category]').length,
+      controls:[...editor.querySelectorAll('select,input,button,summary')].map(node=>{
+        const r=node.getBoundingClientRect();return {id:node.id||node.getAttribute('aria-label')||node.textContent.trim(),left:r.left,right:r.right,width:r.width,height:r.height};
+      })};
+  });
+  const mobile=report.mobile;assert.equal(mobile.viewport.width,390);assert.equal(mobile.viewport.height,844);
+  assert.ok(mobile.categories>=19);assert.ok(mobile.controls.length>=mobile.categories*4);
+  assert.ok(mobile.page.scrollWidth<=mobile.page.width+1,'The phone page has no horizontal overflow');
+  assert.ok(mobile.editor.scrollWidth<=mobile.editor.width+1,'The Custom editor has no horizontal overflow');
+  assert.ok(mobile.editor.left>=-1&&mobile.editor.right<=390+1,'The Custom editor fits the phone viewport');
+  for(const control of mobile.controls){
+    assert.ok(control.width>0&&control.height>=44-.01,control.id+' has a visible target at least 44 px high');
+    assert.ok(control.left>=Math.max(0,mobile.editor.left)-1&&control.right<=Math.min(390,mobile.editor.right)+1,control.id+' fits within the editor and phone viewport');
+  }
+  await screenshot('custom-finish-controls-mobile','#custom-style-editor');
+  assert.deepEqual(await formValues(),beforeMobile,'Opening and scrolling the mobile editor preserves every selected finish');
+  assert.equal(await q('#custom-fence-material').inputValue(),finish.material);assert.equal(await q('#custom-fence-color').inputValue(),finish.color);assert.equal(await q('#custom-fence-texture').inputValue(),finish.texture);
+  await check('The 390 × 844 Custom editor exposes all 19 categories without horizontal overflow, provides controls at least 44 px high, and preserves every selected finish');
   assert.deepEqual(report.errors,[]);report.status='passed';
 }catch(error){
   report.status='failed';report.error=error.stack||String(error);process.exitCode=1;console.error(report.error);
