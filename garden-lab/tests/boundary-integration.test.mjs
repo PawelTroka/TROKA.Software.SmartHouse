@@ -13,7 +13,7 @@ import {boundaryFenceLayout,firstBoundaryIntersection} from '../src/boundary-fen
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name,import.meta.url)));
 const source=read('site-data.json'),model=createStateModel(getSiteProfile(source.site.id,source));
 const build=extra=>{const settings={...model.DEFAULTS,designStyle:'warm-minimal',perimeterFenceEnabled:true,pedestrianGateOpen:true,garageGateOpen:true,
-  garageProgress:100,screeningTrees:[],existingCanopyAnalysis:false,...extra};return{settings,data:applyPlanExterior(source,settings)};};
+  metalPalisadeFence:true,garageProgress:100,screeningTrees:[],existingCanopyAnalysis:false,...extra};return{settings,data:applyPlanExterior(source,settings)};};
 const close=(a,b,label='')=>assert.ok(Math.abs(a-b)<1e-7,`${label}: ${a} != ${b}`);
 
 test('real house-and-garden physical walking crosses each open entry, while each closed gate stops only its own route',()=>{
@@ -32,18 +32,19 @@ test('real house-and-garden physical walking crosses each open entry, while each
 
 test('registered shade and visibility geometry agrees on a real gate board and its adjacent open gap',()=>{
   const {settings,data}=build({pedestrianGateOpen:false,hedgeFront:0,hedgeLeft:0,hedgeRight:0,hedgeRear:0,canopyEnabled:false});
-  const layout=boundaryFenceLayout(settings,data),members=layout.members.filter(m=>m.gateId==='front-pedestrian-opening'&&m.part==='infill').sort((a,b)=>a.baseZ-b.baseZ);
+  const layout=boundaryFenceLayout(settings,data),vertical=layout.style.pattern==='vertical',members=layout.members.filter(m=>m.gateId==='front-pedestrian-opening'&&m.part==='infill').sort((a,b)=>vertical?a.a[0]-b.a[0]:a.baseZ-b.baseZ);
   const board=members[1],xy=[(board.a[0]+board.b[0])/2,(board.a[1]+board.b[1])/2];
-  const boardZ=(board.bottomA+board.bottomB+board.topA+board.topB)/4,gapZ=(members[1].topZ+members[2].baseZ)/2;
+  const boardZ=(board.bottomA+board.bottomB+board.topA+board.topB)/4,gapZ=vertical?boardZ:(members[1].topZ+members[2].baseZ)/2;
+  const gapXY=vertical?[(members[1].b[0]+members[2].a[0])/2,(members[1].b[1]+members[2].a[1])/2]:xy;
   const sunGeometry=prepareSunGeometry(settings,data),ids=new Set(layout.members.map(m=>m.id)),occluders=sunGeometry.occluders.filter(o=>ids.has(o.id));
   assert.equal(occluders.length,layout.members.length,'Every detailed member is registered once for sunlight');
-  for(const [z,blocked]of [[boardZ,true],[gapZ,false]]){
-    const origin=[xy[0],xy[1]+.6,z],target=[xy[0],xy[1]-.6,z];
+  for(const [point,z,blocked]of [[xy,boardZ,true],[gapXY,gapZ,false]]){
+    const origin=[point[0],point[1]+.6,z],target=[point[0],point[1]-.6,z];
     const sight=firstBoundaryIntersection(origin,target,layout),shade=firstSunBlocker(origin,[0,-1,0],occluders);
     assert.equal(Boolean(sight),blocked);assert.equal(Boolean(shade),blocked);
     if(blocked)close(shade.distance,sight.t*1.2,'Sunlight uses the exact same sloping solid');
-    const probe={...data,buildings:[{id:'gate-probe',label:'Gate probe',kind:'target',footprint:[[xy[0]-.1,-3.2],[xy[0]+.1,-3.2],[xy[0]+.1,-3],[xy[0]-.1,-3]],
-      baseZ:0,roofZ:z+1,roofSampleCount:1,samples:[[xy[0],-3,z]],highFeatures:[]}]};
+    const probe={...data,buildings:[{id:'gate-probe',label:'Gate probe',kind:'target',footprint:[[point[0]-.1,-3.2],[point[0]+.1,-3.2],[point[0]+.1,-3],[point[0]-.1,-3]],
+      baseZ:0,roofZ:z+1,roofSampleCount:1,samples:[[point[0],-3,z]],highFeatures:[]}]};
     const result=analyzeVisibility(origin,settings,probe);
     assert.equal(result.rays.length,1);assert.equal(result.rays[0].visible,!blocked);
     if(blocked)assert.equal(result.rays[0].blockedBy,'boundary-fence');

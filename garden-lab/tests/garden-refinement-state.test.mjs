@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createStateModel,STATE_VERSION} from '../src/state.js';
 import {getSiteProfile,resolveSiteId} from '../src/sites.js';
 import {getTreeType} from '../src/tree-catalog.js';
-import {LEGACY_SUMMER_TREE_POSITIONS,BOUNDARY_TREE_POSITIONS,V136_SUMMER_TREE_POSITIONS} from '../src/summer-garden.js';
+import {LEGACY_SUMMER_TREE_POSITIONS,BOUNDARY_TREE_POSITIONS,V136_SUMMER_TREE_POSITIONS,PRIORITY_BOUNDARY_PINE_TREE_POSITIONS} from '../src/summer-garden.js';
 
 const model=createStateModel(getSiteProfile('sternicza-11'));
 const legacyTrees=(typeId='austrian-pine-tall')=>V136_SUMMER_TREE_POSITIONS[typeId].map(([x,y],i)=>({
@@ -15,11 +15,11 @@ const proposal=(screeningTrees=legacyTrees(),extra={})=>model.sanitizeState({
 });
 const oldLink=(state,version=32)=>{const p=new URLSearchParams(model.encodeState(state));p.set('v',String(version));p.set('poolSunbedSides',String(state.poolSunbedSides));return p.toString();};
 
-test('schema 37 starts with the boundary screening pine and resolves current links by property',()=>{
-  assert.equal(STATE_VERSION,37);
+test('schema 38 starts with priority boundary pines and resolves current links by property',()=>{
+  assert.equal(STATE_VERSION,38);
   assert.equal(model.DEFAULTS.poolSunbedSides,2);
   assert.equal(resolveSiteId('?site=sternicza-11','#v=34&site=nadmorska-17'),'nadmorska-17');
-  assert.deepEqual(model.DEFAULTS.screeningTrees.map(t=>[t.x,t.y]),[[13,34.1],[19.3,32.25],[17.6,34.9]]);
+  assert.deepEqual(model.DEFAULTS.screeningTrees.map(t=>[t.x,t.y]),PRIORITY_BOUNDARY_PINE_TREE_POSITIONS);
   assert.deepEqual(model.decodeState(model.encodeState(model.DEFAULTS)),model.DEFAULTS);
 });
 

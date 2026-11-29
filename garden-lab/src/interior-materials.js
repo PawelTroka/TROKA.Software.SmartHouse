@@ -1,10 +1,12 @@
 import * as THREE from '../vendor/three.module.js';
-import {applyPhotographicSurface,deferPhotographicSurface} from './material-assets.js?v=1.41.0';
-import {exteriorSurfacePixels} from './exterior-materials.js?v=1.41.0';
-import {getDesignStyle} from './design-styles.js?v=1.41.0';
-import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.41.0';
-import {getInteriorMaterialFinishes,getMaterialForFinish} from './material-catalogue.js?v=1.41.0';
-import {createReflectivePrivacyGlassMaterials} from './privacy-glazing.js?v=1.41.0';
+import {applyPhotographicSurface,deferPhotographicSurface,cancelDeferredPhotographicSurface} from './material-assets.js?v=1.42.0';
+import {exteriorSurfacePixels} from './exterior-materials.js?v=1.42.0';
+import {getStyleFinish} from './style-finishes.js?v=1.42.0';
+import {createFinishVariantPixels} from './style-texture-variants.js?v=1.42.0';
+import {getDesignStyle} from './design-styles.js?v=1.42.0';
+import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.42.0';
+import {getInteriorMaterialFinishes,getMaterialForFinish} from './material-catalogue.js?v=1.42.0';
+import {createReflectivePrivacyGlassMaterials} from './privacy-glazing.js?v=1.42.0';
 
 const mix=(a,b,t)=>new THREE.Color(a).lerp(new THREE.Color(b),t);
 function pattern(width,height,draw,repeatX=1,repeatY=1) {
@@ -249,6 +251,34 @@ export function interiorMaterials(styleId,{svgMode=false}={}) {
     if(interiorRecipe.upholstery==='leather'){
       m.fabric.clearcoat=.12;m.fabric.clearcoatRoughness=.38;
       m.accent.clearcoat=.12;m.accent.clearcoatRoughness=.38;
+    }
+  }
+  if(!current){
+    // One finish catalogue drives the scene, the editor and the preview boards.
+    // Shared architectural roles use the same category; unrelated equipment,
+    // glass, water and plants retain their physically meaningful materials.
+    const categories={wall:['wall'],ceiling:['ceiling','trim','painted'],joinery:['wood','oak','cane'],
+      floor:[m.floor?'floor':'boards'],wetFloor:['tiles','slate'],stone:['stone'],cabinet:['cabinet','lacquer'],
+      fabric:['fabric','accent'],linen:['linen','duvet','lampShade'],rug:['rug'],ceramic:['ceramic']};
+    for(const [category,names]of Object.entries(categories))for(const name of names){
+      const material=m[name],finish=getStyleFinish(style,category);if(!material||!finish)continue;
+      cancelDeferredPhotographicSurface(material);material.color.set(finish.color);
+      material.userData.styleFinish=finish;material.userData.metricTexture=true;
+      material.roughness=finish.roughness;material.metalness=finish.metalness;
+      const spec=getMaterialForFinish(finish.material,{seams:!['joinery','stone','cabinet'].includes(category)});
+      if(spec&&!spec.proceduralBond){
+        photographic(material,spec.asset,{normalStrength:finish.normalStrength,colorMode:'palette',roughness:finish.roughness,variant:finish});
+        if(category==='joinery'||category==='cabinet')material.userData.woodGrainAxis=spec.grainAxis;
+      }else if(!svgMode){
+        const source=exteriorSurfacePixels(finish.material,256,{seams:category==='wetFloor'});
+        for(const [property,channel,key]of [['map','diffuse','color'],['normalMap','nor_gl','normals'],['roughnessMap','rough','roughness']]){
+          const pixels=createFinishVariantPixels(source[key],256,256,finish,channel),texture=new THREE.DataTexture(pixels.data,256,256,THREE.RGBAFormat);
+          texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=true;
+          texture.colorSpace=property==='map'?THREE.SRGBColorSpace:THREE.NoColorSpace;texture.needsUpdate=true;material[property]=map(texture);
+        }
+        material.bumpMap=null;material.normalScale=new THREE.Vector2(finish.normalStrength,finish.normalStrength);
+      }
+      material.needsUpdate=true;
     }
   }
   const architecturalFloor=m.floor||m.boards;

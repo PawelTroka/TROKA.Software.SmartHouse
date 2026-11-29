@@ -12,7 +12,9 @@ import {houseAppearanceLayout} from '../src/house-appearance.js';
 import {addHouseRenovation} from '../src/scene-house-renovation.js';
 
 const data=JSON.parse(readFileSync(new URL('../data/site-data.json',import.meta.url)));
-const settings={...DEFAULTS,designStyle:'warm-minimal',perimeterFenceEnabled:true,pedestrianGateOpen:true,garageGateOpen:true};
+// Archived pre-1.42 recipes remain unchanged; the new metal boundary has its
+// own projected-area, material and gate tests in boundary-metal-fence.test.mjs.
+const settings={...DEFAULTS,designStyle:'warm-minimal',metalPalisadeFence:false,perimeterFenceEnabled:true,pedestrianGateOpen:true,garageGateOpen:true};
 const close=(a,b,message='')=>assert.ok(Math.abs(a-b)<1e-7,`${message}: ${a} != ${b}`);
 const mid=m=>[(m.a[0]+m.b[0])/2,(m.a[1]+m.b[1])/2];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];

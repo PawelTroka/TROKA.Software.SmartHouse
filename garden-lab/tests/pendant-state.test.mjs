@@ -15,6 +15,7 @@ for(const [id,file] of [['sternicza-11','site-data.json'],['korzeniowskiego-40',
   const data=JSON.parse(readFileSync(new URL('../data/'+file,import.meta.url)));
   const model=createStateModel(getSiteProfile(id,data));
   const publishedDefaults=Object.freeze({...model.DEFAULTS,privateGardenSeating:false,bathroomPrivacyGlazing:false,livingCinemaLayout:'legacy',showEquipmentLabels:false,poolSunbedSides:1,edgeAlignedSunbeds:false,pedestrianGateOpen:true,garageGateOpen:true,rearCornerPool:false,styleGardenLayout:false,basementGarageEnabled:false,poolFreeboard:.02,garageSlabThickness:.25,firstFloorRise:3,atticRise:6,
+    terraceLivingLayout:false,supportedTerraceCover:false,terraceAudioEnabled:false,alcoholFreeKitchen:false,onWallSurrounds:false,metalPalisadeFence:false,
     hstOpen:0,summerPoolLayout:false,jacuzziCentered:false,sceneMotion:false,
     ...(id==='sternicza-11'?{terraceDepth:4.2,canopyDepth:4.2,canopyHeight:2.7,canopyEnabled:false,jacuzziOverflow:false}:{}),
     terraceCoverType:'canopy',nightGardenIntensity:75,nightWindowActivity:35,...previousPendantDefaults});

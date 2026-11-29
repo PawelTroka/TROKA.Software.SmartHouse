@@ -1,7 +1,8 @@
 // Garden concepts use stable IDs in saved settings and share links. Finishes and
 // ornamental modules have no authority over site measurements, planting or prices.
-import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.41.0';
-import {MINIMAL_STYLE_DEFINITIONS} from './minimal-style-definitions.js?v=1.41.0';
+import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.42.0';
+import {completeStyleFinishes,customizeStyle} from './style-finishes.js?v=1.42.0';
+import {MINIMAL_STYLE_DEFINITIONS} from './minimal-style-definitions.js?v=1.42.0';
 export const DEFAULT_DESIGN_STYLE = 'current';
 
 // House finishes are applied to the owner's facade only.
@@ -76,7 +77,7 @@ function concept(id, label, family, description, colors, recipe, finishes, bespo
   });
 }
 
-export const DESIGN_STYLES = Object.freeze([
+const BASE_DESIGN_STYLES = Object.freeze([
   concept('current', 'Current design', 'Original', 'The original pale stone terrace, timber furniture and woven pendants.',
     '#d7c9b3 #e8dfcd #9c7957 #424944 #eee7d8 #ae9468 #ffce86',
     ['grid', 1.2, 1.2, 'original', 'original', 'woven'],
@@ -178,8 +179,15 @@ export const DESIGN_STYLES = Object.freeze([
   ...MINIMAL_STYLE_DEFINITIONS.map(style=>concept(style.id,...style.concept)),
 ]);
 
+const usedFinishColors=new Set(),finishColorHistory=new Map();
+export const DESIGN_STYLES=Object.freeze(BASE_DESIGN_STYLES.map((style,index)=>completeStyleFinishes(style,index,usedFinishColors,finishColorHistory)));
 const byId = new Map(DESIGN_STYLES.map(style => [style.id, style]));
-export const getDesignStyle = id => byId.get(id) || byId.get(DEFAULT_DESIGN_STYLE);
+export function getDesignStyle(input){
+  if(input?.materials&&input?.id)return input;
+  const id=typeof input==='string'?input:input?.designStyle||input?.id;
+  const style=byId.get(id)||byId.get(DEFAULT_DESIGN_STYLE);
+  return input?.customStyleEnabled?customizeStyle(style,input.customMaterials):style;
+}
 
 // One pure search index for the catalogue, including familiar names that are
 // not separate saved style IDs. A search never silently selects another style.

@@ -14,7 +14,7 @@ const models=SITE_OPTIONS.map(site=>{
 });
 
 test('schema 37 starts Sternicza with the two-car proposal and leaves other properties unchanged',()=>{
-  assert.equal(STATE_VERSION,37);
+  assert.equal(STATE_VERSION,38);
   for(const {site,model} of models){
     assert.equal(model.DEFAULTS.basementGarageEnabled,site.id==='sternicza-11',site.id);
     assert.equal(model.sanitizeState().basementGarageEnabled,site.id==='sternicza-11',site.id);

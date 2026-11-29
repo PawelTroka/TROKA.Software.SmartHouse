@@ -27,7 +27,7 @@ export const KITCHEN_MODULES=Object.freeze([
   fixed({id:'wet-end-rear',run:'sink',width:.020,kind:'end-panel'}),
   fixed({id:'peninsula-corner',run:'peninsula',width:.650,kind:'blind-corner',assignment:'Access from dining side for serving dishes'}),
   fixed({id:'peninsula-drawers',run:'peninsula',width:.900,kind:'drawers',assignment:'Cutlery top, daily crockery middle, deep pans below'}),
-  fixed({id:'wine-cooler',run:'peninsula',width:.600,kind:'clear-niche',assignment:'Two-zone wine storage with front ventilation'}),
+  fixed({id:'nutrition-drawers',run:'peninsula',width:.600,kind:'drawers',assignment:'Shakers, food containers and everyday nutrition supplies'}),
   fixed({id:'peninsula-end',run:'peninsula',width:.050,kind:'end-panel'}),
   fixed({id:'cooking-corner',run:'cooking',width:1.200,kind:'blind-corner',assignment:'Swing-out corner baskets through a 520 mm access front'}),
   fixed({id:'hob-drawers',run:'cooking',width:.900,kind:'drawers',assignment:'Utensils and pots below the induction hob'}),
@@ -50,7 +50,9 @@ export function luxuryKitchenSchedule(options={}){
     row('kitchen-steam-oven','Combi-steam oven · 67 L',.60,.63,.596,'Plumbed Miele Diamond oven with HydroClean, installed in a 600 mm tower.',r.steamOven),
     row('kitchen-speed-oven','Microwave / speed oven · 43 L',.60,.63,.456,'Separate compact oven with 1000 W microwave above the combi-steam oven.',r.speedOven),
     row('kitchen-fridge','Four-door fridge-freezer · 96 cm bay',.96,.79,1.83,'905 mm product in a wider ventilated bay; 731 mm body depth plus rear allowance. Final hinge clearances follow its installation drawing.',r.fridge),
-    row('kitchen-wine-cooler','Wine cooler · 60 cm',.60,.85,.816,'Undercounter two-zone cooler in the peninsula; modeled grille gives at least 430 cm² free ventilation.',r.wineCooler),
+    options.alcoholFreeKitchen===false
+      ?row('kitchen-wine-cooler','Wine cooler · 60 cm',.60,.85,.816,'Archived undercounter two-zone cooler; modeled grille gives at least 430 cm² free ventilation.',r.wineCooler)
+      :row('kitchen-nutrition-drawers','Nutrition drawers · 60 cm',.60,.85,.90,'Three full-depth drawers replace the wine cooler: shaker bottles, food containers and everyday nutrition supplies behind matching closed fronts.',null,true,'storage'),
     row('kitchen-nutrition-pantry','Hidden nutrition pantry · 55 cm',.55,.63,2.70,'Closed, labelled storage for powder tubs, supplements, a blender and compact appliances; deep pull-outs keep the contents reachable.',null,true,'storage'),
     row('kitchen-pantry-corner','Full-height corner pantry · 55 cm',.55,.63,2.70,'Fills the retained corner with bulk-food and occasional-appliance storage.',null,true,'storage'),
     row('peninsula-drawers','Peninsula drawers · 90 cm',.90,.85,.90,'Cutlery above, crockery in the middle and deep pan drawers below.',null,true,'storage'),
@@ -79,8 +81,8 @@ export function luxuryKitchenFixtures(options={}){
     item('kitchen-wall-storage','wallCabinet','Continuous cooking-wall storage with concealed extraction',2.075,8.47,3.41,.34,{front:[0,-1],baseHeight:1.48,height:1.22,wallMounted:true,ceilingFitted:true,ceilingScribe:.05}),
     item('kitchen-pantry-corner','storage','Full-height corner pantry for bulk and occasional appliances',4.10,8.365,.63,.55,{front:[-1,0],height:2.70,pantry:true,corner:true,ceilingFitted:true,ceilingScribe:.05,
       equipmentLabel:applianceLabel('Corner pantry','Bulk and occasional appliances',1.60)}),
-    item('kitchen-island','counter','Connected peninsula with wine cooler and assigned drawers',1.45,5.325,2.20,.85,{height:.90,front:[0,1],variant:'social-peninsula',drawers:true,
-      modules:[{x:-.775,width:.65,backAccess:true,assignment:'Dining-side serving storage'},{x:0,width:.90,drawers:true,assignment:'Cutlery, crockery and pans'},{x:.75,width:.60,appliance:'kitchen-wine-cooler'}],
+    item('kitchen-island','counter',options.alcoholFreeKitchen===false?'Connected peninsula with wine cooler and assigned drawers':'Connected peninsula with serving, crockery and nutrition drawers',1.45,5.325,2.20,.85,{height:.90,front:[0,1],variant:'social-peninsula',drawers:true,
+      modules:[{x:-.775,width:.65,backAccess:true,assignment:'Dining-side serving storage'},{x:0,width:.90,drawers:true,assignment:'Cutlery, crockery and pans'},options.alcoholFreeKitchen===false?{x:.75,width:.60,appliance:'kitchen-wine-cooler'}:{x:.75,width:.60,drawers:true,assignment:'Shakers, food containers and nutrition supplies'}],
       joinedCounter:'west-counter',waterfallEnds:[1],approaches:[[1.85,6.30],[3.15,5.325]]}),
     item('hob','hob','80 cm induction cooktop with flush glass',2.02,8.31,.80,.52,{hostId:'street-counter',front:[0,-1],induction:true,equipmentLabel:applianceLabel('Induction · 80 cm','Flush cooking zone',.98)}),
     item('kitchen-sink','sink','Franke Box Center workstation sink · 540 + 270 mm bowls',.675,6.94,.510,.860,{hostId:'west-counter',front:[1,0],basins:2,bowlWidths:[.540,.270],bowlDepth:.410,bowlHeight:.200,worktopOpening:{width:.836,depth:.436},
@@ -95,8 +97,11 @@ export function luxuryKitchenFixtures(options={}){
       equipmentLabel:applianceLabel('Microwave / speed oven','Miele H 7840 BM · 43 L',1.50),...reference('speedOven')}),
     item('kitchen-nutrition-pantry','cabinetLabel','Hidden protein, supplements and appliance pantry',4.10,7.815,.63,.55,{front:[-1,0],hostId:'east-counter',height:2.70,nonBlocking:true,
       contents:['Protein powder tubs','Supplement containers','Blender and shaker bottles','Small-appliance garage'],equipmentLabel:applianceLabel('Nutrition pantry · 55 cm','Powders · supplements · appliances',1.62)}),
-    item('kitchen-wine-cooler','wineCooler','Miele two-zone undercounter wine cooler',2.20,5.325,.60,.85,{front:[0,1],hostId:'kitchen-island',height:.816,actualDepth:.570,
-      approach:[2.20,6.30],ventilationFreeAreaCm2:436.8,equipmentLabel:applianceLabel('Wine cooler · 60 cm','Miele · two zones',.72),...reference('wineCooler')}),
+    options.alcoholFreeKitchen===false
+      ?item('kitchen-wine-cooler','wineCooler','Miele two-zone undercounter wine cooler',2.20,5.325,.60,.85,{front:[0,1],hostId:'kitchen-island',height:.816,actualDepth:.570,
+        approach:[2.20,6.30],ventilationFreeAreaCm2:436.8,equipmentLabel:applianceLabel('Wine cooler · 60 cm','Miele · two zones',.72),...reference('wineCooler')})
+      :item('kitchen-nutrition-drawers','cabinetLabel','Three concealed nutrition and food-container drawers',2.20,5.325,.60,.85,{front:[0,1],hostId:'kitchen-island',height:.90,nonBlocking:true,
+        equipmentLabel:applianceLabel('Nutrition drawers · 60 cm','Shakers · containers · daily supplies',.64)}),
     item('kitchen-cutlery-drawers','cabinetLabel','Cutlery, daily crockery and deep pan drawers',1.45,5.325,.90,.85,{front:[0,1],hostId:'kitchen-island',nonBlocking:true,
       equipmentLabel:applianceLabel('Peninsula drawers · 90 cm','Cutlery · crockery · deep pans',.64)}),
     item('kitchen-cooking-drawers','cabinetLabel','Utensils and pot drawers below induction',2.02,8.31,.90,.62,{front:[0,-1],hostId:'street-counter',nonBlocking:true,
@@ -117,13 +122,16 @@ export function luxuryKitchenFixtures(options={}){
 
 export function luxuryKitchenSummary(options={}){
   return {kind:'fitted-luxury-kitchen',schedule:luxuryKitchenSchedule(options),modules:KITCHEN_MODULES.flatMap(m=>m.id==='dishwasher-2'&&secondaryWidth(options)===.45?
-      [{...m,width:.45},{id:'wet-tray-pullout',run:'sink',width:.150,kind:'pull-out',assignment:'Tray storage beside the slimline dishwasher'}]:[{...m}]),equipment:KITCHEN_APPLIANCE_REFERENCES,
+      [{...m,width:.45},{id:'wet-tray-pullout',run:'sink',width:.150,kind:'pull-out',assignment:'Tray storage beside the slimline dishwasher'}]:
+      m.id==='nutrition-drawers'&&options.alcoholFreeKitchen===false?[{id:'wine-cooler',run:'peninsula',width:.600,kind:'clear-niche',assignment:'Archived two-zone wine storage'}]:[{...m}]),
+    equipment:Object.fromEntries(Object.entries(KITCHEN_APPLIANCE_REFERENCES).filter(([key])=>key!=='wineCooler'||options.alcoholFreeKitchen===false)),alcoholFree:options.alcoholFreeKitchen!==false,
     clearances:{wetRun:2.25,dishwasherClearNiches:[.60,secondaryWidth(options)],sinkBase:1.01,wetEndPanels:.020,
       cabinetHeightDatum:.900,worktopHeight:.919,worktopUnderside:.881,dishwasherHeight:.845,remainingAboveDishwasher:.036,
       peninsulaLength:2.20,entryBesideChimney:1.18,counterToFridge:2.66,openDishwasherAisle:2.005,
       fridgeBay:{width:.96,depth:.79,bodyWidth:.905,bodyDepth:.731,rearAllowance:.059,combinedSideAllowance:.055},
-      wineVentFreeAreaCm2:436.8,installationNote:'Planning envelopes; final appliance drawings govern ventilation, hinge openings, services, worktop cut-outs and mounting.'},
+      ...(options.alcoholFreeKitchen===false?{wineVentFreeAreaCm2:436.8}:{nutritionDrawerWidth:.60}),installationNote:'Planning envelopes; final appliance drawings govern ventilation, hinge openings, services, worktop cut-outs and mounting.'},
     mirror:{width:2.55,height:2.34,bottom:.18,top:2.52,wall:'Hall face of kitchen enclosure',normal:[1,0,0]},
     storage:['Waste sorting and cleaning under sink','900 mm cutlery / crockery / pan drawers in peninsula','900 mm utensils / pots below hob',
+      ...(options.alcoholFreeKitchen===false?[]:['600 mm nutrition and food-container drawers']),
       '900 mm preparation drawers','410 mm spice pull-out','1200 mm blind corner with swing-out baskets','550 mm hidden nutrition and appliance pantry','550 mm full-height corner pantry','Cooking-wall and refrigerator-top cupboards']};
 }

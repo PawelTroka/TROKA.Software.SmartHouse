@@ -8,6 +8,7 @@ import * as THREE from '../vendor/three.module.js';
 import {DESIGN_STYLES,getDesignStyle} from '../src/design-styles.js';
 import {getStyleMaterialSamples,MATERIAL_ASSETS} from '../src/material-catalogue.js';
 import {interiorMaterials} from '../src/interior-materials.js';
+import {createFinishVariantPixels,normalizeVariantPhotograph} from '../src/style-texture-variants.js';
 import {applyExteriorSurface} from '../src/exterior-materials.js';
 const root=new URL('../',import.meta.url),version=JSON.parse(readFileSync(new URL('package.json',root))).version;
 const photos=await import(new URL(`src/material-assets.js?v=${version}`,root));
@@ -39,14 +40,14 @@ function currentExteriorPigments(){
  * The canvas stub only suppresses unrelated generated canvases and image IO;
  * it never supplies the photographic pixels used by the swatch generator. */
 export function captureStyleMaterials(styleOrId,{interior=false}={}){
-  const style=getDesignStyle(typeof styleOrId==='string'?styleOrId:styleOrId.id);
+  const style=getDesignStyle(styleOrId);
   const oldDocument=globalThis.document,oldLoad=THREE.ImageLoader.prototype.load;
   globalThis.document=canvasDocument();THREE.ImageLoader.prototype.load=()=>({});
   const materials=[],geometries=[];let bundle;
   try{
     const refs=getStyleMaterialSamples(style,{interior,calibrated:false});
     if(interior){
-      bundle=interiorMaterials(style.id);materials.push(bundle.m.wall,bundle.m.wood,bundle.architecturalFloor,bundle.m.fabric);
+      bundle=interiorMaterials(style);materials.push(bundle.m.wall,bundle.m.wood,bundle.architecturalFloor,bundle.m.fabric);
       const group=new THREE.Group();for(const material of materials){const geo=new THREE.BoxGeometry();geometries.push(geo);group.add(new THREE.Mesh(geo,material));}
       photos.projectArchitecturalMaterialUVs(group);
     }else{
@@ -65,7 +66,7 @@ export function captureStyleMaterials(styleOrId,{interior=false}={}){
       if(photo){
         const [key,spec]=Object.entries(MATERIAL_ASSETS).find(([,spec])=>spec.id===photo.id);
         return {...common,asset:key,sourceId:photo.id,sourceFile:spec.files.diffuse,meters:spec.meters,
-          colorMode:map.record.key.endsWith('#natural')?'natural':'palette'};
+          colorMode:map.record.key.endsWith('#natural')?'natural':'palette',variant:photo.variant||null};
       }
       if(map?.image?.data)return {...common,sourceId:'procedural:'+ref.finish,colorMode:'procedural',meters:[1,1],
         width:map.image.width,height:map.image.height,pixels:new Uint8Array(map.image.data)};
@@ -82,7 +83,7 @@ export function calibratedSamplePixel(rgb8,descriptor){
   const rgb=rgb8.map(value=>linear[value]);
   const map=descriptor.colorMode==='procedural'?rgb:photos.photographicReflectance(rgb,MATERIAL_ASSETS[descriptor.asset],[0,0,0],descriptor.colorMode);
   // Match the renderer's sRGB 8-bit canvas upload before pigment multiplication.
-  return map.map((value,i)=>encode(linear[encode(value)]*descriptor.pigment[i]));
+  return map.map((value,i)=>encode(linear[encode(descriptor.variant?Math.min(1,value/.8):value)]*descriptor.pigment[i]));
 }
 
 function python(code,args=[],input){
@@ -112,9 +113,21 @@ export function generateStyleMaterialSwatches(){
       }
       normalized.set(sourceKey,[{data,width:source.width,height:source.height}]);
     }
-    const levels=normalized.get(sourceKey),size=256,output=Buffer.alloc(size*size*3);
+    let levels=normalized.get(sourceKey);
+    if(descriptor.variant){
+      const variantKey=sourceKey+'@'+descriptor.variant.textureKey;
+      if(!normalized.has(variantKey)){
+        const input=levels[0],rgba=new Uint8ClampedArray(input.width*input.height*4);
+        for(let i=0,j=0;i<input.data.length;i+=3,j+=4){for(let c=0;c<3;c++)rgba[j+c]=encode(input.data[i+c]);rgba[j+3]=255;}
+        const varied=createFinishVariantPixels(normalizeVariantPhotograph(rgba),input.width,input.height,descriptor.variant,'diffuse',256),data=new Float32Array(256*256*3);
+        for(let i=0,j=0;i<varied.data.length;i+=4,j+=3)for(let c=0;c<3;c++)data[j+c]=linear[varied.data[i+c]];
+        normalized.set(variantKey,[{data,width:256,height:256}]);
+      }
+      levels=normalized.get(variantKey);
+    }
+    const size=160,output=Buffer.alloc(size*size*3);
     const span={wall:.8,wood:.4,floor:1.2,fabric:.18}[descriptor.role];
-    const du=source.width*span/descriptor.meters[0]/size,dv=source.height*span/descriptor.meters[1]/size;
+    const du=levels[0].width*span/descriptor.meters[0]/size,dv=levels[0].height*span/descriptor.meters[1]/size;
     const lod=Math.max(0,Math.log2(Math.max(du,dv))),lo=Math.floor(lod),fraction=lod-lo;
     while(levels.length<=lo+1){
       const previous=levels.at(-1),width=Math.max(1,Math.floor(previous.width/2)),height=Math.max(1,Math.floor(previous.height/2)),data=new Float32Array(width*height*3);
@@ -140,14 +153,14 @@ export function generateStyleMaterialSwatches(){
     const signature=createHash('sha256').update('jpeg86-444-v1').update(output).digest('hex').slice(0,20),file=signature+'_swatch.jpg';
     if(!unique.has(file)){
       const target=fileURLToPath(new URL(file,folder));
-      const stats=JSON.parse(python('from PIL import Image,ImageStat\nimport sys,json\nim=Image.frombytes("RGB",(256,256),sys.stdin.buffer.read())\nim.save(sys.argv[1],quality=86,optimize=True,subsampling=0)\ns=ImageStat.Stat(Image.open(sys.argv[1]))\nprint(json.dumps({"meanSrgb":s.mean,"stdSrgb":s.stddev}))',[target],output));
+      const stats=JSON.parse(python('from PIL import Image,ImageStat\nimport sys,json\nim=Image.frombytes("RGB",(160,160),sys.stdin.buffer.read())\nim.save(sys.argv[1],quality=86,optimize=True,subsampling=0)\ns=ImageStat.Stat(Image.open(sys.argv[1]))\nprint(json.dumps({"meanSrgb":s.mean,"stdSrgb":s.stddev}))',[target],output));
       const bytes=readFileSync(target);unique.set(file,{file,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),...stats});
     }
     const {pixels:omit,...description}=descriptor;
     const entry={...description,key,viewMeters:span,...unique.get(file)};records.push(entry);
     lookup[key]={file,colorMode:descriptor.colorMode,pigment:descriptor.pigment};
   }
-  const manifest={version:1,method:'Production material pigment + production photographicReflectance in linear light; source texture quantization reproduced before pigment multiplication. Unlit albedo, no invented lighting.',
+  const manifest={version:1,method:'Production material pigment + production photographicReflectance in linear light; source texture quantization and unique fabrication variants reproduced before pigment multiplication. Unlit albedo, no invented lighting.',
     sampleCount:records.length,uniqueFiles:unique.size,totalBytes:[...unique.values()].reduce((sum,r)=>sum+r.bytes,0),samples:records};
   writeFileSync(new URL('manifest.json',folder),JSON.stringify(manifest,null,2)+'\n');
   for(const file of readdirSync(folder))if(file.endsWith('_swatch.jpg')&&!unique.has(file))unlinkSync(new URL(file,folder));

@@ -1,8 +1,8 @@
 import * as THREE from '../vendor/three.module.js';
-import {toWorld} from './orientation.js?v=1.41.0';
-import {facadeSolidPanels} from './renovation-architecture.js?v=1.41.0';
-import {slidingPanelLayout} from './hst-system.js?v=1.41.0';
-import {createReflectivePrivacyGlassMaterials} from './privacy-glazing.js?v=1.41.0';
+import {toWorld} from './orientation.js?v=1.42.0';
+import {facadeSolidPanels} from './renovation-architecture.js?v=1.42.0';
+import {slidingPanelLayout} from './hst-system.js?v=1.42.0';
+import {createReflectivePrivacyGlassMaterials} from './privacy-glazing.js?v=1.42.0';
 
 /** Proposed mapped-house walls and apertures. Current uses its original path.
  * Geometry is batched across the house by finish, rather than by wall cell or

@@ -134,10 +134,56 @@ export function applyLivingCinema(plan,id){
       'The garden salon removes the display, speakers, subwoofers and AV cabinet. Both side-garden picture windows remain open.'],
   };
 }
+
+/** Mount surrounds only on an actual solid wall at the speaker's height.
+ * Search a small angular compromise within the surround sectors; a window,
+ * HST, passage or missing wall leaves the original slim stand in place. */
+export function applyOnWallSurrounds(plan){
+  const cinema=plan.livingCinema,listener=cinema?.listener;
+  if(!cinema?.hasCinema||!listener)return plan;
+  const cross=(a,b)=>a[0]*b[1]-a[1]*b[0],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+  const fixtures=cinema.fixtures.map(f=>{
+    if(!['SL','SR','SBL','SBR'].includes(f.channel))return f;
+    const rear=f.channel.startsWith('SB'),sign=f.channel.endsWith('L')?-1:1;
+    const angles=rear?[140,139,141,138,142,137,143,136,144,135,145,146,147,148,149,150]:[100,99,101,98,102,97,103,96,104,95,105,94,106,93,107,92,108,91,109,90,110];
+    const candidates=[];
+    for(const angle of angles){
+      const [fx,fz]=listener.forward,theta=rad(angle*sign),ray=[fx*Math.cos(theta)-fz*Math.sin(theta),fz*Math.cos(theta)+fx*Math.sin(theta)];
+      for(const wall of plan.walls){
+        const delta=sub(wall.b,wall.a),length=Math.hypot(...delta);if(length<.30)continue;
+        const along=delta.map(v=>v/length),normal=[-along[1],along[0]],toListener=sub([listener.x,listener.z],wall.a);
+        if(normal[0]*toListener[0]+normal[1]*toListener[1]<0){normal[0]*=-1;normal[1]*=-1;}
+        const inset=wall.thickness/2+.075/2+.006;
+        const a=[wall.a[0]+normal[0]*inset,wall.a[1]+normal[1]*inset],den=cross(ray,along);
+        if(Math.abs(den)<1e-8)continue;
+        const offset=sub(a,[listener.x,listener.z]),distance=cross(offset,along)/den,t=cross(offset,ray)/den;
+        if(distance<.55||distance>3.5||t<.16||t>length-.16)continue;
+        const x=listener.x+distance*ray[0],z=listener.z+distance*ray[1];
+        if(x<.35||x>10.42||z<.35||z>4.85)continue;
+        const bottom=f.mountHeight-f.height/2,top=f.mountHeight+f.height/2;
+        if(bottom<.15||top>wall.height-.10)continue;
+        // Include a 50 mm installation margin around every opening.
+        if(wall.openings.some(o=>t+.15>o.offset&&t-.15<o.offset+o.width&&top+.05>(o.sill||0)&&bottom-.05<(o.sill||0)+o.height))continue;
+        const mounted=device(listener,f.channel,x,z,{height:f.mountHeight,wall:true,normal});
+        candidates.push({...mounted,wallId:wall.id,wallOffset:round(t),wallSurface:[round(x-normal[0]*(.075/2+.006)),round(z-normal[1]*(.075/2+.006))],
+          mountingReason:'Solid wall verified against the full opening and speaker envelopes',angleCompromiseDegrees:round(angle-(rear?140:100)),
+          score:Math.abs(angle-(rear?140:100))*10+Math.hypot(x-f.x,z-f.z)});
+      }
+    }
+    if(!candidates.length)return {...f,mountingReason:'Retained on a slim stand: no solid wall in the acceptable surround sector; glazing and passages remain clear'};
+    candidates.sort((a,b)=>a.score-b.score);const {score,...mounted}=candidates[0];return mounted;
+  });
+  const byId=new Map(fixtures.map(f=>[f.id,f])),surrounds=fixtures.filter(f=>['SL','SR','SBL','SBR'].includes(f.channel));
+  const wallMounted=surrounds.filter(f=>f.wallId),standMounted=surrounds.filter(f=>!f.wallId);
+  const audio={...cinema.audio,onWallSurroundCount:wallMounted.length,standSurroundCount:standMounted.length,
+    mountingNote:'Only solid wall segments receive on-wall surrounds. HST glazing, side windows and passages are excluded; other surrounds retain their slim stands.'};
+  return {...plan,fixtures:plan.fixtures.map(f=>byId.get(f.id)||f),livingCinema:{...cinema,fixtures,audio},
+    issues:[...plan.issues,`${wallMounted.length} surround ${wallMounted.length===1?'speaker is':'speakers are'} mounted on verified solid wall segments; ${standMounted.length} retain slim stands to preserve the glazing and open passages. Final bracket aiming and acoustic calibration remain required.`]};
+}
 export function livingCinemaDiagnostics(plan){
   const c=plan.livingCinema;if(!c)return null;
   return {id:c.id,label:c.label,recommended:c.recommended,hasCinema:c.hasCinema,sideWindows:c.sideWindows,listener:c.listener,screen:c.screen,
     audio:c.audio,clearances:c.clearances,channels:c.fixtures.filter(f=>f.channel).map(f=>({id:f.id,channel:f.channel,layer:f.layer,x:f.x,z:f.z,
-      mountHeight:f.mountHeight,mounting:f.mounting||'floor',azimuthDegrees:f.azimuthDegrees,elevationDegrees:f.elevationDegrees,sagittalDegrees:f.sagittalDegrees})),
+      mountHeight:f.mountHeight,mounting:f.mounting||'floor',wallId:f.wallId||null,mountingReason:f.mountingReason||null,azimuthDegrees:f.azimuthDegrees,elevationDegrees:f.elevationDegrees,sagittalDegrees:f.sagittalDegrees})),
     furniture:c.fixtures.filter(f=>!f.channel).map(({id,kind,x,z,width,depth,front})=>({id,kind,x,z,width,depth,front}))};
 }
