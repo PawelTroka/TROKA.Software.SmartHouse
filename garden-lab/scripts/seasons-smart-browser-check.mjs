@@ -29,7 +29,14 @@ async function checked(id,value){const input=await reveal('#'+id);await input.se
 async function select(id,value){const input=await reveal('#'+id);await input.selectOption(value);await frames();assert.equal(await input.inputValue(),value);}
 async function number(id,value){const input=await reveal('#'+id+'-value');await input.fill(String(value));await input.press('Tab');await frames();assert.equal(Number(await input.inputValue()),value);}
 async function diagnostics(){return page.locator('#render-diagnostics').evaluate(node=>({season:JSON.parse(node.dataset.seasonalEffects||'null'),smart:JSON.parse(node.dataset.smartLighting||'null'),motion:node.dataset.motionActive==='true',frames:Number(node.dataset.frames)}));}
-async function awaitState(predicate,arg){await page.waitForFunction(({source,arg})=>{const d=document.querySelector('#render-diagnostics')?.dataset;if(!d)return false;const value={season:JSON.parse(d.seasonalEffects||'null'),smart:JSON.parse(d.smartLighting||'null'),motion:d.motionActive==='true'};return Function('value','arg','return ('+source+')(value,arg)')(value,arg);},{source:predicate.toString(),arg},{timeout:60000});return diagnostics();}
+async function awaitState(predicate,arg){
+  const deadline=Date.now()+60000,remaining=()=>Math.max(1,deadline-Date.now());
+  // Revealing the lighting controls scrolls the scene offscreen, where drawing
+  // deliberately pauses. Return to the public viewport before waiting for its
+  // rendered diagnostics; scrolling and the state wait share the same deadline.
+  await page.locator('#scene-host').scrollIntoViewIfNeeded({timeout:remaining()});
+  await page.waitForFunction(({source,arg})=>{const d=document.querySelector('#render-diagnostics')?.dataset;if(!d)return false;const value={season:JSON.parse(d.seasonalEffects||'null'),smart:JSON.parse(d.smartLighting||'null'),motion:d.motionActive==='true'};return Function('value','arg','return ('+source+')(value,arg)')(value,arg);},{source:predicate.toString(),arg},{timeout:remaining()});return diagnostics();
+}
 async function capture(name,selector='#scene-host'){
   const file=name+'.png';await page.locator(selector).scrollIntoViewIfNeeded({timeout:120000});await frames();
   const options={path:path.join(output,file),type:'png',animations:'disabled',scale:'css'};
