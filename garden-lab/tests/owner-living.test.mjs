@@ -27,6 +27,10 @@ test('selected hardware gives exact 7.2.4 channel inventory, no Voice of God, an
 test('A uses three solid walls and one stand; B two walls, one actual joinery support and one stand; D four stands',()=>{
   for(const [id,w,j,s]of [['right-media',3,0,1],['left-media',2,1,1],['crosswall-media',0,0,4]]){const p=plan(id),sur=p.fixtures.filter(f=>['SL','SR','SBL','SBR'].includes(f.channel));
     assert.equal(sur.filter(f=>f.wallId).length,w);assert.equal(sur.filter(f=>f.mounting==='joinery').length,j);assert.equal(sur.filter(f=>f.mounting==='backed-stand').length,s);
+    for(const f of sur.filter(f=>f.mounting==='backed-stand')){
+      const {listener}=p.livingCinema,dx=listener.x-f.x,dz=listener.z-f.z,length=Math.hypot(dx,dz);
+      assert.ok((f.front[0]*dx+f.front[1]*dz)/length>1-1e-10,id+' '+f.channel+' stand cabinet must face the listener');
+    }
     for(const f of sur.filter(f=>f.wallId))assert.ok(ownerMountIsSolid(p,f),id+' '+f.channel);
     for(const f of sur.filter(f=>f.mounting==='joinery'))assert.ok(p.fixtures.some(s=>s.id===f.supportFixtureId&&s.kind==='cinemaJoineryPanel'));
     if(id!=='crosswall-media')for(const f of sur.filter(f=>f.channel.startsWith('SB')))assert.ok(Math.abs(f.azimuthDegrees)>150,'Dining-wall compromise must remain explicit');

@@ -38,10 +38,12 @@ async function screenshot(name){await ready();await q('#scene-host').screenshot(
 async function view(design,local,aim,eye=1.20){
   const frame=houseModelFrame(data,design.settings),p=frame.toSite(...local),t=frame.toSite(...aim);
   const url=await share(),params=new URLSearchParams(url.hash.slice(1)),before=await frameCount();
-  for(const [key,value]of Object.entries({mode:'eye',preset:'custom',observerX:p[0],observerY:p[1],eyeHeight:eye,lookYaw:Math.atan2(-(t[0]-p[0]),t[1]-p[1])*180/Math.PI,lookPitch:-5,fov:70,interiorEnabled:false,interiorView:'plan'}))params.set(key,String(value));
+  for(const [key,value]of Object.entries({mode:'eye',preset:'custom',observerX:p[0],observerY:p[1],eyeHeight:eye,lookYaw:Math.atan2(-(t[0]-p[0]),t[1]-p[1])*180/Math.PI,lookPitch:-5,interiorEnabled:false,interiorView:'plan'}))params.set(key,String(value));
   url.hash=params.toString();await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:remaining()});await ready(before);
   assert.equal(await q('#viewport').getAttribute('data-mode'),'eye');
-  const pose=(await diagnostics()).cameraView;assert.equal(pose.mode,'eye');assert.equal(pose.fov,70);
+  // Static eye views retain the 65-degree inspection lens. The 70-degree
+  // walking lens is selected by room entry below; fov is not a share field.
+  const pose=(await diagnostics()).cameraView;assert.equal(pose.mode,'eye');assert.equal(pose.fov,65);
   assert.ok(Math.hypot(pose.position[0]-p[0],pose.position[2]-p[1])<.02);assert.ok(Math.abs(pose.position[1]-(frame.floorZ+eye))<.02,'Capture uses the requested seated/standing eye level');
 }
 function verifyCinema(design,rendered,id,counts){
@@ -71,6 +73,7 @@ async function openRoom(floor,room){
   await q('#interior-host [data-view="room"]').click({timeout:remaining()});
   await q('#interior-host').waitFor({state:'hidden',timeout:remaining()});await ready();
   await page.waitForFunction(floor=>document.querySelector('#scene-host canvas')?.dataset.walkFloor===floor,floor,{timeout:remaining()});
+  assert.equal(Number(await q('#scene-host canvas').getAttribute('data-walk-fov')),WALK_COMFORT.fov,'Room walking retains its 70-degree lens');
 }
 async function turnTo(target){
   const canvas=q('#scene-host canvas');

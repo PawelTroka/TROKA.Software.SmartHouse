@@ -204,10 +204,18 @@ function verifyPrivateGarden(exported,reference,id){
   assert.equal(beds.length,exported.settings.poolSunbedSides+1,id+' keeps the selected sunbed count');
   assert.ok(beds.length>=2&&beds.length<=4);
   assert.deepEqual(beds,reference.gardenLayout.sunbeds,id+' cannot move the shared poolside row');
-  assert.ok(beds.every(b=>b.kind==='lounger'&&b.width===.78&&b.length===2&&b.back==='north'&&b.y===beds[0].y&&b.poolEdge==='garden'),
-    id+' keeps matching head/foot lines and direction');
-  for(let i=1;i<beds.length;i++)assert.ok(Math.abs(beds[i].x-beds[i-1].x-beds[i-1].width-.32)<1e-8,
-    id+' keeps equal side-by-side gaps');
+  if(exported.settings.poolFacingSunbeds===true){
+    assert.ok(beds.every(b=>b.kind==='lounger'&&b.width===2&&b.length===.78&&b.back==='west'&&b.x===beds[0].x&&b.poolEdge==='garden'),
+      id+' keeps matching head/foot lines facing the pool');
+    assert.ok(beds.every(b=>b.x+b.width<garden.pool.x-garden.pool.coping),id+' keeps the feet clear of the pool coping');
+    for(let i=1;i<beds.length;i++)assert.ok(Math.abs(beds[i].y-beds[i-1].y-beds[i-1].length-.32)<1e-8,
+      id+' keeps equal side-by-side gaps along the pool');
+  }else{
+    assert.ok(beds.every(b=>b.kind==='lounger'&&b.width===.78&&b.length===2&&b.back==='north'&&b.y===beds[0].y&&b.poolEdge==='garden'),
+      id+' keeps the archived head/foot lines and direction');
+    for(let i=1;i<beds.length;i++)assert.ok(Math.abs(beds[i].x-beds[i-1].x-beds[i-1].width-.32)<1e-8,
+      id+' keeps the archived side-by-side gaps');
+  }
   assert.equal(garden.dining,null,id+' cannot restore the exposed dining area');
   assert.equal(garden.diningVisible,false,id+' has no displayed garden dining area');
   assert.deepEqual(garden.furniture,beds,id+' renders only the requested individual poolside chaises');
@@ -285,7 +293,10 @@ try{
   await el('#style-search').fill('Beach House');assert.equal(await el('#style-grid button:visible').count(),1);assert.equal(await el('[data-style-id="beach-house"]').isVisible(),true);
   await el('#style-search').fill('Japandi');assert.equal(await el('#style-grid button:visible').count(),2);
   await el('#style-family').selectOption('Statement');assert.equal(await el('#style-empty').isVisible(),true);
-  await el('#style-search').fill('');assert.equal(await el('#style-grid button:visible').count(),4);
+  await el('#style-search').fill('');
+  const statementChoices=await el('#style-grid button:visible').evaluateAll(nodes=>nodes.map(node=>node.dataset.styleId).sort());
+  assert.deepEqual(statementChoices,['space-age','party-club','riviera-deco','palm-springs','milanese-gallery','barcelona-mosaic','bronze-pavilion'].sort(),
+    'Statement filter shows the four established and three new designs, with no designs from another family');
   await page.keyboard.press('Escape');await el('#style-dialog').waitFor({state:'hidden'});
   assert.ok(await el('#style-open').evaluate(e=>e===document.activeElement));
   check('All 44 choices including Custom are accessible; Beach House has its own searchable entry, Coastal retains Hamptons and seaside aliases, and filtering/focus return work');

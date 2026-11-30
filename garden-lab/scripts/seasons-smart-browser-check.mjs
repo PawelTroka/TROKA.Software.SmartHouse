@@ -51,7 +51,10 @@ try{
   await page.goto(baseURL+'/?site=sternicza-11',{waitUntil:'domcontentloaded',timeout:60000});await page.locator('#loading').waitFor({state:'hidden',timeout:90000});await page.locator('#scene-host canvas').waitFor({state:'visible',timeout:90000});
   assert.equal(await page.locator('meta[name="application-version"]').getAttribute('content'),version);
   await select('renderQuality','eco');await checked('sceneMotion',false);await checked('showDimensions',false);
-  await page.locator('[data-style-id="hidden-bali"]').click();await page.locator('[data-studio-inspect="garden"]').click();
+  await page.locator('#style-open').click();await page.locator('#style-dialog').waitFor({state:'visible'});
+  await page.locator('[data-style-id="hidden-bali"]').click();await page.locator('#style-dialog').waitFor({state:'hidden'});
+  assert.equal(await page.locator('#designStyle').inputValue(),'hidden-bali');
+  await page.locator('[data-studio-inspect="garden"]').click();
   await page.waitForFunction(()=>{const d=document.querySelector('#render-diagnostics')?.dataset;return d?.renderer==='webgl'&&Number(d.frames)>0&&Number(d.surfaceAssetsLoaded)+Number(d.surfaceAssetsFailed)===Number(d.surfaceAssetsRequested);},null,{timeout:90000});
   assert.equal(await page.locator('#render-diagnostics').getAttribute('data-surface-assets-failed'),'0');
   await checked('seasonalEffects',true);await checked('winterSnow',true);await checked('smartLightsEnabled',true);

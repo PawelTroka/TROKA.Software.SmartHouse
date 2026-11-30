@@ -72,7 +72,7 @@ export function applyOwnerLiving(plan,settings={}){
     for(const [ch,sign]of [['SW1',-1],['SW2',1]]){const p=point(frontL,0,sign*(frontHalf+.34));fixtures.push(speaker(l,ch,...p,'sub','floor',normal,OWNER_CINEMA_EQUIPMENT.sub.height/2,{adjacentTo:sign<0?'FL':'FR',calibrationRequired:true}));}
     const rearWall=b?'right-facade':'left-facade',rearX=b?10.352:.418;
     if(d){
-      for(const [ch,x,z]of [['SL',10.22,1.37],['SR',6.46,1.37],['SBL',9.22,.65],['SBR',7.48,.65]])fixtures.push(speaker(l,ch,x,z,'surround','backed-stand',[0,1],1.08,{mountingReason:'Owner-selected custom backed stand; both side windows remain clear'}));
+      for(const [ch,x,z]of [['SL',10.22,1.37],['SR',6.46,1.37],['SBL',9.22,.65],['SBR',7.48,.65]])fixtures.push(speaker(l,ch,x,z,'surround','backed-stand',null,1.08,{mountingReason:'Owner-selected custom backed stand aimed toward the listener; both side windows remain clear'}));
     }else{
       for(const [ch,z]of [['SBL',b?4.58:.82],['SBR',b?.82:4.58]]){
         const f=speaker(l,ch,rearX,z,'surround','wall',b?[-1,0]:[1,0],1.10,{wallId:rearWall,mountingReason:'Dining rear wall outside the picture-window edges; owner-approved angular compromise'});
@@ -83,11 +83,11 @@ export function applyOwnerLiving(plan,settings={}){
         // A structural joinery end panel, independent of the refrigerator skin.
         fixtures.push({id:'cinema-fridge-end-panel',kind:'cinemaJoineryPanel',label:'Reinforced refrigerator-bay end panel for surround',roomId:'front-kitchen',x:4.055,z:5.955,width:.79,depth:.030,height:1.83,rotation:0,fixedLayout:true,wallMounted:true,front:[0,-1],ownerEquipment:true,supportFixtureId:'kitchen-fridge'});
         fixtures.push(speaker(l,'SL',3.96,5.88,'surround','joinery',[0,-1],1.10,{supportFixtureId:'cinema-fridge-end-panel',mountingReason:'Dedicated furniture end panel beside the fridge bay; independent of the appliance'}));
-        fixtures.push(speaker(l,'SR',3.65,.80,'surround','backed-stand',[0,1],1.08));
+        fixtures.push(speaker(l,'SR',3.65,.80,'surround','backed-stand',null,1.08));
       }else{
         const sr=speaker(l,'SR',7.25,4.782,'surround','wall',[0,-1],1.10,{wallId:'right-wet-crosswall',mountingReason:'Solid retained inner wall'});
         if(!ownerMountIsSolid(plan,sr))throw new Error('Owner side surround intersects an opening');fixtures.push(sr);
-        fixtures.push(speaker(l,'SL',7.13,.80,'surround','backed-stand',[0,1],1.08));
+        fixtures.push(speaker(l,'SL',7.13,.80,'surround','backed-stand',null,1.08));
       }
     }
     const h=plan.clearHeight-.19,topRun=d?1.12:1.35;
