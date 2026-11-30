@@ -94,7 +94,7 @@ try{
     args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
   const context=await browser.newContext({viewport:{width:1240,height:868},deviceScaleFactor:1,reducedMotion:'reduce',acceptDownloads:true});
   page=await context.newPage();page.setDefaultTimeout(20000);page.on('pageerror',error=>report.errors.push(error.message));
-  await page.goto(base+'/?site=sternicza-11',{waitUntil:'domcontentloaded',timeout:SCENE_TIMEOUT});
+  await page.goto(base+'/?site=sternicza-11#v=38&site=sternicza-11',{waitUntil:'domcontentloaded',timeout:SCENE_TIMEOUT});
   await q('#loading').waitFor({state:'hidden',timeout:SCENE_TIMEOUT});
   assert.equal(await q('meta[name="application-version"]').getAttribute('content'),version);
   await q('#scene-host canvas').waitFor({state:'visible',timeout:SCENE_TIMEOUT});

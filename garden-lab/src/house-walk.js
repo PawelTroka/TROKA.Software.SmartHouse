@@ -1,17 +1,18 @@
-import {getHouseFloorPlan,houseModelFrame} from './house-model.js?v=1.42.0';
-import {containsPoint,wallPanels,ringBounds} from './interior-geometry.js?v=1.42.0';
-import {roomPose,walkGeometry} from './interior-navigation.js?v=1.42.0';
-import {stairTreads} from './stair-surfaces.js?v=1.42.0';
-import {stairLandingGuards,landingGuardTop} from './stair-guards.js?v=1.42.0';
-import {slidingPanelLayout} from './hst-system.js?v=1.42.0';
-import {gardenGroundAt,terrainAt,terraceGroundReference,jacuzziBounds,spaLevels,pointInPolygon} from './geometry.js?v=1.42.0';
-import {terraceStairs} from './layout.js?v=1.42.0';
-import {gardenProgram,poolBounds} from './garden-program.js?v=1.42.0';
-import {jacuzziCoverLayout,coldPlungeCoverLayout,spaCoverAtProgress} from './spa-covers.js?v=1.42.0';
-import {garageLayout,garageVehiclePose} from './garage-ramp.js?v=1.42.0';
-import {houseAppearanceLayout} from './house-appearance.js?v=1.42.0';
-import {entranceAccessLayout} from './entrance-access.js?v=1.42.0';
-import {boundaryFenceLayout} from './boundary-fence.js?v=1.42.0';
+import {getHouseFloorPlan,houseModelFrame} from './house-model.js?v=1.43.0';
+import {containsPoint,wallPanels,ringBounds} from './interior-geometry.js?v=1.43.0';
+import {roomPose,walkGeometry} from './interior-navigation.js?v=1.43.0';
+import {stairTreads} from './stair-surfaces.js?v=1.43.0';
+import {stairLandingGuards,landingGuardTop} from './stair-guards.js?v=1.43.0';
+import {slidingPanelLayout} from './hst-system.js?v=1.43.0';
+import {gardenGroundAt,terrainAt,terraceGroundReference,jacuzziBounds,spaLevels,pointInPolygon} from './geometry.js?v=1.43.0';
+import {terraceStairs} from './layout.js?v=1.43.0';
+import {gardenProgram,poolBounds} from './garden-program.js?v=1.43.0';
+import {jacuzziCoverLayout,coldPlungeCoverLayout,poolCoverLayout,spaCoverAtProgress} from './spa-covers.js?v=1.43.0';
+import {garageLayout,garageVehiclePose} from './garage-ramp.js?v=1.43.0';
+import {houseAppearanceLayout} from './house-appearance.js?v=1.43.0';
+import {entranceAccessLayout} from './entrance-access.js?v=1.43.0';
+import {boundaryFenceLayout} from './boundary-fence.js?v=1.43.0';
+import {sectionalGarageDoorLayout,sectionalDoorAtProgress} from './garage-door.js?v=1.43.0';
 
 const EPS=1e-6,RADIUS=.16,MAX_STEP=.245;
 const rectangle=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
@@ -76,9 +77,10 @@ export function createWalkNavigation(data,settings={}){
     for(const f of plan.fixtures||[]){
       if(f.hostId||f.nonBlocking||f.wallMounted||(f.kind==='car'&&settings.basementGarageEnabled))continue;
       // Chairs belong to the table footprint and are included in its envelope.
-      const chair=f.kind==='diningTable'?.46:0,c=Math.cos(f.rotation||0),s=Math.sin(f.rotation||0);
-      const polygon=rectangle(-f.width/2,-f.depth/2-chair,f.width/2,f.depth/2+chair).map(([x,z])=>[f.x+x*c+z*s,f.z-x*s+z*c]);
-      solids.push({polygon,bottom:plan.elevation,top:plan.elevation+(f.height||(['storage','wardrobe','fridge','bookcase'].includes(f.kind)?2:.85)),furniture:true,id:f.id});
+      const chair=f.kind==='diningTable'?.46:0,endChair=f.kind==='diningTable'&&f.extension?.endSeats? .50:0,c=Math.cos(f.rotation||0),s=Math.sin(f.rotation||0);
+      const polygons=f.collisionBoxes?.length?f.collisionBoxes.map(b=>rectangle(b.x-b.width/2,b.z-b.depth/2,b.x+b.width/2,b.z+b.depth/2)):
+        [rectangle(-f.width/2-endChair,-f.depth/2-chair,f.width/2+endChair,f.depth/2+chair).map(([x,z])=>[f.x+x*c+z*s,f.z-x*s+z*c])];
+      for(const polygon of polygons)solids.push({polygon,bottom:plan.elevation,top:plan.elevation+(f.height||(['storage','wardrobe','fridge','bookcase'].includes(f.kind)?2:.85)),furniture:true,id:f.id});
     }
     for(const stair of (plan.stairs||[]).filter(s=>s.kind!=='exterior'&&s.from===plan.floor)){
       for(const t of stairTreads(stair,plan)){
@@ -119,13 +121,22 @@ export function createWalkNavigation(data,settings={}){
     }
   }
   updateVehicles();
+  function updateGarageDoor(next=settings,progress){
+    for(let i=solids.length-1;i>=0;i--)if(solids[i].sectionalDoor)solids.splice(i,1);
+    const base=sectionalGarageDoorLayout(garage,next);if(!base)return null;
+    const door=Number.isFinite(progress)?sectionalDoorAtProgress(base,progress):base;
+    for(const panel of door.panels)solids.push({id:panel.id,sectionalDoor:true,polygon:localRing(panel.footprint),
+      bottom:relativeHeight(panel.bottomZ),top:relativeHeight(panel.topZ)});
+    return door;
+  }
+  updateGarageDoor();
   // Fence bays and gate leaves are physical barriers only in Respect walls &
   // steps. Free exploration continues to use the same unrestricted surfaces.
   for(const member of boundaryFenceLayout(settings,data).solids)solids.push({
     id:member.id,polygon:localRing(member.footprint),bottom:relativeHeight(member.baseZ),top:relativeHeight(member.topZ),outdoor:true,
   });
   const house=supported?houseAppearanceLayout(data,settings,{garageLayout:garage}):null;
-  const entrance=house?.supported?entranceAccessLayout(house,{groundAt:(x,y)=>terrainAt(x,y,data)}):null;
+  const entrance=house?.supported?entranceAccessLayout(house,{groundAt:ground}):null;
   for(const step of entrance?.stairs?.steps||[])siteSurface(step.id,step.footprint,step.topZ,{stair:true,floor:'ground'});
   if(house?.entryAccess?.landing?.footprint)siteSurface('entrance-landing',house.entryAccess.landing.footprint,house.floorZ,{floor:'ground'});
   const program=gardenProgram(settings,data),levels=spaLevels(settings,data),pool=poolBounds(settings,data),tub=jacuzziBounds(settings,data);
@@ -133,7 +144,13 @@ export function createWalkNavigation(data,settings={}){
   if(pool)outdoorBlocks.push({id:'pool',polygon:localRing(footprint(pool))});
   outdoorBlocks.push({id:'terrace-jacuzzi',polygon:localRing(rectangle(tub.x0,tub.y0,tub.x1,tub.y1))});
   if(program.active){
-    if(program.coldPlunge)outdoorBlocks.push({id:'cold-plunge',polygon:localRing(footprint(program.coldPlunge))});
+    if(program.coldPlunge&&program.coldPlunge.kind!=='shower')outdoorBlocks.push({id:'cold-plunge',polygon:localRing(footprint(program.coldPlunge))});
+    if(program.coldPlunge?.kind==='shower'){
+      siteSurface('outdoor-shower',footprint(program.coldPlunge.surroundBounds),levels.coldPlunge.padTopZ);
+      const shower=program.coldPlunge.shower;
+      solids.push({id:'outdoor-shower-column',polygon:localRing(rectangle(shower.x-.06,shower.y-.06,shower.x+.06,shower.y+.06)),
+        bottom:relativeHeight(levels.coldPlunge.padTopZ),top:relativeHeight(levels.coldPlunge.showerHeadZ),outdoor:true});
+    }
     if(program.coldPlunge?.sunken)siteSurface('cold-plunge-flush-surround',footprint(program.coldPlunge.surroundBounds),levels.coldPlunge.padTopZ,
       {holes:[localRing(footprint(program.coldPlunge.waterBounds))]});
     const fire=program.firepit;
@@ -146,9 +163,9 @@ export function createWalkNavigation(data,settings={}){
   if(data.site.garage&&settings.removeGarage===false)outdoorBlocks.push({id:'retained-garage',polygon:localRing(data.site.garage.footprint)});
   function updateCovers(next=settings,progress={}){
     for(let i=surfaces.length-1;i>=0;i--)if(surfaces[i].spaCover)surfaces.splice(i,1);
-    const covers=[jacuzziCoverLayout(tub,next),coldPlungeCoverLayout(program.coldPlunge,levels.coldPlunge,next)].filter(Boolean);
+    const covers=[jacuzziCoverLayout(tub,next),coldPlungeCoverLayout(program.coldPlunge,levels.coldPlunge,next),poolCoverLayout(pool,levels.pool,next)].filter(Boolean);
     for(const cover of covers){
-      const key=cover.id==='jacuzzi-cover'?'jacuzzi':'coldPlunge';
+      const key=cover.id==='jacuzzi-cover'?'jacuzzi':cover.id==='pool-cover'?'pool':'coldPlunge';
       const layout=Number.isFinite(progress[key])?spaCoverAtProgress(cover,progress[key]):cover;
       for(const panel of layout.panels){
         if(!panel.visible)continue;
@@ -158,6 +175,7 @@ export function createWalkNavigation(data,settings={}){
     }
     return covers;
   }
+  if(levels.pool?.cover?.apron)siteSurface('pool-cover-apron',footprint(levels.pool.cover.apron),levels.pool.cover.apron.topZ);
   updateCovers(settings);
   for(const tree of settings.screeningTrees||[])if(tree.enabled!==false){const p=frame?frame.toLocal(tree.x,tree.y):[tree.x,tree.y];solids.push({a:p,b:p,radius:.22,bottom:-Infinity,top:Infinity,id:'tree-'+tree.id,outdoor:true});}
   // A cheap bounds rejection avoids polygon work on other wings and flights.
@@ -167,7 +185,7 @@ export function createWalkNavigation(data,settings={}){
   if(pool&&levels.pool)water('pool-water',footprint(pool),levels.pool.waterZ,.25);
   const wb=tub.waterBounds;
   water('jacuzzi-water',rectangle(wb.x0,wb.y0,wb.x1,wb.y1),tub.waterZ,.35,'ground');
-  if(program.active&&program.coldPlunge&&levels.coldPlunge)water('cold-plunge-water',footprint(program.coldPlunge.waterBounds),levels.coldPlunge.waterZ,.32);
+  if(program.active&&program.coldPlunge?.kind!=='shower'&&levels.coldPlunge)water('cold-plunge-water',footprint(program.coldPlunge.waterBounds),levels.coldPlunge.waterZ,.32);
   function surfaceCandidates(x,z,unrestricted=false){
     const result=surfaces.filter(s=>x>=s.bounds.x0&&x<=s.bounds.x1&&z>=s.bounds.z0&&z<=s.bounds.z1&&inside(s.polygon,x,z)&&!(s.holes||[]).some(h=>inside(h,x,z)));
     const world=toWorld(x,z,0),site=[world[0],world[2]];
@@ -304,6 +322,6 @@ export function createWalkNavigation(data,settings={}){
     }
     return null;
   }
-  return{supported,plans,frame,locate,move,locateFree,moveFree,spawnFloor,spawnGarden,updateVehicles,updateHst,updateCovers,
+  return{supported,plans,frame,locate,move,locateFree,moveFree,spawnFloor,spawnGarden,updateVehicles,updateHst,updateCovers,updateGarageDoor,
     getDiagnostics:()=>({lastBlocking,floors:Object.keys(plans),connections:[...new Set(treads.map(t=>t.stairId))],treads:treads.length,surfaces:surfaces.length,collisionObjects:solids.length,stairsAreSharedGeometry:true,freeMoves,physicalMoves,collisionChecks})};
 }

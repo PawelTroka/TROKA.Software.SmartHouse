@@ -81,7 +81,7 @@ test('2.20 m piers and the same grade-following prisms reach the renderer and su
   for(const face of faces)assert.ok(face.every(p=>p.every(Number.isFinite)));
 });
 
-test('all 34 renovation styles coordinate gates with their infill and have distinguishable material or construction recipes',()=>{
+test('all 42 renovation styles coordinate gates with their infill and have distinguishable material or construction recipes',()=>{
   const signatures=new Set(),patterns=new Set();
   for(const style of DESIGN_STYLES.filter(s=>s.id!=='current')){
     const l=boundaryFenceLayout({...settings,designStyle:style.id},data);
@@ -90,7 +90,7 @@ test('all 34 renovation styles coordinate gates with their infill and have disti
     for(const gate of l.gates){const infill=l.members.filter(m=>m.gateId===gate.id&&m.part==='infill');assert.ok(infill.length);assert.ok(infill.every(m=>m.material===l.style.material));}
     for(const m of l.members)assert.ok(m.footprint.every(p=>pointInPolygon(p,data.site.boundary)),`${style.id} ${m.id} leaves the plot`);
   }
-  assert.equal(signatures.size,34);assert.ok(patterns.size>=4);
+  assert.equal(signatures.size,42);assert.ok(patterns.size>=4);
 });
 
 test('every style remains visibly open through the complete infill bay, including its low base and frames',()=>{

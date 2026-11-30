@@ -2,8 +2,8 @@
 // its own pigment, fabrication texture and microsurface recipe in every category.
 // Existing glazing, water, appliances, vegetation and neighbouring houses are
 // functional/context materials and are intentionally outside this finish editor.
-import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.42.0';
-import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.42.0';
+import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.43.0';
+import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.43.0';
 
 const woods=['oak','ash','walnut','teak','cedar','whitewashed-oak','silvered-wood','charred-wood','reclaimed-wood','painted-wood','painted-weatherboard','weatherboard'];
 const minerals=['limewash','sand-render','smooth-render','clay-render','travertine','limestone','sandstone','marble','porcelain','concrete','microcement','board-concrete','terracotta','clinker','terrazzo','slate-floor','basalt'];
@@ -11,7 +11,7 @@ const cloths=['linen','washed-linen','woven','canvas','fine','boucle','wool','le
 const metals=['bronze','brass','anodized','chrome','painted-steel','blackened-steel','zinc','standing-seam'];
 const category=(id,label,group,materials,pigment)=>Object.freeze({id,label,group,materials:Object.freeze(materials),pigment});
 export const STYLE_FINISH_CATEGORIES=Object.freeze([
-  category('facade','Façade walls','Exterior',[...minerals,...woods],'houseWall'),
+  category('facade','Façade walls','Exterior',[...minerals,...woods,...metals],'houseWall'),
   category('roof','Roof','Exterior',['standing-seam','zinc','slate','terracotta-roof'],'houseRoof'),
   category('timber','Exterior timber','Exterior',woods,'wood'),
   category('terrace','Terrace and paving','Exterior',[...minerals,...woods],'surface'),
@@ -135,7 +135,7 @@ function baseMaterials(style){
   const timberCabinet=['fluted','slatted','shoji','midcentury','louvred','cane','framed'].includes(i.cabinet);
   return {facade:e.wall,roof:e.roof,timber:e.wood,terrace:e.paving,outdoorFabric:e.fabric,metal:e.metal,fence:e.metal,
     frames:style.id==='coastal'?'painted-wood':e.metal,wall,ceiling:['battens','rafters','beams','paired','slats','v-groove'].includes(i.ceiling)?e.wood:'smooth-render',joinery:e.wood,
-    floor,wetFloor,stone,cabinet:timberCabinet?e.wood:i.cabinet==='steel'?'blackened-steel':'painted-wood',fabric:i.upholstery,linen:'washed-linen',rug:'wool',ceramic:'porcelain'};
+    floor,wetFloor,stone,cabinet:timberCabinet?e.wood:i.cabinet==='steel'?'blackened-steel':'painted-wood',fabric:i.upholstery,linen:'washed-linen',rug:'wool',ceramic:'porcelain',...style.finishMaterials};
 }
 function variant(style,category,material,color,index,textureOverride){
   const seed=hash(style.id+'/'+category.id+'/'+material),options=texturesForMaterial(material);
@@ -172,7 +172,7 @@ export function completeStyleFinishes(style,index,usedColors=new Set(),categoryH
     if(category.id==='rug')color=shade(color,style.palette.edge,.36);
     if(category.id==='ceramic')color=shade(color,'#fffff6',.69);
     color=uniqueColor(color,style.id+'/'+category.id,usedColors,categoryHistory,category.id);
-    finishes[category.id]=variant(style,category,materials[category.id],color,index);
+    finishes[category.id]=variant(style,category,materials[category.id],color,index,style.finishTextures?.[category.id]);
   }
   const palette=Object.freeze({...style.palette,houseWall:finishes.facade.color,houseRoof:finishes.roof.color,wood:finishes.timber.color,surface:finishes.terrace.color,fabric:finishes.outdoorFabric.color,frame:finishes.metal.color,houseFrame:finishes.frames.color});
   return Object.freeze({...style,palette,swatches:Object.freeze([palette.surface,palette.wood,palette.fabric,palette.accent]),materials:Object.freeze(finishes),materialSignature:style.id});

@@ -1,6 +1,6 @@
 // Movable furniture and light positions, in the same measured local metres as
 // the architectural plan. These arrangements never move walls or wet fittings.
-import {MINIMAL_STYLE_DEFINITIONS} from './minimal-style-definitions.js?v=1.42.0';
+import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.43.0';
 const intent=(name,layout,tableWidth,tableDepth,tableX,tableZ,seatSpan,readingX,lamp)=>Object.freeze({
   name,layout,tableWidth,tableDepth,tableX,tableZ,seatSpan,readingX,lamp,
 });
@@ -27,7 +27,7 @@ export const INTERIOR_COMPOSITIONS=Object.freeze({
   'desert-modern':intent('Low mineral retreat','linear',2.32,1.10,2.78,2.57,2.50,1.08,'stone'),
   'alpine-lodge':intent('Deep timber lounge','social',2.54,1.00,2.72,2.49,2.62,.98,'lantern'),
   'industrial-loft':intent('Open workshop salon','garden',2.62,.98,2.69,2.58,2.60,1.04,'tube'),
-  ...Object.fromEntries(MINIMAL_STYLE_DEFINITIONS.map(s=>[s.id,intent(...s.composition)])),
+  ...Object.fromEntries(ADDITIONAL_STYLE_DEFINITIONS.map(s=>[s.id,intent(...s.composition)])),
 });
 export const RENOVATION_ROOM_PROGRAMS=Object.freeze({
   'organic-modern':['island','floating',1.95], 'hidden-bali':['island','wall',2.0],
@@ -41,7 +41,7 @@ export const RENOVATION_ROOM_PROGRAMS=Object.freeze({
   'riviera-deco':['island','floating',2.0], 'arts-and-crafts':['island','wall',1.90],
   'palm-springs':['island','floating',1.90], 'desert-modern':['island','wall',2.0],
   'alpine-lodge':['island','wall',2.0], 'industrial-loft':['island','floating',1.90],
-  ...Object.fromEntries(MINIMAL_STYLE_DEFINITIONS.map(s=>[s.id,s.roomProgram])),
+  ...Object.fromEntries(ADDITIONAL_STYLE_DEFINITIONS.map(s=>[s.id,s.roomProgram])),
 });
 
 const f=(id,kind,label,roomId,x,z,width,depth,extra={})=>({id,kind,label,roomId,x,z,width,depth,rotation:0,...extra});

@@ -1,7 +1,7 @@
 /** Architectural garden proposals in site metres. These feed the existing pool,
  * excavation, sunlight, privacy, plan and budget models; they are not overlays. */
-import {summerGardenEnabled,summerPoolBounds,SUMMER_FIREPIT,summerGardenFurniture} from './summer-garden.js?v=1.42.0';
-import {MINIMAL_STYLE_DEFINITIONS} from './minimal-style-definitions.js?v=1.42.0';
+import {summerGardenEnabled,summerPoolBounds,SUMMER_FIREPIT,summerGardenFurniture} from './summer-garden.js?v=1.43.0';
+import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.43.0';
 const rect=(x,y,width,length)=>Object.freeze({x,y,width,length});
 const scheme=(name,pool,firepit,dining,loungers,path,beds)=>Object.freeze({
   name,pool:rect(...pool),firepit:Object.freeze(firepit),dining:rect(...dining),
@@ -51,7 +51,7 @@ const styles={
   'desert-modern':['mineral','Monolithic stone seating, restrained planted strips and an earthen dining court.'],
   'alpine-lodge':['retreat','Broad timber courts, deep lounge furniture and a warm sauna-side retreat.'],
   'industrial-loft':['gallery','A long pool beside a concrete dining gallery, steel furniture and a sheltered resting court.'],
-  ...Object.fromEntries(MINIMAL_STYLE_DEFINITIONS.map(style=>[style.id,style.gardenLayout])),
+  ...Object.fromEntries(ADDITIONAL_STYLE_DEFINITIONS.map(style=>[style.id,style.gardenLayout])),
 };
 export const RENOVATION_GARDEN_RECIPES=Object.freeze(Object.fromEntries(Object.entries(styles)
   .map(([id,[scheme,description]])=>[id,Object.freeze({id,scheme,description,...RENOVATION_GARDEN_SCHEMES[scheme]})])));

@@ -2,7 +2,19 @@
 
 An interactive, browser-only garden privacy and sunlight simulator for **Sternicza 11 and Konrada Korzeniowskiego 40 in Brzeźno, and Nadmorska 17 in Jelitkowo**. Each property uses its own mapped plot, house, neighbourhood, terrain, proposals and saved scenarios.
 
-**[Open Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.42.0)** · **[Open Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.42.0)** · **[Open Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.42.0)**
+**[Open Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.43.0)** · **[Open Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.43.0)** · **[Open Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.43.0)**
+
+## Selected cinema, hosting and seasonal living · 1.43.0
+
+The owner-selected 7.2.4 system now uses black Denon X6500H, Xbox Series X and NVIDIA SHIELD electronics; white DALI OBERON fronts, centre and surrounds; four ceiling-mounted SVS Prime Elevation heights; and a DALI SUB E-12 F outside each front tower. A/B mount the rear pair on the dining wall and need one purpose-designed surround stand each; D uses four stands. No Voice of God channel is present. The dining-wall angles remain an explicit owner-selected acoustic compromise.
+
+An eight-place modular sofa provides four forward and four return places. The dining table extends from eight to fourteen chairs through the hosting control. Three guest cupboards and a fuller wardrobe use the corrected solid side walls. New mesh diagnostics count the actual built seats, equipment and storage before batching.
+
+Pool loungers face the water together; a six-leaf pool cover retracts into a concealed cassette; a rinse shower and dry deck replace the refrigerated plunge by default. A continuous graded lawn removes the artificial fill cliff, the front path uses equal straight-line slabs, and a sectional garage door travels overhead. Winter snow, seasonal planting detail and five Govee-inspired scenes add independent indoor/outdoor brightness. Eight additional styles bring the catalogue to 42 renovation presets plus Current and Custom.
+
+Schema 39 upgrades fresh/active Sternicza designs while preserving archived links and saved comparison A. Three new real-WebGL CI suites and an eight-style catalogue group accompany the existing geometry, material, privacy, room, mobile and performance checks. CI retains a source-bound static build and file-hash manifest for publication.
+
+See [complete changes and equipment sources](docs/living-seasons-1.43.md), [outdoor geometry](docs/outdoor-usability-1.43.md), [seasons and lighting](docs/seasonal-smart-lighting-1.43.md), and [premium styles and storage](docs/premium-styles-room-storage-1.43.md).
 
 ## Terrace, boundary and personal finishes · 1.42.0
 

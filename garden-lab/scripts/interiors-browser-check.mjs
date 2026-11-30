@@ -201,7 +201,7 @@ try{
   const ref=await rendered('hidden-bali','dollhouse');assert.ok(ref.drawCalls>0&&ref.furnitureCount>0);assert.equal(ref.layout,'renovation');
   assert.equal(await field('apply-exterior').isDisabled(),true,'The marked terrace/balcony must be linked automatically');
   const ids=await field('style').locator('option').evaluateAll(nodes=>nodes.map(n=>n.value).filter(v=>v!=='follow'));
-  assert.equal(new Set(ids).size,35);assert.ok(ids.includes('coastal'));assert.ok(ids.includes('beach-house'));
+  assert.equal(new Set(ids).size,43);assert.ok(ids.includes('coastal'));assert.ok(ids.includes('beach-house'));
   const geometryCounts=new Set(),featureSets=new Set();
   for(const id of ids.filter(id=>id!=='current')){
     await field('style').selectOption(id);const s=await rendered(id,'dollhouse');
@@ -217,13 +217,13 @@ try{
     }
     report.styles.push(item);
   }
-  assert.ok(geometryCounts.size>=11,`Styles changed only ${geometryCounts.size} actual triangle counts`);assert.equal(featureSets.size,34);
+  assert.ok(geometryCounts.size>=11,`Styles changed only ${geometryCounts.size} actual triangle counts`);assert.equal(featureSets.size,42);
   const major=report.styles.filter(s=>['hidden-bali','japandi','space-age','coastal'].includes(s.id));assert.equal(new Set(major.map(s=>s.triangles)).size,4);
   assert.notEqual(report.styles.find(s=>s.id==='coastal').triangles,report.styles.find(s=>s.id==='baltic-dune').triangles,'Coastal is a distinct physical interior, not another name for Baltic Dune');
   for(const id of ['coastal','baltic-dune'])assert.notEqual(report.styles.find(s=>s.id==='beach-house').triangles,report.styles.find(s=>s.id===id).triangles,'Beach House has its own physical furniture and composition');
   await field('style').selectOption('current');await rendered('current','dollhouse');
   report.restoration=await pixels(originalFrame,await cameraFrame());assert.ok(report.restoration.fraction<.004,JSON.stringify(report.restoration));
-  check('All 34 renovations have physical features and varied rendered geometry; Beach House, Coastal and Baltic Dune are distinct, and Current restores the original layout/image');
+  check('All 42 renovations have physical features and varied rendered geometry; Beach House, Coastal and Baltic Dune are distinct, and Current restores the original layout/image');
   await field('furniture').uncheck();assert.equal((await rendered('current','dollhouse')).furnitureCount,0);await field('furniture').check();
   await field('style').selectOption('beach-house');await field('floor').selectOption('ground');await field('room').selectOption('lounge');
   report.fullscreen.handoff=await checkFullscreenHandoff(page,{fromButton:'#interior-host [data-iw="fullscreen"]',nextTarget:'#viewer',action:()=>field('enter').click(),settle:({afterFrame=null}={})=>walking('ground',{timeout:sceneStartupTimeout,settled:true,afterFrame})});

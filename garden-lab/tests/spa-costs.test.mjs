@@ -13,7 +13,7 @@ const korz=JSON.parse(readFileSync(new URL('../data/korzeniowskiego-40.json',imp
 const model=createStateModel(getSiteProfile('sternicza-11',data));
 // These garden/spa accounting fixtures exclude independently quoted garage
 // and perimeter work, so an unquoted fence cannot mask spa completeness.
-const base={...model.DEFAULTS,basementGarageEnabled:false,perimeterFenceEnabled:false,terraceDepth:4.2,canopyEnabled:false,jacuzziOverflow:false,gardenProgram:'spa',screeningTrees:[],costContingency:25,costUsePlanningAllowances:false};
+const base={...model.DEFAULTS,coldPlungeUse:'plunge',gradedSideGarden:false,poolFacingSunbeds:false,poolCoverEnabled:false,basementGarageEnabled:false,perimeterFenceEnabled:false,terraceDepth:4.2,canopyEnabled:false,jacuzziOverflow:false,gardenProgram:'spa',screeningTrees:[],costContingency:25,costUsePlanningAllowances:false};
 // Arbitrary contractor quotes test accounting; these are not supplier estimates.
 const quotes={costSpaPool:243000,costSpaJacuzzi:71600,costSpaSauna:85400,costSpaColdPlunge:22300,costSpaFirepit:52000};
 const sumQuotes=Object.values(quotes).reduce((sum,value)=>sum+value,0);

@@ -3,17 +3,17 @@
  * and selected perimeter hedges. Price anchors are dated supplier observations; labour,
  * logistics and uncertainty remain visible allowances, not contractor quotes.
  */
-import { hedgeSegments, jacuzziBounds, canopyBounds, terraceGroundReference, terraceCover, privacyStructures } from './geometry.js?v=1.42.0';
-import {PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.42.0';
-import { getTreeType, screeningTreeLabel, TREE_CATALOG_REVIEWED_AT } from './tree-catalog.js?v=1.42.0';
-import { gardenProgram, poolBounds } from './garden-program.js?v=1.42.0';
-import { GARDEN_PLANNING_RATES as RATES, GARDEN_BUDGET_REVIEWED_AT } from './garden-budget-catalog.js?v=1.42.0';
-import { gardenFurniture, terraceStairs } from './layout.js?v=1.42.0';
-import { pendantLightingLayout } from './pendant-layout.js?v=1.42.0';
-import { getDesignStyle } from './design-styles.js?v=1.42.0';
-import { upgradeSingleCarGarage } from './garage-options.js?v=1.42.0';
-import { boundaryFenceLayout } from './boundary-fence.js?v=1.42.0';
-import { pathUnionArea } from './garden-paths.js?v=1.42.0';
+import { hedgeSegments, jacuzziBounds, canopyBounds, terraceGroundReference, terraceCover, privacyStructures, spaLevels } from './geometry.js?v=1.43.0';
+import {PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.43.0';
+import { getTreeType, screeningTreeLabel, TREE_CATALOG_REVIEWED_AT } from './tree-catalog.js?v=1.43.0';
+import { gardenProgram, poolBounds } from './garden-program.js?v=1.43.0';
+import { GARDEN_PLANNING_RATES as RATES, GARDEN_BUDGET_REVIEWED_AT } from './garden-budget-catalog.js?v=1.43.0';
+import { gardenFurniture, terraceStairs } from './layout.js?v=1.43.0';
+import { pendantLightingLayout } from './pendant-layout.js?v=1.43.0';
+import { getDesignStyle } from './design-styles.js?v=1.43.0';
+import { upgradeSingleCarGarage } from './garage-options.js?v=1.43.0';
+import { boundaryFenceLayout } from './boundary-fence.js?v=1.43.0';
+import { pathUnionArea } from './garden-paths.js?v=1.43.0';
 
 const field = (label, value, min, max, step, unit, help = '') => ({
   label, value, min, max, step, unit, help, group: 'cost', input: 'number',
@@ -37,6 +37,7 @@ export const COST_FIELDS = Object.freeze({
   ...Object.fromEntries([
     ['costSpaPool','Swimming pool · installed'],['costSpaJacuzzi','Edge jacuzzi · installed'],
     ['costSpaSauna','Six-person sauna · installed'],['costSpaColdPlunge','Cold plunge · installed'],
+    ['costSpaRinseStation','Outdoor rinse station · installed'],
     ['costSpaFirepit','Sunken fire lounge · installed'],
   ].map(([key,label])=>[key,{...field(label,0,0,2000000,100,'PLN','Complete installed quote override. 0 uses the planning range when enabled, otherwise needs a quote. Include equipment, excavation, foundations, local drainage, connections and installation.'),group:'cost-spa'}])),
   ...Object.fromEntries([
@@ -48,6 +49,7 @@ export const COST_FIELDS = Object.freeze({
     ['costGardenCanopy','Terrace canopy'],
   ].map(([key,label])=>[key,{...field(label,0,0,2000000,100,'PLN','Complete line quote override. 0 uses the itemised planning allowance when enabled, otherwise needs a quote for active work. Optional canopy / demolition apply only when selected.'),group:'cost-garden'}])),
   costBalconyQuote: {...field('First-floor balcony · full installed quote',0,0,5000000,1000,'PLN','Complete balcony project quote including survey, design, structure, foundations, supports, deck finish, waterproofing, drainage, guards and proposed first-floor access door. 0 is unquoted and excluded, even with planning allowances enabled. Replaces the canopy price while balcony mode is selected.'),group:'cost-garden'},
+  costSideGardenGradingQuote: {...field('Front and side lawn grading · additional quote',0,0,2000000,1000,'PLN','Additional continuous lawn grading beyond the rear-garden fill line: survey, soil stability, cut/fill, drainage, foundations and lawn reinstatement. Do not repeat rear-fill material already priced below. 0 remains unquoted.'),group:'cost-garden'},
   costStyleUpgradeQuote: {...field('Selected style · additional upgrade quote',0,0,5000000,1000,'PLN','Additional installed cost ABOVE the existing base finish, furniture and lighting lines. Do not enter a whole package twice. Include the proposed house cladding, trim and finish work when house renovation is on. 0 leaves this style-specific upgrade unquoted; no style premium is invented. Reconfirm when changing styles or house renovation scope.'),group:'cost-garden'},
   costBoundaryFenceQuote: {...field('Perimeter fence + both gates · installed quote',0,0,2000000,1000,'PLN','Complete 2.2 m fence and both front gates: foundations, posts, panels, gate mechanisms, controls and installation. Separate from hedges, basement excavation and the style upgrade. 0 is unquoted and excluded from the known subtotal.'),group:'cost-garden'},
   costPavilionQuote: {...field('Corner pavilion · full project quote',0,0,10000000,1000,'PLN','Complete pavilion project including planning, survey, design, foundations, structure, glazing, internal access, finishes, services and tax. Garage removal uses its existing separate line. 0 is unquoted and excluded from the known subtotal.'),group:'cost-privacy'},
@@ -315,14 +317,16 @@ export function estimateSpaCosts(settings,data) {
     :' The relocated pool needs a project quotation. The existing whole-pool planning range is retained until that quotation is available.') : '';
   const rows=[
     installedLine(c,'costSpaPool',scaledRange(RATES.pool),`${pool.width.toFixed(1)} × ${pool.length.toFixed(1)} m water · ${(pool.width*pool.length).toFixed(1)} m² · 1 installed pool`,
-      `Shell, filtration, heating, cover, excavation and disposal, base, coping, delivery, local connections and commissioning. 8 × 3 m catalog packages are a reference, not a quote for this ${pool.width.toFixed(1)} m pool.${revisedPoolQuote}`,['pool']),
+      `Shell, filtration, heating, cover, excavation and disposal, base, coping, delivery, local connections and commissioning. 8 × 3 m catalog packages are a reference, not a quote for this ${pool.width.toFixed(1)} m pool.${revisedPoolQuote}${settings.poolCoverEnabled?' The six-leaf supported sliding-deck concept and its near-end cassette need explicit inclusion in the installed supplier quote; the catalog package does not establish their price or load capacity.':''}`,['pool']),
     installedLine(c,'costSpaJacuzzi',scaledRange(tub.overflow?RATES.overflowJacuzzi:RATES.jacuzzi),`${tub.width.toFixed(2)} × ${tub.length.toFixed(2)} m · ${tub.overflow?'bespoke overflow concept':'7-seat factory-style spa'}`,
       tub.overflow?'Full custom overflow spa, structure, balance tank, hydraulics and installation allowance. No supplier quote; not a certified modification of Vienna Life.'
         :'Factory spa, reinforced support, recessed service chamber, local connections, delivery and commissioning. Removable terrace access is in the terrace line.',['jacuzzi'],tub.overflow?'Custom overflow jacuzzi · installed':'Seven-seat recessed jacuzzi · installed'),
     installedLine(c,'costSpaSauna',scaledRange(compact?RATES.sauna:RATES.legacyLargeSauna),`${program.sauna.width.toFixed(1)} × ${program.sauna.length.toFixed(1)} m external · 6 seated places`,
       'Cabin, heater, glazing, insulated base, access steps, delivery, local electrical connection and installation. Custom diagonal glazing needs its own offer.',['sauna']),
-    installedLine(c,'costSpaColdPlunge',scaledRange(RATES.plunge),`${program.coldPlunge.width.toFixed(1)} × ${program.coldPlunge.length.toFixed(1)} m feature · 1 chiller`,
-      'Recessed plunge shell, chiller, excavation, waterproofing, flush surround, drainage, local water/electric connections and installation. The catalog product is smaller; this is a custom-feature allowance to replace with a complete installed quote.',['plunge']),
+    program.coldPlunge.kind==='shower'?installedLine(c,'costSpaRinseStation',null,`${program.coldPlunge.width.toFixed(1)} × ${program.coldPlunge.length.toFixed(1)} m rinse station · no chilled basin`,
+      'On-demand shower and hand rinse, flush pad, trapped drain, local water supply, shutoff, frost draining and installation. Obtain a project quote; the former plunge/chiller quote is retained only for the plunge option.'):
+      installedLine(c,'costSpaColdPlunge',scaledRange(RATES.plunge),`${program.coldPlunge.width.toFixed(1)} × ${program.coldPlunge.length.toFixed(1)} m feature · 1 chiller`,
+        'Recessed plunge shell, chiller, excavation, waterproofing, flush surround, drainage, local water/electric connections and installation. The catalog product is smaller; this is a custom-feature allowance to replace with a complete installed quote.',['plunge']),
     installedLine(c,'costSpaFirepit',scaledRange(RATES.firepit),`${program.firepit.width.toFixed(1)} × ${program.firepit.length.toFixed(1)} m · ${program.firepit.depth.toFixed(2)} m sunken`,
       'Excavation and disposal, retaining structure, waterproofing, drainage, built-in seats and cushions, burner and fuel installation. Burner reference is net; the full planning range aims to include tax.',['fire']),
   ];
@@ -350,6 +354,7 @@ export function estimateGardenCosts(settings,data,quantities=gardenQuantities(se
   const pool=poolBounds(settings,data),extra=[],baseExclusions=[data.site.house.footprint,
     rectangle(terrace.x,rearY,terrace.width,positive(settings.terraceDepth??terrace.depth))];
   if(pool){baseExclusions.push(rectangle(pool.x,pool.y,pool.width,pool.length));extra.push(rectangle(pool.x-pool.coping,pool.y-pool.coping,pool.width+2*pool.coping,pool.length+2*pool.coping));}
+  if(settings.poolCoverEnabled){const apron=spaLevels(settings,data).pool?.cover?.apron;if(apron)extra.push(rectangle(apron.x,apron.y,apron.width,apron.length));}
   if(settings.removeGarage===false&&data.site.garage?.footprint)baseExclusions.push(data.site.garage.footprint);
   const pavilion=privacyStructures(settings,data).pavilion;
   if(pavilion?.enabled){baseExclusions.push(pavilion.footprint);for(const f of pavilion.footprints.filter(f=>f.id!=='corner-pavilion'))extra.push(rectangle(f.x,f.y,f.width,f.length));}
@@ -357,7 +362,7 @@ export function estimateGardenCosts(settings,data,quantities=gardenQuantities(se
     for(const item of [program.sauna,program.firepit,program.coldPlunge])baseExclusions.push(item.footprint);
     extra.push(program.firepit.outerFootprint,...(program.sauna.entrySteps||[]).map(step=>step.footprint),
       ...(program.coldPlunge.steps||[]).map(step=>rectangle(step.x,step.y,step.width,step.length)));
-    if(program.coldPlunge.sunken&&program.coldPlunge.surroundBounds){const r=program.coldPlunge.surroundBounds;extra.push(rectangle(r.x,r.y,r.width,r.length));}
+    if((program.coldPlunge.sunken||program.coldPlunge.kind==='shower')&&program.coldPlunge.surroundBounds){const r=program.coldPlunge.surroundBounds;extra.push(rectangle(r.x,r.y,r.width,r.length));}
   }
   const steps=terraceStairs(terrace,positive(settings.terraceDepth??terrace.depth),terraceGroundReference(settings,data).drop,settings,data);
   if(steps.length>0)extra.push(rectangle(steps.x,steps.y,steps.width,steps.length));
@@ -383,7 +388,7 @@ export function estimateGardenCosts(settings,data,quantities=gardenQuantities(se
       `${quantityText(terraceNet,'m² net')} × 1,000–1,700 PLN/m² + 8,000–15,000 steps`,
       'Raised terrace frame, waterproofing, finish, removable spa service hatches and garden steps. Jacuzzi support is in the spa line; house facade / doors are excluded.'),
     installedLine(c,'costGardenPaving',scaledRange(RATES.pavingPerM2,pavingArea),`${quantityText(pavingArea,'m²')} × 450–800 PLN/m²`,
-      network?`${dining?'Dining pad plus ':''}${pathSurfaceArea.toFixed(1)} m² of connected route including ${pathStoneArea.toFixed(1)} m² inset stone, mineral joints and borders. Shared junctions are counted once. Finish and local sub-base; excludes pool coping, terrace, access stairs and the recessed plunge surround priced with the spa.`:'Dining pad plus a 1.15 m path with 90% stone coverage. Finish and local sub-base; excludes pool coping, terrace, access stairs and spa foundations.'),
+      network?`${dining?'Dining pad plus ':''}${pathSurfaceArea.toFixed(1)} m² of connected route including ${pathStoneArea.toFixed(1)} m² inset stone, mineral joints and borders. Shared junctions are counted once. Finish and local sub-base; excludes pool coping, terrace, access stairs and the ${program.coldPlunge?.kind==='shower'?'rinse pad':'recessed plunge surround'} priced with the spa.`:'Dining pad plus a 1.15 m path with 90% stone coverage. Finish and local sub-base; excludes pool coping, terrace, access stairs and spa foundations.'),
     installedLine(c,'costGardenFurniture',addRanges([scaledRange(RATES.diningSet,diningSets),scaledRange(RATES.lounger,loungers),scaledRange(RATES.furnitureDelivery)]),
       `${diningSets?'1 dining set (6 seats) + ':''}${loungers} loungers + delivery / handling allowance`,
       `${nadmorska?'Movable furniture only.':'Movable furniture only. Built-in lounge seats/cushions are in the fire-lounge line.'} The named Cloveris benchmarks advertise free delivery; the generic range reserves 500–1,500 PLN for alternative delivery or placement assistance. Product references are not additional costs.`,['furniture','lounger']),
@@ -400,6 +405,9 @@ export function estimateGardenCosts(settings,data,quantities=gardenQuantities(se
     installedLine(c,'costGardenDesign',scaledRange(RATES.design),'1 garden design / technical coordination package',
       `Garden design, level coordination and structural / services coordination allowances, including the selected ${quantities.fullPerimeter?'full perimeter hedges':'front hedge'}. House renovation, first-floor balcony, basement garage, new gates / fencing and main utility upgrades are outside these garden allowances.`),
   ];
+  if(settings.gradedSideGarden===true&&positive(settings.gardenRaise)>0)rows.push(installedLine(c,'costSideGardenGradingQuote',null,
+    'Continuous front/side grass transition to the raised rear garden',
+    'Additional work outside the rear-fill quantity: survey, designed grading, any cut/fill and soil handling, drainage, protection of foundations, and reinstatement. Rear-fill material and its delivery stay in their existing separate line.'));
   if(garageArea>EPS)rows.push(installedLine(c,'costGardenDemolition',scaledRange(RATES.demolitionPerM2,garageArea),`${quantityText(garageArea,'m² garage footprint')} × 500–900 PLN/m²`,
     'Allowance for removal of the detached garage and its waste transport/disposal. Final demolition method and quantities require a site quote. No separate duplicate general-waste charge.'));
   if(canopyArea>EPS)rows.push(installedLine(c,'costGardenCanopy',scaledRange(RATES.canopyPerM2,canopyArea),`${quantityText(canopyArea,'m² canopy')} × 1,700–3,000 PLN/m²`,

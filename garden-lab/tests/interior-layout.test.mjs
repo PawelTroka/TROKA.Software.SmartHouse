@@ -200,7 +200,7 @@ test('0.60 m routes reach both bathrooms and their individual usable fixture app
 test('upper floor furniture leaves a 0.60 m route from the landing to every proposed room',()=>{
   const plan=proposal('first'),reached=circulation(plan,[5.4,4.4]);
   const points={master:[2.10,2.0],office:plan.fixtures.find(f=>f.id==='office-desk').approach,'guest-1':plan.fixtures.find(f=>f.id==='guest1-bed').approach,'guest-2':[2.90,6.50],
-    'guest-3':[2.90,8.30],wardrobe:[5.30,9.80],'spa-bath':[8.55,7.40],sauna:[9.60,4.38]};
+    'guest-3':[2.90,8.30],wardrobe:plan.fixtures.find(f=>f.id==='bay-window-storage').approach,'spa-bath':[8.55,7.40],sauna:[9.60,4.38]};
   const disconnected=[];
   for(const [id,point] of Object.entries(points)){
     assert.ok(contains(plan.rooms.find(r=>r.id===id).polygon,...point));
@@ -224,8 +224,8 @@ test('plan symbols preserve world footprints and the same facing direction as 3D
   assert.deepEqual(p.fixtures.find(f=>f.id==='master-storage').front,[-1,0]);
 });
 
-test('bay wardrobe banks and low bedroom headboard preserve the existing window apertures',()=>{
-  const p=proposal('first'),banks=p.fixtures.filter(f=>f.roomId==='wardrobe');
+test('archived bay wardrobe banks and low bedroom headboard preserve the original assumed window apertures',()=>{
+  const p=getInteriorPlan({floor:'first',layout:'renovation',roomStorageUpgrade:false}),banks=p.fixtures.filter(f=>f.roomId==='wardrobe');
   for(const f of banks){
     assert.ok(f.z+f.depth/2<9.39,'full-height wardrobe does not cover the side glazing');
     assert.ok(f.x+f.width/2<=4.80||f.x-f.width/2>=5.60,'wardrobe does not cover its entry door');
@@ -251,7 +251,7 @@ test('registered garage bounds move the portal, lining, cars and core conflicts 
 
 test('all resort arrangements retain free floor area, fixture approaches and room access',()=>{
   const targets={ground:[[2.75,3.9],[2.4,6.6],[5.35,2],[8.1,1.1]],
-    first:[[2.10,2.0],[6.48,2.85],[8.56,2.72],[2.9,6.5],[2.9,8.3],[5.3,9.8],[8.55,7.40],[9.6,4.38]]};
+    first:[[2.10,2.0],[6.48,2.85],[8.56,2.72],[2.9,6.5],[2.9,8.3],[5.385,9.55],[8.55,7.40],[9.6,4.38]]};
   for(const styleId of Object.keys(INTERIOR_COMPOSITIONS))for(const floor of ['ground','first']){
     const plan=getInteriorPlan({floor,styleId}),items=solidFixtures(plan),reached=circulation(plan,floor==='ground'?[5.3,4.4]:[5.4,4.4]);
     for(const [i,a] of items.entries())for(const b of items.slice(i+1)){

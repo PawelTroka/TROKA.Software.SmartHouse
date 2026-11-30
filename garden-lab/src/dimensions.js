@@ -3,11 +3,11 @@
  * Clearances are between finished footprints and the actual mapped parcel
  * segments. These are concept-model values, not surveyed construction setbacks.
  */
-import {footprintFit} from './footprint-fit.js?v=1.42.0';
-import {gardenProgram, poolBounds} from './garden-program.js?v=1.42.0';
-import {gardenGroundAt, floorElevation, terraceGroundReference, jacuzziBounds, spaLevels, hedgeSegments, frontHedgeLayout, boundaryAccessLayout, terraceCover} from './geometry.js?v=1.42.0';
-import {screeningTreeVolumes} from './screening-trees.js?v=1.42.0';
-import {applyBuildingOverrides,footprintCentroid} from './buildings.js?v=1.42.0';
+import {footprintFit} from './footprint-fit.js?v=1.43.0';
+import {gardenProgram, poolBounds} from './garden-program.js?v=1.43.0';
+import {gardenGroundAt, floorElevation, terraceGroundReference, jacuzziBounds, spaLevels, hedgeSegments, frontHedgeLayout, boundaryAccessLayout, terraceCover} from './geometry.js?v=1.43.0';
+import {screeningTreeVolumes} from './screening-trees.js?v=1.43.0';
+import {applyBuildingOverrides,footprintCentroid} from './buildings.js?v=1.43.0';
 
 const EPS=1e-9;
 const finite=(v,fallback=0)=>Number.isFinite(Number(v))?Number(v):fallback;
@@ -256,6 +256,12 @@ export function gardenDimensions(settings={},data){
       sceneText:`−${formatDimension(f.depth)}`,planText:`floor −${formatDimension(f.depth)}`,anchor:[f.x+f.width-.25,f.y+f.length*.54,levels.firepit.rimZ+.2],
       planAnchor:[f.x+f.width/2,f.y+f.length*.75],priority:2});
 
+    if(c.kind==='shower'){
+      addRect('outdoor-shower','Outdoor rinse station pad',c.surroundBounds,levels.coldPlunge.padTopZ+.12,{widthSide:'front',lengthSide:'right'});
+      addVertical('outdoor-shower-height','outdoor-shower','height',[c.shower.x,c.shower.y],levels.coldPlunge.padTopZ,levels.coldPlunge.showerHeadZ,
+        {description:'Outdoor shower height',datum:'finished rinse pad to shower head',planText:`h ${formatDimension(c.height)}`,sceneText:null,priority:3});
+      addProposalGap('outdoor-shower-boundary','outdoor-shower',rect(c,finite(c.pad,.18)),'rear','Rinse station pad to mapped rear parcel boundary');
+    }else{
     addRect('cold-plunge','Cold plunge outer rim',c,levels.coldPlunge.rimZ+.12,{widthSide:'front',lengthSide:'right'});
     addVertical('cold-plunge-height','cold-plunge','height',[c.x-.18,c.y+.3],levels.coldPlunge.groundZ,levels.coldPlunge.rimZ,{description:'Cold plunge rim height',datum:'plunge pad reference to rim',
       sceneText:`rim +${formatDimension(c.height)}`,planText:`rim +${formatDimension(c.height)}`,planAnchor:[c.x+c.width/2,c.y+c.length+.7],priority:3});
@@ -268,10 +274,11 @@ export function gardenDimensions(settings={},data){
       addVertical('cold-plunge-entry-rise','cold-plunge','rise',[first.x-.15,first.y],levels.coldPlunge.entryGroundZ,levels.coldPlunge.rimZ,{description:'Cold plunge approach total rise',datum:'outer stair approach to plunge rim',
         planText:`entry +${formatDimension(rise)}`,sceneText:null,priority:3});
     }
+    }
 
     addGap('terrace-lounge','circulation',closestFootprints(rect(terrace),loungeEnvelope),'Terrace edge to sunken lounge outer coping');
     addGap('pool-lounge','circulation',closestFootprints(rect(pool,pool.coping),loungeEnvelope),'Pool coping to sunken lounge outer coping');
-    addGap('sauna-plunge','circulation',closestFootprints(s.footprint,rect(c,finite(c.pad,.18))),'Sauna wall to cold plunge outer pad');
+    addGap('sauna-plunge','circulation',closestFootprints(s.footprint,rect(c,finite(c.pad,.18))),c.kind==='shower'?'Sauna wall to rinse station pad':'Sauna wall to cold plunge outer pad');
     addGap('terrace-pool','circulation',closestFootprints(rect(terrace),rect(pool,pool.coping)),'Terrace edge to pool outer coping');
     addGap('sauna-pool','circulation',closestFootprints(s.footprint,rect(pool,pool.coping)),'Sauna wall to pool outer coping');
     addGap('plunge-pool','circulation',closestFootprints(rect(c,finite(c.pad,.18)),rect(pool,pool.coping)),'Cold plunge pad to pool outer coping');

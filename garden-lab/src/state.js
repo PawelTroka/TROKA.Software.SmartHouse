@@ -1,22 +1,23 @@
-import {COST_FIELDS,COST_DEFAULTS} from './costs.js?v=1.42.0';
-import {BUILDING_FIELDS,buildingFields} from './buildings.js?v=1.42.0';
-import {DEFAULT_SITE_ID,getSiteProfile} from './sites.js?v=1.42.0';
-import {SOLAR_DEFAULTS,sanitizeSolarDate} from './solar.js?v=1.42.0';
-import {sanitizeScreeningTrees,TREE_LEAF_MODES} from './screening-trees.js?v=1.42.0';
-import {getScreeningLayouts,STERNICZA_EXCELSA_TREES} from './screening-layouts.js?v=1.42.0';
-import {UPPER_FLOOR_PRESETS} from './viewpoints.js?v=1.42.0';
-import {NIGHT_DEFAULTS} from './night-lighting.js?v=1.42.0';
-import {PRIVACY_FIELDS,PRIVACY_DEFAULTS} from './privacy-options.js?v=1.42.0';
-import {PAVILION_FIELDS,PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.42.0';
-import {GARAGE_FIELDS,GARAGE_DEFAULTS,upgradeSingleCarGarage} from './garage-options.js?v=1.42.0';
-import {DESIGN_STYLES,DEFAULT_DESIGN_STYLE} from './design-styles.js?v=1.42.0';
-import {restoreSummerTreePreset,restoreCloseGrovePreset,restoreBoundaryPinePreset,restorePriorityBoundaryPinePreset,BOUNDARY_PINE_TREE_POSITIONS,CLOSE_GROVE_TREE_POSITIONS,LEGACY_SUMMER_TREE_POSITIONS} from './summer-garden.js?v=1.42.0';
+import {COST_FIELDS,COST_DEFAULTS} from './costs.js?v=1.43.0';
+import {BUILDING_FIELDS,buildingFields} from './buildings.js?v=1.43.0';
+import {DEFAULT_SITE_ID,getSiteProfile} from './sites.js?v=1.43.0';
+import {SOLAR_DEFAULTS,sanitizeSolarDate} from './solar.js?v=1.43.0';
+import {sanitizeScreeningTrees,TREE_LEAF_MODES} from './screening-trees.js?v=1.43.0';
+import {getScreeningLayouts,STERNICZA_EXCELSA_TREES} from './screening-layouts.js?v=1.43.0';
+import {UPPER_FLOOR_PRESETS} from './viewpoints.js?v=1.43.0';
+import {NIGHT_DEFAULTS} from './night-lighting.js?v=1.43.0';
+import {PRIVACY_FIELDS,PRIVACY_DEFAULTS} from './privacy-options.js?v=1.43.0';
+import {PAVILION_FIELDS,PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.43.0';
+import {GARAGE_FIELDS,GARAGE_DEFAULTS,upgradeSingleCarGarage} from './garage-options.js?v=1.43.0';
+import {DESIGN_STYLES,DEFAULT_DESIGN_STYLE} from './design-styles.js?v=1.43.0';
+import {restoreSummerTreePreset,restoreCloseGrovePreset,restoreBoundaryPinePreset,restorePriorityBoundaryPinePreset,BOUNDARY_PINE_TREE_POSITIONS,CLOSE_GROVE_TREE_POSITIONS,LEGACY_SUMMER_TREE_POSITIONS} from './summer-garden.js?v=1.43.0';
 
-import {INTERIOR_DEFAULTS,INTERIOR_STRING_KEYS,sanitizeInteriorState} from './interior-state.js?v=1.42.0';
-import {changePresentationSettings} from './studio-state.js?v=1.42.0';
-import {sanitizeCustomMaterials} from './style-finishes.js?v=1.42.0';
+import {INTERIOR_DEFAULTS,INTERIOR_STRING_KEYS,sanitizeInteriorState} from './interior-state.js?v=1.43.0';
+import {changePresentationSettings} from './studio-state.js?v=1.43.0';
+import {sanitizeCustomMaterials} from './style-finishes.js?v=1.43.0';
 
-export const STATE_VERSION = 38;
+export const STATE_VERSION = 39;
+export const LIVING_SEASONS_KEYS=Object.freeze(['ownerLivingUpgrade','roomStorageUpgrade','gradedSideGarden','straightFrontPath','poolFacingSunbeds','sectionalGarageDoor','poolCoverEnabled','seasonalEffects','winterSnow','smartLightsEnabled']);
 export const OUTDOOR_LIVING_KEYS=Object.freeze(['terraceLivingLayout','supportedTerraceCover','terraceAudioEnabled','alcoholFreeKitchen','onWallSurrounds','metalPalisadeFence']);
 
 // A sparse v10 link meant the published balanced arrangement. Keep the full
@@ -75,6 +76,8 @@ const V37_STERNICZA_TREES=Object.freeze(BOUNDARY_PINE_TREE_POSITIONS.map(([x,y],
 })));
 
 const BASE_FIELDS = Object.freeze({
+  smartInteriorIntensity:{label:'Smart interior brightness',min:0,max:100,step:1,value:70,group:'night',unit:'%'},
+  smartExteriorIntensity:{label:'Smart exterior brightness',min:0,max:100,step:1,value:60,group:'night',unit:'%'},
   hstOpen: {label:'Terrace doors',min:0,max:1,step:.01,value:1,group:'manual'},
   balconyOpen: {label:'Upper terrace doors',min:0,max:1,step:.01,value:1,group:'manual'},
   poolSunbedSides: {label:'Sunbed sides',min:1,max:3,step:1,value:2,group:'manual'},
@@ -136,10 +139,12 @@ export function createStateModel(profile=getSiteProfile(DEFAULT_SITE_ID)) {
     screeningTrees:Object.freeze([]),treeLeafMode:'auto',existingVegetation:siteId===DEFAULT_SITE_ID,existingCanopyAnalysis:siteId===DEFAULT_SITE_ID,existingLeafMode:'auto',gardenProgram:'classic',terraceCoverType:'canopy',designStyle:DEFAULT_DESIGN_STYLE,styleHouseFinish:false,styleGardenLayout:true,renderQuality:'auto',sceneMotion:true,
     summerPoolLayout:siteId===DEFAULT_SITE_ID,rearCornerPool:true,edgeAlignedSunbeds:true,
     privateGardenSeating:siteId===DEFAULT_SITE_ID,bathroomPrivacyGlazing:siteId===DEFAULT_SITE_ID,jacuzziCentered:true,jacuzziMood:'aurora',walkNavigation:'free',
-    jacuzziCoverClosed:false,coldPlungeCoverClosed:false,
+    jacuzziCoverClosed:false,coldPlungeCoverClosed:false,poolCoverClosed:false,garageDoorOpen:false,diningTableExtended:false,
+    coldPlungeUse:siteId===DEFAULT_SITE_ID?'shower':'plunge',smartLightScene:'warm',...Object.fromEntries(LIVING_SEASONS_KEYS.map(key=>[key,siteId===DEFAULT_SITE_ID])),
     customStyleEnabled:false,customMaterials:Object.freeze({}),...Object.fromEntries(OUTDOOR_LIVING_KEYS.map(key=>[key,siteId===DEFAULT_SITE_ID])),
     perimeterFenceEnabled:siteId===DEFAULT_SITE_ID,pedestrianGateOpen:false,garageGateOpen:false,...profile.defaults,siteId});
-  const V37_DEFAULTS=Object.freeze({...DEFAULTS,...Object.fromEntries(OUTDOOR_LIVING_KEYS.map(key=>[key,false])),screeningTrees:siteId===DEFAULT_SITE_ID?V37_STERNICZA_TREES:DEFAULTS.screeningTrees});
+  const V38_DEFAULTS=Object.freeze({...DEFAULTS,...Object.fromEntries(LIVING_SEASONS_KEYS.map(key=>[key,false])),coldPlungeUse:'plunge',poolCoverClosed:false,garageDoorOpen:false,diningTableExtended:false});
+  const V37_DEFAULTS=Object.freeze({...V38_DEFAULTS,...Object.fromEntries(OUTDOOR_LIVING_KEYS.map(key=>[key,false])),screeningTrees:siteId===DEFAULT_SITE_ID?V37_STERNICZA_TREES:DEFAULTS.screeningTrees});
   const V36_DEFAULTS=Object.freeze({...V37_DEFAULTS,privateGardenSeating:false,bathroomPrivacyGlazing:false});
   const V35_DEFAULTS=Object.freeze({...V36_DEFAULTS,livingCinemaLayout:'legacy',showEquipmentLabels:false});
   const V34_DEFAULTS=Object.freeze({...V35_DEFAULTS,poolSunbedSides:1,edgeAlignedSunbeds:false,
@@ -215,10 +220,12 @@ export function createStateModel(profile=getSiteProfile(DEFAULT_SITE_ID)) {
     if(out.designStyle===DEFAULT_DESIGN_STYLE)out.customStyleEnabled=false;
     if(['auto','eco','high'].includes(input.renderQuality))out.renderQuality=input.renderQuality;
     if(['free','physical'].includes(input.walkNavigation))out.walkNavigation=input.walkNavigation;
+    if(['warm','cinema','party','aurora','festive'].includes(input.smartLightScene))out.smartLightScene=input.smartLightScene;
+    if(['shower','plunge'].includes(input.coldPlungeUse))out.coldPlungeUse=input.coldPlungeUse;
     if(['aurora','lagoon','amber'].includes(input.jacuzziMood))out.jacuzziMood=input.jacuzziMood;
     if(['canopy','balcony'].includes(input.terraceCoverType))out.terraceCoverType=input.terraceCoverType;
     if(['spa-pool-grove','spa-corner','spa-aligned','spa-grove','spa-screened','spa-compact','spa-edge','spa','classic'].includes(input.gardenProgram))out.gardenProgram=input.gardenProgram;
-    if(siteId!==DEFAULT_SITE_ID){out.gardenProgram='classic';out.privacyPergolaEnabled=false;out.privacyPergolaFoliage=false;out.spaScreensEnabled=false;out.pavilionEnabled=false;out.basementGarageEnabled=false;out.terraceCoverType='canopy';out.perimeterFenceEnabled=false;out.privateGardenSeating=false;out.bathroomPrivacyGlazing=false;for(const key of OUTDOOR_LIVING_KEYS)out[key]=false;}
+    if(siteId!==DEFAULT_SITE_ID){out.gardenProgram='classic';out.privacyPergolaEnabled=false;out.privacyPergolaFoliage=false;out.spaScreensEnabled=false;out.pavilionEnabled=false;out.basementGarageEnabled=false;out.terraceCoverType='canopy';out.perimeterFenceEnabled=false;out.privateGardenSeating=false;out.bathroomPrivacyGlazing=false;for(const key of [...OUTDOOR_LIVING_KEYS,...LIVING_SEASONS_KEYS])out[key]=false;out.coldPlungeUse='plunge';}
     if(out.pavilionEnabled)out.removeGarage=true;
     if(out.preset==='balcony'&&(!out.canopyEnabled||out.terraceCoverType!=='balcony')){out.preset='terrace';out.eyeHeight=1.65;}
     if(!hasFrontHedge){out.hedgeFront=0;if(out.preset==='front'){out.preset='garden';out.eyeHeight=1.65;}}
@@ -252,7 +259,7 @@ export function createStateModel(profile=getSiteProfile(DEFAULT_SITE_ID)) {
       version===14&&['spa-aligned','spa-corner','spa-pool-grove'].includes(oldInput.gardenProgram)?{...oldInput,gardenProgram:'spa-grove'}:
       version===15&&['spa-corner','spa-pool-grove'].includes(oldInput.gardenProgram)?{...oldInput,gardenProgram:'spa-aligned'}:
       version===16&&oldInput.gardenProgram==='spa-pool-grove'?{...oldInput,gardenProgram:'spa-corner'}:oldInput;
-    const next=sanitizeWithDefaults(restoredInput,version<=3?LEGACY_DEFAULTS:version<=7?V7_DEFAULTS:version===8?V8_DEFAULTS:version===9?V9_DEFAULTS:version===10?V10_DEFAULTS:version===11?V11_DEFAULTS:version===12?V12_DEFAULTS:version===13?V13_DEFAULTS:version===14?V14_DEFAULTS:version===15?V15_DEFAULTS:version===16?V16_DEFAULTS:version===17?V17_DEFAULTS:version<=19?V19_DEFAULTS:version<=22?V22_DEFAULTS:version<=25?V25_DEFAULTS:version<=29?V29_DEFAULTS:version<=33?V33_DEFAULTS:version===34?V34_DEFAULTS:version===35?V35_DEFAULTS:version===36?V36_DEFAULTS:version===37?V37_DEFAULTS:DEFAULTS);
+    const next=sanitizeWithDefaults(restoredInput,version<=3?LEGACY_DEFAULTS:version<=7?V7_DEFAULTS:version===8?V8_DEFAULTS:version===9?V9_DEFAULTS:version===10?V10_DEFAULTS:version===11?V11_DEFAULTS:version===12?V12_DEFAULTS:version===13?V13_DEFAULTS:version===14?V14_DEFAULTS:version===15?V15_DEFAULTS:version===16?V16_DEFAULTS:version===17?V17_DEFAULTS:version<=19?V19_DEFAULTS:version<=22?V22_DEFAULTS:version<=25?V25_DEFAULTS:version<=29?V29_DEFAULTS:version<=33?V33_DEFAULTS:version===34?V34_DEFAULTS:version===35?V35_DEFAULTS:version===36?V36_DEFAULTS:version===37?V37_DEFAULTS:version===38?V38_DEFAULTS:DEFAULTS);
     // The requested two-car proposal is now the Sternicza starting design.
     // Garage-era sparse links adopt it; an explicit off value remains an off
     // choice. Pre-garage archives still retain their unexcavated cellar.
@@ -301,6 +308,7 @@ export function createStateModel(profile=getSiteProfile(DEFAULT_SITE_ID)) {
     // These design refinements did not exist in earlier shared records. An
     // archived link or comparison keeps its original seating and clear windows.
     if(version<37){next.privateGardenSeating=false;next.bathroomPrivacyGlazing=false;}
+    if(version<39){for(const key of LIVING_SEASONS_KEYS)next[key]=false;next.coldPlungeUse='plunge';next.poolCoverClosed=false;next.garageDoorOpen=false;next.diningTableExtended=false;}
     if(version<38){for(const key of OUTDOOR_LIVING_KEYS)next[key]=false;next.customStyleEnabled=false;next.customMaterials={};}
     return next;
   }
@@ -328,7 +336,7 @@ export function createStateModel(profile=getSiteProfile(DEFAULT_SITE_ID)) {
     for(const [key,val] of p){
       if(Object.hasOwn(FIELDS,key)){if(val.trim()!=='')s[key]=Number(val);}
       else if(typeof DEFAULTS[key]==='boolean'){if(val==='true'||val==='false')s[key]=val==='true';}
-      else if(INTERIOR_STRING_KEYS.includes(key)||key==='preset'||key==='mode'||key==='sunDate'||key==='treeLeafMode'||key==='existingLeafMode'||key==='gardenProgram'||key==='terraceCoverType'||key==='designStyle'||key==='renderQuality'||key==='jacuzziMood'||key==='walkNavigation')s[key]=val;
+      else if(INTERIOR_STRING_KEYS.includes(key)||key==='preset'||key==='mode'||key==='sunDate'||key==='treeLeafMode'||key==='existingLeafMode'||key==='gardenProgram'||key==='terraceCoverType'||key==='designStyle'||key==='renderQuality'||key==='jacuzziMood'||key==='walkNavigation'||key==='coldPlungeUse'||key==='smartLightScene')s[key]=val;
       else if(key==='customMaterials'&&version>=38){if(val.length<=20000)try{s[key]=sanitizeCustomMaterials(JSON.parse(val));}catch{ s[key]={}; }}
       else if(key==='screeningTrees'&&version>=7){
         s[key]=[];
@@ -361,7 +369,7 @@ export function createStateModel(profile=getSiteProfile(DEFAULT_SITE_ID)) {
     }
     return true;
   }
-  function migrateSavedState(input,version=3,{restoreCurrentGarageProposal=false,adoptResortUpdate=false,adoptGardenRefinement=false,adoptInteractiveLiving=false,adoptCleanLiving=false,adoptCinemaKitchen=false,adoptPrivacyFeedback=false,adoptOutdoorLiving=false}={}) {
+  function migrateSavedState(input,version=3,{restoreCurrentGarageProposal=false,adoptResortUpdate=false,adoptGardenRefinement=false,adoptInteractiveLiving=false,adoptCleanLiving=false,adoptCinemaKitchen=false,adoptPrivacyFeedback=false,adoptOutdoorLiving=false,adoptLivingSeasons=false}={}) {
     if(!isStateRecord(input)||!SUPPORTED_VERSIONS.includes(version))return sanitizeState();
     if(version>=6&&input.siteId!==siteId)return sanitizeState();
     if(input.siteId!==undefined&&input.siteId!==siteId)return sanitizeState();
@@ -407,6 +415,7 @@ export function createStateModel(profile=getSiteProfile(DEFAULT_SITE_ID)) {
       for(const key of OUTDOOR_LIVING_KEYS)next[key]=true;
       const trees=restorePriorityBoundaryPinePreset(next.screeningTrees);if(trees)next.screeningTrees=trees;
     }
+    if(adoptLivingSeasons&&version<39&&siteId===DEFAULT_SITE_ID){for(const key of LIVING_SEASONS_KEYS)next[key]=true;next.coldPlungeUse='shower';}
     if(version===1)next.linkedHedges=false;
     return next;
   }

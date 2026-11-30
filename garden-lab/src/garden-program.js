@@ -1,7 +1,7 @@
 /** Proposed garden objects, in the mapped local metre frame. No height model. */
-import {getRenovationGardenRecipe} from './renovation-garden.js?v=1.42.0';
-import {pavilionAlternativeEnabled} from './corner-pavilion.js?v=1.42.0';
-import {summerGardenEnabled,summerPoolBounds,SUMMER_FIREPIT,summerGardenFurniture} from './summer-garden.js?v=1.42.0';
+import {getRenovationGardenRecipe} from './renovation-garden.js?v=1.43.0';
+import {pavilionAlternativeEnabled} from './corner-pavilion.js?v=1.43.0';
+import {summerGardenEnabled,summerPoolBounds,SUMMER_FIREPIT,summerGardenFurniture} from './summer-garden.js?v=1.43.0';
 const rectRing=r=>[[r.x,r.y],[r.x+r.width,r.y],[r.x+r.width,r.y+r.length],[r.x,r.y+r.length],[r.x,r.y]];
 const centre=r=>[r.x+r.width/2,r.y+r.length/2];
 export function spaEnabled(settings={},data){
@@ -114,6 +114,13 @@ export function gardenProgram(settings={},data){
   coldPlunge.steps=summer?[]:edge?Array.from({length:5},(_,i)=>({x:coldPlunge.x,y:coldPlunge.y-(5-i)*.3,width:1,length:.3})):
     [{x:8.3,y:32.6,width:1,length:.3,height:.25},
       {x:8.3,y:32.9,width:1,length:.3,height:.5}];
+  // Retain this footprint and its path connection when replacing the rarely
+  // used chilled basin. Existing states keep the literal plunge proposal.
+  coldPlunge.kind=settings.coldPlungeUse==='shower'?'shower':'plunge';
+  if(coldPlunge.kind==='shower')Object.assign(coldPlunge,{label:'Outdoor rinse station',sunken:false,height:2.18,
+    waterDepth:0,waterOffset:0,steps:[],waterBounds:null,
+    shower:{x:coldPlunge.x+coldPlunge.width-.32,y:coldPlunge.y+coldPlunge.length-.24,height:2.18},
+    maintenance:'On-demand rinse water; no continuously chilled or filtered basin. Drain and winterise the supply before frost.'});
   const furniture=summer?summerGardenFurniture(settings):{loungers:renovation?renovation.loungers.map(p=>[...p]):pavilion?[[9.7,35],[10.8,35]]:[[12.3,22.7],[13.4,22.7]],
     dining:renovation?{...renovation.dining}:{x:pavilion?6.5:3.6,y:pavilion?24.2:24.4,width:3.8,length:3.4},
     path:renovation?renovation.path.map(p=>[...p]):pavilion?[]:edge?[[6.7,29.5],[6.4,31.2],[5.8,32.8]]:

@@ -15,7 +15,11 @@ test('every baseline/renovation catalogue role resolves to a compact self-hosted
     assert.deepEqual(samples.map(s=>s.role),['wall','wood','floor','fabric']);
     for(const sample of samples){
       assert.ok(sample.asset&&sample.id&&sample.label&&sample.source,`${style.id}/${sample.role}`);
-      assert.equal(sample.license,'CC0-1.0');assert.ok(sample.meters.every(n=>n>0));
+      if(sample.procedural){
+        assert.equal(sample.provider,'Garden Lab');assert.equal(sample.license,null,'Authored finishes must not claim a third-party CC0 photograph');
+        assert.equal(sample.id,'procedural:'+sample.finish);assert.ok(sample.source.endsWith('/src/exterior-materials.js'));
+      }else assert.equal(sample.license,'CC0-1.0');
+      assert.ok(sample.meters.every(n=>n>0));
       assert.ok(sample.url.endsWith('_swatch.jpg'));unique.add(sample.url);
     }
   }

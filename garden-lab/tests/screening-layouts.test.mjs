@@ -52,7 +52,7 @@ test('v7 shared trees and saved A retain independent geometry, quotes and season
   for(const model of [sternicza,korz]){
     const custom=createScreeningTree('broad-hornbeam',{id:'my-old-tree',x:14,y:26});
     Object.assign(custom,{crownWidth:3.2,crownDepth:2.4,rotation:37,unitPrice:24149,enabled:false});
-    const publishedDefaults={...model.DEFAULTS,privateGardenSeating:false,bathroomPrivacyGlazing:false,sceneMotion:false,styleGardenLayout:false,basementGarageEnabled:false,poolFreeboard:.02,garageSlabThickness:.25,firstFloorRise:3,atticRise:6,terraceCoverType:'canopy',
+    const publishedDefaults={...model.decodeState(`v=38&site=${model.DEFAULTS.siteId}`),privateGardenSeating:false,bathroomPrivacyGlazing:false,sceneMotion:false,styleGardenLayout:false,basementGarageEnabled:false,poolFreeboard:.02,garageSlabThickness:.25,firstFloorRise:3,atticRise:6,terraceCoverType:'canopy',
       terraceLivingLayout:false,supportedTerraceCover:false,terraceAudioEnabled:false,alcoholFreeKitchen:false,onWallSurrounds:false,metalPalisadeFence:false,
       ...(model.DEFAULTS.siteId==='sternicza-11'?{terraceDepth:4.2,canopyDepth:4.2,canopyHeight:2.7,canopyEnabled:false,jacuzziOverflow:false}:{}),
       nightWindowActivity:35,nightPendantIntensity:65,nightHedgeIntensity:55};

@@ -108,7 +108,7 @@ test('overhead speakers clear actual roof beams and fascias without moving the d
 test('surround wall mounts use real solid sections and never the giant HST or a window',()=>{
   const counts={'right-media':1,'left-media':0,'crosswall-media':1};
   for(const [livingCinemaLayout,count]of Object.entries(counts)){
-    const p=getHouseFloorPlan({settings:design({livingCinemaLayout})}),c=p.livingCinema,wallSpeakers=c.fixtures.filter(f=>f.wallId);
+    const p=getHouseFloorPlan({settings:design({livingCinemaLayout,ownerLivingUpgrade:false})}),c=p.livingCinema,wallSpeakers=c.fixtures.filter(f=>f.wallId);
     assert.equal(wallSpeakers.length,count);assert.equal(c.fixtures.filter(f=>f.channel).length,13);
     for(const f of wallSpeakers){
       const wall=p.walls.find(w=>w.id===f.wallId);assert.ok(wall&&wall.id!=='garden-hst');

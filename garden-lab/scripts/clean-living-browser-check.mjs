@@ -164,10 +164,10 @@ try{
     args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
   const context=await browser.newContext({viewport:{width:1240,height:868},deviceScaleFactor:1,reducedMotion:'reduce',acceptDownloads:true});
   page=await context.newPage();page.setDefaultTimeout(SCENE_TIMEOUT);page.on('pageerror',e=>report.errors.push(e.message));await save();
-  await page.goto(base+'/?site=sternicza-11',{waitUntil:'domcontentloaded',timeout:remaining()});
+  await page.goto(base+'/?site=sternicza-11#v=38&site=sternicza-11',{waitUntil:'domcontentloaded',timeout:remaining()});
   await q('#loading').waitFor({state:'hidden',timeout:remaining()});assert.equal(await q('meta[name="application-version"]').getAttribute('content'),version);
   await q('#designStyle').selectOption(STYLE,{timeout:remaining()});await sceneReady();
-  const initial=await exportDesign();assert.equal(initial.schemaVersion,38);assert.equal(initial.settings.poolSunbedSides,2);
+  const initial=await exportDesign();assert.equal(initial.schemaVersion,39);assert.equal(initial.settings.poolSunbedSides,2);
   assert.deepEqual(initial.settings.screeningTrees.map(t=>[t.x,t.y]),[[12.81,37.25],[19.31,32.33],[17.06,36.94]]);
   const pool=initial.gardenLayout.pool,beds=initial.gardenLayout.sunbeds;
   near(pool.x,15.5);near(pool.y,24.5);near(pool.width,3.2);near(pool.length,6.5);assert.equal(beds.length,3);

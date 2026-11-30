@@ -15,6 +15,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  living-seasons:
+    name: Living and seasons · ${{ matrix.feature }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        feature: [owner-living, outdoor-usability, seasons-smart]
+    defaults:
+      run:
+        working-directory: garden-lab
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: python3 scripts/install-ci-browser.py
+      - name: Verify the owner feedback in real WebGL
+        timeout-minutes: 14
+        run: node scripts/${{ matrix.feature }}-browser-check.mjs
+      - name: Retain owner-feedback evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: living-seasons-${{ matrix.feature }}
+          path: garden-lab/test-results/${{ matrix.feature }}/
+          if-no-files-found: ignore
+          retention-days: 7
+
   outdoor-living:
     name: Terrace, metal fence and custom finishes
     runs-on: ubuntu-24.04
@@ -25,6 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -57,6 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -66,6 +103,17 @@ jobs:
         run: npm test
       - name: Build the static site
         run: npm run build
+      - name: Bind the static build to the tested source commit
+        run: node scripts/write-build-provenance.mjs
+        env:
+          GARDEN_LAB_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      - name: Retain the exact static build for publication
+        uses: actions/upload-artifact@v5
+        with:
+          name: garden-lab-static-${{ github.event.pull_request.head.sha }}
+          path: garden-lab/public/
+          include-hidden-files: true
+          retention-days: 7
       - name: Install ephemeral browser test dependency
         run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
       - name: Install Chromium and system dependencies
@@ -92,12 +140,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Read the unchanged walking fixture
         uses: actions/checkout@v6
         with:
           ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
           path: .walk-baseline
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -131,12 +181,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Read the unchanged walking fixture
         uses: actions/checkout@v6
         with:
           ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
           path: .walk-baseline
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -170,12 +222,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Read the unchanged walking fixture
         uses: actions/checkout@v6
         with:
           ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
           path: .walk-baseline
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -215,6 +269,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -247,13 +302,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [styles, styles-minimal, controls, properties, garden-living]
+        scenario: [styles, styles-minimal, styles-premium, controls, properties, garden-living]
     defaults:
       run:
         working-directory: garden-lab
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -286,6 +342,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -321,6 +378,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -360,6 +418,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -392,12 +451,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Check out the previous renderer for identical-camera comparisons
         uses: actions/checkout@v6
         with:
           ref: e9447099a7b82e094440754e663d670d74adff5f
           path: .render-baseline
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -429,6 +490,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -459,6 +521,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -495,6 +558,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -533,12 +597,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Check out the published 1.39 baseline
         uses: actions/checkout@v6
         with:
           ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
           path: .walk-baseline
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:

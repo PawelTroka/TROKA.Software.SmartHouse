@@ -183,7 +183,8 @@ export function applyOnWallSurrounds(plan){
 export function livingCinemaDiagnostics(plan){
   const c=plan.livingCinema;if(!c)return null;
   return {id:c.id,label:c.label,recommended:c.recommended,hasCinema:c.hasCinema,sideWindows:c.sideWindows,listener:c.listener,screen:c.screen,
-    audio:c.audio,clearances:c.clearances,channels:c.fixtures.filter(f=>f.channel).map(f=>({id:f.id,channel:f.channel,layer:f.layer,x:f.x,z:f.z,
+    audio:c.audio,clearances:c.clearances,socialSeating:c.socialSeating||null,channels:c.fixtures.filter(f=>f.channel).map(f=>({id:f.id,channel:f.channel,layer:f.layer,x:f.x,z:f.z,
+      product:f.product||null,ceilingMounted:f.ceilingMounted===true,
       mountHeight:f.mountHeight,mounting:f.mounting||'floor',wallId:f.wallId||null,mountingReason:f.mountingReason||null,azimuthDegrees:f.azimuthDegrees,elevationDegrees:f.elevationDegrees,sagittalDegrees:f.sagittalDegrees})),
-    furniture:c.fixtures.filter(f=>!f.channel).map(({id,kind,x,z,width,depth,front})=>({id,kind,x,z,width,depth,front}))};
+    furniture:c.fixtures.filter(f=>!f.channel).map(({id,kind,x,z,width,depth,front,receiver,sources,seats,extension})=>({id,kind,x,z,width,depth,front,receiver,sources,seats,extension}))};
 }

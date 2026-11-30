@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three.module.js';
-import {photographicReflectance} from './material-assets.js?v=1.42.0';
-import {createFinishVariantPixels,normalizeVariantPhotograph} from './style-texture-variants.js?v=1.42.0';
-import {exteriorSurfacePixels} from './exterior-materials.js?v=1.42.0';
+import {photographicReflectance} from './material-assets.js?v=1.43.0';
+import {createFinishVariantPixels,normalizeVariantPhotograph} from './style-texture-variants.js?v=1.43.0';
+import {exteriorSurfacePixels} from './exterior-materials.js?v=1.43.0';
 const toLinear=n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4;};
 const toSrgb=n=>Math.round(255*Math.max(0,Math.min(1,n<=.0031308?n*12.92:1.055*n**(1/2.4)-.055)));
 /** Custom choices cannot use a cached preset thumbnail. Build the same diffuse

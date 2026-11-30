@@ -1,7 +1,7 @@
 /** Versioned, reproducible garden proposals. Historical layouts remain literal.
  * Coordinates are mapped local metres, with x increasing toward PCK3/east.
  */
-import {getTreeType} from './tree-catalog.js?v=1.42.0';
+import {getTreeType} from './tree-catalog.js?v=1.43.0';
 
 // The current proposal follows the owner's left-edge pool preference. The
 // earlier transverse summer-sun study remains a separate historical record;
@@ -26,7 +26,8 @@ export function summerGardenFurniture(settings={},pool=summerPoolBounds(settings
   // row beside the pool and add neighbours toward the garden, leaving the lit
   // approach behind their feet. The stored side count remains compatible with
   // historical designs, mapping 1 / 2 / 3 to 2 / 3 / 4 individual sunbeds.
-  const rows=privateSeating?[{side:'garden',beds:Array.from({length:sides+1},(_,i)=>
+  const rows=privateSeating&&settings.poolFacingSunbeds===true?[{side:'garden',beds:Array.from({length:sides+1},(_,i)=>
+    bed(p.x-2.85,Number((p.y+.40+i*1.10).toFixed(2)),2,.78,'west'))}]:privateSeating?[{side:'garden',beds:Array.from({length:sides+1},(_,i)=>
     bed(Number((p.x-1.35-(sides-i)*1.10).toFixed(2)),p.y-.5))}]:[
     {side:'garden',beds:aligned?[-.5,2.9].map(dy=>bed(p.x-1.38,p.y+dy)):
       [-2.45,-1.35].map(dx=>bed(p.x+dx,p.y+3.55))},
@@ -36,7 +37,7 @@ export function summerGardenFurniture(settings={},pool=summerPoolBounds(settings
     {side:'rear',beds:[settings.rearCornerPool===false?bed(p.x-1.05,p.y+p.length+1.45,2,.78,'west'):bed(p.x+.40,p.y+p.length+.65,2,.78,'west')]},
   ].slice(0,sides);
   const sunbeds=rows.flatMap(r=>r.beds.map(b=>({...b,poolEdge:r.side}))).map((b,i)=>({...b,id:`garden-sunbed-${i+1}`,kind:'lounger'}));
-  return {loungers:sunbeds.map(b=>[b.x,b.y]),sunbeds,loungerSides:rows.map(r=>r.side),
+  return {loungers:sunbeds.map(b=>[b.x,b.y]),sunbeds,loungerSides:rows.map(r=>r.side),poolFacingSunbeds:privateSeating&&settings.poolFacingSunbeds===true,
     // The right-hand garden is deliberately left without a sitting zone.
     dining:privateSeating?null:{x:1.85,y:25.8,width:3.8,length:3.4},
     diningVisible:!privateSeating,

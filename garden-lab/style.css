@@ -147,3 +147,6 @@ body.model-fullscreen-open .visual-column:has(#viewer.is-model-fullscreen){posit
   #viewer.is-model-fullscreen>.interior-entry{display:none}
   #viewer.is-model-fullscreen .walk-location-controls #walk-status{display:none}
 }
+
+/* Seasonal and coordinated smart-light controls */
+.smart-light-controls,.seasonal-options{display:grid;gap:.65rem;margin:1rem 0;padding:1rem;border:1px solid var(--line,#d6ddd4);border-radius:12px}.smart-light-controls select,.home-control-block select{min-height:44px;width:100%;max-width:100%}.smart-light-controls>label:not(.switch-row){font-weight:600}.seasonal-options .text-button{justify-self:start;min-height:44px}
