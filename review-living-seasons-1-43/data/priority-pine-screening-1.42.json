@@ -1,0 +1,3735 @@
+{
+  "observedAt": "2026-11-29",
+  "targetId": "building-9",
+  "source": {
+    "sourceData": {
+      "site-data.json": {
+        "sha256": "7a2019323e1bab439ccac4fe0b87b5a525ed90b53db180c6010f9e6a1bd50fee"
+      },
+      "sternicza-surrounding-nature.json": {
+        "sha256": "b3b220eba664314db2e0c9945ac7af27c4367438350eac5551032965016b7a39"
+      },
+      "sternicza-neighbor-roofs.json": {
+        "sha256": "9e1c325008e2a520671080cbd4611ca0aa135c87827d7731af3fa11ceadfbdd9"
+      }
+    },
+    "state": "v=38&site=sternicza-11&interiorLayout=renovation&planExteriorApplied=true&basementGarageEnabled=true&terraceWidth=10.77&canopyWidth=10.77&hedgeFullPerimeter=true&screeningTrees=%5B%5D&treeLeafMode=leaf-on&existingLeafMode=summer&gardenProgram=spa-pool-grove&terraceCoverType=balcony&designStyle=organic-modern&styleHouseFinish=true",
+    "registration": "applyBuildingOverrides followed by applyPlanExterior, matching the public app",
+    "terrace": {
+      "x": 4.223610661552147,
+      "y": 18.117475217542932,
+      "width": 10.77,
+      "depth": 4
+    },
+    "rearMidpoint": [
+      9.608610661552147,
+      18.117475217542932
+    ]
+  },
+  "settings": {
+    "interiorEnabled": false,
+    "interiorLayout": "renovation",
+    "interiorFloor": "ground",
+    "interiorStyle": "follow",
+    "interiorView": "dollhouse",
+    "interiorRoomId": "",
+    "interiorFurniture": true,
+    "interiorChanges": false,
+    "planExteriorApplied": false,
+    "officeCoworking": true,
+    "officeGuestBedOpen": false,
+    "gymBenchParked": true,
+    "livingCinemaLayout": "right-media",
+    "showEquipmentLabels": true,
+    "costSpacing": 0.8,
+    "costTreePriceRear": 0,
+    "costTreePriceLeft": 0,
+    "costTreePriceRight": 0,
+    "costTreePriceFront": 0,
+    "costPriceFactor": 100,
+    "costPlantingRate": 75,
+    "costHedgeDelivery": 1000,
+    "costHedgeEquipment": 0,
+    "costScreeningPlanting": 0,
+    "costScreeningAnchoring": 0,
+    "costScreeningDelivery": 0,
+    "costScreeningCrane": 0,
+    "costScreeningEstablishment": 0,
+    "costSpaPool": 0,
+    "costSpaJacuzzi": 0,
+    "costSpaSauna": 0,
+    "costSpaColdPlunge": 0,
+    "costSpaFirepit": 0,
+    "costGardenTerrace": 0,
+    "costGardenPaving": 0,
+    "costGardenFurniture": 0,
+    "costGardenPlanting": 0,
+    "costGardenLawn": 0,
+    "costGardenIrrigation": 0,
+    "costGardenLighting": 0,
+    "costGardenUtilities": 0,
+    "costGardenDemolition": 0,
+    "costGardenDesign": 0,
+    "costGardenCanopy": 0,
+    "costBalconyQuote": 0,
+    "costStyleUpgradeQuote": 0,
+    "costBoundaryFenceQuote": 0,
+    "costPavilionQuote": 0,
+    "costPrivacyPergolaQuote": 0,
+    "costSpaScreenQuote": 0,
+    "costBasementGarageQuote": 0,
+    "costAreaOverride": 0,
+    "costBedWidth": 1,
+    "costTopsoilDepth": 0.15,
+    "costLooseFactor": 1.2,
+    "costFillRate": 75,
+    "costTopsoilRate": 110,
+    "costEarthworkRate": 50,
+    "costTruckCapacity": 10,
+    "costSoilDelivery": 500,
+    "costRetainingAllowance": 8000,
+    "costDrainageAllowance": 3000,
+    "costAccessAllowance": 1500,
+    "costContingency": 20,
+    "buyNewThujas": true,
+    "costUsePlanningAllowances": true,
+    "sunEnabled": true,
+    "sunDate": "2026-06-21",
+    "sunMinutes": 720,
+    "nightGardenLights": true,
+    "nightPendantLights": true,
+    "nightHedgeLights": true,
+    "nightWindowLights": true,
+    "nightGardenIntensity": 45,
+    "nightPendantIntensity": 65,
+    "nightHedgeIntensity": 30,
+    "nightWindowActivity": 70,
+    "nightWindowIntensity": 60,
+    "privacyPergolaHeight": 5,
+    "privacyPergolaWidth": 5,
+    "privacyPergolaDepth": 2,
+    "privacyPergolaX": 10.5,
+    "privacyPergolaY": 23.5,
+    "spaScreenHeight": 2.2,
+    "spaScreenWidth": 3.6,
+    "spaScreenReturn": 1.5,
+    "spaScreenGap": 0.65,
+    "privacyPergolaEnabled": false,
+    "privacyPergolaFoliage": false,
+    "spaScreensEnabled": false,
+    "pavilionEnabled": false,
+    "pavilionHeight": 6.5,
+    "pavilionWidth": 5,
+    "pavilionDepth": 5.8,
+    "pavilionX": 12.2,
+    "pavilionY": 29,
+    "garageClearHeight": 2.3,
+    "garageSlabThickness": 0.3,
+    "garageExtraDepth": 0,
+    "garageSpaces": 2,
+    "garageRampWidth": 5.8,
+    "garageInsideRun": 2,
+    "garageBottomApron": 0.4,
+    "garageMaxGrade": 25,
+    "garageClearanceMm": 105.6,
+    "garageReserveMm": 30,
+    "garageProgress": 40,
+    "basementGarageEnabled": true,
+    "garageReverse": false,
+    "hstOpen": 1,
+    "balconyOpen": 1,
+    "poolSunbedSides": 2,
+    "hedgeRear": 4,
+    "hedgeLeft": 4,
+    "hedgeRight": 4,
+    "hedgeFront": 4,
+    "gardenRaise": 0.5,
+    "bedRaise": 0,
+    "terraceWidth": 10.77,
+    "terraceDepth": 4,
+    "canopyDepth": 4,
+    "canopyHeight": 3,
+    "fasciaDepth": 0.3,
+    "canopyWidth": 10.77,
+    "floorHeight": 1.2,
+    "firstFloorRise": 3.05,
+    "atticRise": 5.75,
+    "poolEyeAboveWater": 0.15,
+    "poolFreeboard": 0.1,
+    "hedgeInset": 0.5,
+    "observerX": 9.6091676564,
+    "observerY": 30,
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "b9HeightDelta": 0,
+    "b9DistanceDelta": 0,
+    "b15HeightDelta": 0,
+    "b15DistanceDelta": 0,
+    "b29HeightDelta": 0,
+    "b29DistanceDelta": 0,
+    "b31HeightDelta": 0,
+    "b31DistanceDelta": 0,
+    "b53HeightDelta": 0,
+    "b53DistanceDelta": 0,
+    "preset": "sofa",
+    "mode": "orbit",
+    "raiseNewHedges": true,
+    "canopyEnabled": true,
+    "removeGarage": true,
+    "showRays": false,
+    "showDimensions": true,
+    "includeHighFeatures": false,
+    "linkedHedges": false,
+    "hedgeFullPerimeter": true,
+    "sunPathVisible": false,
+    "jacuzziOverflow": true,
+    "screeningTrees": [],
+    "treeLeafMode": "leaf-on",
+    "existingVegetation": true,
+    "existingCanopyAnalysis": true,
+    "existingLeafMode": "summer",
+    "gardenProgram": "spa-pool-grove",
+    "terraceCoverType": "balcony",
+    "designStyle": "organic-modern",
+    "styleHouseFinish": false,
+    "styleGardenLayout": true,
+    "renderQuality": "auto",
+    "sceneMotion": true,
+    "summerPoolLayout": true,
+    "rearCornerPool": true,
+    "edgeAlignedSunbeds": true,
+    "privateGardenSeating": true,
+    "bathroomPrivacyGlazing": true,
+    "jacuzziCentered": true,
+    "jacuzziMood": "aurora",
+    "walkNavigation": "free",
+    "jacuzziCoverClosed": false,
+    "coldPlungeCoverClosed": false,
+    "customStyleEnabled": false,
+    "customMaterials": {},
+    "terraceLivingLayout": true,
+    "supportedTerraceCover": true,
+    "terraceAudioEnabled": true,
+    "alcoholFreeKitchen": true,
+    "onWallSurrounds": true,
+    "metalPalisadeFence": true,
+    "perimeterFenceEnabled": true,
+    "pedestrianGateOpen": false,
+    "garageGateOpen": false,
+    "siteId": "sternicza-11"
+  },
+  "method": {
+    "purpose": "Three same-sized pines near parcel boundaries, ranked across user-requested occupied areas.",
+    "coarseGridMetres": 0.5,
+    "coarseInsetMetres": 0.75,
+    "refinementGridMetres": 0.25,
+    "allowedBoundaryCentreDistance": [
+      0.5,
+      1
+    ],
+    "minimumFixedHardscapeCentreDistance": 1,
+    "unvalidatedPoolCorridorAlternativeClearance": 0.5,
+    "minimumTrunkSeparation": 3,
+    "coarseCandidateCount": 49,
+    "coarseDefaultCandidateCount": 30,
+    "candidateCount": 78,
+    "defaultCandidateCount": 55,
+    "corridorAlternativeTriplets": 29707,
+    "coarseTriplets": 1106,
+    "refinedTriplets": 6026,
+    "initialSearchFacadeSpacing": 1,
+    "finalSearchAndVerificationFacadeSpacing": 0.5,
+    "roof": "Original measured source roof returns; separately sampled from synthetic walls.",
+    "groupWeights": {
+      "living-room": 3,
+      "jacuzzi": 3,
+      "terrace-dining": 2,
+      "terrace": 2,
+      "terrace-loungers": 2,
+      "pool": 2,
+      "firepit": 1,
+      "balcony": 0.25
+    },
+    "ranking": "Maximum weighted mean of hidden finite wall/roof sample fractions; worst priority viewpoint breaks exact ties.",
+    "geometry": "Production finite crown/trunk intersections; actual mapped ground; registered neighbour roof envelopes; original and new pines evaluated with identical furniture, full-width balcony, 4m hedges and garden fill.",
+    "limitations": [
+      "Finite boundary-grid search and local refinement, not a continuous/global optimum.",
+      "Percentages count sampled target rays, not facade area. One modeled eye position does not guarantee a whole occupied zone.",
+      "Dense opaque 9.5m-high / 5m-wide crown envelopes are optimistic; real pines have gaps and seasonal/individual variation.",
+      "Tree crowns cross the boundary. The separate boundary-clipped sensitivity limits every tree-intersection ray to its first exit from the parcel. No outside crown segment receives credit; an ideal clipped opaque crown still does not describe actual pruning or growth.",
+      "0.5–1m trunk offset is the requested design constraint, not an approved planting clearance. Actual root balls, utilities, pool excavation, fence foundations, neighbouring ownership and pruning rights need project-specific checks.",
+      "The pool-corridor alternative relaxes the illustrative fixed-hardscape centre allowance from 1.0 to 0.5m. It is not the default and needs explicit pool/root-ball/utility/foundation feasibility checks.",
+      "No extra trees, larger crowns or changed pool positions are used. Boundary placement can reduce protection from individual views; all previous/new figures remain visible."
+    ]
+  },
+  "views": [
+    {
+      "id": "sofa",
+      "group": "living-room",
+      "observer": {
+        "x": 9.608610661552147,
+        "y": 15.617475217542932,
+        "z": 4.83755850309423,
+        "preset": "sofa",
+        "label": "Living room · seated",
+        "eyeHeight": 1.2,
+        "groundZ": 3.6375585030942297,
+        "surface": "floor",
+        "defaultLookYaw": 0,
+        "defaultLookPitch": 0
+      },
+      "scoreWeight": 0.09836065573770492
+    },
+    {
+      "id": "standing",
+      "group": "living-room",
+      "observer": {
+        "x": 9.608610661552147,
+        "y": 15.617475217542932,
+        "z": 5.28755850309423,
+        "preset": "standing",
+        "label": "Living room · standing",
+        "eyeHeight": 1.65,
+        "groundZ": 3.6375585030942297,
+        "surface": "floor",
+        "defaultLookYaw": 0,
+        "defaultLookPitch": 0
+      },
+      "scoreWeight": 0.09836065573770492
+    },
+    {
+      "id": "jacuzzi-1",
+      "group": "jacuzzi",
+      "observer": {
+        "x": 8.908610661552146,
+        "y": 19.417475217542933,
+        "z": 4.33755850309423,
+        "label": "Jacuzzi · seated"
+      },
+      "scoreWeight": 0.06557377049180328
+    },
+    {
+      "id": "jacuzzi-2",
+      "group": "jacuzzi",
+      "observer": {
+        "x": 10.438610661552147,
+        "y": 20.117475217542932,
+        "z": 4.33755850309423,
+        "label": "Jacuzzi · seated"
+      },
+      "scoreWeight": 0.06557377049180328
+    },
+    {
+      "id": "jacuzzi-3",
+      "group": "jacuzzi",
+      "observer": {
+        "x": 8.908610661552146,
+        "y": 20.817475217542935,
+        "z": 4.33755850309423,
+        "label": "Jacuzzi · seated"
+      },
+      "scoreWeight": 0.06557377049180328
+    },
+    {
+      "id": "terrace-dining-1",
+      "group": "terrace-dining",
+      "observer": {
+        "x": 5.083610661552147,
+        "y": 19.35747521754293,
+        "z": 4.83755850309423,
+        "label": "Terrace dining · seated"
+      },
+      "scoreWeight": 0.03278688524590164
+    },
+    {
+      "id": "terrace-dining-2",
+      "group": "terrace-dining",
+      "observer": {
+        "x": 6.958610661552147,
+        "y": 19.35747521754293,
+        "z": 4.83755850309423,
+        "label": "Terrace dining · seated"
+      },
+      "scoreWeight": 0.03278688524590164
+    },
+    {
+      "id": "terrace-dining-3",
+      "group": "terrace-dining",
+      "observer": {
+        "x": 5.083610661552147,
+        "y": 20.85747521754293,
+        "z": 4.83755850309423,
+        "label": "Terrace dining · seated"
+      },
+      "scoreWeight": 0.03278688524590164
+    },
+    {
+      "id": "terrace-dining-4",
+      "group": "terrace-dining",
+      "observer": {
+        "x": 6.958610661552147,
+        "y": 20.85747521754293,
+        "z": 4.83755850309423,
+        "label": "Terrace dining · seated"
+      },
+      "scoreWeight": 0.03278688524590164
+    },
+    {
+      "id": "terrace-1",
+      "group": "terrace",
+      "observer": {
+        "x": 5.223610661552147,
+        "y": 21.31747521754293,
+        "z": 5.28755850309423,
+        "label": "Terrace · standing"
+      },
+      "scoreWeight": 0.04371584699453552
+    },
+    {
+      "id": "terrace-2",
+      "group": "terrace",
+      "observer": {
+        "x": 9.608610661552147,
+        "y": 21.31747521754293,
+        "z": 5.28755850309423,
+        "label": "Terrace · standing"
+      },
+      "scoreWeight": 0.04371584699453552
+    },
+    {
+      "id": "terrace-3",
+      "group": "terrace",
+      "observer": {
+        "x": 13.993610661552147,
+        "y": 21.31747521754293,
+        "z": 5.28755850309423,
+        "label": "Terrace · standing"
+      },
+      "scoreWeight": 0.04371584699453552
+    },
+    {
+      "id": "terrace-lounger-1",
+      "group": "terrace-loungers",
+      "observer": {
+        "x": 13.283610661552148,
+        "y": 19.377475217542933,
+        "z": 4.487558503094229,
+        "label": "Terrace sunbed · reclined"
+      },
+      "scoreWeight": 0.06557377049180328
+    },
+    {
+      "id": "terrace-lounger-2",
+      "group": "terrace-loungers",
+      "observer": {
+        "x": 14.343610661552148,
+        "y": 19.377475217542933,
+        "z": 4.487558503094229,
+        "label": "Terrace sunbed · reclined"
+      },
+      "scoreWeight": 0.06557377049180328
+    },
+    {
+      "id": "pool-1",
+      "group": "pool",
+      "observer": {
+        "x": 17.1,
+        "y": 25.6,
+        "z": 3.4325071413342307,
+        "label": "Pool · swimming"
+      },
+      "scoreWeight": 0.04371584699453552
+    },
+    {
+      "id": "pool-2",
+      "group": "pool",
+      "observer": {
+        "x": 17.1,
+        "y": 27.75,
+        "z": 3.4325071413342307,
+        "label": "Pool · swimming"
+      },
+      "scoreWeight": 0.04371584699453552
+    },
+    {
+      "id": "pool-3",
+      "group": "pool",
+      "observer": {
+        "x": 17.1,
+        "y": 29.9,
+        "z": 3.4325071413342307,
+        "label": "Pool · swimming"
+      },
+      "scoreWeight": 0.04371584699453552
+    },
+    {
+      "id": "firepit-1",
+      "group": "firepit",
+      "observer": {
+        "x": 8.609167656420745,
+        "y": 31.63,
+        "z": 3.5625330833245603,
+        "preset": "firepit",
+        "label": "Fire lounge · seated",
+        "eyeHeight": 1.1,
+        "groundZ": 2.4625330833245602,
+        "surface": "firepit",
+        "defaultLookYaw": -175.20960047552978,
+        "defaultLookPitch": 0
+      },
+      "scoreWeight": 0.02185792349726776
+    },
+    {
+      "id": "firepit-2",
+      "group": "firepit",
+      "observer": {
+        "x": 9.609167656420745,
+        "y": 31.63,
+        "z": 3.5625330833245603,
+        "preset": "firepit",
+        "label": "Fire lounge · seated",
+        "eyeHeight": 1.1,
+        "groundZ": 2.4625330833245602,
+        "surface": "firepit",
+        "defaultLookYaw": -175.20960047552978,
+        "defaultLookPitch": 0
+      },
+      "scoreWeight": 0.02185792349726776
+    },
+    {
+      "id": "firepit-3",
+      "group": "firepit",
+      "observer": {
+        "x": 10.609167656420745,
+        "y": 31.63,
+        "z": 3.5625330833245603,
+        "preset": "firepit",
+        "label": "Fire lounge · seated",
+        "eyeHeight": 1.1,
+        "groundZ": 2.4625330833245602,
+        "surface": "firepit",
+        "defaultLookYaw": -175.20960047552978,
+        "defaultLookPitch": 0
+      },
+      "scoreWeight": 0.02185792349726776
+    },
+    {
+      "id": "balcony-1",
+      "group": "balcony",
+      "observer": {
+        "x": 5.223610661552147,
+        "y": 21.31747521754293,
+        "z": 8.337558503094229,
+        "label": "First-floor balcony · standing"
+      },
+      "scoreWeight": 0.00546448087431694
+    },
+    {
+      "id": "balcony-2",
+      "group": "balcony",
+      "observer": {
+        "x": 9.608610661552147,
+        "y": 21.31747521754293,
+        "z": 8.337558503094229,
+        "label": "First-floor balcony · standing"
+      },
+      "scoreWeight": 0.00546448087431694
+    },
+    {
+      "id": "balcony-3",
+      "group": "balcony",
+      "observer": {
+        "x": 13.993610661552147,
+        "y": 21.31747521754293,
+        "z": 8.337558503094229,
+        "label": "First-floor balcony · standing"
+      },
+      "scoreWeight": 0.00546448087431694
+    }
+  ],
+  "candidates": [
+    {
+      "x": 19.56,
+      "y": 22.75,
+      "placement": {
+        "x": 19.56,
+        "y": 22.75,
+        "boundaryDistance": 0.747,
+        "fixedDistance": 1.58,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.753,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 23.25,
+      "placement": {
+        "x": 19.56,
+        "y": 23.25,
+        "boundaryDistance": 0.746,
+        "fixedDistance": 1.13,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.754,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 23.75,
+      "placement": {
+        "x": 19.56,
+        "y": 23.75,
+        "boundaryDistance": 0.746,
+        "fixedDistance": 0.747,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.754,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 24.25,
+      "placement": {
+        "x": 19.56,
+        "y": 24.25,
+        "boundaryDistance": 0.746,
+        "fixedDistance": 0.58,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.754,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 24.75,
+      "placement": {
+        "x": 19.56,
+        "y": 24.75,
+        "boundaryDistance": 0.745,
+        "fixedDistance": 0.58,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.755,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 25.25,
+      "placement": {
+        "x": 19.56,
+        "y": 25.25,
+        "boundaryDistance": 0.745,
+        "fixedDistance": 0.58,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.755,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.55,
+      "y": 25.75,
+      "placement": {
+        "x": 19.55,
+        "y": 25.75,
+        "boundaryDistance": 0.755,
+        "fixedDistance": 0.57,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.745,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.55,
+      "y": 26.25,
+      "placement": {
+        "x": 19.55,
+        "y": 26.25,
+        "boundaryDistance": 0.755,
+        "fixedDistance": 0.57,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.745,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.55,
+      "y": 26.75,
+      "placement": {
+        "x": 19.55,
+        "y": 26.75,
+        "boundaryDistance": 0.754,
+        "fixedDistance": 0.57,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.746,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.55,
+      "y": 27.25,
+      "placement": {
+        "x": 19.55,
+        "y": 27.25,
+        "boundaryDistance": 0.754,
+        "fixedDistance": 0.57,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.746,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.55,
+      "y": 27.75,
+      "placement": {
+        "x": 19.55,
+        "y": 27.75,
+        "boundaryDistance": 0.754,
+        "fixedDistance": 0.57,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.746,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.55,
+      "y": 28.25,
+      "placement": {
+        "x": 19.55,
+        "y": 28.25,
+        "boundaryDistance": 0.753,
+        "fixedDistance": 0.57,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.747,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.55,
+      "y": 28.75,
+      "placement": {
+        "x": 19.55,
+        "y": 28.75,
+        "boundaryDistance": 0.753,
+        "fixedDistance": 0.57,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.747,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.55,
+      "y": 29.08,
+      "placement": {
+        "x": 19.55,
+        "y": 29.08,
+        "boundaryDistance": 0.753,
+        "fixedDistance": 0.57,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.747,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.55,
+      "y": 29.58,
+      "placement": {
+        "x": 19.55,
+        "y": 29.58,
+        "boundaryDistance": 0.754,
+        "fixedDistance": 0.57,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.746,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 30.08,
+      "placement": {
+        "x": 19.56,
+        "y": 30.08,
+        "boundaryDistance": 0.745,
+        "fixedDistance": 0.58,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.755,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 30.58,
+      "placement": {
+        "x": 19.56,
+        "y": 30.58,
+        "boundaryDistance": 0.746,
+        "fixedDistance": 0.58,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.754,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 31.08,
+      "placement": {
+        "x": 19.56,
+        "y": 31.08,
+        "boundaryDistance": 0.747,
+        "fixedDistance": 0.58,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.753,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 31.58,
+      "placement": {
+        "x": 19.56,
+        "y": 31.58,
+        "boundaryDistance": 0.748,
+        "fixedDistance": 0.653,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.752,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 32.08,
+      "placement": {
+        "x": 19.56,
+        "y": 32.08,
+        "boundaryDistance": 0.749,
+        "fixedDistance": 0.988,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.751,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 32.58,
+      "placement": {
+        "x": 19.56,
+        "y": 32.58,
+        "boundaryDistance": 0.749,
+        "fixedDistance": 1.424,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.751,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 33.08,
+      "placement": {
+        "x": 19.56,
+        "y": 33.08,
+        "boundaryDistance": 0.75,
+        "fixedDistance": 1.891,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.75,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 33.58,
+      "placement": {
+        "x": 19.56,
+        "y": 33.58,
+        "boundaryDistance": 0.751,
+        "fixedDistance": 2.372,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.749,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 34.08,
+      "placement": {
+        "x": 19.56,
+        "y": 34.08,
+        "boundaryDistance": 0.752,
+        "fixedDistance": 2.859,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.748,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 34.58,
+      "placement": {
+        "x": 19.56,
+        "y": 34.58,
+        "boundaryDistance": 0.753,
+        "fixedDistance": 3.351,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.747,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 35.08,
+      "placement": {
+        "x": 19.56,
+        "y": 35.08,
+        "boundaryDistance": 0.754,
+        "fixedDistance": 3.844,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.746,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 35.58,
+      "placement": {
+        "x": 19.56,
+        "y": 35.58,
+        "boundaryDistance": 0.755,
+        "fixedDistance": 4.339,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.745,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 19.57,
+      "y": 36.08,
+      "placement": {
+        "x": 19.57,
+        "y": 36.08,
+        "boundaryDistance": 0.746,
+        "fixedDistance": 4.836,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.754,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 19.57,
+      "y": 36.58,
+      "placement": {
+        "x": 19.57,
+        "y": 36.58,
+        "boundaryDistance": 0.746,
+        "fixedDistance": 5.333,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.754,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 19.57,
+      "y": 37.08,
+      "placement": {
+        "x": 19.57,
+        "y": 37.08,
+        "boundaryDistance": 0.747,
+        "fixedDistance": 5.83,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.753,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 37.14,
+      "placement": {
+        "x": 19.56,
+        "y": 37.14,
+        "boundaryDistance": 0.754,
+        "fixedDistance": 5.889,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.746,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 19.06,
+      "y": 37.15,
+      "placement": {
+        "x": 19.06,
+        "y": 37.15,
+        "boundaryDistance": 0.753,
+        "fixedDistance": 5.871,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.747,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 18.56,
+      "y": 37.16,
+      "placement": {
+        "x": 18.56,
+        "y": 37.16,
+        "boundaryDistance": 0.751,
+        "fixedDistance": 5.88,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.749,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 18.06,
+      "y": 37.17,
+      "placement": {
+        "x": 18.06,
+        "y": 37.17,
+        "boundaryDistance": 0.749,
+        "fixedDistance": 5.89,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.751,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 17.56,
+      "y": 37.18,
+      "placement": {
+        "x": 17.56,
+        "y": 37.18,
+        "boundaryDistance": 0.748,
+        "fixedDistance": 5.9,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.752,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 17.06,
+      "y": 37.19,
+      "placement": {
+        "x": 17.06,
+        "y": 37.19,
+        "boundaryDistance": 0.746,
+        "fixedDistance": 5.91,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.754,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 16.56,
+      "y": 37.19,
+      "placement": {
+        "x": 16.56,
+        "y": 37.19,
+        "boundaryDistance": 0.754,
+        "fixedDistance": 5.91,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.746,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 16.06,
+      "y": 37.2,
+      "placement": {
+        "x": 16.06,
+        "y": 37.2,
+        "boundaryDistance": 0.752,
+        "fixedDistance": 5.92,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.748,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 15.56,
+      "y": 37.21,
+      "placement": {
+        "x": 15.56,
+        "y": 37.21,
+        "boundaryDistance": 0.751,
+        "fixedDistance": 5.5,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.749,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 15.06,
+      "y": 37.22,
+      "placement": {
+        "x": 15.06,
+        "y": 37.22,
+        "boundaryDistance": 0.749,
+        "fixedDistance": 5.001,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.751,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 14.56,
+      "y": 37.23,
+      "placement": {
+        "x": 14.56,
+        "y": 37.23,
+        "boundaryDistance": 0.747,
+        "fixedDistance": 4.503,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.753,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 14.06,
+      "y": 37.24,
+      "placement": {
+        "x": 14.06,
+        "y": 37.24,
+        "boundaryDistance": 0.746,
+        "fixedDistance": 4.006,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.754,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 13.56,
+      "y": 37.24,
+      "placement": {
+        "x": 13.56,
+        "y": 37.24,
+        "boundaryDistance": 0.754,
+        "fixedDistance": 3.508,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.746,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 13.06,
+      "y": 37.25,
+      "placement": {
+        "x": 13.06,
+        "y": 37.25,
+        "boundaryDistance": 0.752,
+        "fixedDistance": 3.012,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.748,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 12.56,
+      "y": 37.26,
+      "placement": {
+        "x": 12.56,
+        "y": 37.26,
+        "boundaryDistance": 0.75,
+        "fixedDistance": 2.518,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.75,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 12.06,
+      "y": 37.27,
+      "placement": {
+        "x": 12.06,
+        "y": 37.27,
+        "boundaryDistance": 0.749,
+        "fixedDistance": 2.027,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.751,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 11.56,
+      "y": 37.28,
+      "placement": {
+        "x": 11.56,
+        "y": 37.28,
+        "boundaryDistance": 0.747,
+        "fixedDistance": 1.541,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.753,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 11.06,
+      "y": 37.29,
+      "placement": {
+        "x": 11.06,
+        "y": 37.29,
+        "boundaryDistance": 0.745,
+        "fixedDistance": 1.07,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.755,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 10.56,
+      "y": 37.29,
+      "placement": {
+        "x": 10.56,
+        "y": 37.29,
+        "boundaryDistance": 0.754,
+        "fixedDistance": 0.636,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.746,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.31,
+      "y": 32.08,
+      "placement": {
+        "x": 19.31,
+        "y": 32.08,
+        "boundaryDistance": 0.999,
+        "fixedDistance": 0.865,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.501,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.31,
+      "y": 32.33,
+      "placement": {
+        "x": 19.31,
+        "y": 32.33,
+        "boundaryDistance": 0.999,
+        "fixedDistance": 1.101,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.501,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.31,
+      "y": 32.58,
+      "placement": {
+        "x": 19.31,
+        "y": 32.58,
+        "boundaryDistance": 0.999,
+        "fixedDistance": 1.341,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.501,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.31,
+      "y": 32.83,
+      "placement": {
+        "x": 19.31,
+        "y": 32.83,
+        "boundaryDistance": 1,
+        "fixedDistance": 1.585,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.5,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.31,
+      "y": 33.08,
+      "placement": {
+        "x": 19.31,
+        "y": 33.08,
+        "boundaryDistance": 1,
+        "fixedDistance": 1.83,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.5,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 32.33,
+      "placement": {
+        "x": 19.56,
+        "y": 32.33,
+        "boundaryDistance": 0.749,
+        "fixedDistance": 1.2,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.751,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 32.83,
+      "placement": {
+        "x": 19.56,
+        "y": 32.83,
+        "boundaryDistance": 0.75,
+        "fixedDistance": 1.655,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.75,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 16.56,
+      "y": 37.44,
+      "placement": {
+        "x": 16.56,
+        "y": 37.44,
+        "boundaryDistance": 0.504,
+        "fixedDistance": 6.16,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.996,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 16.81,
+      "y": 36.94,
+      "placement": {
+        "x": 16.81,
+        "y": 36.94,
+        "boundaryDistance": 1,
+        "fixedDistance": 5.66,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.5,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 16.81,
+      "y": 37.19,
+      "placement": {
+        "x": 16.81,
+        "y": 37.19,
+        "boundaryDistance": 0.75,
+        "fixedDistance": 5.91,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.75,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 17.06,
+      "y": 36.94,
+      "placement": {
+        "x": 17.06,
+        "y": 36.94,
+        "boundaryDistance": 0.996,
+        "fixedDistance": 5.66,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.504,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 17.31,
+      "y": 36.94,
+      "placement": {
+        "x": 17.31,
+        "y": 36.94,
+        "boundaryDistance": 0.992,
+        "fixedDistance": 5.66,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.508,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 17.31,
+      "y": 37.19,
+      "placement": {
+        "x": 17.31,
+        "y": 37.19,
+        "boundaryDistance": 0.742,
+        "fixedDistance": 5.91,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.758,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 17.56,
+      "y": 36.94,
+      "placement": {
+        "x": 17.56,
+        "y": 36.94,
+        "boundaryDistance": 0.988,
+        "fixedDistance": 5.66,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.512,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 12.56,
+      "y": 37.5,
+      "placement": {
+        "x": 12.56,
+        "y": 37.5,
+        "boundaryDistance": 0.51,
+        "fixedDistance": 2.565,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.99,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 12.81,
+      "y": 37.25,
+      "placement": {
+        "x": 12.81,
+        "y": 37.25,
+        "boundaryDistance": 0.756,
+        "fixedDistance": 2.764,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.744,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 12.81,
+      "y": 37.5,
+      "placement": {
+        "x": 12.81,
+        "y": 37.5,
+        "boundaryDistance": 0.506,
+        "fixedDistance": 2.808,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.994,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 13.06,
+      "y": 37.5,
+      "placement": {
+        "x": 13.06,
+        "y": 37.5,
+        "boundaryDistance": 0.502,
+        "fixedDistance": 3.053,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.998,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 13.31,
+      "y": 37,
+      "placement": {
+        "x": 13.31,
+        "y": 37,
+        "boundaryDistance": 0.998,
+        "fixedDistance": 3.242,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.502,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 13.31,
+      "y": 37.25,
+      "placement": {
+        "x": 13.31,
+        "y": 37.25,
+        "boundaryDistance": 0.748,
+        "fixedDistance": 3.26,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.752,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 13.56,
+      "y": 37,
+      "placement": {
+        "x": 13.56,
+        "y": 37,
+        "boundaryDistance": 0.994,
+        "fixedDistance": 3.492,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.506,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 19.31,
+      "y": 31.83,
+      "placement": {
+        "x": 19.31,
+        "y": 31.83,
+        "boundaryDistance": 0.998,
+        "fixedDistance": 0.641,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.502,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 31.33,
+      "placement": {
+        "x": 19.56,
+        "y": 31.33,
+        "boundaryDistance": 0.747,
+        "fixedDistance": 0.582,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.753,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 19.56,
+      "y": 31.83,
+      "placement": {
+        "x": 19.56,
+        "y": 31.83,
+        "boundaryDistance": 0.748,
+        "fixedDistance": 0.799,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.752,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+          "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+        ]
+      }
+    },
+    {
+      "x": 17.06,
+      "y": 37.43,
+      "placement": {
+        "x": 17.06,
+        "y": 37.43,
+        "boundaryDistance": 0.506,
+        "fixedDistance": 6.15,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.994,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 17.31,
+      "y": 37.43,
+      "placement": {
+        "x": 17.31,
+        "y": 37.43,
+        "boundaryDistance": 0.502,
+        "fixedDistance": 6.15,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.998,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 17.81,
+      "y": 36.93,
+      "placement": {
+        "x": 17.81,
+        "y": 36.93,
+        "boundaryDistance": 0.993,
+        "fixedDistance": 5.65,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.507,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 17.81,
+      "y": 37.18,
+      "placement": {
+        "x": 17.81,
+        "y": 37.18,
+        "boundaryDistance": 0.743,
+        "fixedDistance": 5.9,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.757,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    },
+    {
+      "x": 18.06,
+      "y": 36.93,
+      "placement": {
+        "x": 18.06,
+        "y": 36.93,
+        "boundaryDistance": 0.989,
+        "fixedDistance": 5.65,
+        "plantable": true,
+        "crownInside": false,
+        "nominalCrownOverhang": 1.511,
+        "warnings": [
+          "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "previous-1.41",
+      "trees": [
+        {
+          "id": "pine-1",
+          "typeId": "austrian-pine-tall",
+          "x": 13,
+          "y": 34.1,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-2",
+          "typeId": "austrian-pine-tall",
+          "x": 19.3,
+          "y": 32.25,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-3",
+          "typeId": "austrian-pine-tall",
+          "x": 17.6,
+          "y": 34.9,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        }
+      ],
+      "weightedHiddenPercent": 90.564,
+      "groups": {
+        "living-room": {
+          "meanHiddenPercent": 99.852,
+          "minimumHiddenPercent": 99.763,
+          "clippedMeanHiddenPercent": 99.763
+        },
+        "jacuzzi": {
+          "meanHiddenPercent": 93.195,
+          "minimumHiddenPercent": 91.513,
+          "clippedMeanHiddenPercent": 92.74
+        },
+        "terrace-dining": {
+          "meanHiddenPercent": 85.1,
+          "minimumHiddenPercent": 69.79,
+          "clippedMeanHiddenPercent": 85.1
+        },
+        "terrace": {
+          "meanHiddenPercent": 82.108,
+          "minimumHiddenPercent": 67.866,
+          "clippedMeanHiddenPercent": 81.395
+        },
+        "terrace-loungers": {
+          "meanHiddenPercent": 82.493,
+          "minimumHiddenPercent": 81.602,
+          "clippedMeanHiddenPercent": 80.297
+        },
+        "pool": {
+          "meanHiddenPercent": 99.525,
+          "minimumHiddenPercent": 98.813,
+          "clippedMeanHiddenPercent": 99.525
+        },
+        "firepit": {
+          "meanHiddenPercent": 89.194,
+          "minimumHiddenPercent": 85.964,
+          "clippedMeanHiddenPercent": 89.194
+        },
+        "balcony": {
+          "meanHiddenPercent": 57.277,
+          "minimumHiddenPercent": 45.066,
+          "clippedMeanHiddenPercent": 56.703
+        }
+      },
+      "views": [
+        {
+          "id": "sofa",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 4,
+          "hiddenPercent": 99.763,
+          "hiddenWithCrownClippedAtBoundary": 99.644
+        },
+        {
+          "id": "standing",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 1,
+          "hiddenPercent": 99.941,
+          "hiddenWithCrownClippedAtBoundary": 99.881
+        },
+        {
+          "id": "jacuzzi-1",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 143,
+          "hiddenPercent": 91.513,
+          "hiddenWithCrownClippedAtBoundary": 90.801
+        },
+        {
+          "id": "jacuzzi-2",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 134,
+          "hiddenPercent": 92.047,
+          "hiddenWithCrownClippedAtBoundary": 91.395
+        },
+        {
+          "id": "jacuzzi-3",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 67,
+          "hiddenPercent": 96.024,
+          "hiddenWithCrownClippedAtBoundary": 96.024
+        },
+        {
+          "id": "terrace-dining-1",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 671,
+          "hiddenPercent": 76.095,
+          "hiddenWithCrownClippedAtBoundary": 76.095
+        },
+        {
+          "id": "terrace-dining-2",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 15,
+          "hiddenPercent": 99.466,
+          "hiddenWithCrownClippedAtBoundary": 99.466
+        },
+        {
+          "id": "terrace-dining-3",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 848,
+          "hiddenPercent": 69.79,
+          "hiddenWithCrownClippedAtBoundary": 69.79
+        },
+        {
+          "id": "terrace-dining-4",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 139,
+          "hiddenPercent": 95.048,
+          "hiddenWithCrownClippedAtBoundary": 95.048
+        },
+        {
+          "id": "terrace-1",
+          "group": "terrace",
+          "total": 2807,
+          "visible": 902,
+          "hiddenPercent": 67.866,
+          "hiddenWithCrownClippedAtBoundary": 67.866
+        },
+        {
+          "id": "terrace-2",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 110,
+          "hiddenPercent": 93.472,
+          "hiddenWithCrownClippedAtBoundary": 93.412
+        },
+        {
+          "id": "terrace-3",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 253,
+          "hiddenPercent": 84.985,
+          "hiddenWithCrownClippedAtBoundary": 82.908
+        },
+        {
+          "id": "terrace-lounger-1",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 280,
+          "hiddenPercent": 83.383,
+          "hiddenWithCrownClippedAtBoundary": 81.78
+        },
+        {
+          "id": "terrace-lounger-2",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 310,
+          "hiddenPercent": 81.602,
+          "hiddenWithCrownClippedAtBoundary": 78.813
+        },
+        {
+          "id": "pool-1",
+          "group": "pool",
+          "total": 1685,
+          "visible": 1,
+          "hiddenPercent": 99.941,
+          "hiddenWithCrownClippedAtBoundary": 99.941
+        },
+        {
+          "id": "pool-2",
+          "group": "pool",
+          "total": 1685,
+          "visible": 3,
+          "hiddenPercent": 99.822,
+          "hiddenWithCrownClippedAtBoundary": 99.822
+        },
+        {
+          "id": "pool-3",
+          "group": "pool",
+          "total": 1685,
+          "visible": 20,
+          "hiddenPercent": 98.813,
+          "hiddenWithCrownClippedAtBoundary": 98.813
+        },
+        {
+          "id": "firepit-1",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 394,
+          "hiddenPercent": 85.964,
+          "hiddenWithCrownClippedAtBoundary": 85.964
+        },
+        {
+          "id": "firepit-2",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 309,
+          "hiddenPercent": 88.992,
+          "hiddenWithCrownClippedAtBoundary": 88.992
+        },
+        {
+          "id": "firepit-3",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 207,
+          "hiddenPercent": 92.626,
+          "hiddenWithCrownClippedAtBoundary": 92.626
+        },
+        {
+          "id": "balcony-1",
+          "group": "balcony",
+          "total": 2807,
+          "visible": 1542,
+          "hiddenPercent": 45.066,
+          "hiddenWithCrownClippedAtBoundary": 45.066
+        },
+        {
+          "id": "balcony-2",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 564,
+          "hiddenPercent": 66.528,
+          "hiddenWithCrownClippedAtBoundary": 66.528
+        },
+        {
+          "id": "balcony-3",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 670,
+          "hiddenPercent": 60.237,
+          "hiddenWithCrownClippedAtBoundary": 58.516
+        }
+      ],
+      "placement": [
+        {
+          "x": 13,
+          "y": 34.1,
+          "boundaryDistance": 3.903,
+          "fixedDistance": 2.141,
+          "plantable": true,
+          "crownInside": true,
+          "nominalCrownOverhang": 0,
+          "warnings": [
+            "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+          ]
+        },
+        {
+          "x": 19.3,
+          "y": 32.25,
+          "boundaryDistance": 1.009,
+          "fixedDistance": 1.021,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.491,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+            "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+          ]
+        },
+        {
+          "x": 17.6,
+          "y": 34.9,
+          "boundaryDistance": 2.713,
+          "fixedDistance": 3.62,
+          "plantable": true,
+          "crownInside": true,
+          "nominalCrownOverhang": 0,
+          "warnings": []
+        }
+      ],
+      "pairDistances": [
+        6.566,
+        4.669,
+        3.148
+      ]
+    },
+    {
+      "id": "selected-boundary-trio",
+      "trees": [
+        {
+          "id": "pine-1",
+          "typeId": "austrian-pine-tall",
+          "x": 12.81,
+          "y": 37.25,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-2",
+          "typeId": "austrian-pine-tall",
+          "x": 19.31,
+          "y": 32.33,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-3",
+          "typeId": "austrian-pine-tall",
+          "x": 17.06,
+          "y": 36.94,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        }
+      ],
+      "weightedHiddenPercent": 89.388,
+      "groups": {
+        "living-room": {
+          "meanHiddenPercent": 99.822,
+          "minimumHiddenPercent": 99.763,
+          "clippedMeanHiddenPercent": 99.763
+        },
+        "jacuzzi": {
+          "meanHiddenPercent": 82.611,
+          "minimumHiddenPercent": 80.534,
+          "clippedMeanHiddenPercent": 82.216
+        },
+        "terrace-dining": {
+          "meanHiddenPercent": 89.989,
+          "minimumHiddenPercent": 84.289,
+          "clippedMeanHiddenPercent": 89.989
+        },
+        "terrace": {
+          "meanHiddenPercent": 81.987,
+          "minimumHiddenPercent": 81.662,
+          "clippedMeanHiddenPercent": 81.255
+        },
+        "terrace-loungers": {
+          "meanHiddenPercent": 79.881,
+          "minimumHiddenPercent": 79.525,
+          "clippedMeanHiddenPercent": 77.745
+        },
+        "pool": {
+          "meanHiddenPercent": 98.972,
+          "minimumHiddenPercent": 97.389,
+          "clippedMeanHiddenPercent": 98.972
+        },
+        "firepit": {
+          "meanHiddenPercent": 99.252,
+          "minimumHiddenPercent": 98.468,
+          "clippedMeanHiddenPercent": 99.252
+        },
+        "balcony": {
+          "meanHiddenPercent": 59.824,
+          "minimumHiddenPercent": 56.795,
+          "clippedMeanHiddenPercent": 59.211
+        }
+      },
+      "views": [
+        {
+          "id": "sofa",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 4,
+          "hiddenPercent": 99.763,
+          "hiddenWithCrownClippedAtBoundary": 99.644
+        },
+        {
+          "id": "standing",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 2,
+          "hiddenPercent": 99.881,
+          "hiddenWithCrownClippedAtBoundary": 99.881
+        },
+        {
+          "id": "jacuzzi-1",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 328,
+          "hiddenPercent": 80.534,
+          "hiddenWithCrownClippedAtBoundary": 79.941
+        },
+        {
+          "id": "jacuzzi-2",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 294,
+          "hiddenPercent": 82.552,
+          "hiddenWithCrownClippedAtBoundary": 82.018
+        },
+        {
+          "id": "jacuzzi-3",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 257,
+          "hiddenPercent": 84.748,
+          "hiddenWithCrownClippedAtBoundary": 84.688
+        },
+        {
+          "id": "terrace-dining-1",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 187,
+          "hiddenPercent": 93.338,
+          "hiddenWithCrownClippedAtBoundary": 93.338
+        },
+        {
+          "id": "terrace-dining-2",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 138,
+          "hiddenPercent": 95.084,
+          "hiddenWithCrownClippedAtBoundary": 95.084
+        },
+        {
+          "id": "terrace-dining-3",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 441,
+          "hiddenPercent": 84.289,
+          "hiddenWithCrownClippedAtBoundary": 84.289
+        },
+        {
+          "id": "terrace-dining-4",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 358,
+          "hiddenPercent": 87.246,
+          "hiddenWithCrownClippedAtBoundary": 87.246
+        },
+        {
+          "id": "terrace-1",
+          "group": "terrace",
+          "total": 2807,
+          "visible": 489,
+          "hiddenPercent": 82.579,
+          "hiddenWithCrownClippedAtBoundary": 82.579
+        },
+        {
+          "id": "terrace-2",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 308,
+          "hiddenPercent": 81.721,
+          "hiddenWithCrownClippedAtBoundary": 81.662
+        },
+        {
+          "id": "terrace-3",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 309,
+          "hiddenPercent": 81.662,
+          "hiddenWithCrownClippedAtBoundary": 79.525
+        },
+        {
+          "id": "terrace-lounger-1",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 345,
+          "hiddenPercent": 79.525,
+          "hiddenWithCrownClippedAtBoundary": 78.279
+        },
+        {
+          "id": "terrace-lounger-2",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 333,
+          "hiddenPercent": 80.237,
+          "hiddenWithCrownClippedAtBoundary": 77.211
+        },
+        {
+          "id": "pool-1",
+          "group": "pool",
+          "total": 1685,
+          "visible": 1,
+          "hiddenPercent": 99.941,
+          "hiddenWithCrownClippedAtBoundary": 99.941
+        },
+        {
+          "id": "pool-2",
+          "group": "pool",
+          "total": 1685,
+          "visible": 7,
+          "hiddenPercent": 99.585,
+          "hiddenWithCrownClippedAtBoundary": 99.585
+        },
+        {
+          "id": "pool-3",
+          "group": "pool",
+          "total": 1685,
+          "visible": 44,
+          "hiddenPercent": 97.389,
+          "hiddenWithCrownClippedAtBoundary": 97.389
+        },
+        {
+          "id": "firepit-1",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 4,
+          "hiddenPercent": 99.857,
+          "hiddenWithCrownClippedAtBoundary": 99.857
+        },
+        {
+          "id": "firepit-2",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 16,
+          "hiddenPercent": 99.43,
+          "hiddenWithCrownClippedAtBoundary": 99.43
+        },
+        {
+          "id": "firepit-3",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 43,
+          "hiddenPercent": 98.468,
+          "hiddenWithCrownClippedAtBoundary": 98.468
+        },
+        {
+          "id": "balcony-1",
+          "group": "balcony",
+          "total": 2807,
+          "visible": 1016,
+          "hiddenPercent": 63.805,
+          "hiddenWithCrownClippedAtBoundary": 63.805
+        },
+        {
+          "id": "balcony-2",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 693,
+          "hiddenPercent": 58.872,
+          "hiddenWithCrownClippedAtBoundary": 58.694
+        },
+        {
+          "id": "balcony-3",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 728,
+          "hiddenPercent": 56.795,
+          "hiddenWithCrownClippedAtBoundary": 55.134
+        }
+      ],
+      "placement": [
+        {
+          "x": 12.81,
+          "y": 37.25,
+          "boundaryDistance": 0.756,
+          "fixedDistance": 2.764,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.744,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+          ]
+        },
+        {
+          "x": 19.31,
+          "y": 32.33,
+          "boundaryDistance": 0.999,
+          "fixedDistance": 1.101,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.501,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+            "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+          ]
+        },
+        {
+          "x": 17.06,
+          "y": 36.94,
+          "boundaryDistance": 0.996,
+          "fixedDistance": 5.66,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.504,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+          ]
+        }
+      ],
+      "pairDistances": [
+        8.152,
+        4.261,
+        5.13
+      ]
+    },
+    {
+      "id": "maximum-jacuzzi-with-one-metre-hardscape",
+      "trees": [
+        {
+          "id": "pine-1",
+          "typeId": "austrian-pine-tall",
+          "x": 19.31,
+          "y": 32.33,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-2",
+          "typeId": "austrian-pine-tall",
+          "x": 17.06,
+          "y": 36.94,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-3",
+          "typeId": "austrian-pine-tall",
+          "x": 13.56,
+          "y": 37,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        }
+      ],
+      "weightedHiddenPercent": 88.123,
+      "groups": {
+        "living-room": {
+          "meanHiddenPercent": 99.852,
+          "minimumHiddenPercent": 99.822,
+          "clippedMeanHiddenPercent": 99.792
+        },
+        "jacuzzi": {
+          "meanHiddenPercent": 84.016,
+          "minimumHiddenPercent": 82.018,
+          "clippedMeanHiddenPercent": 83.62
+        },
+        "terrace-dining": {
+          "meanHiddenPercent": 84.049,
+          "minimumHiddenPercent": 68.579,
+          "clippedMeanHiddenPercent": 84.049
+        },
+        "terrace": {
+          "meanHiddenPercent": 77.154,
+          "minimumHiddenPercent": 66.12,
+          "clippedMeanHiddenPercent": 76.422
+        },
+        "terrace-loungers": {
+          "meanHiddenPercent": 80.267,
+          "minimumHiddenPercent": 79.941,
+          "clippedMeanHiddenPercent": 78.13
+        },
+        "pool": {
+          "meanHiddenPercent": 98.972,
+          "minimumHiddenPercent": 97.389,
+          "clippedMeanHiddenPercent": 98.972
+        },
+        "firepit": {
+          "meanHiddenPercent": 97.696,
+          "minimumHiddenPercent": 95.191,
+          "clippedMeanHiddenPercent": 97.649
+        },
+        "balcony": {
+          "meanHiddenPercent": 54.753,
+          "minimumHiddenPercent": 47.168,
+          "clippedMeanHiddenPercent": 54.14
+        }
+      },
+      "views": [
+        {
+          "id": "sofa",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 3,
+          "hiddenPercent": 99.822,
+          "hiddenWithCrownClippedAtBoundary": 99.703
+        },
+        {
+          "id": "standing",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 2,
+          "hiddenPercent": 99.881,
+          "hiddenWithCrownClippedAtBoundary": 99.881
+        },
+        {
+          "id": "jacuzzi-1",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 303,
+          "hiddenPercent": 82.018,
+          "hiddenWithCrownClippedAtBoundary": 81.424
+        },
+        {
+          "id": "jacuzzi-2",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 271,
+          "hiddenPercent": 83.917,
+          "hiddenWithCrownClippedAtBoundary": 83.383
+        },
+        {
+          "id": "jacuzzi-3",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 234,
+          "hiddenPercent": 86.113,
+          "hiddenWithCrownClippedAtBoundary": 86.053
+        },
+        {
+          "id": "terrace-dining-1",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 391,
+          "hiddenPercent": 86.071,
+          "hiddenWithCrownClippedAtBoundary": 86.071
+        },
+        {
+          "id": "terrace-dining-2",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 147,
+          "hiddenPercent": 94.763,
+          "hiddenWithCrownClippedAtBoundary": 94.763
+        },
+        {
+          "id": "terrace-dining-3",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 882,
+          "hiddenPercent": 68.579,
+          "hiddenWithCrownClippedAtBoundary": 68.579
+        },
+        {
+          "id": "terrace-dining-4",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 371,
+          "hiddenPercent": 86.783,
+          "hiddenWithCrownClippedAtBoundary": 86.783
+        },
+        {
+          "id": "terrace-1",
+          "group": "terrace",
+          "total": 2807,
+          "visible": 951,
+          "hiddenPercent": 66.12,
+          "hiddenWithCrownClippedAtBoundary": 66.12
+        },
+        {
+          "id": "terrace-2",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 282,
+          "hiddenPercent": 83.264,
+          "hiddenWithCrownClippedAtBoundary": 83.205
+        },
+        {
+          "id": "terrace-3",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 302,
+          "hiddenPercent": 82.077,
+          "hiddenWithCrownClippedAtBoundary": 79.941
+        },
+        {
+          "id": "terrace-lounger-1",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 338,
+          "hiddenPercent": 79.941,
+          "hiddenWithCrownClippedAtBoundary": 78.694
+        },
+        {
+          "id": "terrace-lounger-2",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 327,
+          "hiddenPercent": 80.593,
+          "hiddenWithCrownClippedAtBoundary": 77.567
+        },
+        {
+          "id": "pool-1",
+          "group": "pool",
+          "total": 1685,
+          "visible": 1,
+          "hiddenPercent": 99.941,
+          "hiddenWithCrownClippedAtBoundary": 99.941
+        },
+        {
+          "id": "pool-2",
+          "group": "pool",
+          "total": 1685,
+          "visible": 7,
+          "hiddenPercent": 99.585,
+          "hiddenWithCrownClippedAtBoundary": 99.585
+        },
+        {
+          "id": "pool-3",
+          "group": "pool",
+          "total": 1685,
+          "visible": 44,
+          "hiddenPercent": 97.389,
+          "hiddenWithCrownClippedAtBoundary": 97.389
+        },
+        {
+          "id": "firepit-1",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 135,
+          "hiddenPercent": 95.191,
+          "hiddenWithCrownClippedAtBoundary": 95.048
+        },
+        {
+          "id": "firepit-2",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 16,
+          "hiddenPercent": 99.43,
+          "hiddenWithCrownClippedAtBoundary": 99.43
+        },
+        {
+          "id": "firepit-3",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 43,
+          "hiddenPercent": 98.468,
+          "hiddenWithCrownClippedAtBoundary": 98.468
+        },
+        {
+          "id": "balcony-1",
+          "group": "balcony",
+          "total": 2807,
+          "visible": 1483,
+          "hiddenPercent": 47.168,
+          "hiddenWithCrownClippedAtBoundary": 47.168
+        },
+        {
+          "id": "balcony-2",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 675,
+          "hiddenPercent": 59.941,
+          "hiddenWithCrownClippedAtBoundary": 59.763
+        },
+        {
+          "id": "balcony-3",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 722,
+          "hiddenPercent": 57.151,
+          "hiddenWithCrownClippedAtBoundary": 55.49
+        }
+      ],
+      "placement": [
+        {
+          "x": 19.31,
+          "y": 32.33,
+          "boundaryDistance": 0.999,
+          "fixedDistance": 1.101,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.501,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+            "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+          ]
+        },
+        {
+          "x": 17.06,
+          "y": 36.94,
+          "boundaryDistance": 0.996,
+          "fixedDistance": 5.66,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.504,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+          ]
+        },
+        {
+          "x": 13.56,
+          "y": 37,
+          "boundaryDistance": 0.994,
+          "fixedDistance": 3.492,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.506,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+          ]
+        }
+      ],
+      "pairDistances": [
+        5.13,
+        7.408,
+        3.501
+      ]
+    },
+    {
+      "id": "pool-corridor-unvalidated-alternative",
+      "trees": [
+        {
+          "id": "pine-1",
+          "typeId": "austrian-pine-tall",
+          "x": 17.31,
+          "y": 36.94,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-2",
+          "typeId": "austrian-pine-tall",
+          "x": 12.81,
+          "y": 37.25,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-3",
+          "typeId": "austrian-pine-tall",
+          "x": 19.31,
+          "y": 31.83,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        }
+      ],
+      "weightedHiddenPercent": 89.762,
+      "groups": {
+        "living-room": {
+          "meanHiddenPercent": 99.911,
+          "minimumHiddenPercent": 99.881,
+          "clippedMeanHiddenPercent": 99.852
+        },
+        "jacuzzi": {
+          "meanHiddenPercent": 83.482,
+          "minimumHiddenPercent": 81.84,
+          "clippedMeanHiddenPercent": 83.204
+        },
+        "terrace-dining": {
+          "meanHiddenPercent": 89.402,
+          "minimumHiddenPercent": 83.47,
+          "clippedMeanHiddenPercent": 89.402
+        },
+        "terrace": {
+          "meanHiddenPercent": 82.422,
+          "minimumHiddenPercent": 81.78,
+          "clippedMeanHiddenPercent": 81.908
+        },
+        "terrace-loungers": {
+          "meanHiddenPercent": 81.602,
+          "minimumHiddenPercent": 81.128,
+          "clippedMeanHiddenPercent": 79.347
+        },
+        "pool": {
+          "meanHiddenPercent": 98.536,
+          "minimumHiddenPercent": 96.38,
+          "clippedMeanHiddenPercent": 98.536
+        },
+        "firepit": {
+          "meanHiddenPercent": 99.56,
+          "minimumHiddenPercent": 99.038,
+          "clippedMeanHiddenPercent": 99.56
+        },
+        "balcony": {
+          "meanHiddenPercent": 60.825,
+          "minimumHiddenPercent": 59.407,
+          "clippedMeanHiddenPercent": 60.35
+        }
+      },
+      "views": [
+        {
+          "id": "sofa",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 2,
+          "hiddenPercent": 99.881,
+          "hiddenWithCrownClippedAtBoundary": 99.763
+        },
+        {
+          "id": "standing",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 1,
+          "hiddenPercent": 99.941,
+          "hiddenWithCrownClippedAtBoundary": 99.941
+        },
+        {
+          "id": "jacuzzi-1",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 306,
+          "hiddenPercent": 81.84,
+          "hiddenWithCrownClippedAtBoundary": 81.602
+        },
+        {
+          "id": "jacuzzi-2",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 268,
+          "hiddenPercent": 84.095,
+          "hiddenWithCrownClippedAtBoundary": 83.501
+        },
+        {
+          "id": "jacuzzi-3",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 261,
+          "hiddenPercent": 84.51,
+          "hiddenWithCrownClippedAtBoundary": 84.51
+        },
+        {
+          "id": "terrace-dining-1",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 201,
+          "hiddenPercent": 92.839,
+          "hiddenWithCrownClippedAtBoundary": 92.839
+        },
+        {
+          "id": "terrace-dining-2",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 150,
+          "hiddenPercent": 94.656,
+          "hiddenWithCrownClippedAtBoundary": 94.656
+        },
+        {
+          "id": "terrace-dining-3",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 464,
+          "hiddenPercent": 83.47,
+          "hiddenWithCrownClippedAtBoundary": 83.47
+        },
+        {
+          "id": "terrace-dining-4",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 375,
+          "hiddenPercent": 86.641,
+          "hiddenWithCrownClippedAtBoundary": 86.641
+        },
+        {
+          "id": "terrace-1",
+          "group": "terrace",
+          "total": 2807,
+          "visible": 509,
+          "hiddenPercent": 81.867,
+          "hiddenWithCrownClippedAtBoundary": 81.867
+        },
+        {
+          "id": "terrace-2",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 307,
+          "hiddenPercent": 81.78,
+          "hiddenWithCrownClippedAtBoundary": 81.78
+        },
+        {
+          "id": "terrace-3",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 276,
+          "hiddenPercent": 83.62,
+          "hiddenWithCrownClippedAtBoundary": 82.077
+        },
+        {
+          "id": "terrace-lounger-1",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 318,
+          "hiddenPercent": 81.128,
+          "hiddenWithCrownClippedAtBoundary": 79.169
+        },
+        {
+          "id": "terrace-lounger-2",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 302,
+          "hiddenPercent": 82.077,
+          "hiddenWithCrownClippedAtBoundary": 79.525
+        },
+        {
+          "id": "pool-1",
+          "group": "pool",
+          "total": 1685,
+          "visible": 2,
+          "hiddenPercent": 99.881,
+          "hiddenWithCrownClippedAtBoundary": 99.881
+        },
+        {
+          "id": "pool-2",
+          "group": "pool",
+          "total": 1685,
+          "visible": 11,
+          "hiddenPercent": 99.347,
+          "hiddenWithCrownClippedAtBoundary": 99.347
+        },
+        {
+          "id": "pool-3",
+          "group": "pool",
+          "total": 1685,
+          "visible": 61,
+          "hiddenPercent": 96.38,
+          "hiddenWithCrownClippedAtBoundary": 96.38
+        },
+        {
+          "id": "firepit-1",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 1,
+          "hiddenPercent": 99.964,
+          "hiddenWithCrownClippedAtBoundary": 99.964
+        },
+        {
+          "id": "firepit-2",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 9,
+          "hiddenPercent": 99.679,
+          "hiddenWithCrownClippedAtBoundary": 99.679
+        },
+        {
+          "id": "firepit-3",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 27,
+          "hiddenPercent": 99.038,
+          "hiddenWithCrownClippedAtBoundary": 99.038
+        },
+        {
+          "id": "balcony-1",
+          "group": "balcony",
+          "total": 2807,
+          "visible": 1035,
+          "hiddenPercent": 63.128,
+          "hiddenWithCrownClippedAtBoundary": 63.128
+        },
+        {
+          "id": "balcony-2",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 684,
+          "hiddenPercent": 59.407,
+          "hiddenWithCrownClippedAtBoundary": 59.407
+        },
+        {
+          "id": "balcony-3",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 675,
+          "hiddenPercent": 59.941,
+          "hiddenWithCrownClippedAtBoundary": 58.516
+        }
+      ],
+      "placement": [
+        {
+          "x": 17.31,
+          "y": 36.94,
+          "boundaryDistance": 0.992,
+          "fixedDistance": 5.66,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.508,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+          ]
+        },
+        {
+          "x": 12.81,
+          "y": 37.25,
+          "boundaryDistance": 0.756,
+          "fixedDistance": 2.764,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.744,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+          ]
+        },
+        {
+          "x": 19.31,
+          "y": 31.83,
+          "boundaryDistance": 0.998,
+          "fixedDistance": 0.641,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.502,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+            "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+          ]
+        }
+      ],
+      "pairDistances": [
+        4.511,
+        5.487,
+        8.463
+      ]
+    },
+    {
+      "id": "previous-no-existing-foliage",
+      "trees": [
+        {
+          "id": "pine-1",
+          "typeId": "austrian-pine-tall",
+          "x": 13,
+          "y": 34.1,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-2",
+          "typeId": "austrian-pine-tall",
+          "x": 19.3,
+          "y": 32.25,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-3",
+          "typeId": "austrian-pine-tall",
+          "x": 17.6,
+          "y": 34.9,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        }
+      ],
+      "weightedHiddenPercent": 90.192,
+      "groups": {
+        "living-room": {
+          "meanHiddenPercent": 99.258,
+          "minimumHiddenPercent": 98.932,
+          "clippedMeanHiddenPercent": 99.169
+        },
+        "jacuzzi": {
+          "meanHiddenPercent": 92.74,
+          "minimumHiddenPercent": 90.861,
+          "clippedMeanHiddenPercent": 92.245
+        },
+        "terrace-dining": {
+          "meanHiddenPercent": 85.091,
+          "minimumHiddenPercent": 69.79,
+          "clippedMeanHiddenPercent": 85.082
+        },
+        "terrace": {
+          "meanHiddenPercent": 81.692,
+          "minimumHiddenPercent": 67.866,
+          "clippedMeanHiddenPercent": 80.96
+        },
+        "terrace-loungers": {
+          "meanHiddenPercent": 81.84,
+          "minimumHiddenPercent": 81.128,
+          "clippedMeanHiddenPercent": 79.644
+        },
+        "pool": {
+          "meanHiddenPercent": 99.525,
+          "minimumHiddenPercent": 98.813,
+          "clippedMeanHiddenPercent": 99.525
+        },
+        "firepit": {
+          "meanHiddenPercent": 89.194,
+          "minimumHiddenPercent": 85.964,
+          "clippedMeanHiddenPercent": 89.194
+        },
+        "balcony": {
+          "meanHiddenPercent": 55.774,
+          "minimumHiddenPercent": 45.066,
+          "clippedMeanHiddenPercent": 55.18
+        }
+      },
+      "views": [
+        {
+          "id": "sofa",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 18,
+          "hiddenPercent": 98.932,
+          "hiddenWithCrownClippedAtBoundary": 98.813
+        },
+        {
+          "id": "standing",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 7,
+          "hiddenPercent": 99.585,
+          "hiddenWithCrownClippedAtBoundary": 99.525
+        },
+        {
+          "id": "jacuzzi-1",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 154,
+          "hiddenPercent": 90.861,
+          "hiddenWithCrownClippedAtBoundary": 90.148
+        },
+        {
+          "id": "jacuzzi-2",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 145,
+          "hiddenPercent": 91.395,
+          "hiddenWithCrownClippedAtBoundary": 90.742
+        },
+        {
+          "id": "jacuzzi-3",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 68,
+          "hiddenPercent": 95.964,
+          "hiddenWithCrownClippedAtBoundary": 95.846
+        },
+        {
+          "id": "terrace-dining-1",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 671,
+          "hiddenPercent": 76.095,
+          "hiddenWithCrownClippedAtBoundary": 76.095
+        },
+        {
+          "id": "terrace-dining-2",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 16,
+          "hiddenPercent": 99.43,
+          "hiddenWithCrownClippedAtBoundary": 99.394
+        },
+        {
+          "id": "terrace-dining-3",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 848,
+          "hiddenPercent": 69.79,
+          "hiddenWithCrownClippedAtBoundary": 69.79
+        },
+        {
+          "id": "terrace-dining-4",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 139,
+          "hiddenPercent": 95.048,
+          "hiddenWithCrownClippedAtBoundary": 95.048
+        },
+        {
+          "id": "terrace-1",
+          "group": "terrace",
+          "total": 2807,
+          "visible": 902,
+          "hiddenPercent": 67.866,
+          "hiddenWithCrownClippedAtBoundary": 67.866
+        },
+        {
+          "id": "terrace-2",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 112,
+          "hiddenPercent": 93.353,
+          "hiddenWithCrownClippedAtBoundary": 93.234
+        },
+        {
+          "id": "terrace-3",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 272,
+          "hiddenPercent": 83.858,
+          "hiddenWithCrownClippedAtBoundary": 81.78
+        },
+        {
+          "id": "terrace-lounger-1",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 294,
+          "hiddenPercent": 82.552,
+          "hiddenWithCrownClippedAtBoundary": 80.95
+        },
+        {
+          "id": "terrace-lounger-2",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 318,
+          "hiddenPercent": 81.128,
+          "hiddenWithCrownClippedAtBoundary": 78.338
+        },
+        {
+          "id": "pool-1",
+          "group": "pool",
+          "total": 1685,
+          "visible": 1,
+          "hiddenPercent": 99.941,
+          "hiddenWithCrownClippedAtBoundary": 99.941
+        },
+        {
+          "id": "pool-2",
+          "group": "pool",
+          "total": 1685,
+          "visible": 3,
+          "hiddenPercent": 99.822,
+          "hiddenWithCrownClippedAtBoundary": 99.822
+        },
+        {
+          "id": "pool-3",
+          "group": "pool",
+          "total": 1685,
+          "visible": 20,
+          "hiddenPercent": 98.813,
+          "hiddenWithCrownClippedAtBoundary": 98.813
+        },
+        {
+          "id": "firepit-1",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 394,
+          "hiddenPercent": 85.964,
+          "hiddenWithCrownClippedAtBoundary": 85.964
+        },
+        {
+          "id": "firepit-2",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 309,
+          "hiddenPercent": 88.992,
+          "hiddenWithCrownClippedAtBoundary": 88.992
+        },
+        {
+          "id": "firepit-3",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 207,
+          "hiddenPercent": 92.626,
+          "hiddenWithCrownClippedAtBoundary": 92.626
+        },
+        {
+          "id": "balcony-1",
+          "group": "balcony",
+          "total": 2807,
+          "visible": 1542,
+          "hiddenPercent": 45.066,
+          "hiddenWithCrownClippedAtBoundary": 45.066
+        },
+        {
+          "id": "balcony-2",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 567,
+          "hiddenPercent": 66.35,
+          "hiddenWithCrownClippedAtBoundary": 66.291
+        },
+        {
+          "id": "balcony-3",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 743,
+          "hiddenPercent": 55.905,
+          "hiddenWithCrownClippedAtBoundary": 54.184
+        }
+      ],
+      "placement": [
+        {
+          "x": 13,
+          "y": 34.1,
+          "boundaryDistance": 3.903,
+          "fixedDistance": 2.141,
+          "plantable": true,
+          "crownInside": true,
+          "nominalCrownOverhang": 0,
+          "warnings": [
+            "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+          ]
+        },
+        {
+          "x": 19.3,
+          "y": 32.25,
+          "boundaryDistance": 1.009,
+          "fixedDistance": 1.021,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.491,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+            "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+          ]
+        },
+        {
+          "x": 17.6,
+          "y": 34.9,
+          "boundaryDistance": 2.713,
+          "fixedDistance": 3.62,
+          "plantable": true,
+          "crownInside": true,
+          "nominalCrownOverhang": 0,
+          "warnings": []
+        }
+      ],
+      "pairDistances": [
+        6.566,
+        4.669,
+        3.148
+      ]
+    },
+    {
+      "id": "selected-no-existing-foliage",
+      "trees": [
+        {
+          "id": "pine-1",
+          "typeId": "austrian-pine-tall",
+          "x": 12.81,
+          "y": 37.25,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-2",
+          "typeId": "austrian-pine-tall",
+          "x": 19.31,
+          "y": 32.33,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        },
+        {
+          "id": "pine-3",
+          "typeId": "austrian-pine-tall",
+          "x": 17.06,
+          "y": 36.94,
+          "height": 9.5,
+          "crownBase": 2.5,
+          "crownWidth": 5,
+          "crownDepth": 5,
+          "rotation": 0,
+          "enabled": true,
+          "unitPrice": 0
+        }
+      ],
+      "weightedHiddenPercent": 89.009,
+      "groups": {
+        "living-room": {
+          "meanHiddenPercent": 99.228,
+          "minimumHiddenPercent": 98.932,
+          "clippedMeanHiddenPercent": 99.169
+        },
+        "jacuzzi": {
+          "meanHiddenPercent": 82.136,
+          "minimumHiddenPercent": 79.881,
+          "clippedMeanHiddenPercent": 81.682
+        },
+        "terrace-dining": {
+          "meanHiddenPercent": 89.98,
+          "minimumHiddenPercent": 84.289,
+          "clippedMeanHiddenPercent": 89.962
+        },
+        "terrace": {
+          "meanHiddenPercent": 81.552,
+          "minimumHiddenPercent": 80.534,
+          "clippedMeanHiddenPercent": 80.761
+        },
+        "terrace-loungers": {
+          "meanHiddenPercent": 79.228,
+          "minimumHiddenPercent": 78.694,
+          "clippedMeanHiddenPercent": 77.092
+        },
+        "pool": {
+          "meanHiddenPercent": 98.972,
+          "minimumHiddenPercent": 97.389,
+          "clippedMeanHiddenPercent": 98.972
+        },
+        "firepit": {
+          "meanHiddenPercent": 99.252,
+          "minimumHiddenPercent": 98.468,
+          "clippedMeanHiddenPercent": 99.252
+        },
+        "balcony": {
+          "meanHiddenPercent": 58.301,
+          "minimumHiddenPercent": 52.463,
+          "clippedMeanHiddenPercent": 57.648
+        }
+      },
+      "views": [
+        {
+          "id": "sofa",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 18,
+          "hiddenPercent": 98.932,
+          "hiddenWithCrownClippedAtBoundary": 98.813
+        },
+        {
+          "id": "standing",
+          "group": "living-room",
+          "total": 1685,
+          "visible": 8,
+          "hiddenPercent": 99.525,
+          "hiddenWithCrownClippedAtBoundary": 99.525
+        },
+        {
+          "id": "jacuzzi-1",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 339,
+          "hiddenPercent": 79.881,
+          "hiddenWithCrownClippedAtBoundary": 79.288
+        },
+        {
+          "id": "jacuzzi-2",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 305,
+          "hiddenPercent": 81.899,
+          "hiddenWithCrownClippedAtBoundary": 81.365
+        },
+        {
+          "id": "jacuzzi-3",
+          "group": "jacuzzi",
+          "total": 1685,
+          "visible": 259,
+          "hiddenPercent": 84.629,
+          "hiddenWithCrownClippedAtBoundary": 84.392
+        },
+        {
+          "id": "terrace-dining-1",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 187,
+          "hiddenPercent": 93.338,
+          "hiddenWithCrownClippedAtBoundary": 93.338
+        },
+        {
+          "id": "terrace-dining-2",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 139,
+          "hiddenPercent": 95.048,
+          "hiddenWithCrownClippedAtBoundary": 94.977
+        },
+        {
+          "id": "terrace-dining-3",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 441,
+          "hiddenPercent": 84.289,
+          "hiddenWithCrownClippedAtBoundary": 84.289
+        },
+        {
+          "id": "terrace-dining-4",
+          "group": "terrace-dining",
+          "total": 2807,
+          "visible": 358,
+          "hiddenPercent": 87.246,
+          "hiddenWithCrownClippedAtBoundary": 87.246
+        },
+        {
+          "id": "terrace-1",
+          "group": "terrace",
+          "total": 2807,
+          "visible": 489,
+          "hiddenPercent": 82.579,
+          "hiddenWithCrownClippedAtBoundary": 82.579
+        },
+        {
+          "id": "terrace-2",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 311,
+          "hiddenPercent": 81.543,
+          "hiddenWithCrownClippedAtBoundary": 81.306
+        },
+        {
+          "id": "terrace-3",
+          "group": "terrace",
+          "total": 1685,
+          "visible": 328,
+          "hiddenPercent": 80.534,
+          "hiddenWithCrownClippedAtBoundary": 78.398
+        },
+        {
+          "id": "terrace-lounger-1",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 359,
+          "hiddenPercent": 78.694,
+          "hiddenWithCrownClippedAtBoundary": 77.448
+        },
+        {
+          "id": "terrace-lounger-2",
+          "group": "terrace-loungers",
+          "total": 1685,
+          "visible": 341,
+          "hiddenPercent": 79.763,
+          "hiddenWithCrownClippedAtBoundary": 76.736
+        },
+        {
+          "id": "pool-1",
+          "group": "pool",
+          "total": 1685,
+          "visible": 1,
+          "hiddenPercent": 99.941,
+          "hiddenWithCrownClippedAtBoundary": 99.941
+        },
+        {
+          "id": "pool-2",
+          "group": "pool",
+          "total": 1685,
+          "visible": 7,
+          "hiddenPercent": 99.585,
+          "hiddenWithCrownClippedAtBoundary": 99.585
+        },
+        {
+          "id": "pool-3",
+          "group": "pool",
+          "total": 1685,
+          "visible": 44,
+          "hiddenPercent": 97.389,
+          "hiddenWithCrownClippedAtBoundary": 97.389
+        },
+        {
+          "id": "firepit-1",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 4,
+          "hiddenPercent": 99.857,
+          "hiddenWithCrownClippedAtBoundary": 99.857
+        },
+        {
+          "id": "firepit-2",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 16,
+          "hiddenPercent": 99.43,
+          "hiddenWithCrownClippedAtBoundary": 99.43
+        },
+        {
+          "id": "firepit-3",
+          "group": "firepit",
+          "total": 2807,
+          "visible": 43,
+          "hiddenPercent": 98.468,
+          "hiddenWithCrownClippedAtBoundary": 98.468
+        },
+        {
+          "id": "balcony-1",
+          "group": "balcony",
+          "total": 2807,
+          "visible": 1016,
+          "hiddenPercent": 63.805,
+          "hiddenWithCrownClippedAtBoundary": 63.805
+        },
+        {
+          "id": "balcony-2",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 697,
+          "hiddenPercent": 58.635,
+          "hiddenWithCrownClippedAtBoundary": 58.398
+        },
+        {
+          "id": "balcony-3",
+          "group": "balcony",
+          "total": 1685,
+          "visible": 801,
+          "hiddenPercent": 52.463,
+          "hiddenWithCrownClippedAtBoundary": 50.742
+        }
+      ],
+      "placement": [
+        {
+          "x": 12.81,
+          "y": 37.25,
+          "boundaryDistance": 0.756,
+          "fixedDistance": 2.764,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.744,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+          ]
+        },
+        {
+          "x": 19.31,
+          "y": 32.33,
+          "boundaryDistance": 0.999,
+          "fixedDistance": 1.101,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.501,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer.",
+            "The crown overhangs a building, terrace, stairs, pool or spa feature. Check clearance and maintenance access."
+          ]
+        },
+        {
+          "x": 17.06,
+          "y": 36.94,
+          "boundaryDistance": 0.996,
+          "fixedDistance": 5.66,
+          "plantable": true,
+          "crownInside": false,
+          "nominalCrownOverhang": 1.504,
+          "warnings": [
+            "The modeled crown extends beyond the property. Allow room for growth and discuss boundary clearance with the landscape designer."
+          ]
+        }
+      ],
+      "pairDistances": [
+        8.152,
+        4.261,
+        5.13
+      ]
+    }
+  ]
+}
