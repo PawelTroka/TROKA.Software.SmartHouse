@@ -40,7 +40,8 @@ const report={status:'running',routeGroup,selectedRoutes,baseline:{commit:'66c09
     'Renderer throughput uses the public published-frame counter over the complete observed window: a live per-draw canvas counter when provided, otherwise the unchanged baseline’s periodic diagnostic counter. This is an observed finite-window submission rate, not a confidence interval or input-to-photon measurement. Candidate trace poses use the last actual draw, separately from the live input pose.',
     'The 250 ms heartbeat and lifecycle events distinguish main-thread availability from delivered RAFs; timer delay alone does not identify a cause.',
     'Optional WebGL2 diagnostics insert and flush one fence at a time and poll without waiting. Fence latency bounds include timer scheduling and earlier queued work; they are not isolated GPU render durations.',
-    'Initialization readiness is reported separately and must pass before walking starts. First-motion transitions remain in warmup; no GPU drain or input release separates warmup from capture, so a capped warmup can still leave walking work queued.'],
+    'Initialization readiness is reported separately and must pass before walking starts. First-motion transitions remain in warmup; no GPU drain or input release separates warmup from capture, so a capped warmup can still leave walking work queued.',
+    'Raw traces stay in the page until movement keys are released. Warmup and capture snapshots are frozen before transfer, and partial evidence is saved after release if driving or polling fails.'],
   instrumentation:{heartbeatIntervalMs:250,gpuDiagnostics,initializationFenceRequired:true,fencePollTimeoutNs:0,fenceMinimumSubmissionIntervalMs:1000,maxOutstandingFences:1,
     motionBufferSource:'Public sceneBufferWidth/sceneBufferHeight on the canvas, then render diagnostics; canvas backing dimensions when scene fields are absent (1.39). Actual canvas dimensions are recorded separately.'},
   fixture,viewport:{width:1280,height:800,deviceScaleFactor:1},durationMs:duration,
@@ -67,7 +68,7 @@ async function settled(page,floor){
       Number(d.surfaceAssetsRequested)>0&&d.surfaceAssetsLoaded===d.surfaceAssetsRequested&&Number(d.surfaceAssetsFailed)===0;
   },floor,{timeout:120000});
 }
-async function info(page){return page.locator('#render-diagnostics').evaluate(node=>{const data={...node.dataset};
+async function info(page,{handle=false}={}){return page.locator('#render-diagnostics')[handle?'evaluateHandle':'evaluate'](node=>{const data={...node.dataset};
   for(const key of ['performanceTiming','gpuSubmission','adaptiveQuality','sceneOptimization','interiorDimensions','equipmentLabels','mirrors','livingCinema','luxuryKitchen'])try{data[key]=JSON.parse(data[key]||'null');}catch{}
   const c=document.querySelector('#scene-host canvas');data.pose={floor:c?.dataset.walkFloor,position:c?.dataset.walkPosition?.split(',').map(Number),yaw:Number(c?.dataset.walkYaw),pitch:Number(c?.dataset.walkPitch),fov:Number(c?.dataset.walkFov)};
   const live=c?.dataset||{};
@@ -161,8 +162,8 @@ function continuousShuttle(page,pose){
     offset(position){return position?.length===3?position.reduce((sum,value,i)=>sum+(value-pose.position[i])*axis[i],0):null;},
   };
 }
-async function snapshotTrace(page,{stop=false}={}){
-  return page.evaluate(stop=>{const t=window.__navigationTrace;if(!t)return null;
+async function snapshotTrace(page,{stop=false,handle=false}={}){
+  return page[handle?'evaluateHandle':'evaluate'](stop=>{const t=window.__navigationTrace;if(!t)return null;
     const state=t.readState();
     if(stop){
       t.active=false;cancelAnimationFrame(t.handle);clearInterval(t.heartbeatHandle);
@@ -177,7 +178,7 @@ async function snapshotTrace(page,{stop=false}={}){
     if(stop)delete window.__navigationTrace;return result;
   },stop);
 }
-async function traceNavigation(page,shuttle,{minimumMs,maximumMs,requireStableBuffer=false,startPosition,onCheckpoint}){
+async function traceNavigation(page,shuttle,{minimumMs,maximumMs,requireStableBuffer=false,startPosition}){
   await page.evaluate(gpuEnabled=>{
     const trace={frames:[],longTasks:[],active:true,handle:0,start:performance.now(),observer:null,
       initialRenderedFrames:Number(document.querySelector('#scene-host canvas')?.dataset.renderedFrameCount??document.querySelector('#render-diagnostics')?.dataset.frames)||0,bufferKey:'',bufferStart:0,bufferFrames:0,bufferRenderedFrames:0,
@@ -283,31 +284,26 @@ async function traceNavigation(page,shuttle,{minimumMs,maximumMs,requireStableBu
       last=now;trace.handle=requestAnimationFrame(frame);
     };trace.handle=requestAnimationFrame(frame);
   },gpuDiagnostics);
-  let progress=null,checkpointAt=Date.now()+5000,metMinimum=false;
-  try{
-    if(startPosition){
-      await page.evaluate(()=>{const t=window.__navigationTrace;t.initialKeyDownDispatch={requestedAtMs:performance.now()-t.start,completedAtMs:null};});
-      await shuttle.step(startPosition);
-      await page.evaluate(()=>{const t=window.__navigationTrace;t.initialKeyDownDispatch.completedAtMs=performance.now()-t.start;});
-    }
-    while(true){
-      await page.waitForTimeout(150);
-      progress=await page.evaluate(()=>{const t=window.__navigationTrace,c=document.querySelector('#scene-host canvas'),now=performance.now();return {
-        elapsedMs:now-t.start,samples:t.frames.length,renderedFrames:t.readRenderedFrames()-t.initialRenderedFrames,
-        stableBufferFrames:t.bufferFrames,stableBufferMs:now-t.bufferStart,buffer:t.bufferKey,...t.readBuffers(),position:c?.dataset.walkPosition?.split(',').map(Number)};});
-      await shuttle.step(progress.position);
-      metMinimum=progress.elapsedMs>=minimumMs&&progress.samples>=minimumSamples&&progress.renderedFrames>=minimumSamples&&
-        (!requireStableBuffer||(progress.stableBufferFrames>=12&&progress.stableBufferMs>=1500));
-      if(metMinimum||progress.elapsedMs>=maximumMs)break;
-      if(Date.now()>=checkpointAt){await onCheckpoint?.(await snapshotTrace(page));checkpointAt=Date.now()+5000;}
-    }
-  }finally{
-    // Preserve raw evidence even when driving/polling fails. The surrounding
-    // run is saved before any frame-count, pose, settling or screenshot gate.
-    const partial=await snapshotTrace(page);if(partial)await onCheckpoint?.(partial);
+  let progress=null,metMinimum=false;
+  if(startPosition){
+    await page.evaluate(()=>{const t=window.__navigationTrace;t.initialKeyDownDispatch={requestedAtMs:performance.now()-t.start,completedAtMs:null};});
+    await shuttle.step(startPosition);
+    await page.evaluate(()=>{const t=window.__navigationTrace;t.initialKeyDownDispatch.completedAtMs=performance.now()-t.start;});
   }
-  const trace=await snapshotTrace(page,{stop:true});
-  return {...trace,completion:{metMinimum,reason:metMinimum?'minimums-met':'time-cap',minimumMs,maximumMs,minimumSamples,requireStableBuffer,...progress}};
+  while(true){
+    await page.waitForTimeout(150);
+    progress=await page.evaluate(()=>{const t=window.__navigationTrace,c=document.querySelector('#scene-host canvas'),now=performance.now();return {
+      elapsedMs:now-t.start,samples:t.frames.length,renderedFrames:t.readRenderedFrames()-t.initialRenderedFrames,
+      stableBufferFrames:t.bufferFrames,stableBufferMs:now-t.bufferStart,buffer:t.bufferKey,...t.readBuffers(),position:c?.dataset.walkPosition?.split(',').map(Number)};});
+    await shuttle.step(progress.position);
+    metMinimum=progress.elapsedMs>=minimumMs&&progress.samples>=minimumSamples&&progress.renderedFrames>=minimumSamples&&
+      (!requireStableBuffer||(progress.stableBufferFrames>=12&&progress.stableBufferMs>=1500));
+    if(metMinimum||progress.elapsedMs>=maximumMs)break;
+  }
+  // A handle freezes the evidence without transferring its large arrays while
+  // the public movement key is still held. Warmup hands off directly to capture.
+  const trace=await snapshotTrace(page,{stop:true,handle:true});
+  return {handle:trace,completion:{metMinimum,reason:metMinimum?'minimums-met':'time-cap',minimumMs,maximumMs,minimumSamples,requireStableBuffer,...progress}};
 }
 function traceSummary(trace,shuttle){
   const summary=frameTimeSummary(trace.frames.map(f=>f.ms)),uniquePoses=new Set(trace.frames.map(f=>f.position).filter(Boolean)),buffers=new Map(),canvasBuffers=new Map();
@@ -357,18 +353,31 @@ function checkCandidateMotionTarget(run){
 async function capture(page,caseId,route){
   const before=await info(page);assert.equal(before.pose.fov,70);assert.equal(await page.locator('#showDimensions').isChecked(),true);
   await page.locator('#scene-host canvas').focus();
-  const run={case:caseId,route,status:'running',before};let shuttle;report.runs.push(run);await save();
+  const run={case:caseId,route,status:'running',before},captures={};let shuttle,activeTrace=null,movingInfo=null,partial=null;report.runs.push(run);await save();
   try{
     run.initialization=await waitForInitializationGpu(page);await save();
     assert.equal(run.initialization.status,'passed',`${caseId}/${route}: initialization GPU readiness ${run.initialization.status} after ${Math.round(run.initialization.elapsedMs)} ms`);
     run.before=await info(page);shuttle=continuousShuttle(page,run.before.pose);
-    run.warmup=await traceNavigation(page,shuttle,{minimumMs:4000,maximumMs:warmupLimitMs,requireStableBuffer:true,startPosition:run.before.pose.position,onCheckpoint:async trace=>{run.warmup=trace;await save();}});
-    await save();
-    run.trace=await traceNavigation(page,shuttle,{minimumMs:duration,maximumMs:captureLimitMs,onCheckpoint:async trace=>{run.trace=trace;Object.assign(run,traceSummary(trace,shuttle));await save();}});
-    Object.assign(run,traceSummary(run.trace,shuttle));await save();
-    run.duringMotion=await info(page);
+    activeTrace='warmup';captures.warmup=await traceNavigation(page,shuttle,{minimumMs:4000,maximumMs:warmupLimitMs,requireStableBuffer:true,startPosition:run.before.pose.position});
+    activeTrace='trace';captures.trace=await traceNavigation(page,shuttle,{minimumMs:duration,maximumMs:captureLimitMs});activeTrace=null;
+    // Keep the moving diagnostics from before keyup; do not read them after
+    // restoring the idle target or transfer the raw traces before stopping.
+    movingInfo=await info(page,{handle:true});
   }catch(error){run.status='failed';run.failure=error.message;throw error;}
-  finally{await snapshotTrace(page,{stop:true});await shuttle?.stop();await save();}
+  finally{
+    try{
+      if(activeTrace)partial=await snapshotTrace(page,{stop:true,handle:true});
+    }finally{await shuttle?.stop();}
+    try{
+      for(const [key,capture]of Object.entries(captures))run[key]={...await capture.handle.jsonValue(),completion:capture.completion};
+      if(partial){const trace=await partial.jsonValue();if(trace)run[activeTrace]=trace;}
+      if(movingInfo)run.duringMotion=await movingInfo.jsonValue();
+      if(run.trace)Object.assign(run,traceSummary(run.trace,shuttle));
+    }finally{
+      try{await Promise.all([...Object.values(captures).map(c=>c.handle),movingInfo,partial].filter(Boolean).map(handle=>handle.dispose()));}
+      finally{await save();}
+    }
+  }
   try{
     const control=caseId==='baseline-1.39';
     const activePoses=new Set([...run.warmup.frames,...run.trace.frames].map(frame=>frame.position).filter(Boolean));

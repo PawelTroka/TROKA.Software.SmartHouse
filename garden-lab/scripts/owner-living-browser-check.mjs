@@ -10,12 +10,14 @@ import {houseModelFrame} from '../src/house-model.js';
 import {WALK_COMFORT} from '../src/walk-motion.js';
 
 assert.notEqual(process.env.SITES_MANAGED_LINUX_CONTAINER,'1','Run real WebGL acceptance in GitHub Actions.');
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),output=path.join(root,'test-results','owner-living');
+const group=process.env.OWNER_LIVING_GROUP||'all';
+assert.ok(['all','right-media','left-media','crosswall-media','storage'].includes(group),'Unknown owner-living acceptance group: '+group);
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),output=path.join(root,'test-results','owner-living',...(group==='all'?[]:[group]));
 await mkdir(output,{recursive:true});
 const version=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;
 const data=JSON.parse(await readFile(path.join(root,'data/site-data.json'),'utf8'));
 const started=Date.now(),deadline=started+720000,remaining=()=>{assert.ok(Date.now()<deadline,'Owner-living acceptance exceeded twelve minutes');return Math.max(1,Math.min(120000,deadline-Date.now()));};
-const report={version,status:'running',checks:[],layouts:[],screenshots:[],errors:[]};
+const report={version,group,status:'running',checks:[],layouts:[],screenshots:[],errors:[]};
 const save=()=>writeFile(path.join(output,'browser-report.json'),JSON.stringify({...report,elapsedMs:Date.now()-started},null,2));
 const check=async text=>{report.checks.push(text);console.log('OWNER_LIVING_CHECK '+text);await save();};
 let browser,page,server,base;
@@ -97,6 +99,7 @@ try{
   await page.goto(base+'#'+hash,{waitUntil:'domcontentloaded',timeout:remaining()});await q('#loading').waitFor({state:'hidden',timeout:remaining()});await ready();
   assert.equal(await q('meta[name="application-version"]').getAttribute('content'),version);
   for(const [id,counts]of [['right-media',[3,0,1]],['left-media',[2,1,1]],['crosswall-media',[0,0,4]]]){
+    if(group!=='all'&&group!==id)continue;
     if((await q('#livingCinemaLayout').inputValue())!==id)await layout(id);
     const design=await exported(id),c=design.interiors.floors.ground.livingCinema;await ready();verifyCinema(design,await diagnostics(),id,counts);
     await view(design,[c.listener.x,c.listener.z],[c.screen.x,c.screen.z],c.listener.earHeight);await screenshot(id+'-front-equipment');
@@ -107,18 +110,24 @@ try{
     await extended(false);
     await check(id+' renders the selected13 speakers, black source devices, eight sofa places and both eight/14-place dining modes');
   }
-  await layout('right-media');await extended(true);await q('#save-a').click({timeout:remaining()});await extended(false);await q('#compare').click({timeout:remaining()});await ready();assert.equal((await diagnostics()).ownerLivingRender.diningSeats,14);await q('#compare').click({timeout:remaining()});await ready();assert.equal((await diagnostics()).ownerLivingRender.diningSeats,8);
-  await extended(true);const shared=await share();await page.reload({waitUntil:'domcontentloaded',timeout:remaining()});await ready();assert.equal((await diagnostics()).ownerLivingRender.diningSeats,14);assert.equal((await exported()).settings.ownerLivingUpgrade,true);
-  await check('Save A, compare and reloaded schema39 sharing preserve actual eight/14-chair geometry');
-  const design=await exported('storage-and-hosting'),first=design.interiors.floors.first,frame=houseModelFrame(data,design.settings),storages=first.fixtures.filter(f=>['guestStorage','clothesStorage','windowStorage'].includes(f.kind));
-  assert.equal(storages.filter(f=>f.kind==='guestStorage').length,3);assert.equal(storages.filter(f=>f.kind==='clothesStorage').length,2);assert.ok(storages.some(f=>f.kind==='windowStorage'));
-  const builtStorage=(await diagnostics()).roomStorageRender;assert.equal(builtStorage.length,storages.length);assert.ok(builtStorage.every(f=>f.shelves+f.drawers>0));assert.ok(builtStorage.filter(f=>f.kind==='clothesStorage').every(f=>f.garments>0));report.builtStorage=builtStorage;
-  const openings=first.walls.flatMap(w=>w.openings.map(o=>({wall:w.id,...o}))).filter(o=>o.roomId==='wardrobe');assert.ok(!openings.some(o=>o.outlook==='side-garden'));report.storage={fixtures:storages,openings};
-  for(const room of ['guest-1','guest-2','guest-3','wardrobe']){
-    await openRoom('first',room);const item=storages.find(f=>f.roomId===room&&(room!=='wardrobe'||f.kind==='clothesStorage'));assert.ok(item);
-    await turnTo(frame.toSite(item.x,item.z,first.elevation+1.1));await screenshot(room+'-storage');
+  if(group==='all'||group==='storage'){
+    // A standalone storage group already starts in A. Avoid waiting for a new
+    // frame from a select control whose value has not changed.
+    if((await q('#livingCinemaLayout').inputValue())!=='right-media')await layout('right-media');
+    await extended(true);await q('#save-a').click({timeout:remaining()});await extended(false);await q('#compare').click({timeout:remaining()});await ready();assert.equal((await diagnostics()).ownerLivingRender.diningSeats,14);await q('#compare').click({timeout:remaining()});await ready();assert.equal((await diagnostics()).ownerLivingRender.diningSeats,8);
+    await extended(true);const shared=await share();await page.reload({waitUntil:'domcontentloaded',timeout:remaining()});await ready();assert.equal((await diagnostics()).ownerLivingRender.diningSeats,14);assert.equal((await exported()).settings.ownerLivingUpgrade,true);
+    await check('Save A, compare and reloaded schema39 sharing preserve actual eight/14-chair geometry');
+    const design=await exported('storage-and-hosting'),first=design.interiors.floors.first,frame=houseModelFrame(data,design.settings),storages=first.fixtures.filter(f=>['guestStorage','clothesStorage','windowStorage'].includes(f.kind));
+    assert.equal(storages.filter(f=>f.kind==='guestStorage').length,3);assert.equal(storages.filter(f=>f.kind==='clothesStorage').length,2);assert.ok(storages.some(f=>f.kind==='windowStorage'));
+    const builtStorage=(await diagnostics()).roomStorageRender;assert.equal(builtStorage.length,storages.length);assert.ok(builtStorage.every(f=>f.shelves+f.drawers>0));assert.ok(builtStorage.filter(f=>f.kind==='clothesStorage').every(f=>f.garments>0));report.builtStorage=builtStorage;
+    const openings=first.walls.flatMap(w=>w.openings.map(o=>({wall:w.id,...o}))).filter(o=>o.roomId==='wardrobe');assert.ok(!openings.some(o=>o.outlook==='side-garden'));report.storage={fixtures:storages,openings};
+    for(const room of ['guest-1','guest-2','guest-3','wardrobe']){
+      await openRoom('first',room);const item=storages.find(f=>f.roomId===room&&(room!=='wardrobe'||f.kind==='clothesStorage'));assert.ok(item);
+      await turnTo(frame.toSite(item.x,item.z,first.elevation+1.1));await screenshot(room+'-storage');
+    }
+    await check('All three guest closets and the wardrobe side-wall banks appear in room views with the corrected apertures');
+    report.shareUrl=shared.href.replace(/^http:\/\/127\.0\.0\.1:\d+/,'.');
   }
-  await check('All three guest closets and the wardrobe side-wall banks appear in room views with the corrected apertures');
-  report.shareUrl=shared.href.replace(/^http:\/\/127\.0\.0\.1:\d+/,'.');report.status='passed';assert.deepEqual(report.errors,[]);
+  report.status='passed';assert.deepEqual(report.errors,[]);
 }catch(error){report.status='failed';report.error=error.stack||String(error);process.exitCode=1;console.error(report.error);if(page){try{report.failure=await diagnostics();await page.screenshot({path:path.join(output,'failure.png'),timeout:10000});}catch{}}}
 finally{await save();await browser?.close();if(server)await new Promise(resolve=>server.close(resolve));console.log('OWNER_LIVING_RESULT '+report.status);}

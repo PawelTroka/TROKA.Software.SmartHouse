@@ -22,7 +22,31 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        feature: [owner-living, outdoor-usability, seasons-smart]
+        include:
+          - feature: owner-living-A
+            script: owner-living
+            group: right-media
+            output: owner-living/right-media
+          - feature: owner-living-B
+            script: owner-living
+            group: left-media
+            output: owner-living/left-media
+          - feature: owner-living-D
+            script: owner-living
+            group: crosswall-media
+            output: owner-living/crosswall-media
+          - feature: owner-living-storage
+            script: owner-living
+            group: storage
+            output: owner-living/storage
+          - feature: outdoor-usability
+            script: outdoor-usability
+            group: all
+            output: outdoor-usability
+          - feature: seasons-smart
+            script: seasons-smart
+            group: all
+            output: seasons-smart
     defaults:
       run:
         working-directory: garden-lab
@@ -40,13 +64,15 @@ jobs:
       - run: python3 scripts/install-ci-browser.py
       - name: Verify the owner feedback in real WebGL
         timeout-minutes: 14
-        run: node scripts/${{ matrix.feature }}-browser-check.mjs
+        env:
+          OWNER_LIVING_GROUP: ${{ matrix.group }}
+        run: node scripts/${{ matrix.script }}-browser-check.mjs
       - name: Retain owner-feedback evidence
         if: always()
         uses: actions/upload-artifact@v5
         with:
           name: living-seasons-${{ matrix.feature }}
-          path: garden-lab/test-results/${{ matrix.feature }}/
+          path: garden-lab/test-results/${{ matrix.output }}/
           if-no-files-found: ignore
           retention-days: 7
 
