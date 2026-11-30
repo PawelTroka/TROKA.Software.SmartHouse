@@ -147,7 +147,6 @@ jobs:
         with:
           ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
           path: .walk-baseline
-          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -188,7 +187,6 @@ jobs:
         with:
           ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
           path: .walk-baseline
-          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -229,7 +227,6 @@ jobs:
         with:
           ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
           path: .walk-baseline
-          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -458,7 +455,6 @@ jobs:
         with:
           ref: e9447099a7b82e094440754e663d670d74adff5f
           path: .render-baseline
-          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -604,7 +600,6 @@ jobs:
         with:
           ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
           path: .walk-baseline
-          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
