@@ -6,13 +6,14 @@
 
 <img width="666" alt="image" src="https://user-images.githubusercontent.com/11928766/162923208-357dc567-3d7c-4d90-9a2d-997878f7b94c.png">
 
-## Sternicza · Garden Lab
+## Gdańsk · Garden Lab
 
-Interactive garden, privacy and interior simulator for Sternicza 11 in Gdańsk, with furnished 3D and eye-level views, original and renovated floor plans, sightline sections, adjustable hedges, garden levels, planting beds and terrace screening.
+Interactive garden, privacy and sunlight simulator for five Gdańsk properties, with independent mapped plots, houses, neighbourhoods and saved designs. Sternicza 11 also includes furnished interiors, original and renovated floor plans and detailed basement-garage proposals.
 
-- **[Open the latest Garden Lab](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.43.0)**
-- **[Open Coastal with the two-car garage](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.43.0#v=39&site=sternicza-11&designStyle=coastal&basementGarageEnabled=true)**
-- **[Open the Sternicza interior studio](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.43.0#v=39&site=sternicza-11&designStyle=coastal&basementGarageEnabled=true&mode=plan&interiorEnabled=true&interiorView=dollhouse)** · [Coastal and garage update](garden-lab/docs/coastal-garage-1.28.md) · [Drawing review](garden-lab/docs/interior-plan-review-1.26.0.md)
+- **[Open the latest Garden Lab](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.44.0)**
+- **[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.44.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.44.0)** · [Mapped parcels and proposal details](garden-lab/docs/brzezno-properties-1.44.md)
+- **[Open Coastal with the two-car garage](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.44.0#v=39&site=sternicza-11&designStyle=coastal&basementGarageEnabled=true)**
+- **[Open the Sternicza interior studio](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.44.0#v=39&site=sternicza-11&designStyle=coastal&basementGarageEnabled=true&mode=plan&interiorEnabled=true&interiorView=dollhouse)** · [Coastal and garage update](garden-lab/docs/coastal-garage-1.28.md) · [Drawing review](garden-lab/docs/interior-plan-review-1.26.0.md)
 - [Selected cinema, eight-place sofa, extendable dining, storage, garden usability and seasons](garden-lab/docs/living-seasons-1.43.md)
 - [Terrace, metal fence, boundary pines and custom finishes](garden-lab/docs/outdoor-living-1.42.md)
 - [Aligned pool sunbeds, garden seating and bathroom privacy](garden-lab/docs/garden-bathroom-privacy-1.41.md)

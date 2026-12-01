@@ -860,8 +860,8 @@ async function verifyNadmorska(){
   await page.setViewportSize({width:1430,height:1040});
   await frames();
   const options=await page.locator('#site-select option').evaluateAll(nodes=>nodes.map(node=>({id:node.value,label:node.textContent})));
-  assert.deepEqual(options,[{id:'sternicza-11',label:'Sternicza 11'},{id:'korzeniowskiego-40',label:'Korzeniowskiego 40'},{id:'nadmorska-17',label:'Nadmorska 17'}]);
-  check('The property selector exposes all three independently named properties');
+  assert.deepEqual(options,[{id:'sternicza-11',label:'Sternicza 11'},{id:'korzeniowskiego-40',label:'Korzeniowskiego 40'},{id:'nadmorska-17',label:'Nadmorska 17'},{id:'orla-1',label:'Orla 1'},{id:'emilii-plater-43',label:'Emilii Plater 43'}]);
+  check('The property selector exposes all five independently named properties');
 
   // Exercise the real selector, including clearing the prior Sternicza share
   // hash, before testing the third property. This also protects the older site.
@@ -877,7 +877,7 @@ async function verifyNadmorska(){
   await chooseProperty('nadmorska-17');
   for(const id of ['privacy-structures','privacy-shortcuts','privacy-budget-assumptions'])
     assert.equal(await page.locator('#'+id).isVisible(),false,'Sternicza screening controls must stay hidden at Nadmorska');
-  check('Sternicza privacy comparisons and quotes stay hidden on the other two properties');
+  check('Sternicza privacy comparisons and quotes stay hidden on Korzeniowskiego and Nadmorska');
   assert.equal(await page.locator('#property-name').innerText(),'NADMORSKA 17');
   assert.equal(Number(await page.locator('#floorHeight-value').inputValue()),1.5);
   assert.equal(Number(await page.locator('#gardenRaise-value').inputValue()),0);
