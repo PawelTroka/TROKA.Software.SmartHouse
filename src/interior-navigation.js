@@ -1,5 +1,5 @@
-import {containsPoint,ringBounds,wallPanels} from './interior-geometry.js?v=1.42.0';
-import {atticHeadroomAt} from './interior-plan.js?v=1.42.0';
+import {containsPoint,ringBounds,wallPanels} from './interior-geometry.js?v=1.43.0';
+import {atticHeadroomAt} from './interior-plan.js?v=1.43.0';
 
 const RADIUS=.16;
 function distanceToSegment(x,z,a,b) {
@@ -28,9 +28,11 @@ export function walkGeometry(plan) {
     if(solids.some(s=>distanceToSegment(x,z,s.a,s.b)<r+s.r))return false;
     for(const polygon of obstructions)for(let i=0;i<polygon.length;i++)if(distanceToSegment(x,z,polygon[i],polygon[(i+1)%polygon.length])<r)return false;
     if(withFurniture)for(const f of plan.fixtures||[]){if(f.hostId||f.nonBlocking||f.wallMounted)continue;
+      if(f.collisionBoxes){if(f.collisionBoxes.some(b=>Math.abs(x-b.x)<b.width/2+r&&Math.abs(z-b.z)<b.depth/2+r))return false;continue;}
       const dx=x-f.x,dz=z-f.z,a=f.rotation||0,c=Math.cos(a),s=Math.sin(a),lx=dx*c-dz*s,lz=dx*s+dz*c;
       if(Math.abs(lx)<f.width/2+r&&Math.abs(lz)<f.depth/2+r)return false;
       if(f.kind==='diningTable'&&Math.abs(lx)<f.width/2+.08&&Math.abs(lz)<f.depth/2+.49+r)return false;
+      if(f.kind==='diningTable'&&f.extension?.endSeats&&Math.abs(lx)<f.width/2+.49+r&&Math.abs(lz)<.25+r)return false;
     }
     return true;
   }

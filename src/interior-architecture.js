@@ -1,11 +1,12 @@
 import * as THREE from '../vendor/three.module.js';
-import {batchGroup,containsPoint,floorMesh,ringBounds,wallPanels} from './interior-geometry.js?v=1.42.0';
-import {furnishInterior} from './interior-furniture.js?v=1.42.0';
-import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.42.0';
-import {getBalconyGuardRecipe} from './exterior-recipes.js?v=1.42.0';
-import {stairTreads} from './stair-surfaces.js?v=1.42.0';
-import {slidingPanelLayout} from './hst-system.js?v=1.42.0';
-import {stairLandingGuards,landingGuardTop} from './stair-guards.js?v=1.42.0';
+import {batchGroup,containsPoint,floorMesh,ringBounds,wallPanels} from './interior-geometry.js?v=1.43.0';
+import {furnishInterior} from './interior-furniture.js?v=1.43.0';
+import {ownerLivingMeshDiagnostics} from './owner-living-furniture.js?v=1.43.0';
+import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.43.0';
+import {getBalconyGuardRecipe} from './exterior-recipes.js?v=1.43.0';
+import {stairTreads} from './stair-surfaces.js?v=1.43.0';
+import {slidingPanelLayout} from './hst-system.js?v=1.43.0';
+import {stairLandingGuards,landingGuardTop} from './stair-guards.js?v=1.43.0';
 
 function edges(ring,fn){for(let i=0;i<ring.length;i++)fn(ring[i],ring[(i+1)%ring.length]);}
 function rail(tools,parent,mat,a,b,bottom,height=.94,style=null,m=null) {
@@ -547,6 +548,10 @@ export function buildArchitecture(plan,state,tools,finishes) {
     if(table){for(const t of [-.25,.25])makePendant(decor,table.x+t*table.width,table.z,h,tools,m,design.id==='current'?style.recipe.fixture:design.pendant);}
     else if(r.area>3&&containsPoint(r.polygon,b.x,b.z)){tools.cyl(ceiling,m.frame,b.x,h-.027,b.z,.108,.12,.048);tools.cyl(ceiling,m.glow,b.x,h-.054,b.z,.105,.106,.009);}
   }
+  if(plan.livingCinema?.socialSeating)root.userData.ownerLivingRender=ownerLivingMeshDiagnostics(props,ceiling);
+  const roomStorageRender=[];
+  props.traverse(node=>{if(node.userData.fixtureId&&node.userData.storageSummary)roomStorageRender.push({fixtureId:node.userData.fixtureId,...node.userData.storageSummary});});
+  if(roomStorageRender.length)root.userData.roomStorageRender=roomStorageRender;
   for(const node of [base,ceiling,props,decor,changes,stairs,...[...sides.values()].flatMap(s=>[s.full,s.cut])])batchGroup(node);
   stairs.visible=state.showStairs!==false;
   root.position.y=plan.elevation;root.userData.interiorRecipe=design.id;

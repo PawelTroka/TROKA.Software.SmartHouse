@@ -11,23 +11,23 @@ import {
   spaLevels,
   saunaOpaqueFaces,
   privacyStructures,
-} from './geometry.js?v=1.42.0';
-import {neighborhoodBounds} from './neighborhood.js?v=1.42.0';
-import {gazeDirection} from './orientation.js?v=1.42.0';
-import {localSunDirection} from './solar.js?v=1.42.0';
-import {getSiteProfile} from './sites.js?v=1.42.0';
-import {screeningTreeVolumes} from './screening-trees.js?v=1.42.0';
-import {existingCanopyVolumes} from './existing-vegetation.js?v=1.42.0';
-import {treePlanMarkup, treeSectionMarkup, crownSliceInterval} from './tree-drawing.js?v=1.42.0';
-import {gardenProgram, poolBounds} from './garden-program.js?v=1.42.0';
-import {terraceStairs,gardenFurniture} from './layout.js?v=1.42.0';
-import {resortTerraceLayout} from './resort-garden.js?v=1.42.0';
-import {getDesignStyle} from './design-styles.js?v=1.42.0';
-import {gardenDimensions, dimensionsForScope, nearbyDimensionBuildings, dimensionPlanMarkup, dimensionScheduleMarkup, formatDimension} from './dimensions.js?v=1.42.0';
+} from './geometry.js?v=1.43.0';
+import {neighborhoodBounds} from './neighborhood.js?v=1.43.0';
+import {gazeDirection} from './orientation.js?v=1.43.0';
+import {localSunDirection} from './solar.js?v=1.43.0';
+import {getSiteProfile} from './sites.js?v=1.43.0';
+import {screeningTreeVolumes} from './screening-trees.js?v=1.43.0';
+import {existingCanopyVolumes} from './existing-vegetation.js?v=1.43.0';
+import {treePlanMarkup, treeSectionMarkup, crownSliceInterval} from './tree-drawing.js?v=1.43.0';
+import {gardenProgram, poolBounds} from './garden-program.js?v=1.43.0';
+import {terraceStairs,gardenFurniture} from './layout.js?v=1.43.0';
+import {resortTerraceLayout} from './resort-garden.js?v=1.43.0';
+import {getDesignStyle} from './design-styles.js?v=1.43.0';
+import {gardenDimensions, dimensionsForScope, nearbyDimensionBuildings, dimensionPlanMarkup, dimensionScheduleMarkup, formatDimension} from './dimensions.js?v=1.43.0';
 
-import {garagePlanFrame} from './garage-ramp.js?v=1.42.0';
-import {boundaryFenceLayout,boundaryPlanMarkup} from './boundary-fence.js?v=1.42.0';
-import {jacuzziCoverLayout} from './spa-covers.js?v=1.42.0';
+import {garagePlanFrame} from './garage-ramp.js?v=1.43.0';
+import {boundaryFenceLayout,boundaryPlanMarkup} from './boundary-fence.js?v=1.43.0';
+import {jacuzziCoverLayout} from './spa-covers.js?v=1.43.0';
 
 const C = {
   paper: '#f5f3ec', ink: '#24382e', muted: '#6c766c', line: '#d6dbd0',
@@ -101,15 +101,16 @@ export function spaPlanMarkup(program,{X,Y,scale,labels=true,subtle=false}) {
   const {sauna:s,firepit:f,coldPlunge:c}=program;
   const sauna=s?`<g data-spa-object="sauna">${(s.entrySteps||[]).map(step=>`<polygon data-spa-object="sauna-step" points="${poly(step.footprint)}" fill="#c9b391" stroke="#9c8769" stroke-width=".7"/>`).join('')}<polygon points="${poly(s.footprint)}" fill="#9d8065" fill-opacity="${subtle ? .4 : .85}" stroke="#634b39" stroke-width="1.4"/>${(s.benches||[]).map(b=>rect(b,'fill="#d2b594" fill-opacity=".8"')).join('')}${(s.glazing||[]).map(({a,b})=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="#6aa8a4" stroke-width="3"/>`).join('')}${labels?text('SAUNA · 6',s.x+s.width*.43,s.y+s.length*.62):''}</g>`:'';
   const pit=f?`<g data-spa-object="firepit">${rect(f,`rx="${.12*scale}" fill="#c9ba9e" fill-opacity="${subtle ? .15 : .8}" stroke="#968267" stroke-width="1.4"`)}${(f.seats||[]).map(b=>rect(b,'fill="#a99272" stroke="#7f705c" stroke-width=".6"')).join('')}${(f.steps||[]).map(step=>rect(step,'fill="none" stroke="#7f705c" stroke-width=".7"')).join('')}<circle cx="${X(f.x+f.width/2)}" cy="${Y(f.y+f.length*.58)}" r="${.45*scale}" fill="#8c5940" stroke="#d3a36d" stroke-width="1.4"/>${labels?text(`FIREPIT −${fmt(f.depth,2)} m`,f.x+f.width/2,f.y+f.length+.65,C.ink,8.5):''}</g>`:'';
-  const plunge=c?`<g data-spa-object="cold-plunge" data-sunken="${c.sunken===true}">${(c.steps||[]).map(step=>rect(step,'data-spa-object="plunge-step" fill="#c9b391" stroke="#9c8769" stroke-width=".7"')).join('')}${c.sunken?rect(c.surroundBounds,'fill="#d5c8b1" stroke="#a99a80" stroke-width=".7"'):''}${rect(c,`rx="${.18*scale}" fill="#6b9a9e" fill-opacity="${subtle ? .2 : .9}" stroke="#48757b" stroke-width="2"`)}${labels?text(c.sunken?'SUNKEN PLUNGE':'COLD PLUNGE',c.x+c.width/2,c.y+c.length+.6,C.ink,8):''}</g>`:'';
-  return subtle?`<g pointer-events="none">${sauna+pit+plunge}</g>`:sauna+pit+plunge;
+  const rinse=c?.kind==='shower'?`<g data-spa-object="outdoor-shower">${rect(c.surroundBounds,'fill="#d5c8b1" stroke="#a99a80" stroke-width=".7"')}<circle cx="${X(c.shower.x)}" cy="${Y(c.shower.y-.45)}" r="${.115*scale}" fill="#647574"/>${labels?text('RINSE STATION',c.x+c.width/2,c.y+c.length+.6,C.ink,8):''}</g>`:'';
+  const plunge=c&&c.kind!=='shower'?`<g data-spa-object="cold-plunge" data-sunken="${c.sunken===true}">${(c.steps||[]).map(step=>rect(step,'data-spa-object="plunge-step" fill="#c9b391" stroke="#9c8769" stroke-width=".7"')).join('')}${c.sunken?rect(c.surroundBounds,'fill="#d5c8b1" stroke="#a99a80" stroke-width=".7"'):''}${rect(c,`rx="${.18*scale}" fill="#6b9a9e" fill-opacity="${subtle ? .2 : .9}" stroke="#48757b" stroke-width="2"`)}${labels?text(c.sunken?'SUNKEN PLUNGE':'COLD PLUNGE',c.x+c.width/2,c.y+c.length+.6,C.ink,8):''}</g>`:'';
+  return subtle?`<g pointer-events="none">${sauna+pit+rinse+plunge}</g>`:sauna+pit+rinse+plunge;
 }
 
 /** Top-down projections of actual opaque members, shared by both plan maps. */
 export function spaCoverPlanMarkup(settings,data,{X,Y,scale,subtle=false}){
-  const covers=[jacuzziCoverLayout(jacuzziBounds(settings,data),settings),spaLevels(settings,data).coldPlunge?.cover].filter(Boolean);
+  const levels=spaLevels(settings,data),covers=[jacuzziCoverLayout(jacuzziBounds(settings,data),settings),levels.coldPlunge?.cover,levels.pool?.cover].filter(Boolean);
   const color=getDesignStyle(settings.designStyle).palette.surface||C.stone;
-  return covers.map(cover=>`<g data-spa-cover="${esc(cover.id)}" data-cover-closed="${cover.closed}" data-cover-storage="concealed" pointer-events="none">${cover.panels.filter(panel=>panel.visible).sort((a,b)=>a.topZ-b.topZ).map(panel=>{const r=panel.exposedBounds;return `<rect x="${X(r.x)}" y="${Y(r.y)}" width="${r.width*scale}" height="${r.length*scale}" fill="${color}" fill-opacity="${subtle?.7:1}" stroke="#827964" stroke-width=".7"><title>${esc(cover.id==='jacuzzi-cover'?'Jacuzzi sliding cover':'Cold plunge sliding cover')} · closed</title></rect>`;}).join('')}</g>`).join('');
+  return covers.map(cover=>`<g data-spa-cover="${esc(cover.id)}" data-cover-closed="${cover.closed}" data-cover-storage="concealed" pointer-events="none">${cover.panels.filter(panel=>panel.visible).sort((a,b)=>a.topZ-b.topZ).map(panel=>{const r=panel.exposedBounds;return `<rect x="${X(r.x)}" y="${Y(r.y)}" width="${r.width*scale}" height="${r.length*scale}" fill="${color}" fill-opacity="${subtle?.7:1}" stroke="#827964" stroke-width=".7"><title>${esc(cover.id==='jacuzzi-cover'?'Jacuzzi sliding cover':cover.id==='pool-cover'?'Pool sliding cover':'Cold plunge sliding cover')} · closed</title></rect>`;}).join('')}</g>`).join('');
 }
 
 /** Top-down projections of actual opaque members, shared by both plan maps. */
@@ -479,7 +480,7 @@ export function spaSectionCuts(settings,data,origin,direction){
   return [
     {kind:'pool',label:'pool · 1.40 m water',interval:sectionRect(origin,direction,program.pool),...levels.pool},
     {kind:'firepit',label:`sunken lounge · −${fmt(program.firepit.depth,2)} m`,interval:sectionRect(origin,direction,program.firepit),...levels.firepit},
-    {kind:'coldPlunge',label:'cold plunge · 1.10 m water',interval:sectionRect(origin,direction,program.coldPlunge),...levels.coldPlunge},
+    {kind:program.coldPlunge.kind==='shower'?'outdoorShower':'coldPlunge',label:program.coldPlunge.kind==='shower'?'outdoor rinse station':'cold plunge · 1.10 m water',interval:sectionRect(origin,direction,program.coldPlunge),...levels.coldPlunge},
     {kind:'jacuzzi',label:'terrace-edge jacuzzi',interval:rayRectangleInterval(origin,direction,tub),groundZ:tub.z,bottomZ:tub.z-.68,waterZ:tub.waterZ},
     {kind:'sauna',label:'six-person sauna',interval:linePolygonInterval(origin,direction,program.sauna.footprint),...levels.sauna},
   ].filter(c=>c.interval&&c.interval[1]-c.interval[0]>1e-7);
@@ -490,10 +491,10 @@ export function spaSectionDimensionMarkup(cuts,{X,Y,minS=-Infinity,maxS=Infinity
   return `<g class="section-dimensions" pointer-events="none">${cuts.map(c=>{
     const a=Math.max(minS,c.interval[0]),b=Math.min(maxS,c.interval[1]);
     if(b<=a)return '';
-    const bottom=c.kind==='sauna'?c.floorZ:c.kind==='firepit'?c.floorZ:c.bottomZ;
-    const top=c.kind==='sauna'?c.roofZ:c.kind==='firepit'?c.rimZ:c.waterZ;
+    const bottom=c.kind==='outdoorShower'?c.padTopZ:c.kind==='sauna'?c.floorZ:c.kind==='firepit'?c.floorZ:c.bottomZ;
+    const top=c.kind==='outdoorShower'?c.showerHeadZ:c.kind==='sauna'?c.roofZ:c.kind==='firepit'?c.rimZ:c.waterZ;
     if(!Number.isFinite(bottom)||!Number.isFinite(top))return '';
-    const x=X(b)+5,y0=Y(bottom),y1=Y(top),prefix=c.kind==='sauna'?'h ':c.kind==='firepit'?'drop ':'water ';
+    const x=X(b)+5,y0=Y(bottom),y1=Y(top),prefix=['sauna','outdoorShower'].includes(c.kind)?'h ':c.kind==='firepit'?'drop ':'water ';
     return `<g data-section-dimension="${c.kind}"><path d="M${x},${y0}V${y1}M${x-3},${y0}h6M${x-3},${y1}h6"/><text x="${x+5}" y="${(y0+y1)/2+2.5}">${prefix}${formatDimension(top-bottom)}</text></g>`;
   }).join('')}</g>`;
 }
@@ -585,6 +586,11 @@ export function renderSection(container, data, settings, observer, analysis, mea
       }).join('');
       return `<g data-spa-section="sauna">${faces}${glass}${caption}</g>`;
     }
+    if(c.kind==='outdoorShower'){
+      const shower=program.coldPlunge.shower,interval=sectionRect(origin,direction,{x:shower.x-.018,y:shower.y-.018,width:.036,length:.036});
+      const column=interval?`<line x1="${X((interval[0]+interval[1])/2)}" x2="${X((interval[0]+interval[1])/2)}" y1="${Y(c.padTopZ)}" y2="${Y(c.showerHeadZ)}" stroke="#647574" stroke-width="2"/>`:'';
+      return `<g data-spa-section="outdoor-shower"><rect x="${X(a)}" y="${Y(c.padTopZ)}" width="${(b-a)*scale}" height="${(c.padTopZ-c.padBaseZ)*scale}" fill="#c9b99c"/>${column}${caption}</g>`;
+    }
     if(c.kind==='firepit'){
       const seats=program.firepit.seats.map(seat=>{
         const interval=sectionRect(origin,direction,seat);
@@ -594,7 +600,8 @@ export function renderSection(container, data, settings, observer, analysis, mea
       }).join('');
       return `<g data-spa-section="firepit"><line x1="${X(a)}" x2="${X(b)}" y1="${Y(c.floorZ)}" y2="${Y(c.floorZ)}" stroke="#968267" stroke-width="2.5"/>${seats}${caption}</g>`;
     }
-    return `<g data-spa-section="${c.kind}"><rect x="${X(a)}" y="${Y(c.waterZ)}" width="${(b-a)*scale}" height="${(c.waterZ-c.bottomZ)*scale}" fill="${C.waterLight}" fill-opacity=".65"/><path d="M${X(a)} ${Y(c.groundZ)}V${Y(c.bottomZ)}H${X(b)}V${Y(c.groundZ)}" stroke="#8e9b94" stroke-width="1.5" fill="none"/><line x1="${X(a)}" x2="${X(b)}" y1="${Y(c.waterZ)}" y2="${Y(c.waterZ)}" stroke="#4f9496" stroke-width="2"/>${caption}</g>`;
+    const lid=(c.cover?.panels||[]).filter(p=>p.visible).map(p=>{const interval=sectionRect(origin,direction,p.exposedBounds);if(!interval||interval[1]<minS||interval[0]>maxS)return '';const [a,b]=clipped(interval);return `<rect data-spa-cover-section="${c.cover.id}" x="${X(a)}" y="${Y(p.topZ)}" width="${(b-a)*scale}" height="${Math.max(1,(p.topZ-p.baseZ)*scale)}" fill="#9c8b71"/>`;}).join('');
+    return `<g data-spa-section="${c.kind}"><rect x="${X(a)}" y="${Y(c.waterZ)}" width="${(b-a)*scale}" height="${(c.waterZ-c.bottomZ)*scale}" fill="${C.waterLight}" fill-opacity=".65"/><path d="M${X(a)} ${Y(c.groundZ)}V${Y(c.bottomZ)}H${X(b)}V${Y(c.groundZ)}" stroke="#8e9b94" stroke-width="1.5" fill="none"/><line x1="${X(a)}" x2="${X(b)}" y1="${Y(c.waterZ)}" y2="${Y(c.waterZ)}" stroke="#4f9496" stroke-width="2"/>${lid}${caption}</g>`;
   }).join('');
   const spaDimensions=settings.showDimensions!==false?spaSectionDimensionMarkup(spaCuts,{X,Y,minS,maxS}):'';
   const entryStairsSvg=program.active?[

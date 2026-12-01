@@ -1,74 +1,81 @@
 import * as THREE from '../vendor/three.module.js';
-import { OrbitControls } from '../vendor/OrbitControls.js?v=1.42.0';
+import { OrbitControls } from '../vendor/OrbitControls.js?v=1.43.0';
 import { SVGRenderer } from '../vendor/SVGRenderer.js';
-import { pointInPolygon, terrainAt, gardenGroundAt, terraceGroundReference, hedgeSegments, hedgeGroundAt, hedgeTopAt, jacuzziBounds, spaLevels, privacyStructures, terraceCover, frontHedgeLayout } from './geometry.js?v=1.42.0';
-import {createSharedHouseModel,cloneOwnedScene} from './scene-house-model.js?v=1.42.0';
-import {houseModelFrame,getHouseFloorPlan} from './house-model.js?v=1.42.0';
-import {createWalkNavigation} from './house-walk.js?v=1.42.0';
-import {WALK_COMFORT,walkDelta,walkLook,walkFrameSeconds,smoothWalkElevation} from './walk-motion.js?v=1.42.0';
-import {updateHstOpening} from './interior-architecture.js?v=1.42.0';
-import { mappedHouseFacadeLayout } from './mapped-house-facades.js?v=1.42.0';
-import {createRenovationFacadeGroup} from './scene-renovation-facades.js?v=1.42.0';
-import { addHouseRenovation } from './scene-house-renovation.js?v=1.42.0';
-import { houseAppearanceLayout } from './house-appearance.js?v=1.42.0';
-import { entranceAccessLayout } from './entrance-access.js?v=1.42.0';
-import { createTerraceCoverGroup } from './scene-terrace-cover.js?v=1.42.0';
-import { sampledRoofFaces } from './roof-mesh.js?v=1.42.0';
-import { terrainSurfaceGeometry } from './terrain-mesh.js?v=1.42.0';
-import { renderSurfaceBudgets } from './render-quality.js?v=1.42.0';
-import {createFramePerformance,createAdaptiveMotionQuality} from './frame-performance.js?v=1.42.0';
-import {createGpuSubmissionPacer} from './gpu-submission-pacer.js?v=1.42.0';
-import {createVegetationInstanceCuller} from './scene-spatial-instances.js?v=1.42.0';
-import {createMirrorReflections} from './scene-mirrors.js?v=1.42.0';
-import {livingCinemaDiagnostics} from './living-cinema.js?v=1.42.0';
-import {latestIntersectionEntry} from './render-visibility.js?v=1.42.0';
-import { createArchitecturalRenderer } from './architectural-renderer.js?v=1.42.0';
-import { createHedgeVegetation } from './scene-vegetation.js?v=1.42.0';
-import { createPoolReflections } from './scene-reflections.js?v=1.42.0';
-import { batchGardenBoxes, batchRepeatedGardenDetails, finishDeckBox, projectWaterUVs, proposedMaterials, disposeProposedMaterials } from './scene-static-details.js?v=1.42.0';
-import { getDesignStyle } from './design-styles.js?v=1.42.0';
-import { createStyledDeck, createStyledLounger, createStyledSideTable, createStyledDining, createStyledCanopyTrim, createStyledResortPiece } from './scene-style-details.js?v=1.42.0';
-import { createRenovationGardenDetails } from './scene-renovation-garden.js?v=1.42.0';
-import {createGardenPathGroup} from './scene-garden-paths.js?v=1.42.0';
-import { resortTerraceLayout } from './resort-garden.js?v=1.42.0';
-import {terraceAudioLayout} from './terrace-living.js?v=1.42.0';
-import {terraceRenderDiagnostics} from './terrace-render-diagnostics.js?v=1.42.0';
-import {createTerraceAudioGroup} from './scene-terrace-audio.js?v=1.42.0';
-import { createSurfaceTextures, configureBasePhotographicMaterials } from './scene-materials.js?v=1.42.0';
-import { onSurfaceAssetsChanged, projectArchitecturalMaterialUVs, surfaceAssetDiagnostics } from './material-assets.js?v=1.42.0';
-import { toWorld, fromWorld, gazeDirection, toWorldTriangle, toWorldRoofTriangle } from './orientation.js?v=1.42.0';
-import { getSiteProfile } from './sites.js?v=1.42.0';
-import { boundsOf, gardenFurniture, terraceStairs, rectanglesOverlap } from './layout.js?v=1.42.0';
-import { localRoofEnvelope, roofEdgeHeight } from './roof-envelope.js?v=1.42.0';
-import { screeningTreeVolumes } from './screening-trees.js?v=1.42.0';
-import { createScreeningTreeGroup } from './scene-trees.js?v=1.42.0';
-import { gardenProgram, poolBounds } from './garden-program.js?v=1.42.0';
-import { createSpaAmenityGroup } from './scene-spa.js?v=1.42.0';
-import {createJacuzziEffects} from './scene-jacuzzi-effects.js?v=1.42.0';
-import {jacuzziCoverLayout} from './spa-covers.js?v=1.42.0';
-import {createSpaCoverGroup,setSpaCoverProgress} from './scene-spa-covers.js?v=1.42.0';
-import { createPrivacyStructureGroup } from './scene-privacy-structures.js?v=1.42.0';
-import { PRIVACY_GEOMETRY_KEYS } from './privacy-structures.js?v=1.42.0';
-import { gardenDimensions } from './dimensions.js?v=1.42.0';
-import { createDimensionOverlay } from './scene-dimensions.js?v=1.42.0';
-import {createInteriorDimensionOverlay} from './scene-interior-dimensions.js?v=1.42.0';
-import {createEquipmentLabelOverlay} from './scene-equipment-labels.js?v=1.42.0';
-import { contextTerrainAt, neighborhoodBounds } from './neighborhood.js?v=1.42.0';
-import {existingCanopyRecords} from './existing-vegetation.js?v=1.42.0';
-import {createExistingVegetationGroup} from './scene-existing-vegetation.js?v=1.42.0';
-import {observedBuildingAppearance,observedFacadePlacements} from './neighborhood-appearance.js?v=1.42.0';
-import {createNeighborhoodAppearanceGroup} from './scene-neighborhood-appearance.js?v=1.42.0';
-import {clipFacadeToVisualRoof} from './observed-neighbor-roofs.js?v=1.42.0';
-import {contextBuildingEnvelope} from './context-building-envelope.js?v=1.42.0';
-import {createContextRoofFeatures} from './scene-context-roof.js?v=1.42.0';
-import {projectContextGroundUVs} from './context-ground.js?v=1.42.0';
-import { nightLightingState, isWindowLit } from './night-lighting.js?v=1.42.0';
-import { createGardenNightLighting } from './scene-night-lights.js?v=1.42.0';
-import { boundaryFenceLayout, BOUNDARY_GEOMETRY_KEYS } from './boundary-fence.js?v=1.42.0';
-import { createBoundaryFenceGroup } from './scene-boundary-fence.js?v=1.42.0';
-import { createGardenLightBoundary } from './scene-light-boundary.js?v=1.42.0';
-import { garageLayout,garageVehiclePose } from './garage-ramp.js?v=1.42.0';
-import { garageTerrainCutouts,createGarageAwarePaving,createGarageGroup } from './scene-garage.js?v=1.42.0';
+import { pointInPolygon, terrainAt, gardenGroundAt, terraceGroundReference, hedgeSegments, hedgeGroundAt, hedgeTopAt, jacuzziBounds, spaLevels, privacyStructures, terraceCover, frontHedgeLayout } from './geometry.js?v=1.43.0';
+import {createSharedHouseModel,cloneOwnedScene} from './scene-house-model.js?v=1.43.0';
+import {houseModelFrame,getHouseFloorPlan} from './house-model.js?v=1.43.0';
+import {createWalkNavigation} from './house-walk.js?v=1.43.0';
+import {WALK_COMFORT,walkDelta,walkLook,walkFrameSeconds,smoothWalkElevation} from './walk-motion.js?v=1.43.0';
+import {updateHstOpening} from './interior-architecture.js?v=1.43.0';
+import { mappedHouseFacadeLayout } from './mapped-house-facades.js?v=1.43.0';
+import {createRenovationFacadeGroup} from './scene-renovation-facades.js?v=1.43.0';
+import { addHouseRenovation } from './scene-house-renovation.js?v=1.43.0';
+import { houseAppearanceLayout } from './house-appearance.js?v=1.43.0';
+import { entranceAccessLayout } from './entrance-access.js?v=1.43.0';
+import { createTerraceCoverGroup } from './scene-terrace-cover.js?v=1.43.0';
+import { sampledRoofFaces } from './roof-mesh.js?v=1.43.0';
+import { terrainSurfaceGeometry } from './terrain-mesh.js?v=1.43.0';
+import { renderSurfaceBudgets } from './render-quality.js?v=1.43.0';
+import {createFramePerformance,createAdaptiveMotionQuality} from './frame-performance.js?v=1.43.0';
+import {createGpuSubmissionPacer} from './gpu-submission-pacer.js?v=1.43.0';
+import {createVegetationInstanceCuller} from './scene-spatial-instances.js?v=1.43.0';
+import {createPointLightFrustumCuller} from './scene-point-light-culling.js?v=1.43.0';
+import {createMeshClusterCuller} from './scene-mesh-clusters.js?v=1.43.0';
+import {createAnalyticalSurfaceCuller} from './scene-analytical-surfaces.js?v=1.43.0';
+import {createMirrorReflections} from './scene-mirrors.js?v=1.43.0';
+import {livingCinemaDiagnostics} from './living-cinema.js?v=1.43.0';
+import {latestIntersectionEntry} from './render-visibility.js?v=1.43.0';
+import { createArchitecturalRenderer } from './architectural-renderer.js?v=1.43.0';
+import { createHedgeVegetation } from './scene-vegetation.js?v=1.43.0';
+import { createPoolReflections } from './scene-reflections.js?v=1.43.0';
+import { batchGardenBoxes, batchRepeatedGardenDetails, finishDeckBox, projectWaterUVs, proposedMaterials, disposeProposedMaterials } from './scene-static-details.js?v=1.43.0';
+import { getDesignStyle } from './design-styles.js?v=1.43.0';
+import { createStyledDeck, createStyledLounger, createStyledSideTable, createStyledDining, createStyledCanopyTrim, createStyledResortPiece } from './scene-style-details.js?v=1.43.0';
+import { createRenovationGardenDetails } from './scene-renovation-garden.js?v=1.43.0';
+import {createGardenPathGroup} from './scene-garden-paths.js?v=1.43.0';
+import { resortTerraceLayout } from './resort-garden.js?v=1.43.0';
+import {terraceAudioLayout} from './terrace-living.js?v=1.43.0';
+import {terraceRenderDiagnostics} from './terrace-render-diagnostics.js?v=1.43.0';
+import {createTerraceAudioGroup} from './scene-terrace-audio.js?v=1.43.0';
+import { createSurfaceTextures, configureBasePhotographicMaterials } from './scene-materials.js?v=1.43.0';
+import { onSurfaceAssetsChanged, projectArchitecturalMaterialUVs, surfaceAssetDiagnostics } from './material-assets.js?v=1.43.0';
+import { toWorld, fromWorld, gazeDirection, toWorldTriangle, toWorldRoofTriangle } from './orientation.js?v=1.43.0';
+import { getSiteProfile } from './sites.js?v=1.43.0';
+import { boundsOf, gardenFurniture, terraceStairs, rectanglesOverlap } from './layout.js?v=1.43.0';
+import { localRoofEnvelope, roofEdgeHeight } from './roof-envelope.js?v=1.43.0';
+import { screeningTreeVolumes } from './screening-trees.js?v=1.43.0';
+import { createScreeningTreeGroup } from './scene-trees.js?v=1.43.0';
+import { gardenProgram, poolBounds } from './garden-program.js?v=1.43.0';
+import { createSpaAmenityGroup } from './scene-spa.js?v=1.43.0';
+import {createJacuzziEffects} from './scene-jacuzzi-effects.js?v=1.43.0';
+import {jacuzziCoverLayout} from './spa-covers.js?v=1.43.0';
+import {createSpaCoverGroup,createPoolCoverGroup,setSpaCoverProgress} from './scene-spa-covers.js?v=1.43.0';
+import {gardenGradingSummary} from './garden-grading.js?v=1.43.0';
+import {createSeasonalEffects} from './scene-seasonal-effects.js?v=1.43.0';
+import {createSmartExteriorLighting} from './scene-smart-lighting.js?v=1.43.0';
+import {smartLightingState} from './smart-lighting.js?v=1.43.0';
+import { createPrivacyStructureGroup } from './scene-privacy-structures.js?v=1.43.0';
+import { PRIVACY_GEOMETRY_KEYS } from './privacy-structures.js?v=1.43.0';
+import { gardenDimensions } from './dimensions.js?v=1.43.0';
+import { createDimensionOverlay } from './scene-dimensions.js?v=1.43.0';
+import {createInteriorDimensionOverlay} from './scene-interior-dimensions.js?v=1.43.0';
+import {createEquipmentLabelOverlay} from './scene-equipment-labels.js?v=1.43.0';
+import { contextTerrainAt, neighborhoodBounds } from './neighborhood.js?v=1.43.0';
+import {existingCanopyRecords} from './existing-vegetation.js?v=1.43.0';
+import {createExistingVegetationGroup} from './scene-existing-vegetation.js?v=1.43.0';
+import {observedBuildingAppearance,observedFacadePlacements} from './neighborhood-appearance.js?v=1.43.0';
+import {createNeighborhoodAppearanceGroup} from './scene-neighborhood-appearance.js?v=1.43.0';
+import {clipFacadeToVisualRoof} from './observed-neighbor-roofs.js?v=1.43.0';
+import {contextBuildingEnvelope} from './context-building-envelope.js?v=1.43.0';
+import {createContextRoofFeatures} from './scene-context-roof.js?v=1.43.0';
+import {projectContextGroundUVs} from './context-ground.js?v=1.43.0';
+import { nightLightingState, isWindowLit } from './night-lighting.js?v=1.43.0';
+import { createGardenNightLighting } from './scene-night-lights.js?v=1.43.0';
+import { boundaryFenceLayout, BOUNDARY_GEOMETRY_KEYS } from './boundary-fence.js?v=1.43.0';
+import { createBoundaryFenceGroup } from './scene-boundary-fence.js?v=1.43.0';
+import { createGardenLightBoundary } from './scene-light-boundary.js?v=1.43.0';
+import { garageLayout,garageVehiclePose } from './garage-ramp.js?v=1.43.0';
+import { garageTerrainCutouts,createGarageAwarePaving,createGarageGroup } from './scene-garage.js?v=1.43.0';
 
 // Site coordinates are x = frontage, y = garden depth, z = absolute elevation.
 // The source basis is left-handed. Three uses x, elevation, +gardenDepth.
@@ -94,7 +101,7 @@ export function designTerrainCutouts(settings,data){
   const house=basement?[{id:'shared-house-basement-opening',polygon:basement,
     x0:Math.min(...basement.map(p=>p[0])),x1:Math.max(...basement.map(p=>p[0])),
     y0:Math.min(...basement.map(p=>p[1])),y1:Math.max(...basement.map(p=>p[1]))}]:[];
-  return[rect(p),{x0:tub.x0,x1:tub.x1,y0:tub.y0,y1:tub.y1},...(program.active?[rect(program.firepit),rect(program.coldPlunge)]:[]),
+  return[rect(p),{x0:tub.x0,x1:tub.x1,y0:tub.y0,y1:tub.y1},...(program.active?[rect(program.firepit),...(program.coldPlunge?.kind==='shower'?[]:[rect(program.coldPlunge)])]:[]),
     ...house,...garageTerrainCutouts(garageLayout(settings,data,{terrainAt}))];
 }
 
@@ -467,9 +474,17 @@ export function createScene(container, data, callbacks = {}) {
   const equipmentLabels=createEquipmentLabelOverlay(container,scene,()=>[houseGroup],{shared:true});
   const performanceTiming=createFramePerformance(),adaptiveQuality=createAdaptiveMotionQuality({motionMsaaDiagnostic});
   const vegetationCulling=createVegetationInstanceCuller();
+  const pointLightCulling=createPointLightFrustumCuller();
+  const meshClusterCulling=createMeshClusterCuller(camera);
+  const analyticalSurfaceCulling=createAnalyticalSurfaceCuller();
   const optimizeOpaqueCoverage=new URLSearchParams(window.location.search).get('motionAlphaCoverage')!=='keep';
+  const optimizePointLights=new URLSearchParams(window.location.search).get('motionPointLights')!=='keep';
+  const tightInstanceBounds=new URLSearchParams(window.location.search).get('motionInstanceBounds')!=='keep';
+  const optimizeMeshClusters=new URLSearchParams(window.location.search).get('motionMeshClusters')!=='keep';
+  const optimizeAnalyticalSurfaces=new URLSearchParams(window.location.search).get('motionAnalyticalSurfaces')!=='keep';
   const sceneOptimization={repeatedGardenDetails:null,dimensionOcclusion:'cached-triangle-bvh',dimensionLayoutHz:10};
   let terraceDiagnostics={terraceCover:null,terraceAudio:null,terraceLiving:null};
+  let outdoorDiagnostics={entrance:null,gardenLoungers:[]};
   let disposed = false, renderPending = false, mode = 'orbit', currentSettings = {}, currentObserver = null, currentAnalysis = null;
   let designSignature = '', observerSignature = '', eyeYaw = 0, eyePitch = 0, eyeFov=65, storedYaw = null, storedPitch = null;
   let lastWidth = 0, lastHeight = 0, lastPixelRatio = 0;
@@ -485,7 +500,7 @@ export function createScene(container, data, callbacks = {}) {
   let sunPathSignature='',previousSunPath=null;
   let gardenNight=null,nightWindowMesh=null,nightWindowPlacements=[],nightWindowSignature='',lastSolar=null;
   let garageScene=null,currentGarageLayout=null,sharedHouseModel=null,contextRevision=0;
-  let jacuzziEffects=null;
+  let jacuzziEffects=null,seasonalEffects=null,smartExterior=null,garageDoorTransition=null;
   const spaCoverTransitions=new Map();
   let walkModel=null,walkPose=null,lastWalkTime=0,lastWalkNotice=0,walkFast=false,walkFloating=false,walkSettling=false;
   const walkKeys=new Set();
@@ -776,12 +791,15 @@ export function createScene(container, data, callbacks = {}) {
   rebuildContextBuildings();
 
   function syncExistingVegetation(settings){
-    const signature=JSON.stringify([settings.existingVegetation,settings.existingCanopyAnalysis,settings.existingLeafMode,settings.sunDate?.slice(5,7)]);
+    const signature=JSON.stringify([settings.existingVegetation,settings.existingCanopyAnalysis,settings.existingLeafMode,settings.seasonalEffects,settings.seasonalEffects===true?settings.sunDate:settings.sunDate?.slice(5,7)]);
     if(signature===vegetationSignature&&vegetationSource===data.existingVegetation&&vegetationBuildings===data.buildings)return;
     vegetationSignature=signature;vegetationSource=data.existingVegetation;vegetationBuildings=data.buildings;
     removeGeometry(existingVegetationGroup);
     existingVegetationGroup.add(createExistingVegetationGroup(data,settings,{svgMode,origin:plotCentre}));
-    if(!svgMode)vegetationCulling.setRoots([existingVegetationGroup,designGroup]);
+    if(!svgMode){
+      vegetationCulling.setRoots([existingVegetationGroup,designGroup]);
+      meshClusterCulling.setRoots([scene]);analyticalSurfaceCulling.setRoots([scene]);
+    }
     contextRevision++;shadowBoundsDirty=true;
     gardenLightBoundary?.install(existingVegetationGroup);
   }
@@ -868,7 +886,7 @@ export function createScene(container, data, callbacks = {}) {
         triangles.push(localTriangle([...p,topP],[...q,topQ],[...qq,topQ]),localTriangle([...p,topP],[...qq,topQ],[...pp,topP]));
         triangles.push(localTriangle([...pp,groundP],[...qq,topQ],[...qq,groundQ]),localTriangle([...pp,groundP],[...pp,topP],[...qq,topQ]));
       }
-      const mesh=new THREE.Mesh(geometryFromTriangles(triangles),analyticalMaterial);mesh.castShadow=true;mesh.receiveShadow=svgMode;mesh.userData.contactShading=false;group.add(mesh);
+      const mesh=new THREE.Mesh(geometryFromTriangles(triangles),analyticalMaterial);mesh.name='hedge-analytical-envelope';mesh.castShadow=true;mesh.receiveShadow=svgMode;mesh.userData.contactShading=false;mesh.userData.analyticalEnvelope=true;group.add(mesh);
       if(segment.side!=='front'&&segment.groundZone!=='front'&&num(settings.bedRaise)>0){
         const soil=[];
         for(let i=0;i<n;i++){
@@ -1047,7 +1065,8 @@ export function createScene(container, data, callbacks = {}) {
       for(const piece of furniture.resort.items){
         if(rectanglesOverlap(piece,{x,y:rear,width,length:depth},.15)||(stairs.count&&rectanglesOverlap(piece,stairs,.15)))continue;
         if(data.site.garage&&settings.removeGarage===false&&pointInPolygon([piece.x+piece.width/2,piece.y+piece.length/2],data.site.garage.footprint))continue;
-        group.add(createStyledResortPiece(style,mat,{...piece,z:gardenGroundAt(piece.x+piece.width/2,piece.y+piece.length/2,settings,data)},{svgMode}));
+        const object=createStyledResortPiece(style,mat,{...piece,z:gardenGroundAt(piece.x+piece.width/2,piece.y+piece.length/2,settings,data)},{svgMode});
+        group.add(object);if(piece.kind==='lounger')recordGardenLounger(object,piece);
       }
     }
     const simpleSunbeds=furniture.sunbeds||furniture.loungers.map(([x,y])=>({x,y,width:.78,length:2}));
@@ -1056,7 +1075,7 @@ export function createScene(container, data, callbacks = {}) {
       if(rectanglesOverlap(lounger,{x,y:rear,width,length:depth},.15)||(stairs.count&&rectanglesOverlap(lounger,stairs,.15)))continue;
       const lz=gardenGroundAt(lx,y,settings,data);
       if(styled||furniture.sunbeds){
-        group.add(createStyledLounger(style,mat,{...lounger,z:lz},{svgMode}));
+        const object=createStyledLounger(style,mat,{...lounger,z:lz},{svgMode});group.add(object);recordGardenLounger(object,lounger);
         continue;
       }
       for(const railX of [lx,lx+.725])box(group,railX,y,lz+.16,.055,2,.08,mat.wood,false);
@@ -1086,8 +1105,18 @@ export function createScene(container, data, callbacks = {}) {
         }
       }
     }
-    if(program.active)group.add(createSpaAmenityGroup(program,spaLevels(settings,data),mat,svgMode));
+    if(program.active){
+      const levels=spaLevels(settings,data);
+      group.add(createSpaAmenityGroup(program,levels,mat,svgMode));
+      if(levels.pool?.cover)group.add(createPoolCoverGroup(levels.pool.cover,mat,{svgMode}));
+    }
     addShrubs(group,settings);
+  }
+
+  function recordGardenLounger(object,layout){
+    let meshes=0;object.traverse(o=>{if(o.isMesh)meshes++;});object.updateWorldMatrix(true,true);
+    const box=new THREE.Box3().setFromObject(object),size=new THREE.Vector3();box.getSize(size);
+    outdoorDiagnostics.gardenLoungers.push({id:layout.id||'pool-lounger-'+(outdoorDiagnostics.gardenLoungers.length+1),back:object.userData.back||layout.back||'north',position:object.position.toArray(),dimensions:size.toArray(),meshes});
   }
 
   function addCanopy(group,settings,mat,style) {
@@ -1109,7 +1138,8 @@ export function createScene(container, data, callbacks = {}) {
 
   function rebuildDesign(settings) {
     terrainMeshes.length=0;
-    garageScene=null;currentGarageLayout=garageLayout(settings,data,{terrainAt});
+    outdoorDiagnostics.entrance=null;
+    garageScene=null;garageDoorTransition=null;currentGarageLayout=garageLayout(settings,data,{terrainAt});
     designGroup.remove(houseGroup,finishesGroup);
     removeGeometry(designGroup);
     lastVehiclePose='';
@@ -1128,7 +1158,7 @@ export function createScene(container, data, callbacks = {}) {
       const faces=[];
       for(let i=0;i<linePoints.length-1;i++){
         const p=linePoints[i],q=linePoints[i+1];
-        if(Math.min(p[1],q[1])<data.site.rearMidpoint[1])continue;
+        if(settings.gradedSideGarden!==true&&Math.min(p[1],q[1])<data.site.rearMidpoint[1])continue;
         const p0=[p[0],p[1],terrainAt(p[0],p[1],data)],q0=[q[0],q[1],terrainAt(q[0],q[1],data)];
         faces.push(localTriangle(p0,q0,q),localTriangle(p0,q,p));
       }
@@ -1146,15 +1176,16 @@ export function createScene(container, data, callbacks = {}) {
     }else{
       const gate=frontHedgeLayout({...settings,hedgeFront:Math.max(1,num(settings.hedgeFront))},data).openings.find(g=>g.id==='front-pedestrian-opening');
       const house=houseAppearanceLayout(data,settings,{garageLayout:currentGarageLayout});
-      const entrance=entranceAccessLayout(house,{groundAt:(x,y)=>terrainAt(x,y,data),gate});
+      const entrance=entranceAccessLayout(house,{groundAt:(x,y)=>gardenGroundAt(x,y,settings,data),gate,straight:settings.straightFrontPath===true});
+      outdoorDiagnostics.entrance={straight:entrance.straight===true,paverCount:0,paverNames:[],route:entrance.route};
       // Paving follows the same stair bottom as the house, including floor
       // height edits and the side-return route for an active wider garage.
       for(const pad of entrance.paving){
-        if(currentGarageLayout.enabled)designGroup.add(createGarageAwarePaving(pad,pad.z,pad.thickness,mat.stone,currentGarageLayout));
-        else box(designGroup,pad.x,pad.y,pad.z,pad.width,pad.length,pad.thickness,mat.stone,false,-80);
+        const paving=createGarageAwarePaving(pad,pad.z,pad.thickness,mat.stone,currentGarageLayout);paving.name=pad.id||paving.name;designGroup.add(paving);
+        if(paving.children.length){outdoorDiagnostics.entrance.paverCount++;outdoorDiagnostics.entrance.paverNames.push(paving.name);}
       }
     }
-    garageScene=createGarageGroup(currentGarageLayout,mat,{svgMode,groundAt:(x,y)=>terrainAt(x,y,data)});
+    garageScene=createGarageGroup(currentGarageLayout,mat,{svgMode,settings,groundAt:(x,y)=>gardenGroundAt(x,y,settings,data)});
     designGroup.add(garageScene.group);terrainMeshes.push(...garageScene.terrainMeshes);
     updateGaragePreview(settings);
     addHedges(designGroup,settings);
@@ -1184,6 +1215,8 @@ export function createScene(container, data, callbacks = {}) {
 
   function rebuildFinishes(settings,style,rebuildHouse) {
     gardenNight?.dispose();
+    seasonalEffects?.dispose();smartExterior?.dispose();
+    outdoorDiagnostics.gardenLoungers=[];
     jacuzziEffects=null;
     spaCoverTransitions.clear();
     removeGeometry(finishesGroup);
@@ -1202,8 +1235,14 @@ export function createScene(container, data, callbacks = {}) {
       vegetationCulling.setRoots([existingVegetationGroup,designGroup]);
     }
     gardenNight=createGardenNightLighting(settings,data,{svgMode,style});
+    seasonalEffects=createSeasonalEffects(settings,data,{svgMode});
+    smartExterior=createSmartExteriorLighting(settings,data,{svgMode});
     terraceDiagnostics=terraceRenderDiagnostics(finishesGroup);
-    finishesGroup.add(gardenNight.group);
+    finishesGroup.add(gardenNight.group,seasonalEffects.group,smartExterior.group);
+    // Register the complete scene after all builders finish so shared geometry
+    // consumers can prevent unsafe compaction. Captures always run before the
+    // scoped moving main pass and retain the complete source model.
+    if(!svgMode){meshClusterCulling.setRoots([scene]);analyticalSurfaceCulling.setRoots([scene]);}
     applyNightLighting(lastSolar,settings);
     contextRevision++;
     shadowBoundsDirty=true;
@@ -1276,8 +1315,10 @@ export function createScene(container, data, callbacks = {}) {
 
   function applyNightLighting(solar,settings=currentSettings){
     const night=nightLightingState(solar,settings);
+    const smart=smartLightingState(solar,settings,waveTime,motionActive());
     const changed=gardenNight?.apply(night);
-    sharedHouseModel?.updateLighting?.(night.gardenStrength);
+    smartExterior?.apply(smart);
+    sharedHouseModel?.updateLighting?.(night.gardenStrength,smart);
     jacuzziEffects?.update(waveTime,night.gardenStrength,motionActive());
     if(changed&&renderer.shadowMap)renderer.shadowMap.needsUpdate=true;
     if(nightWindowMesh){
@@ -1316,7 +1357,7 @@ export function createScene(container, data, callbacks = {}) {
     const c=centroid(data.site.boundary),centre=[c[0],c[1],gardenGroundAt(c[0],c[1],settings,data)+.1];
     const path=settings.sunPathVisible&&enabled?solar.path:null;
     const signature=[enabled,daylight,solar?.elevation,solar?.date,settings.sunPathVisible,
-      ...(Array.isArray(direction)?direction:[]),...centre,...Object.values(nightLightingState(lastSolar,settings))].join(',');
+      ...(Array.isArray(direction)?direction:[]),...centre,...Object.values(nightLightingState(lastSolar,settings)),settings.smartLightsEnabled,settings.smartLightScene,settings.smartInteriorIntensity,settings.smartExteriorIntensity].join(',');
     if(signature===solarSignature&&guidePath===path)return {enabled,isDaylight:daylight,rendererType};
     solarSignature=signature;guidePath=path;
     const twilight=enabled?THREE.MathUtils.smoothstep(num(solar.elevation),-6,6):1;
@@ -1519,7 +1560,7 @@ export function createScene(container, data, callbacks = {}) {
       gardenPaths:paths?{segments:paths.pathSegments,pavers:paths.paverCount,fixtures:paths.routeFixtures,
         pathLength:paths.pathLength,pavedArea:paths.pavedArea,surfaceArea:paths.surfaceArea,connections:paths.connectedDestinations,blockedRoutes:paths.blockedRoutes}:null,
       coldPlunge:plunge?{sunken:plunge.sunken,...plunge.finishedLevels}:null,
-      spaCovers:{...spaCoverProgress(),moving:spaCoverTransitions.size,covers:['jacuzzi-cover','cold-plunge-cover'].map(id=>{
+      spaCovers:{...spaCoverProgress(),moving:spaCoverTransitions.size,covers:['jacuzzi-cover','cold-plunge-cover','pool-cover'].map(id=>{
         const group=finishesGroup.getObjectByName(id),cover=group?.userData.spaCover?.layout;
         if(!cover)return null;
         const exposedPanels=cover.panels.filter(p=>group.getObjectByName(p.id)?.visible).length;
@@ -1529,9 +1570,20 @@ export function createScene(container, data, callbacks = {}) {
       interiorDimensions:interiorDimensionOverlay.getDiagnostics(),
       gardenDimensions:dimensionOverlay.getDiagnostics(),equipmentLabels:equipmentLabels.getDiagnostics(),
       performanceTiming:performanceTiming.getDiagnostics(),gpuSubmission:gpuPacer?.getDiagnostics()||null,
-      adaptiveQuality:adaptiveQuality.getDiagnostics(),sceneOptimization:{...sceneOptimization,vegetation:vegetationCulling.getDiagnostics()},
+      adaptiveQuality:adaptiveQuality.getDiagnostics(),sceneOptimization:{...sceneOptimization,vegetation:vegetationCulling.getDiagnostics(),pointLights:pointLightCulling.getDiagnostics(),meshClusters:meshClusterCulling.getDiagnostics(),analyticalSurfaces:analyticalSurfaceCulling.getDiagnostics()},
       mirrors:mirrors?.getDiagnostics()||null,
       livingCinema:walkModel?.plans?.ground?livingCinemaDiagnostics(walkModel.plans.ground):null,luxuryKitchen:walkModel?.plans?.ground?.kitchenFitOut||null,
+      socialSeating:walkModel?.plans?.ground?.livingCinema?.socialSeating||null,
+      cameraView:{mode,position:camera.position.toArray(),lookYaw:eyeYaw,lookPitch:eyePitch,fov:camera.fov},
+      ownerLivingRender:sharedHouseModel?.root?.getObjectByName('shared-house-floor-ground')?.userData.ownerLivingRender||null,
+      roomStorageRender:sharedHouseModel?.root?.getObjectByName('shared-house-floor-first')?.userData.roomStorageRender||[],
+      ...outdoorDiagnostics,
+      roomStorage:walkModel?.plans?.first?.fixtures.filter(f=>['guestStorage','clothesStorage','windowStorage'].includes(f.kind)).map(({id,kind,x,z,width,depth,height})=>({id,kind,x,z,width,depth,height}))||[],
+      gardenGrading:gardenGradingSummary(currentSettings,data,terrainAt),
+      wellnessCorner:finishesGroup.getObjectByName('outdoor-rinse-station')?.userData.wellnessCorner||null,
+      seasonalEffects:seasonalEffects?.diagnostics||null,
+      smartLighting:{state:smartLightingState(lastSolar,currentSettings,waveTime,motionActive()),exterior:smartExterior?.diagnostics||null,interior:sharedHouseModel?.root?.userData.smartLighting||null},
+      garageDoor:garageDoorDiagnostics(),
       slidingDoors:{terrace:currentSettings.hstOpen??1,upper:currentSettings.balconyOpen??1},
       gardenLighting: gardenNight?{
         fixtures:gardenNight.fixtures.length,lights:gardenNight.lightCount,
@@ -1550,6 +1602,7 @@ export function createScene(container, data, callbacks = {}) {
     renderPending=false;renderer.domElement.dataset.renderPending='false';frameHandle=0;if(!canDraw())return;
     const cpuStart=performance.now();
     const coversMoving=stepSpaCovers(now);
+    const garageDoorMoving=stepGarageDoor(now);
     const walking=mode==='walk'&&walkKeys.size>0;
     const walkDt=walkFrameSeconds(now,lastWalkTime);
     if(walking){
@@ -1613,6 +1666,9 @@ export function createScene(container, data, callbacks = {}) {
       lastMotionTime=now;
       textures.waterNormal.offset.set((waveTime*.033)%1,(waveTime*.017)%1);
     }else lastMotionTime=0;
+    seasonalEffects?.update(waveTime,animate);
+    const smartState=smartLightingState(lastSolar,currentSettings,waveTime,animate);
+    if(smartExterior?.update(waveTime,smartState,animate))sharedHouseModel?.updateLighting?.(nightLightingState(lastSolar,currentSettings).gardenStrength,smartState);
     jacuzziEffects?.update(waveTime,nightLightingState(lastSolar,currentSettings).gardenStrength,animate);
     if(sky)sky.position.copy(camera.position);
     performanceTiming.phase('sceneUpdates',performance.now()-phaseStart,navigationActive);phaseStart=performance.now();
@@ -1634,15 +1690,23 @@ export function createScene(container, data, callbacks = {}) {
       const shadowPassPending=!svgMode&&renderer.shadowMap.enabled&&(renderer.shadowMap.needsUpdate||renderer.shadowMap.autoUpdate)&&
         (sun.visible&&sun.castShadow||gardenNight?.group.visible&&gardenNight.group.children.some(light=>light.isLight&&light.visible&&light.castShadow));
       const optimizeVegetation=!svgMode&&navigationActive&&!shadowPassPending;
-      const culling=svgMode?null:vegetationCulling.prepare(camera,{enabled:optimizeVegetation,shadowPassPending});
+      const culling=svgMode?null:vegetationCulling.prepare(camera,{enabled:optimizeVegetation,shadowPassPending,tightBounds:tightInstanceBounds});
+      if(!svgMode)meshClusterCulling.prepare(camera,{enabled:optimizeMeshClusters&&optimizeVegetation,shadowPassPending,shadowUploadGuard:culling?.shadowUploadGuard});
       mainCulling=culling;
       performanceTiming.phase('instanceCulling',performance.now()-phaseStart,navigationActive);phaseStart=performance.now();
       vegetationCulling.withOpaqueDepthOrder(renderer,()=>{
-        if(presentation)presentation.render();else renderer.render(scene,camera);
+        // Point-light spheres outside this view have exactly zero support.
+        // Other-camera captures above, shadow frames and idle renders retain
+        // every light; the scoped wrapper restores even if rendering throws.
+        analyticalSurfaceCulling.withCulledSurfaces(()=>{
+          pointLightCulling.withCulledLights(scene,camera,()=>{
+            if(presentation)presentation.render();else renderer.render(scene,camera);
+          },{enabled:optimizePointLights&&!svgMode&&navigationActive&&!shadowPassPending});
+        },{enabled:optimizeAnalyticalSurfaces&&!svgMode&&navigationActive&&!shadowPassPending});
       },{enabled:!!culling?.compacted,optimizeOpaqueCoverage});
       performanceTiming.phase('sceneRender',performance.now()-phaseStart,navigationActive);
     }finally{
-      phaseStart=performance.now();vegetationCulling.restore();performanceTiming.phase('instanceRestore',performance.now()-phaseStart,navigationActive);
+      phaseStart=performance.now();meshClusterCulling.restore();vegetationCulling.restore();performanceTiming.phase('instanceRestore',performance.now()-phaseStart,navigationActive);
     }
     // One fence covers the complete main-frame bundle, including any earlier
     // reflections and post-processing. Settled frames obey the same bound.
@@ -1675,7 +1739,7 @@ export function createScene(container, data, callbacks = {}) {
     if(animate&&!motionTimer)motionTimer=setTimeout(()=>{
       motionTimer=0;if(motionActive())requestRender();
     },1000/motionFps);
-    if(walking||walkSettling||coversMoving)requestRender();
+    if(walking||walkSettling||coversMoving||garageDoorMoving)requestRender();
   }
   function requestRender() {
     if(!renderPending&&canDraw()){
@@ -1821,9 +1885,43 @@ export function createScene(container, data, callbacks = {}) {
     return changed;
   }
 
+  function garageDoorDiagnostics(){
+    const door=garageScene?.doorGroup?.userData.sectionalDoor;
+    if(!door)return null;
+    const layout=door.layout;
+    return {enabled:true,supported:layout.supported,progress:door.progress,open:door.open,moving:!!garageDoorTransition,
+      panelCount:layout.panels.length,overheadZ:layout.overheadZ,minimumPanelUnderside:layout.minimumPanelUnderside,
+      ceilingZ:layout.portal.ceilingZ,maximumPanelTop:layout.maximumPanelTop,
+      panels:layout.panels.map(({id,angle,along,z,bottomZ,topZ})=>({id,angle,along,z,bottomZ,topZ})),warnings:layout.warnings};
+  }
+  function syncGarageDoorSurfaces(){
+    const door=garageScene?.doorGroup?.userData.sectionalDoor;
+    if(door)walkModel?.updateGarageDoor?.(currentSettings,door.progress);
+  }
+  function stepGarageDoor(now){
+    if(!garageDoorTransition)return false;
+    const move=garageDoorTransition,t=reducedMotion.matches?1:Math.min(1,Math.max(0,(now-move.start)/1600)),eased=t*t*(3-2*t);
+    garageScene?.setDoorProgress(move.from+(move.to-move.from)*eased);
+    if(t===1)garageDoorTransition=null;
+    syncGarageDoorSurfaces();contextRevision++;statusChanged=true;
+    if(renderer.shadowMap)renderer.shadowMap.needsUpdate=true;
+    return !!garageDoorTransition;
+  }
+  function updateGarageDoor(settings=currentSettings){
+    const door=garageScene?.doorGroup?.userData.sectionalDoor;if(!door)return;
+    const target=door.layout.supported&&settings.garageDoorOpen===true?1:0;
+    if(garageDoorTransition?.to!==target){
+      if(Math.abs(door.progress-target)<.00001)garageDoorTransition=null;
+      else if(svgMode||reducedMotion.matches||!canDraw()){
+        garageScene.setDoorProgress(target);garageDoorTransition=null;contextRevision++;
+      }else garageDoorTransition={from:door.progress,to:target,start:performance.now()};
+    }
+    syncGarageDoorSurfaces();statusChanged=true;shadowBoundsDirty=true;requestRender();
+  }
+
   function spaCoverProgress(){
     const result={};
-    for(const [id,key]of [['jacuzzi-cover','jacuzzi'],['cold-plunge-cover','coldPlunge']]){
+    for(const [id,key]of [['jacuzzi-cover','jacuzzi'],['cold-plunge-cover','coldPlunge'],['pool-cover','pool']]){
       const value=finishesGroup.getObjectByName(id)?.userData.spaCover?.progress;
       if(Number.isFinite(value))result[key]=value;
     }
@@ -1855,7 +1953,7 @@ export function createScene(container, data, callbacks = {}) {
     return spaCoverTransitions.size>0;
   }
   function updateSpaCovers(settings=currentSettings){
-    for(const [id,key]of [['jacuzzi-cover','jacuzziCoverClosed'],['cold-plunge-cover','coldPlungeCoverClosed']]){
+    for(const [id,key]of [['jacuzzi-cover','jacuzziCoverClosed'],['cold-plunge-cover','coldPlungeCoverClosed'],['pool-cover','poolCoverClosed']]){
       const group=finishesGroup.getObjectByName(id),current=group?.userData.spaCover;
       if(!current)continue;
       const target=settings[key]===true?1:0;
@@ -1880,8 +1978,8 @@ export function createScene(container, data, callbacks = {}) {
     }
     currentSettings={...settings};currentObserver=observer;currentAnalysis=analysis;
     syncExistingVegetation(settings);
-    const signature=JSON.stringify([...['terraceLivingLayout','supportedTerraceCover','terraceAudioEnabled','alcoholFreeKitchen','onWallSurrounds','metalPalisadeFence','customStyleEnabled','customMaterials','summerPoolLayout','rearCornerPool','edgeAlignedSunbeds','privateGardenSeating','bathroomPrivacyGlazing','poolSunbedSides','jacuzziCentered','jacuzziMood','gardenProgram','designStyle','styleGardenLayout','poolFreeboard','hedgeRear','hedgeLeft','hedgeRight','hedgeFront','hedgeFullPerimeter','hedgeInset','gardenRaise','bedRaise','raiseNewHedges','floorHeight','removeGarage','canopyEnabled','terraceCoverType','firstFloorRise','atticRise','interiorLayout','officeCoworking','officeGuestBedOpen','gymBenchParked','livingCinemaLayout','secondaryDishwasherWidth','jacuzziOverflow','canopyDepth','canopyHeight','canopyWidth','fasciaDepth','terraceDepth','terraceWidth','planExteriorApplied','costSpacing','includeHighFeatures','screeningTrees','treeLeafMode',...PRIVACY_GEOMETRY_KEYS,
-      ...BOUNDARY_GEOMETRY_KEYS,'basementGarageEnabled','garageClearHeight','garageSlabThickness','garageExtraDepth','garageSpaces','garageRampWidth','garageInsideRun','garageBottomApron','garageMaxGrade','garageClearanceMm','garageReserveMm'].map(k=>settings[k]), settings.sunDate?.slice(5,7)]);
+    const signature=JSON.stringify([...['ownerLivingUpgrade','diningTableExtended','roomStorageUpgrade','gradedSideGarden','straightFrontPath','poolFacingSunbeds','sectionalGarageDoor','poolCoverEnabled','coldPlungeUse','seasonalEffects','winterSnow','smartLightsEnabled','terraceLivingLayout','supportedTerraceCover','terraceAudioEnabled','alcoholFreeKitchen','onWallSurrounds','metalPalisadeFence','customStyleEnabled','customMaterials','summerPoolLayout','rearCornerPool','edgeAlignedSunbeds','privateGardenSeating','bathroomPrivacyGlazing','poolSunbedSides','jacuzziCentered','jacuzziMood','gardenProgram','designStyle','styleGardenLayout','poolFreeboard','hedgeRear','hedgeLeft','hedgeRight','hedgeFront','hedgeFullPerimeter','hedgeInset','gardenRaise','bedRaise','raiseNewHedges','floorHeight','removeGarage','canopyEnabled','terraceCoverType','firstFloorRise','atticRise','interiorLayout','officeCoworking','officeGuestBedOpen','gymBenchParked','livingCinemaLayout','secondaryDishwasherWidth','jacuzziOverflow','canopyDepth','canopyHeight','canopyWidth','fasciaDepth','terraceDepth','terraceWidth','planExteriorApplied','costSpacing','includeHighFeatures','screeningTrees','treeLeafMode',...PRIVACY_GEOMETRY_KEYS,
+      ...BOUNDARY_GEOMETRY_KEYS,'basementGarageEnabled','garageClearHeight','garageSlabThickness','garageExtraDepth','garageSpaces','garageRampWidth','garageInsideRun','garageBottomApron','garageMaxGrade','garageClearanceMm','garageReserveMm'].map(k=>settings[k]), settings.seasonalEffects?settings.sunDate:settings.sunDate?.slice(5,7)]);
     const rebuilt=signature!==designSignature;
     if(rebuilt){designSignature=signature;rebuildDesign(settings);}
     else updateGaragePreview(settings);
@@ -1905,6 +2003,7 @@ export function createScene(container, data, callbacks = {}) {
     if(previousNavigation!==walkNavigation())setWalkNavigation(walkNavigation());
     updateHstPreview(settings);
     updateSpaCovers(settings);
+    updateGarageDoor(settings);
     if(finishesChanged&&!svgMode){projectArchitecturalMaterialUVs(scene);reflections?.setSurface(scene.getObjectByName('pool-water'));mirrors?.setSurface(houseGroup.getObjectByName('kitchen-hall-selfie-mirror-surface'));}
     if(finishesChanged||dimensionsVisible!==settings.showDimensions||equipmentLabelsVisible!==settings.showEquipmentLabels){
       dimensionsVisible=settings.showDimensions;
@@ -2072,8 +2171,9 @@ export function createScene(container, data, callbacks = {}) {
     document.removeEventListener('visibilitychange',visibilityChanged);
     reducedMotion.removeEventListener('change',visibilityChanged);
     window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',stopWalking);renderer.domElement.removeEventListener('blur',stopWalking);walkPad.remove();walkElevationPad.remove();
-    dimensionOverlay.dispose();interiorDimensionOverlay.dispose();equipmentLabels.dispose();mirrors?.dispose();vegetationCulling.dispose();sharedHouseModel?.dispose();sharedHouseModel=null;
+    dimensionOverlay.dispose();interiorDimensionOverlay.dispose();equipmentLabels.dispose();mirrors?.dispose();vegetationCulling.dispose();meshClusterCulling.dispose();analyticalSurfaceCulling.dispose();sharedHouseModel?.dispose();sharedHouseModel=null;
     renderer.domElement.removeEventListener('pointerdown',pointerDown);renderer.domElement.removeEventListener('pointermove',pointerMove);renderer.domElement.removeEventListener('pointerup',pointerUp);renderer.domElement.removeEventListener('pointercancel',pointerUp);renderer.domElement.removeEventListener('lostpointercapture',pointerUp);renderer.domElement.removeEventListener('keydown',keyDown);renderer.domElement.removeEventListener('wheel',wheel);
+    gardenNight?.dispose();seasonalEffects?.dispose();smartExterior?.dispose();
     const geometries=new Set(),materials=new Set([...Object.values(mat),...Object.values(designMaterials)]);
     scene.traverse(o=>{
       if(o.geometry)geometries.add(o.geometry);
@@ -2081,7 +2181,7 @@ export function createScene(container, data, callbacks = {}) {
       if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);
     });
     geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());
-    gardenNight?.dispose();textures?.dispose();sun.shadow.dispose();presentation?.dispose();reflections?.dispose();gpuPacer?.dispose();
+    textures?.dispose();sun.shadow.dispose();presentation?.dispose();reflections?.dispose();gpuPacer?.dispose();
     renderer.dispose?.();renderer.domElement.remove();labelLayer.remove();
   }
   function createInteriorContext(floor,view='room'){
@@ -2102,7 +2202,7 @@ export function createScene(container, data, callbacks = {}) {
     owned.root.applyMatrix4(transform);owned.root.name='actual-site-context';
     const direction=sun.position.clone().sub(sun.target.position).normalize().applyAxisAngle(new THREE.Vector3(0,1,0),-frame.rotationY);
     return{...owned,key:getInteriorContextKey(),source:'shared-site-model',floor,view,
-      lighting:{sunDirection:direction.toArray(),sunColor:sun.color.getHex(),sunIntensity:sun.intensity,skyColor:ambient.color.getHex(),groundColor:ambient.groundColor.getHex(),ambientIntensity:ambient.intensity,interiorLightStrength:nightLightingState(lastSolar,currentSettings).gardenStrength,background:scene.background?.isColor?scene.background.getHex():0xb9cdd1}};
+      lighting:{sunDirection:direction.toArray(),sunColor:sun.color.getHex(),sunIntensity:sun.intensity,skyColor:ambient.color.getHex(),groundColor:ambient.groundColor.getHex(),ambientIntensity:ambient.intensity,interiorLightStrength:nightLightingState(lastSolar,currentSettings).gardenStrength,smartLighting:smartLightingState(lastSolar,currentSettings,waveTime,false),background:scene.background?.isColor?scene.background.getHex():0xb9cdd1}};
   }
   const getInteriorContextKey=()=>`${contextRevision}:${solarSignature}`;
   return {available:true,rendererType,update,updateSun,setView,startWalk,setWalkNavigation,followWalkGround,setGarageView,setDesignInspection,updateGaragePreview,updateHstPreview,resize,dispose,setPresentation,setPresentationVisible,getPerformanceInfo,createInteriorContext,getInteriorContextKey,getWalkState:()=>walkPose&&({...walkPose,position:walkPose.position.slice(),navigation:walkNavigation(),floating:walkFloating,altitude:camera.position.y,cameraPosition:camera.position.toArray(),lookYaw:eyeYaw,lookPitch:eyePitch,fov:camera.fov}),getCameraState:()=>({mode,lookYaw:eyeYaw,lookPitch:eyePitch,fov:camera.fov}),getRenderInfo:()=>renderer.info?.render||null};

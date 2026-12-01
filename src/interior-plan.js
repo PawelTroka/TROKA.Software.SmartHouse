@@ -1,12 +1,13 @@
 // Local architectural coordinates, metres: x increases across the drawing,
 // z runs from the garden (0) to the street (9), y=0 at ground finished floor.
-import {INTERIOR_CHANGES, INTERIOR_SOURCES} from './interior-sources.js?v=1.42.0';
-import {GARAGE_DEFAULTS, GARAGE_FIELDS, upgradeSingleCarGarage} from './garage-options.js?v=1.42.0';
-import {CYBERSTER_AWD} from './garage-vehicle.js?v=1.42.0';
-import {curateInteriorPlan,INTERIOR_COMPOSITIONS} from './interior-curation.js?v=1.42.0';
-import {guestAndOfficeFixtures,compactGymFixtures,LIVING_FIT_OUT_NOTES,GYM_EQUIPMENT_REFERENCES} from './living-fitouts.js?v=1.42.0';
-import {applyLivingCinema} from './living-cinema.js?v=1.42.0';
-import {luxuryKitchenFixtures,luxuryKitchenSummary} from './luxury-kitchen.js?v=1.42.0';
+import {INTERIOR_CHANGES, INTERIOR_SOURCES} from './interior-sources.js?v=1.43.0';
+import {GARAGE_DEFAULTS, GARAGE_FIELDS, upgradeSingleCarGarage} from './garage-options.js?v=1.43.0';
+import {CYBERSTER_AWD} from './garage-vehicle.js?v=1.43.0';
+import {curateInteriorPlan,INTERIOR_COMPOSITIONS} from './interior-curation.js?v=1.43.0';
+import {guestAndOfficeFixtures,compactGymFixtures,LIVING_FIT_OUT_NOTES,GYM_EQUIPMENT_REFERENCES} from './living-fitouts.js?v=1.43.0';
+import {wardrobeStorageFixtures,ROOM_STORAGE_NOTES} from './room-storage.js?v=1.43.0';
+import {applyLivingCinema} from './living-cinema.js?v=1.43.0';
+import {luxuryKitchenFixtures,luxuryKitchenSummary} from './luxury-kitchen.js?v=1.43.0';
 export {INTERIOR_CHANGES, INTERIOR_SOURCES};
 
 export const INTERIOR_FLOORS = ['basement','ground','first','attic'];
@@ -162,15 +163,15 @@ function groundPlan(proposed,fitOut={}){
 }
 
 function firstPlan(proposed,fitOut={}){
-  const t=.34, shell=[
+  const storageUpgrade=fitOut.roomStorageUpgrade!==false,t=.34, shell=[
     ...mainSides(t,roomLights()).map(w=>proposed&&w.id==='right-facade'?{
       ...w,openings:[w.openings[0],{...windowAt(4.13,.96,1.05,1.30),offset:4.13-w.a[1],
         service:'indoor-sauna',roomId:'sauna',outlook:'side-garden'},w.openings[1]].map(({start,...o})=>o),
     }:w),
     h('street-left',.17,3.68,8.83,t,[windowAt(1.84)],exterior),
     h('street-right',7.09,10.60,8.83,t,[windowAt(7.68)],exterior),
-    v('bay-left',3.68,8.83,10.51,t,[windowAt(9.39,.60)],exterior),
-    v('bay-right',7.09,8.83,10.51,t,[windowAt(9.39,.60)],exterior),
+    v('bay-left',3.68,8.83,10.51,t,storageUpgrade?[]:[windowAt(9.39,.60)],exterior),
+    v('bay-right',7.09,8.83,10.51,t,storageUpgrade?[]:[windowAt(9.39,.60)],exterior),
     h('bay-front',3.68,7.09,10.51,t,[windowAt(4.485,1.80)],exterior),
   ];
   const oldRear=h('garden-facade',.17,10.60,.17,t,rearLights(),exterior);
@@ -197,7 +198,7 @@ function firstPlan(proposed,fitOut={}){
   const spaWalls=[
     h('master-straight',.17,2.985,4.925,.075,[],added),steps[2],
     h('guest-divider',.17,4.22,6.94,.10,[],added),
-    v('guest-corridor',4.22,5.84,8.70,.10,[door(5.92,.8,'start',1),door(7.53,.80,'start',1)],added),
+    v('guest-corridor',4.22,5.84,8.70,.10,[door(5.92,.8,storageUpgrade?'end':'start',1),door(storageUpgrade?7.75:7.53,.80,storageUpgrade?'end':'start',1)],added),
     h('wardrobe-front',3.68,6.95,8.70,.10,[door(4.80,.80,'start',1)],added),
     h('guest-door-shift',8.07,10.60,3.895,.075,[door(8.18,.80,'start',-1)],added),
     v('sauna-side',9.10,3.895,5.28,.10,[door(4.05,.68,'end',1)],added),
@@ -239,8 +240,10 @@ function firstPlan(proposed,fitOut={}){
     fixture('master-nightstand-east','nightstand','Bedside cabinet','master',3.26,4.43,.40,.40,{front:[0,-1],height:.52}),
     fixture('master-storage','wardrobe','East-wall fitted wardrobe','master',4.20,2.67,.55,2.20,{front:[-1,0]}),
     ...guestAndOfficeFixtures(fitOut),
-    fixture('bay-storage','wardrobe','Hanging storage beside the door','wardrobe',4.30,9.07,.82,.60,{front:[0,1]}),
-    fixture('bay-storage-east','wardrobe','Wide hanging storage beside the door','wardrobe',6.29,9.07,1.18,.60,{front:[0,1]}),
+    ...(storageUpgrade?wardrobeStorageFixtures():[
+      fixture('bay-storage','wardrobe','Hanging storage beside the door','wardrobe',4.30,9.07,.82,.60,{front:[0,1]}),
+      fixture('bay-storage-east','wardrobe','Wide hanging storage beside the door','wardrobe',6.29,9.07,1.18,.60,{front:[0,1]}),
+    ]),
     fixture('spa-jets','tub','Compact hydromassage bath','spa-bath',7.70,7.40,.90,1.80,{front:[1,0],variant:'whirlpool',height:.62,occupants:1,jets:true,lights:false,hydromassage:true,serviceSide:'front',serviceClearance:.60,approach:[8.55,7.40]}),
     fixture('spa-shower','shower','Two-person shower','spa-bath',9.79,6.17,1.20,1.62,{heads:2,front:[0,1],approach:[9.49,7.28]}),
     fixture('spa-vanity','basin','Single vanity on the solid side wall','spa-bath',10.10,7.63,.56,1.10,{front:[-1,0],basins:1,approach:[9.49,7.63]}),
@@ -251,7 +254,10 @@ function firstPlan(proposed,fitOut={}){
     fixture('sauna-heater','sauna','Heater allowance','sauna',10.16,4.14,.30,.32,{variant:'heater'}),
   ];
   return {
-    rooms:[...rearRooms,...(proposed?renovated:original)].map(r=>proposed&&LIVING_FIT_OUT_NOTES[r.id]?{...r,fitOutNote:LIVING_FIT_OUT_NOTES[r.id]}:r),
+    rooms:[...rearRooms,...(proposed?renovated:original)].map(r=>{
+      const note=storageUpgrade?ROOM_STORAGE_NOTES[r.id]||LIVING_FIT_OUT_NOTES[r.id]:LIVING_FIT_OUT_NOTES[r.id];
+      return proposed&&note?{...r,fitOutNote:note}:r;
+    }),
     walls:[...shell,...fixed,...(proposed?[newRear,...spaWalls]:[oldRear,guestWall,...steps,...wet])],
     removedWalls:proposed?[oldRear,guestWall,oldStairWall,...steps.slice(0,2),...wet]:[],
     outdoor:proposed?[platform('balcony','Shared garden balcony · 4 m','balcony',rect(0,-4,WIDTH,0),4)]:[],
@@ -259,7 +265,7 @@ function firstPlan(proposed,fitOut={}){
     stairs:[{...mainFlight(proposed),polygon:mainOpening(proposed)},foldStair(proposed)],voids:[mainOpening(proposed)],
     sources:sources('first','front','side','section','structure',...(proposed?['first-markup']:[])),
     issues:proposed?[
-      'Each guest room has a real 1.40 × 2.00 m double mattress, a compact laptop desk and an articulated wall TV facing the pillows. The two shallow front rooms are occasional couple rooms with foot access only; their 1.93 / 1.66 m depths do not provide side aisles. Lift-up under-bed storage replaces floor-standing wardrobes without a drawer opening into the desk, and guest III’s door hinge keeps the foot approach clear.',
+      storageUpgrade?'Each guest room retains a real 1.40 × 2.00 m double mattress, a compact laptop desk and an articulated bed-facing TV. A modest clothes cupboard adds folded-clothes shelves and a bag cubby beside the desk; the two front rooms retain foot-only bed access and lift-up under-bed storage. Their room doors hinge away from the new cupboards, and the shorter desks still fit a laptop. These compact cupboards provide folded storage rather than full-depth hanging.':'Each guest room has a real 1.40 × 2.00 m double mattress, a compact laptop desk and an articulated wall TV facing the pillows. The two shallow front rooms are occasional couple rooms with foot access only; their 1.93 / 1.66 m depths do not provide side aisles. Lift-up under-bed storage replaces floor-standing wardrobes without a drawer opening into the desk, and guest III’s door hinge keeps the foot approach clear.',
       'The office keeps a 2.60 × 0.70 m desk with one or two complete computer stations. Its daybed converts to a 0.90 × 2.00 m emergency single while retaining the central route to the balcony. Desk, chairs and sleeper positions are fixed across finishes so the selected configuration stays usable.',
       'A compact stair replaces the folding attic ladder in the renovation, with an enlarged opening beside the main stair. Its top reaches the central roof zone; structure, headroom and stair pitch require a measured design.',
       'The bay is printed 3.07 × 1.68 m inside. The proposed 10 cm wardrobe partition leaves about 3.07 × 1.59 m clear; retaining the full depth would move it about 9 cm toward the hall and require the adjoining door routes to be checked.',
@@ -268,7 +274,7 @@ function firstPlan(proposed,fitOut={}){
       'The bathroom has a 1.80 × 0.90 m hydromassage bath, 0.62 m high, with discreet jets instead of an outdoor-spa shell. The 1.20 × 1.62 m two-person shower, vanity and WC remain; the smaller bath opens a wider central route and needs no entry step.',
       'The upper bathroom has larger clear picture windows with a 0.98 m sill and 1.44 m height. The side window stays beside the vanity mirror, and the new sauna window occupies its own separate wall bay.',
       'The old glazed kitchen/stair partition is closed for bathroom privacy. Verify filled spa loads on the historic timber floor, delivery access, equipment maintenance, waterproofing, humidity control and the exact product before installation.',
-      'Tall bay wardrobes flank the new door instead of covering the side windows. The main bed faces the balcony, and guest room II keeps a low headboard below the side-window sill.',
+      storageUpgrade?'The owner confirms that the wardrobe bay has no side windows. Two 58 cm-deep fitted side-wall runs provide double and long hanging, folded shelves, drawers and shoe storage, leaving about 1.87 m between their fronts. Low drawers sit below the retained front window. The main bed still faces the balcony, and guest room II keeps its low headboard below its separate side-window sill.':'Tall bay wardrobes flank the new door instead of covering the side windows. The main bed faces the balcony, and guest room II keeps a low headboard below the side-window sill.',
       'The third rear door is new. Verify structure, independent support, waterproofing, guards and thresholds for the 4 m balcony.',
     ]:['The front room extends around the stair opening into the bay. The bay is printed 3.07 × 1.68 m inside, with 24 cm masonry and 10 cm external insulation. The drawing shows a folding attic stair separately from the main timber stair. Furniture outside the printed wet-room fittings is undocumented.'],
   };
@@ -479,13 +485,13 @@ function atticPlan(proposed=false){
       'A folding stair is drawn on the floor below. No attic room partitions or habitable area are documented. The front bay roof detail and exact truss spacing are inferred.'],
   };
 }
-export function getInteriorPlan({floor='ground',layout='renovation',styleId='current',garageVariant='cellar',garageSettings={},officeCoworking=true,officeGuestBedOpen=false,gymBenchParked=true,livingCinemaLayout='legacy',secondaryDishwasherWidth=.60,bathroomPrivacyGlazing=true,alcoholFreeKitchen=true}={}){
+export function getInteriorPlan({floor='ground',layout='renovation',styleId='current',garageVariant='cellar',garageSettings={},officeCoworking=true,officeGuestBedOpen=false,gymBenchParked=true,livingCinemaLayout='legacy',secondaryDishwasherWidth=.60,bathroomPrivacyGlazing=true,alcoholFreeKitchen=true,roomStorageUpgrade=true}={}){
   if(!INTERIOR_FLOORS.includes(floor))throw new RangeError('Unknown interior floor: '+floor);
   if(!INTERIOR_LAYOUTS.includes(layout))throw new RangeError('Unknown interior layout: '+layout);
   const proposed=layout==='renovation';
   const converted=floor==='basement'&&proposed&&garageVariant==='two-car';
   const builders={basement:()=>converted?garagePlan(garageSettings):cellarPlan(),ground:()=>groundPlan(proposed,{secondaryDishwasherWidth,bathroomPrivacyGlazing,alcoholFreeKitchen}),
-    first:()=>firstPlan(proposed,{officeCoworking,officeGuestBedOpen}),attic:()=>atticPlan(proposed)};
+    first:()=>firstPlan(proposed,{officeCoworking,officeGuestBedOpen,roomStorageUpgrade}),attic:()=>atticPlan(proposed)};
   const built=builders[floor]();
   const detail=converted&&INTERIOR_COMPOSITIONS[styleId]?basementServiceFitOut(built,{gymBenchParked}):built;
   const {roof}=INTERIOR_DIMENSIONS,bay=floor==='first'?INTERIOR_DIMENSIONS.firstBay:INTERIOR_DIMENSIONS.bay;

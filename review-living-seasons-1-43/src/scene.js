@@ -19,6 +19,9 @@ import { renderSurfaceBudgets } from './render-quality.js?v=1.43.0';
 import {createFramePerformance,createAdaptiveMotionQuality} from './frame-performance.js?v=1.43.0';
 import {createGpuSubmissionPacer} from './gpu-submission-pacer.js?v=1.43.0';
 import {createVegetationInstanceCuller} from './scene-spatial-instances.js?v=1.43.0';
+import {createPointLightFrustumCuller} from './scene-point-light-culling.js?v=1.43.0';
+import {createMeshClusterCuller} from './scene-mesh-clusters.js?v=1.43.0';
+import {createAnalyticalSurfaceCuller} from './scene-analytical-surfaces.js?v=1.43.0';
 import {createMirrorReflections} from './scene-mirrors.js?v=1.43.0';
 import {livingCinemaDiagnostics} from './living-cinema.js?v=1.43.0';
 import {latestIntersectionEntry} from './render-visibility.js?v=1.43.0';
@@ -471,7 +474,14 @@ export function createScene(container, data, callbacks = {}) {
   const equipmentLabels=createEquipmentLabelOverlay(container,scene,()=>[houseGroup],{shared:true});
   const performanceTiming=createFramePerformance(),adaptiveQuality=createAdaptiveMotionQuality({motionMsaaDiagnostic});
   const vegetationCulling=createVegetationInstanceCuller();
+  const pointLightCulling=createPointLightFrustumCuller();
+  const meshClusterCulling=createMeshClusterCuller(camera);
+  const analyticalSurfaceCulling=createAnalyticalSurfaceCuller();
   const optimizeOpaqueCoverage=new URLSearchParams(window.location.search).get('motionAlphaCoverage')!=='keep';
+  const optimizePointLights=new URLSearchParams(window.location.search).get('motionPointLights')!=='keep';
+  const tightInstanceBounds=new URLSearchParams(window.location.search).get('motionInstanceBounds')!=='keep';
+  const optimizeMeshClusters=new URLSearchParams(window.location.search).get('motionMeshClusters')!=='keep';
+  const optimizeAnalyticalSurfaces=new URLSearchParams(window.location.search).get('motionAnalyticalSurfaces')!=='keep';
   const sceneOptimization={repeatedGardenDetails:null,dimensionOcclusion:'cached-triangle-bvh',dimensionLayoutHz:10};
   let terraceDiagnostics={terraceCover:null,terraceAudio:null,terraceLiving:null};
   let outdoorDiagnostics={entrance:null,gardenLoungers:[]};
@@ -786,7 +796,10 @@ export function createScene(container, data, callbacks = {}) {
     vegetationSignature=signature;vegetationSource=data.existingVegetation;vegetationBuildings=data.buildings;
     removeGeometry(existingVegetationGroup);
     existingVegetationGroup.add(createExistingVegetationGroup(data,settings,{svgMode,origin:plotCentre}));
-    if(!svgMode)vegetationCulling.setRoots([existingVegetationGroup,designGroup]);
+    if(!svgMode){
+      vegetationCulling.setRoots([existingVegetationGroup,designGroup]);
+      meshClusterCulling.setRoots([scene]);analyticalSurfaceCulling.setRoots([scene]);
+    }
     contextRevision++;shadowBoundsDirty=true;
     gardenLightBoundary?.install(existingVegetationGroup);
   }
@@ -873,7 +886,7 @@ export function createScene(container, data, callbacks = {}) {
         triangles.push(localTriangle([...p,topP],[...q,topQ],[...qq,topQ]),localTriangle([...p,topP],[...qq,topQ],[...pp,topP]));
         triangles.push(localTriangle([...pp,groundP],[...qq,topQ],[...qq,groundQ]),localTriangle([...pp,groundP],[...pp,topP],[...qq,topQ]));
       }
-      const mesh=new THREE.Mesh(geometryFromTriangles(triangles),analyticalMaterial);mesh.castShadow=true;mesh.receiveShadow=svgMode;mesh.userData.contactShading=false;group.add(mesh);
+      const mesh=new THREE.Mesh(geometryFromTriangles(triangles),analyticalMaterial);mesh.name='hedge-analytical-envelope';mesh.castShadow=true;mesh.receiveShadow=svgMode;mesh.userData.contactShading=false;mesh.userData.analyticalEnvelope=true;group.add(mesh);
       if(segment.side!=='front'&&segment.groundZone!=='front'&&num(settings.bedRaise)>0){
         const soil=[];
         for(let i=0;i<n;i++){
@@ -1226,6 +1239,10 @@ export function createScene(container, data, callbacks = {}) {
     smartExterior=createSmartExteriorLighting(settings,data,{svgMode});
     terraceDiagnostics=terraceRenderDiagnostics(finishesGroup);
     finishesGroup.add(gardenNight.group,seasonalEffects.group,smartExterior.group);
+    // Register the complete scene after all builders finish so shared geometry
+    // consumers can prevent unsafe compaction. Captures always run before the
+    // scoped moving main pass and retain the complete source model.
+    if(!svgMode){meshClusterCulling.setRoots([scene]);analyticalSurfaceCulling.setRoots([scene]);}
     applyNightLighting(lastSolar,settings);
     contextRevision++;
     shadowBoundsDirty=true;
@@ -1553,7 +1570,7 @@ export function createScene(container, data, callbacks = {}) {
       interiorDimensions:interiorDimensionOverlay.getDiagnostics(),
       gardenDimensions:dimensionOverlay.getDiagnostics(),equipmentLabels:equipmentLabels.getDiagnostics(),
       performanceTiming:performanceTiming.getDiagnostics(),gpuSubmission:gpuPacer?.getDiagnostics()||null,
-      adaptiveQuality:adaptiveQuality.getDiagnostics(),sceneOptimization:{...sceneOptimization,vegetation:vegetationCulling.getDiagnostics()},
+      adaptiveQuality:adaptiveQuality.getDiagnostics(),sceneOptimization:{...sceneOptimization,vegetation:vegetationCulling.getDiagnostics(),pointLights:pointLightCulling.getDiagnostics(),meshClusters:meshClusterCulling.getDiagnostics(),analyticalSurfaces:analyticalSurfaceCulling.getDiagnostics()},
       mirrors:mirrors?.getDiagnostics()||null,
       livingCinema:walkModel?.plans?.ground?livingCinemaDiagnostics(walkModel.plans.ground):null,luxuryKitchen:walkModel?.plans?.ground?.kitchenFitOut||null,
       socialSeating:walkModel?.plans?.ground?.livingCinema?.socialSeating||null,
@@ -1673,15 +1690,23 @@ export function createScene(container, data, callbacks = {}) {
       const shadowPassPending=!svgMode&&renderer.shadowMap.enabled&&(renderer.shadowMap.needsUpdate||renderer.shadowMap.autoUpdate)&&
         (sun.visible&&sun.castShadow||gardenNight?.group.visible&&gardenNight.group.children.some(light=>light.isLight&&light.visible&&light.castShadow));
       const optimizeVegetation=!svgMode&&navigationActive&&!shadowPassPending;
-      const culling=svgMode?null:vegetationCulling.prepare(camera,{enabled:optimizeVegetation,shadowPassPending});
+      const culling=svgMode?null:vegetationCulling.prepare(camera,{enabled:optimizeVegetation,shadowPassPending,tightBounds:tightInstanceBounds});
+      if(!svgMode)meshClusterCulling.prepare(camera,{enabled:optimizeMeshClusters&&optimizeVegetation,shadowPassPending,shadowUploadGuard:culling?.shadowUploadGuard});
       mainCulling=culling;
       performanceTiming.phase('instanceCulling',performance.now()-phaseStart,navigationActive);phaseStart=performance.now();
       vegetationCulling.withOpaqueDepthOrder(renderer,()=>{
-        if(presentation)presentation.render();else renderer.render(scene,camera);
+        // Point-light spheres outside this view have exactly zero support.
+        // Other-camera captures above, shadow frames and idle renders retain
+        // every light; the scoped wrapper restores even if rendering throws.
+        analyticalSurfaceCulling.withCulledSurfaces(()=>{
+          pointLightCulling.withCulledLights(scene,camera,()=>{
+            if(presentation)presentation.render();else renderer.render(scene,camera);
+          },{enabled:optimizePointLights&&!svgMode&&navigationActive&&!shadowPassPending});
+        },{enabled:optimizeAnalyticalSurfaces&&!svgMode&&navigationActive&&!shadowPassPending});
       },{enabled:!!culling?.compacted,optimizeOpaqueCoverage});
       performanceTiming.phase('sceneRender',performance.now()-phaseStart,navigationActive);
     }finally{
-      phaseStart=performance.now();vegetationCulling.restore();performanceTiming.phase('instanceRestore',performance.now()-phaseStart,navigationActive);
+      phaseStart=performance.now();meshClusterCulling.restore();vegetationCulling.restore();performanceTiming.phase('instanceRestore',performance.now()-phaseStart,navigationActive);
     }
     // One fence covers the complete main-frame bundle, including any earlier
     // reflections and post-processing. Settled frames obey the same bound.
@@ -2146,7 +2171,7 @@ export function createScene(container, data, callbacks = {}) {
     document.removeEventListener('visibilitychange',visibilityChanged);
     reducedMotion.removeEventListener('change',visibilityChanged);
     window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',stopWalking);renderer.domElement.removeEventListener('blur',stopWalking);walkPad.remove();walkElevationPad.remove();
-    dimensionOverlay.dispose();interiorDimensionOverlay.dispose();equipmentLabels.dispose();mirrors?.dispose();vegetationCulling.dispose();sharedHouseModel?.dispose();sharedHouseModel=null;
+    dimensionOverlay.dispose();interiorDimensionOverlay.dispose();equipmentLabels.dispose();mirrors?.dispose();vegetationCulling.dispose();meshClusterCulling.dispose();analyticalSurfaceCulling.dispose();sharedHouseModel?.dispose();sharedHouseModel=null;
     renderer.domElement.removeEventListener('pointerdown',pointerDown);renderer.domElement.removeEventListener('pointermove',pointerMove);renderer.domElement.removeEventListener('pointerup',pointerUp);renderer.domElement.removeEventListener('pointercancel',pointerUp);renderer.domElement.removeEventListener('lostpointercapture',pointerUp);renderer.domElement.removeEventListener('keydown',keyDown);renderer.domElement.removeEventListener('wheel',wheel);
     gardenNight?.dispose();seasonalEffects?.dispose();smartExterior?.dispose();
     const geometries=new Set(),materials=new Set([...Object.values(mat),...Object.values(designMaterials)]);

@@ -11,7 +11,7 @@ export function renderGardenLayoutWarning(element,existingWarnings=[],network){
     const obstacles=retainedTree?(otherFeature?'retained trees and the existing layout':'retained trees'):'the existing layout';
     warnings.push(`${blocked.length} proposed path ${blocked.length===1?'segment cannot':'segments cannot'} fit around ${obstacles}.`);
   }
-  if(disconnected.length)warnings.push(`No continuous landscaped path from the terrace to: ${disconnected.map(c=>destinationNames[c.id]||c.id).join(', ')}.`);
+  if(disconnected.length)warnings.push(`No continuous landscaped path from the terrace to: ${disconnected.map(c=>c.label||destinationNames[c.id]||c.id).join(', ')}.`);
   if(blocked.length||disconnected.length)warnings.push('Check the route in Plan; your tree positions are unchanged.');
   element.hidden=warnings.length===0;
   element.textContent=warnings.join(' ');

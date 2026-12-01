@@ -1,6 +1,8 @@
 import * as THREE from '../vendor/three.module.js';
-import {toWorld,toWorldTriangle,toWorldRoofTriangle} from './orientation.js?v=1.42.0';
-import {CYBERSTER_AWD,garageProfileAt,garageVehiclePose} from './garage-ramp.js?v=1.42.0';
+import {toWorld,toWorldTriangle,toWorldRoofTriangle} from './orientation.js?v=1.43.0';
+import {CYBERSTER_AWD,garageProfileAt,garageVehiclePose} from './garage-ramp.js?v=1.43.0';
+import {sectionalGarageDoorLayout} from './garage-door.js?v=1.43.0';
+import {createSectionalGarageDoorGroup,setSectionalGarageDoorProgress} from './scene-garage-door.js?v=1.43.0';
 
 const EPS=1e-9;
 const openRing=ring=>ring?.length>1&&Math.hypot(ring[0][0]-ring.at(-1)[0],ring[0][1]-ring.at(-1)[1])<EPS?ring.slice(0,-1):ring||[];
@@ -100,7 +102,7 @@ function slab(group,name,ring,bottom,top,material){
 
 export function createGarageAwarePaving(rect,z,height,material,layout){
   const group=new THREE.Group();group.name='front-paving-around-garage';
-  const ring=[[rect.x,rect.y],[rect.x+rect.width,rect.y],[rect.x+rect.width,rect.y+rect.length],[rect.x,rect.y+rect.length]];
+  const ring=rect.footprint||[[rect.x,rect.y],[rect.x+rect.width,rect.y],[rect.x+rect.width,rect.y+rect.length],[rect.x,rect.y+rect.length]];
   subtractGarageOpenings(ring,garageTerrainCutouts(layout)).forEach((piece,i)=>slab(group,`front-paving-piece-${i}`,piece,z,z+height,material));
   return group;
 }
@@ -279,9 +281,9 @@ function createVehicle(vehicle,svgMode,prefix='garage-cyberster',paintColor='#a3
   group.userData.vehicle={...v,conceptShell:true};return group;
 }
 
-export function createGarageGroup(layout,materials,{svgMode=false,groundAt=()=>layout?.streetZ??0}={}){
+export function createGarageGroup(layout,materials,{svgMode=false,groundAt=()=>layout?.streetZ??0,settings={}}={}){
   const group=new THREE.Group();group.name='basement-garage';
-  if(!active(layout))return {group,terrainMeshes:[],setVehiclePose(){}};
+  if(!active(layout))return {group,terrainMeshes:[],setVehiclePose(){},setDoorProgress(){}};
   const concrete=transient('#b6b6a9',{map:materials.stone?.map,roughness:.93}),
     paving=transient('#747c78',{map:materials.stone?.map,roughness:.94}),
     interior=transient('#777e77',{roughness:.88}),metal=materials.metal||transient('#35403c');
@@ -357,5 +359,8 @@ export function createGarageGroup(layout,materials,{svgMode=false,groundAt=()=>l
     placeVehicle(parked,garageVehiclePose(layout,1,false,layout.parking.parkedLaneOffset));
   }
   group.userData.garage={enabled:true,proposed:true,portal:{...portal},floorZ:layout.floorZ,parking:{...layout.parking}};
-  return {group,terrainMeshes:[floor,flat].filter(Boolean),setVehiclePose};
+  const doorLayout=sectionalGarageDoorLayout(layout,settings),doorGroup=doorLayout?createSectionalGarageDoorGroup(doorLayout,materials):null;
+  if(doorGroup)group.add(doorGroup);
+  const setDoorProgress=value=>setSectionalGarageDoorProgress(doorGroup,value);
+  return {group,terrainMeshes:[floor,flat].filter(Boolean),setVehiclePose,setDoorProgress,doorGroup};
 }

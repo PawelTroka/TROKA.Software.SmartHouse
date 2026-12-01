@@ -1,7 +1,8 @@
 import * as THREE from '../vendor/three.module.js';
-import {toWorld, toWorldRoofTriangle, toWorldTriangle} from './orientation.js?v=1.42.0';
-import {beveledBoxGeometry,cushionGeometry,cushionPipingGeometry} from './detailed-geometry.js?v=1.42.0';
-import {createSpaCoverGroup} from './scene-spa-covers.js?v=1.42.0';
+import {toWorld, toWorldRoofTriangle, toWorldTriangle} from './orientation.js?v=1.43.0';
+import {beveledBoxGeometry,cushionGeometry,cushionPipingGeometry} from './detailed-geometry.js?v=1.43.0';
+import {createSpaCoverGroup} from './scene-spa-covers.js?v=1.43.0';
+import {createOutdoorRinseGroup} from './scene-rinse-station.js?v=1.43.0';
 
 const point=(x,y,z)=>new THREE.Vector3(...toWorld(x,y,z));
 const ringOpen=ring=>ring.length>1&&Math.hypot(ring[0][0]-ring.at(-1)[0],ring[0][1]-ring.at(-1)[1])<1e-8?ring.slice(0,-1):ring;
@@ -99,7 +100,8 @@ export function createSpaAmenityGroup(program, levels, materials, svgMode=false)
   }
 
   const plunge=program.coldPlunge;
-  if(plunge){
+  if(plunge?.kind==='shower')group.add(createOutdoorRinseGroup(plunge,levels.coldPlunge,mat));
+  else if(plunge){
     const g=new THREE.Group();g.name='cold-plunge';group.add(g);
     const z=levels.coldPlunge.baseZ,bottom=levels.coldPlunge.bottomZ,h=levels.coldPlunge.rimZ-bottom,t=plunge.rim??.12;
     const pad=plunge.pad??.18,padBase=levels.coldPlunge.padBaseZ??z-.10,padTop=levels.coldPlunge.padTopZ;

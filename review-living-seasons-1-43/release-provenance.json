@@ -1,11 +1,11 @@
 {
   "version": "1.43.0",
-  "sourceCommit": "73935ee62f6243e1d099212a918fbcb67f8f7913",
-  "sourceTree": "156fec03a2a49cfabff4121a04d3422c66476633",
+  "sourceCommit": "112ff804958b20310e9dba2121e77c24a94a30d3",
+  "sourceTree": "04e0225aba92882787d74948f8e057d90f19dbb9",
   "buildSystem": "GitHub Actions",
-  "workflowRun": "46533206607",
+  "workflowRun": "46689623066",
   "manifestScope": "Every build file except this manifest",
-  "fileCount": 783,
+  "fileCount": 786,
   "files": [
     {
       "path": ".nojekyll",
@@ -2744,8 +2744,8 @@
     },
     {
       "path": "docs/living-seasons-1.43.md",
-      "bytes": 10688,
-      "sha256": "9a88582214f339a049be3a3c8bd2445a6d13011699cd23de9c4962e03f19bd00"
+      "bytes": 12200,
+      "sha256": "a6ffc5a5b2a4181d98247b097d10d3bbc072b6a3ab5f892e86d8cb1a99387350"
     },
     {
       "path": "docs/luxury-living-1.40.md",
@@ -3473,6 +3473,11 @@
       "sha256": "1cb818f7d2fd1554a8a20750bc83ff27e424f0cca52da7b3657b4100ce102c69"
     },
     {
+      "path": "src/scene-analytical-surfaces.js",
+      "bytes": 5235,
+      "sha256": "de7a38a6bbd559416179a5716b1919d733ac7c5cafcfead7b137ecff46cdaa57"
+    },
+    {
       "path": "src/scene-boundary-fence.js",
       "bytes": 3352,
       "sha256": "e5426839d0af5d1ad42694a1cf71004bf6b408f5ff48d721b487a883fa93e09e"
@@ -3558,6 +3563,11 @@
       "sha256": "300321218664f4b2c6604ab928d3ad3ffc55d56b19d20db9938ec783630fb789"
     },
     {
+      "path": "src/scene-mesh-clusters.js",
+      "bytes": 11882,
+      "sha256": "9383146c0acc9c00697c9dc69de6a1fbbb22bad759e3de6751eade186d8586be"
+    },
+    {
       "path": "src/scene-mirrors.js",
       "bytes": 7940,
       "sha256": "5609e92031722cab9603f82dd8cb4211bf8e8235a7999021edf58b1f246ced81"
@@ -3571,6 +3581,11 @@
       "path": "src/scene-night-lights.js",
       "bytes": 21437,
       "sha256": "404dd6f4114b1fe57cc09a843692a7dfcbe244870c36c57626f933174d5887f6"
+    },
+    {
+      "path": "src/scene-point-light-culling.js",
+      "bytes": 4928,
+      "sha256": "8c22b46d190f2e6542dc6e6206816d0b7507e44f2f5e310534c9ca86b4c47402"
     },
     {
       "path": "src/scene-privacy-structures.js",
@@ -3619,8 +3634,8 @@
     },
     {
       "path": "src/scene-spatial-instances.js",
-      "bytes": 13722,
-      "sha256": "1035fd2e221c8b6f2b43ac5586058d944b319ac313d13ea9262c6d02b633b579"
+      "bytes": 17516,
+      "sha256": "d1e0864b4fdaa4e3e8b2066cd996ff2d72b656b1404af7cfe441329527e2ecd9"
     },
     {
       "path": "src/scene-static-details.js",
@@ -3654,8 +3669,8 @@
     },
     {
       "path": "src/scene.js",
-      "bytes": 147742,
-      "sha256": "03049e7eab4ac2fedd5c5808c66628489ad41dbdc95ad9635c8ad8d0cd7f33d2"
+      "bytes": 150124,
+      "sha256": "2b6f7543c9f32ac9a720fa90c336331a06e94c07582e1787a0603b7509066a88"
     },
     {
       "path": "src/screening-layouts.js",
@@ -3739,8 +3754,8 @@
     },
     {
       "path": "src/studio.css",
-      "bytes": 19816,
-      "sha256": "52804511f783941e932ac332b969b7b4715a549909da5157d7e3ad6aac3ec702"
+      "bytes": 20018,
+      "sha256": "534f49d4d5d7b1f87db310145a093f67e95cc55c8013fea03f902f458dbb5bef"
     },
     {
       "path": "src/style-finishes.js",

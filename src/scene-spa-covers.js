@@ -1,6 +1,6 @@
 import * as THREE from '../vendor/three.module.js';
-import {spaCoverAtProgress} from './spa-covers.js?v=1.42.0';
-import {toWorld} from './orientation.js?v=1.42.0';
+import {spaCoverAtProgress} from './spa-covers.js?v=1.43.0';
+import {toWorld} from './orientation.js?v=1.43.0';
 
 function batchCoverParts(parent){
   const buckets=new Map();
@@ -51,9 +51,10 @@ export function createSpaCoverGroup(layout,materials,{svgMode=false}={}){
     const moving=new THREE.Group();moving.name=panel.id;moving.userData.spaCoverPanel=true;
     moving.userData.referenceBaseZ=panel.closedTopZ-layout.panelThickness;
     group.add(moving);
-    box(moving,panel.id+'-frame',0,panel.y,moving.userData.referenceBaseZ,panel.width,panel.length,layout.panelThickness-.009,frame);
+    const ox=layout.axis==='y'?panel.x:0,oy=layout.axis==='y'?0:panel.y;
+    box(moving,panel.id+'-frame',ox,oy,moving.userData.referenceBaseZ,panel.width,panel.length,layout.panelThickness-.009,frame);
     const inset=.028,joint=svgMode?.009:.006,count=Math.max(3,Math.ceil(panel.length/.17)),unit=(panel.length-2*inset)/count;
-    for(let i=0;i<count;i++)box(moving,panel.id+'-slat-'+i,inset,panel.y+inset+i*unit,panel.closedTopZ-.009,
+    for(let i=0;i<count;i++)box(moving,panel.id+'-slat-'+i,ox+inset,oy+inset+i*unit,panel.closedTopZ-.009,
       panel.width-2*inset,unit-joint,.009,surface);
     batchCoverParts(moving);
     moving.traverse(mesh=>{
@@ -76,10 +77,11 @@ export function setSpaCoverProgress(group,progress){
   for(const panel of layout.panels){
     const mesh=group.getObjectByName(panel.id);if(!mesh)continue;
     mesh.visible=panel.visible;
-    mesh.position.x=panel.x;
+    const alongY=layout.axis==='y';
+    mesh.position.x=alongY?0:panel.x;mesh.position.z=alongY?panel.y:0;
     mesh.position.y=panel.baseZ-mesh.userData.referenceBaseZ;
     if(!panel.visible)continue;
-    const bounds=panel.exposedBounds,x0=bounds.x-panel.x,x1=x0+bounds.width,z0=bounds.y,z1=z0+bounds.length;
+    const bounds=panel.exposedBounds,x0=bounds.x-(alongY?0:panel.x),x1=x0+bounds.width,z0=bounds.y-(alongY?panel.y:0),z1=z0+bounds.length;
     // Clip the small existing vertex buffers at the cassette mouth. The boards
     // and metre-scaled grain slide rigidly instead of shrinking as they stow.
     mesh.traverse(part=>{
@@ -97,4 +99,12 @@ export function setSpaCoverProgress(group,progress){
   }
   group.userData.spaCover={...previous,layout,progress:layout.progress,closed:layout.progress===1};
   return layout;
+}
+
+export function createPoolCoverGroup(layout,materials,options={}){
+  const group=createSpaCoverGroup(layout,materials,options);if(!layout?.apron)return group;
+  const a=layout.apron,material=materials.stoneLight||materials.stone;
+  const apron=new THREE.Mesh(new THREE.BoxGeometry(a.width,a.topZ-a.baseZ,a.length),material);
+  apron.name='pool-cover-fixed-apron';apron.position.set(...toWorld(a.x+a.width/2,a.y+a.length/2,(a.baseZ+a.topZ)/2));
+  apron.receiveShadow=true;apron.castShadow=true;group.add(apron);return group;
 }

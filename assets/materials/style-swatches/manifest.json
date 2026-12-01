@@ -1,9 +1,9 @@
 {
   "version": 1,
   "method": "Production material pigment + production photographicReflectance in linear light; source texture quantization and unique fabrication variants reproduced before pigment multiplication. Unlit albedo, no invented lighting.",
-  "sampleCount": 280,
-  "uniqueFiles": 280,
-  "totalBytes": 988143,
+  "sampleCount": 344,
+  "uniqueFiles": 344,
+  "totalBytes": 1239743,
   "samples": [
     {
       "style": "current",
@@ -15259,6 +15259,3510 @@
         4.053823607202775,
         3.4505283645508706,
         3.59935241617954
+      ]
+    },
+    {
+      "style": "parisian-atelier",
+      "scope": "exterior",
+      "role": "wall",
+      "asset": "limestone",
+      "pigment": [
+        0.8227857543924378,
+        0.7156935005005721,
+        0.5332764040016892
+      ],
+      "basePigment": [
+        0.8227857543924378,
+        0.7156935005005721,
+        0.5332764040016892
+      ],
+      "sourceId": "Tiles139",
+      "sourceFile": "Tiles139_diffuse.jpg",
+      "meters": [
+        2,
+        2
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "parisian-atelier/facade",
+        "category": "facade",
+        "material": "limestone",
+        "color": "#eadcc1",
+        "texture": "honed-veins",
+        "seed": 2513475568,
+        "label": "Parisian Atelier · Limestone · Honed veins",
+        "textureKey": "parisian-atelier/facade/limestone/honed-veins/2513475568",
+        "family": "stone",
+        "frequency": 3,
+        "fineFrequency": 45,
+        "amplitude": 0.064,
+        "roughness": 0.508,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "parisian-atelier/exterior/wall",
+      "viewMeters": 0.8,
+      "file": "c8880c9d4ba3544758e4_swatch.jpg",
+      "bytes": 3632,
+      "sha256": "69a98ef054ca7b162ee0c0da546fc1bba94cf9dc5595192157f5fe08817894c7",
+      "meanSrgb": [
+        225.4508203125,
+        211.549140625,
+        184.94328125
+      ],
+      "stdSrgb": [
+        8.828394537419461,
+        8.292758939217537,
+        7.551907986290427
+      ]
+    },
+    {
+      "style": "parisian-atelier",
+      "scope": "exterior",
+      "role": "wood",
+      "asset": "walnut",
+      "pigment": [
+        0.181164244239483,
+        0.09530746662221588,
+        0.054480276435339814
+      ],
+      "basePigment": [
+        0.181164244239483,
+        0.09530746662221588,
+        0.054480276435339814
+      ],
+      "sourceId": "natural_walnut_veneer",
+      "sourceFile": "natural_walnut_veneer_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "parisian-atelier/timber",
+        "category": "timber",
+        "material": "walnut",
+        "color": "#765742",
+        "texture": "ribbon-grain",
+        "seed": 1456206056,
+        "label": "Parisian Atelier · Walnut · Ribbon grain",
+        "textureKey": "parisian-atelier/timber/walnut/ribbon-grain/1456206056",
+        "family": "wood",
+        "frequency": 3,
+        "fineFrequency": 47,
+        "amplitude": 0.073,
+        "roughness": 0.6799999999999999,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "parisian-atelier/exterior/wood",
+      "viewMeters": 0.4,
+      "file": "5f3802c45972aa6ff1e0_swatch.jpg",
+      "bytes": 3313,
+      "sha256": "d4c1ebd7abc868d1e214ab52934c0d82273d2b924317b19e9ce41370983cc64e",
+      "meanSrgb": [
+        111.380546875,
+        80.8813671875,
+        60.6943359375
+      ],
+      "stdSrgb": [
+        6.556761515864965,
+        6.144257710927982,
+        5.841082876350582
+      ]
+    },
+    {
+      "style": "parisian-atelier",
+      "scope": "exterior",
+      "role": "floor",
+      "asset": "limestone-unit",
+      "pigment": [
+        0.5457244613615395,
+        0.5028864580233624,
+        0.38642943377667954
+      ],
+      "basePigment": [
+        0.5457244613615395,
+        0.5028864580233624,
+        0.38642943377667954
+      ],
+      "sourceId": "Tiles139_unit",
+      "sourceFile": "Tiles139_unit_diffuse.jpg",
+      "meters": [
+        0.1953125,
+        0.1953125
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "parisian-atelier/terrace",
+        "category": "terrace",
+        "material": "limestone",
+        "color": "#c3bca7",
+        "texture": "pitted",
+        "seed": 2046889516,
+        "label": "Parisian Atelier · Limestone · Pitted stone",
+        "textureKey": "parisian-atelier/terrace/limestone/pitted/2046889516",
+        "family": "stone",
+        "frequency": 7,
+        "fineFrequency": 27,
+        "amplitude": 0.064,
+        "roughness": 0.536,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "parisian-atelier/exterior/floor",
+      "viewMeters": 1.2,
+      "file": "1f20963ec884c4a6d491_swatch.jpg",
+      "bytes": 2751,
+      "sha256": "1c505294bd43ff167da25032c7389e0ad97b69d8113c4c896b49528314d9c0d1",
+      "meanSrgb": [
+        189.4662890625,
+        183.2165234375,
+        161.9660546875
+      ],
+      "stdSrgb": [
+        2.9299831181582765,
+        3.077443202321478,
+        2.6152310898391966
+      ]
+    },
+    {
+      "style": "parisian-atelier",
+      "scope": "exterior",
+      "role": "fabric",
+      "asset": "velvet",
+      "pigment": [
+        0.181164244239483,
+        0.24620132669705552,
+        0.33245153633549385
+      ],
+      "basePigment": [
+        0.181164244239483,
+        0.24620132669705552,
+        0.33245153633549385
+      ],
+      "sourceId": "velour_velvet",
+      "sourceFile": "velour_velvet_diffuse.jpg",
+      "meters": [
+        0.28422817052147237,
+        0.273499995470047
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "parisian-atelier/outdoorFabric",
+        "category": "outdoorFabric",
+        "material": "velvet",
+        "color": "#76889c",
+        "texture": "velour",
+        "seed": 3352614404,
+        "label": "Parisian Atelier · Velvet · Velour pile",
+        "textureKey": "parisian-atelier/outdoorFabric/velvet/velour/3352614404",
+        "family": "fabric",
+        "frequency": 7,
+        "fineFrequency": 25,
+        "amplitude": 0.1,
+        "roughness": 0.932,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "parisian-atelier/exterior/fabric",
+      "viewMeters": 0.18,
+      "file": "73f3bd1b098e4cbd73b8_swatch.jpg",
+      "bytes": 3716,
+      "sha256": "b0073fe79137efc9787c8e2996680badf92fe94da6f392366392a4c67c017d21",
+      "meanSrgb": [
+        114.5200390625,
+        128.219609375,
+        149.6291796875
+      ],
+      "stdSrgb": [
+        2.6062553953850625,
+        3.7940298295364876,
+        3.185040734957544
+      ]
+    },
+    {
+      "style": "parisian-atelier",
+      "scope": "interior",
+      "role": "wall",
+      "asset": "plaster-fine",
+      "pigment": [
+        0.9215818562755338,
+        0.775822218312646,
+        0.6038273388475408
+      ],
+      "basePigment": [
+        0.9215818562755338,
+        0.775822218312646,
+        0.6038273388475408
+      ],
+      "sourceId": "white_plaster_02",
+      "sourceFile": "white_plaster_02_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "parisian-atelier/wall",
+        "category": "wall",
+        "material": "smooth-render",
+        "color": "#f6e4cc",
+        "texture": "trowelled",
+        "seed": 424189,
+        "label": "Parisian Atelier · Smooth Render · Trowel marks",
+        "textureKey": "parisian-atelier/wall/smooth-render/trowelled/424189",
+        "family": "plaster",
+        "frequency": 8,
+        "fineFrequency": 46,
+        "amplitude": 0.127,
+        "roughness": 0.79,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "parisian-atelier/interior/wall",
+      "viewMeters": 0.8,
+      "file": "5640253fb2db50c9e17a_swatch.jpg",
+      "bytes": 4661,
+      "sha256": "2d7d008373932961ed0bd3b3f7739a01002f36e0af77c0a14c8d85f0c5d41f2a",
+      "meanSrgb": [
+        231.175703125,
+        214.2426953125,
+        190.6854296875
+      ],
+      "stdSrgb": [
+        10.288209436625433,
+        9.867032256346898,
+        9.43857975047063
+      ]
+    },
+    {
+      "style": "parisian-atelier",
+      "scope": "interior",
+      "role": "wood",
+      "asset": "walnut",
+      "pigment": [
+        0.21952619971859377,
+        0.12213877222015301,
+        0.06847816983662762
+      ],
+      "basePigment": [
+        0.21952619971859377,
+        0.12213877222015301,
+        0.06847816983662762
+      ],
+      "sourceId": "natural_walnut_veneer",
+      "sourceFile": "natural_walnut_veneer_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "parisian-atelier/joinery",
+        "category": "joinery",
+        "material": "walnut",
+        "color": "#81624a",
+        "texture": "fine-grain",
+        "seed": 1560716709,
+        "label": "Parisian Atelier · Walnut · Fine grain",
+        "textureKey": "parisian-atelier/joinery/walnut/fine-grain/1560716709",
+        "family": "wood",
+        "frequency": 8,
+        "fineFrequency": 48,
+        "amplitude": 0.091,
+        "roughness": 0.596,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "parisian-atelier/interior/wood",
+      "viewMeters": 0.4,
+      "file": "de2009dea51ef063229c_swatch.jpg",
+      "bytes": 3937,
+      "sha256": "ed3c989f0c419b9bae16ddab165b73cffc0e3a1e577d37d25ef62345f7861a07",
+      "meanSrgb": [
+        120.9584375,
+        90.6762890625,
+        67.3998046875
+      ],
+      "stdSrgb": [
+        7.451100426017135,
+        7.595553817296175,
+        6.9663785175192015
+      ]
+    },
+    {
+      "style": "parisian-atelier",
+      "scope": "interior",
+      "role": "floor",
+      "asset": "parquet",
+      "pigment": [
+        0.22696587349938613,
+        0.13013647668074665,
+        0.07421356837213867
+      ],
+      "basePigment": [
+        0.22696587349938613,
+        0.13013647668074665,
+        0.07421356837213867
+      ],
+      "sourceId": "herringbone_parquet",
+      "sourceFile": "herringbone_parquet_diffuse.jpg",
+      "meters": [
+        3.4000000953674316,
+        3.4000000953674316
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "parisian-atelier/floor",
+        "category": "floor",
+        "material": "parquet",
+        "color": "#83654d",
+        "texture": "ribbon-grain",
+        "seed": 353738574,
+        "label": "Parisian Atelier · Parquet · Ribbon grain",
+        "textureKey": "parisian-atelier/floor/parquet/ribbon-grain/353738574",
+        "family": "wood",
+        "frequency": 9,
+        "fineFrequency": 61,
+        "amplitude": 0.1,
+        "roughness": 0.666,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "parisian-atelier/interior/floor",
+      "viewMeters": 1.2,
+      "file": "8cd171cabc4bcb5d5e7d_swatch.jpg",
+      "bytes": 3467,
+      "sha256": "0af19a38887e848d6a48a1062f8855754ca61ca552fea56bcb90e37562641c49",
+      "meanSrgb": [
+        122.2077734375,
+        94.378359375,
+        71.7053515625
+      ],
+      "stdSrgb": [
+        5.489378426668118,
+        5.0009265199910455,
+        3.9450050837455906
+      ]
+    },
+    {
+      "style": "parisian-atelier",
+      "scope": "interior",
+      "role": "fabric",
+      "asset": "velvet",
+      "pigment": [
+        0.16202937562896222,
+        0.22696587349938613,
+        0.3139887133649649
+      ],
+      "basePigment": [
+        0.16202937562896222,
+        0.22696587349938613,
+        0.3139887133649649
+      ],
+      "sourceId": "velour_velvet",
+      "sourceFile": "velour_velvet_diffuse.jpg",
+      "meters": [
+        0.28422817052147237,
+        0.273499995470047
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "parisian-atelier/fabric",
+        "category": "fabric",
+        "material": "velvet",
+        "color": "#708398",
+        "texture": "velour",
+        "seed": 3449113404,
+        "label": "Parisian Atelier · Velvet · Velour pile",
+        "textureKey": "parisian-atelier/fabric/velvet/velour/3449113404",
+        "family": "fabric",
+        "frequency": 7,
+        "fineFrequency": 32,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.848,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "parisian-atelier/interior/fabric",
+      "viewMeters": 0.18,
+      "file": "c3ef2e7693d2097e9bd2_swatch.jpg",
+      "bytes": 3589,
+      "sha256": "dbb8c32090fd720fb1719ae72bd3940e2d907bf472efa55d950c03cb2d46724f",
+      "meanSrgb": [
+        108.6559375,
+        123.6633984375,
+        146.3630078125
+      ],
+      "stdSrgb": [
+        2.593588078530175,
+        3.7031474384127145,
+        3.4224874931203844
+      ]
+    },
+    {
+      "style": "milanese-gallery",
+      "scope": "exterior",
+      "role": "wall",
+      "asset": "travertine",
+      "pigment": [
+        0.5840784178830671,
+        0.450785782828426,
+        0.29613827078752575
+      ],
+      "basePigment": [
+        0.5840784178830671,
+        0.450785782828426,
+        0.29613827078752575
+      ],
+      "sourceId": "Travertine003",
+      "sourceFile": "Travertine003_diffuse.jpg",
+      "meters": [
+        1.2,
+        1.2
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "milanese-gallery/facade",
+        "category": "facade",
+        "material": "travertine",
+        "color": "#c9b394",
+        "texture": "mineral-clouds",
+        "seed": 3642435624,
+        "label": "Milanese Gallery · Travertine · Mineral clouds",
+        "textureKey": "milanese-gallery/facade/travertine/mineral-clouds/3642435624",
+        "family": "stone",
+        "frequency": 3,
+        "fineFrequency": 58,
+        "amplitude": 0.073,
+        "roughness": 0.55,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "milanese-gallery/exterior/wall",
+      "viewMeters": 0.8,
+      "file": "8bcee69d742e20c565db_swatch.jpg",
+      "bytes": 4531,
+      "sha256": "5a47e7f117bbfa1e2340c9eceb592a29e2a28899ca813a4f1aac4f6940068cb2",
+      "meanSrgb": [
+        191.2077734375,
+        169.3844921875,
+        138.306015625
+      ],
+      "stdSrgb": [
+        7.297055948200732,
+        7.532576240586812,
+        8.004033830654155
+      ]
+    },
+    {
+      "style": "milanese-gallery",
+      "scope": "exterior",
+      "role": "wood",
+      "asset": "walnut",
+      "pigment": [
+        0.14412847084818123,
+        0.07421356837213867,
+        0.038204371589236
+      ],
+      "basePigment": [
+        0.14412847084818123,
+        0.07421356837213867,
+        0.038204371589236
+      ],
+      "sourceId": "natural_walnut_veneer",
+      "sourceFile": "natural_walnut_veneer_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "milanese-gallery/timber",
+        "category": "timber",
+        "material": "walnut",
+        "color": "#6a4d37",
+        "texture": "brushed-grain",
+        "seed": 709929458,
+        "label": "Milanese Gallery · Walnut · Wire-brushed grain",
+        "textureKey": "milanese-gallery/timber/walnut/brushed-grain/709929458",
+        "family": "wood",
+        "frequency": 5,
+        "fineFrequency": 32,
+        "amplitude": 0.055,
+        "roughness": 0.6799999999999999,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "milanese-gallery/exterior/wood",
+      "viewMeters": 0.4,
+      "file": "4cfe2d5b9bfc98a75f04_swatch.jpg",
+      "bytes": 3546,
+      "sha256": "7ee26b8dccf9714d3caf852f2c3952f87cf178e0ae370d9ca45bee12398a3019",
+      "meanSrgb": [
+        99.2237890625,
+        71.215859375,
+        50.181953125
+      ],
+      "stdSrgb": [
+        5.733287234911994,
+        5.709439692756625,
+        5.420557160966281
+      ]
+    },
+    {
+      "style": "milanese-gallery",
+      "scope": "exterior",
+      "role": "floor",
+      "asset": "travertine",
+      "pigment": [
+        0.48514994004665124,
+        0.35640014413537763,
+        0.23074004851362043
+      ],
+      "basePigment": [
+        0.48514994004665124,
+        0.35640014413537763,
+        0.23074004851362043
+      ],
+      "sourceId": "Travertine003",
+      "sourceFile": "Travertine003_diffuse.jpg",
+      "meters": [
+        1.2,
+        1.2
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "milanese-gallery/terrace",
+        "category": "terrace",
+        "material": "travertine",
+        "color": "#b9a184",
+        "texture": "aggregate",
+        "seed": 271262524,
+        "label": "Milanese Gallery · Travertine · Mineral aggregate",
+        "textureKey": "milanese-gallery/terrace/travertine/aggregate/271262524",
+        "family": "stone",
+        "frequency": 7,
+        "fineFrequency": 62,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.5920000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "milanese-gallery/exterior/floor",
+      "viewMeters": 1.2,
+      "file": "79dddcb0b6a741d41625_swatch.jpg",
+      "bytes": 4065,
+      "sha256": "860d272b62f0c39b80f021326193b1071e40425cca72a7ff53777d2a0b1ff2fc",
+      "meanSrgb": [
+        174.7223828125,
+        151.1142578125,
+        121.8044921875
+      ],
+      "stdSrgb": [
+        6.469199787045232,
+        6.481032409252612,
+        7.188077377348652
+      ]
+    },
+    {
+      "style": "milanese-gallery",
+      "scope": "exterior",
+      "role": "fabric",
+      "asset": "leather",
+      "pigment": [
+        0.43415363616478553,
+        0.21223075740342198,
+        0.08021982030622662
+      ],
+      "basePigment": [
+        0.43415363616478553,
+        0.21223075740342198,
+        0.08021982030622662
+      ],
+      "sourceId": "brown_leather",
+      "sourceFile": "brown_leather_diffuse.jpg",
+      "meters": [
+        0.4000000059604645,
+        0.40000003576278687
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "milanese-gallery/outdoorFabric",
+        "category": "outdoorFabric",
+        "material": "leather",
+        "color": "#b07f50",
+        "texture": "satin",
+        "seed": 1498232218,
+        "label": "Milanese Gallery · Leather · Satin",
+        "textureKey": "milanese-gallery/outdoorFabric/leather/satin/1498232218",
+        "family": "fabric",
+        "frequency": 5,
+        "fineFrequency": 27,
+        "amplitude": 0.091,
+        "roughness": 0.96,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "milanese-gallery/exterior/fabric",
+      "viewMeters": 0.18,
+      "file": "fbb483c3c826edd456e8_swatch.jpg",
+      "bytes": 5110,
+      "sha256": "b8c86c9a3c6410def0e79f4b2e54e41cb966861e6f67a3a1b09499643d9854d1",
+      "meanSrgb": [
+        168.0245703125,
+        118.6149609375,
+        69.6733984375
+      ],
+      "stdSrgb": [
+        5.162331812005413,
+        5.117706967758928,
+        6.03373421745379
+      ]
+    },
+    {
+      "style": "milanese-gallery",
+      "scope": "interior",
+      "role": "wall",
+      "asset": "plaster-fine",
+      "pigment": [
+        0.6724431569510133,
+        0.5457244613615395,
+        0.38642943377667954
+      ],
+      "basePigment": [
+        0.6724431569510133,
+        0.5457244613615395,
+        0.38642943377667954
+      ],
+      "sourceId": "white_plaster_02",
+      "sourceFile": "white_plaster_02_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "milanese-gallery/wall",
+        "category": "wall",
+        "material": "limewash",
+        "color": "#d6c3a7",
+        "texture": "raked",
+        "seed": 2387298494,
+        "label": "Milanese Gallery · Limewash · Raked lines",
+        "textureKey": "milanese-gallery/wall/limewash/raked/2387298494",
+        "family": "plaster",
+        "frequency": 9,
+        "fineFrequency": 48,
+        "amplitude": 0.073,
+        "roughness": 0.818,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "milanese-gallery/interior/wall",
+      "viewMeters": 0.8,
+      "file": "bb96a2ccf1e83b4409d5_swatch.jpg",
+      "bytes": 3666,
+      "sha256": "a28491611edb32d5fbe16c7b8ae2ee6b00578a297d3893d28f16052466b7ec3c",
+      "meanSrgb": [
+        202.5427734375,
+        184.2120703125,
+        157.2105078125
+      ],
+      "stdSrgb": [
+        8.024335941873597,
+        7.310356711204699,
+        6.951811177554938
+      ]
+    },
+    {
+      "style": "milanese-gallery",
+      "scope": "interior",
+      "role": "wood",
+      "asset": "walnut",
+      "pigment": [
+        0.181164244239483,
+        0.10224173307914941,
+        0.05286064701616471
+      ],
+      "basePigment": [
+        0.181164244239483,
+        0.10224173307914941,
+        0.05286064701616471
+      ],
+      "sourceId": "natural_walnut_veneer",
+      "sourceFile": "natural_walnut_veneer_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "milanese-gallery/joinery",
+        "category": "joinery",
+        "material": "walnut",
+        "color": "#765a41",
+        "texture": "ribbon-grain",
+        "seed": 1871498218,
+        "label": "Milanese Gallery · Walnut · Ribbon grain",
+        "textureKey": "milanese-gallery/joinery/walnut/ribbon-grain/1871498218",
+        "family": "wood",
+        "frequency": 5,
+        "fineFrequency": 61,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.652,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "milanese-gallery/interior/wood",
+      "viewMeters": 0.4,
+      "file": "a7e94344160c4bd46934_swatch.jpg",
+      "bytes": 3817,
+      "sha256": "8262328ff431745e9e1018e3b73edb87e2a6ede54b58ae0a9e692ace54b85869",
+      "meanSrgb": [
+        108.941484375,
+        81.983828125,
+        58.439765625
+      ],
+      "stdSrgb": [
+        7.578403586615844,
+        6.949975564378563,
+        6.398220939844798
+      ]
+    },
+    {
+      "style": "milanese-gallery",
+      "scope": "interior",
+      "role": "floor",
+      "asset": "parquet",
+      "pigment": [
+        0.19806931954941637,
+        0.11443537381770343,
+        0.057805430183792694
+      ],
+      "basePigment": [
+        0.19806931954941637,
+        0.11443537381770343,
+        0.057805430183792694
+      ],
+      "sourceId": "herringbone_parquet",
+      "sourceFile": "herringbone_parquet_diffuse.jpg",
+      "meters": [
+        3.4000000953674316,
+        3.4000000953674316
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "milanese-gallery/floor",
+        "category": "floor",
+        "material": "parquet",
+        "color": "#7b5f44",
+        "texture": "brushed-grain",
+        "seed": 4128182784,
+        "label": "Milanese Gallery · Parquet · Wire-brushed grain",
+        "textureKey": "milanese-gallery/floor/parquet/brushed-grain/4128182784",
+        "family": "wood",
+        "frequency": 3,
+        "fineFrequency": 52,
+        "amplitude": 0.118,
+        "roughness": 0.54,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "milanese-gallery/interior/floor",
+      "viewMeters": 1.2,
+      "file": "fbb41afc177a90a29b04_swatch.jpg",
+      "bytes": 4128,
+      "sha256": "e1960d0c0082d861f9f0bc05fadc11eb2bfe6530f9783d547ac715a9e7a41623",
+      "meanSrgb": [
+        113.653828125,
+        87.04625,
+        62.3935546875
+      ],
+      "stdSrgb": [
+        5.766458187913844,
+        4.6614997251421535,
+        3.9045943317388017
+      ]
+    },
+    {
+      "style": "milanese-gallery",
+      "scope": "interior",
+      "role": "fabric",
+      "asset": "leather",
+      "pigment": [
+        0.4178850708380236,
+        0.1912016827303171,
+        0.07421356837213867
+      ],
+      "basePigment": [
+        0.4178850708380236,
+        0.1912016827303171,
+        0.07421356837213867
+      ],
+      "sourceId": "brown_leather",
+      "sourceFile": "brown_leather_diffuse.jpg",
+      "meters": [
+        0.4000000059604645,
+        0.40000003576278687
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "milanese-gallery/fabric",
+        "category": "fabric",
+        "material": "leather",
+        "color": "#ad794d",
+        "texture": "satin",
+        "seed": 340984160,
+        "label": "Milanese Gallery · Leather · Satin",
+        "textureKey": "milanese-gallery/fabric/leather/satin/340984160",
+        "family": "fabric",
+        "frequency": 3,
+        "fineFrequency": 45,
+        "amplitude": 0.091,
+        "roughness": 0.8200000000000001,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "milanese-gallery/interior/fabric",
+      "viewMeters": 0.18,
+      "file": "bf003d21bcbfa25d0883_swatch.jpg",
+      "bytes": 5153,
+      "sha256": "8f483714b0921457ff52ab736dd119f10d1425da0c758598372925d9092c5e6b",
+      "meanSrgb": [
+        164.1597265625,
+        112.4764453125,
+        66.8425390625
+      ],
+      "stdSrgb": [
+        5.451497350520611,
+        5.431763484513785,
+        6.089213936598182
+      ]
+    },
+    {
+      "style": "portuguese-courtyard",
+      "scope": "exterior",
+      "role": "wall",
+      "asset": "plaster-fine",
+      "pigment": [
+        0.9046611743890203,
+        0.7991027380100881,
+        0.6444796819634361
+      ],
+      "basePigment": [
+        0.9046611743890203,
+        0.7991027380100881,
+        0.6444796819634361
+      ],
+      "sourceId": "white_plaster_02",
+      "sourceFile": "white_plaster_02_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "portuguese-courtyard/facade",
+        "category": "facade",
+        "material": "limewash",
+        "color": "#f4e7d2",
+        "texture": "trowelled",
+        "seed": 1487699701,
+        "label": "Portuguese Courtyard · Limewash · Trowel marks",
+        "textureKey": "portuguese-courtyard/facade/limewash/trowelled/1487699701",
+        "family": "plaster",
+        "frequency": 8,
+        "fineFrequency": 32,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.818,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "portuguese-courtyard/exterior/wall",
+      "viewMeters": 0.8,
+      "file": "21d7873ef56d72a37394_swatch.jpg",
+      "bytes": 4200,
+      "sha256": "ffc2a40aaf72192c6bb95f56fa5d40406c3bae89ece4c1edf7beffd43a7b1435",
+      "meanSrgb": [
+        231.9796484375,
+        219.0843359375,
+        199.5809375
+      ],
+      "stdSrgb": [
+        7.193189044256234,
+        7.165626822696418,
+        7.424911346009076
+      ]
+    },
+    {
+      "style": "portuguese-courtyard",
+      "scope": "exterior",
+      "role": "wood",
+      "asset": "oak",
+      "pigment": [
+        0.4396571738310091,
+        0.2541520943200296,
+        0.09530746662221588
+      ],
+      "basePigment": [
+        0.4396571738310091,
+        0.2541520943200296,
+        0.09530746662221588
+      ],
+      "sourceId": "oak_veneer_02",
+      "sourceFile": "oak_veneer_02_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "portuguese-courtyard/timber",
+        "category": "timber",
+        "material": "oak",
+        "color": "#b18a57",
+        "texture": "cross-grain",
+        "seed": 3489078343,
+        "label": "Portuguese Courtyard · Oak · Cross grain",
+        "textureKey": "portuguese-courtyard/timber/oak/cross-grain/3489078343",
+        "family": "wood",
+        "frequency": 10,
+        "fineFrequency": 57,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.61,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "portuguese-courtyard/exterior/wood",
+      "viewMeters": 0.4,
+      "file": "a7e0da9cce2215ed33d0_swatch.jpg",
+      "bytes": 2282,
+      "sha256": "f4d77d2cefff0996bdcc7992fb6d86076b4ae4c3249e2412656070ccff6781fc",
+      "meanSrgb": [
+        170.18390625,
+        132.451875,
+        83.707265625
+      ],
+      "stdSrgb": [
+        3.799456012537677,
+        3.4437256691516764,
+        3.133988626446061
+      ]
+    },
+    {
+      "style": "portuguese-courtyard",
+      "scope": "exterior",
+      "role": "floor",
+      "asset": "terracotta-unit",
+      "pigment": [
+        0.508881320845802,
+        0.21586050010324417,
+        0.12743768042608497
+      ],
+      "basePigment": [
+        0.508881320845802,
+        0.21586050010324417,
+        0.12743768042608497
+      ],
+      "sourceId": "terracotta_floor_tiles_unit",
+      "sourceFile": "terracotta_floor_tiles_unit_diffuse.jpg",
+      "meters": [
+        0.17874999344348907,
+        0.1746874935925007
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "portuguese-courtyard/terrace",
+        "category": "terrace",
+        "material": "terracotta",
+        "color": "#bd8064",
+        "texture": "satin",
+        "seed": 514734383,
+        "label": "Portuguese Courtyard · Terracotta · Satin",
+        "textureKey": "portuguese-courtyard/terrace/terracotta/satin/514734383",
+        "family": "stone",
+        "frequency": 10,
+        "fineFrequency": 41,
+        "amplitude": 0.055,
+        "roughness": 0.5780000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "portuguese-courtyard/exterior/floor",
+      "viewMeters": 1.2,
+      "file": "f876ea798d31afb0c616_swatch.jpg",
+      "bytes": 1981,
+      "sha256": "72aeac7cd1d0dcd6a47efd011dbdb9bab7f55f1e69eebe243b805f1d25c2c6d4",
+      "meanSrgb": [
+        183.4970703125,
+        123.5442578125,
+        95.507734375
+      ],
+      "stdSrgb": [
+        1.9304081930853776,
+        1.421484917624105,
+        1.4412514716187526
+      ]
+    },
+    {
+      "style": "portuguese-courtyard",
+      "scope": "exterior",
+      "role": "fabric",
+      "asset": "linen",
+      "pigment": [
+        0.9734452903978066,
+        0.8631572134510892,
+        0.7304607400847158
+      ],
+      "basePigment": [
+        0.9734452903978066,
+        0.8631572134510892,
+        0.7304607400847158
+      ],
+      "sourceId": "rough_linen",
+      "sourceFile": "rough_linen_diffuse.jpg",
+      "meters": [
+        0.2707081392676629,
+        0.27129998803138733
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "portuguese-courtyard/outdoorFabric",
+        "category": "outdoorFabric",
+        "material": "canvas",
+        "color": "#fcefde",
+        "texture": "basket-weave",
+        "seed": 3179256887,
+        "label": "Portuguese Courtyard · Canvas · Basket weave",
+        "textureKey": "portuguese-courtyard/outdoorFabric/canvas/basket-weave/3179256887",
+        "family": "fabric",
+        "frequency": 10,
+        "fineFrequency": 62,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.834,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "portuguese-courtyard/exterior/fabric",
+      "viewMeters": 0.18,
+      "file": "fb438e46b2029b322688_swatch.jpg",
+      "bytes": 3566,
+      "sha256": "30e3f0aea1bc3e9627e1c3790b037d8a91c955118199f0c6823ec011ec7c1e0d",
+      "meanSrgb": [
+        243.0526171875,
+        230.0782421875,
+        213.7457421875
+      ],
+      "stdSrgb": [
+        5.015920453324145,
+        4.979906033008165,
+        4.898230053017425
+      ]
+    },
+    {
+      "style": "portuguese-courtyard",
+      "scope": "interior",
+      "role": "wall",
+      "asset": "plaster",
+      "pigment": [
+        0.9646862478936612,
+        0.8468732315065057,
+        0.6795424696265424
+      ],
+      "basePigment": [
+        0.9646862478936612,
+        0.8468732315065057,
+        0.6795424696265424
+      ],
+      "sourceId": "white_stucco",
+      "sourceFile": "white_stucco_diffuse.jpg",
+      "meters": [
+        1.9980629682540894,
+        1.9980640411376953
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "portuguese-courtyard/wall",
+        "category": "wall",
+        "material": "sand-render",
+        "color": "#fbedd7",
+        "texture": "aggregate",
+        "seed": 2955420105,
+        "label": "Portuguese Courtyard · Sand Render · Mineral aggregate",
+        "textureKey": "portuguese-courtyard/wall/sand-render/aggregate/2955420105",
+        "family": "plaster",
+        "frequency": 4,
+        "fineFrequency": 55,
+        "amplitude": 0.091,
+        "roughness": 0.916,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "portuguese-courtyard/interior/wall",
+      "viewMeters": 0.8,
+      "file": "87a62eb010fd5a0fe473_swatch.jpg",
+      "bytes": 2062,
+      "sha256": "d78307896102370b3c69311a7d37be66bb91cc8c3d55c9bcb2f0849eb1b846dc",
+      "meanSrgb": [
+        245.8601171875,
+        230.8601171875,
+        209.8601171875
+      ],
+      "stdSrgb": [
+        1.569535157704129,
+        1.569535157704129,
+        1.569535157704129
+      ]
+    },
+    {
+      "style": "portuguese-courtyard",
+      "scope": "interior",
+      "role": "wood",
+      "asset": "oak",
+      "pigment": [
+        0.45641102317066595,
+        0.2746773120495699,
+        0.10702310296918527
+      ],
+      "basePigment": [
+        0.45641102317066595,
+        0.2746773120495699,
+        0.10702310296918527
+      ],
+      "sourceId": "oak_veneer_02",
+      "sourceFile": "oak_veneer_02_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "portuguese-courtyard/joinery",
+        "category": "joinery",
+        "material": "oak",
+        "color": "#b48f5c",
+        "texture": "brushed-grain",
+        "seed": 3942085785,
+        "label": "Portuguese Courtyard · Oak · Wire-brushed grain",
+        "textureKey": "portuguese-courtyard/joinery/oak/brushed-grain/3942085785",
+        "family": "wood",
+        "frequency": 4,
+        "fineFrequency": 59,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.652,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "portuguese-courtyard/interior/wood",
+      "viewMeters": 0.4,
+      "file": "4b89c5efcfef8e380961_swatch.jpg",
+      "bytes": 2798,
+      "sha256": "484530a55ae91d07571e2fd9644f093fa0c976cdbe87d83eec49ab7693e44e0e",
+      "meanSrgb": [
+        172.46375,
+        136.6,
+        86.7515625
+      ],
+      "stdSrgb": [
+        2.850989137562709,
+        2.8051013796296203,
+        2.677247431335727
+      ]
+    },
+    {
+      "style": "portuguese-courtyard",
+      "scope": "interior",
+      "role": "floor",
+      "asset": "terracotta",
+      "pigment": [
+        0.45641102317066595,
+        0.2788942634659966,
+        0.11443537381770343
+      ],
+      "basePigment": [
+        0.45641102317066595,
+        0.2788942634659966,
+        0.11443537381770343
+      ],
+      "sourceId": "terracotta_floor_tiles",
+      "sourceFile": "terracotta_floor_tiles_diffuse.jpg",
+      "meters": [
+        2.0799999237060547,
+        2.0799999237060547
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "portuguese-courtyard/floor",
+        "category": "floor",
+        "material": "terracotta",
+        "color": "#b4905f",
+        "texture": "aggregate",
+        "seed": 3266631555,
+        "label": "Portuguese Courtyard · Terracotta · Mineral aggregate",
+        "textureKey": "portuguese-courtyard/floor/terracotta/aggregate/3266631555",
+        "family": "stone",
+        "frequency": 6,
+        "fineFrequency": 65,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.5920000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "portuguese-courtyard/interior/floor",
+      "viewMeters": 1.2,
+      "file": "ca9d42ce82a05daafa8e_swatch.jpg",
+      "bytes": 6461,
+      "sha256": "1a3031f5fe14d4495a85f7c0e7db5f4e3fdeabc8fddc582836d7f4d086543acf",
+      "meanSrgb": [
+        167.057734375,
+        135.8791796875,
+        89.5768359375
+      ],
+      "stdSrgb": [
+        16.281717446017293,
+        8.922976185925107,
+        5.134537100723744
+      ]
+    },
+    {
+      "style": "portuguese-courtyard",
+      "scope": "interior",
+      "role": "fabric",
+      "asset": "linen",
+      "pigment": [
+        0.6795424696265424,
+        0.7083757798856457,
+        0.6172065624120635
+      ],
+      "basePigment": [
+        0.6795424696265424,
+        0.7083757798856457,
+        0.6172065624120635
+      ],
+      "sourceId": "rough_linen",
+      "sourceFile": "rough_linen_diffuse.jpg",
+      "meters": [
+        0.2707081392676629,
+        0.27129998803138733
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "portuguese-courtyard/fabric",
+        "category": "fabric",
+        "material": "washed-linen",
+        "color": "#d7dbce",
+        "texture": "twill-weave",
+        "seed": 713638500,
+        "label": "Portuguese Courtyard · Washed Linen · Twill weave",
+        "textureKey": "portuguese-courtyard/fabric/washed-linen/twill-weave/713638500",
+        "family": "fabric",
+        "frequency": 7,
+        "fineFrequency": 34,
+        "amplitude": 0.1,
+        "roughness": 0.8200000000000001,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "portuguese-courtyard/interior/fabric",
+      "viewMeters": 0.18,
+      "file": "548a09bbf494433696d9_swatch.jpg",
+      "bytes": 4064,
+      "sha256": "67e535617e78868e4a543e13b5366a78ebdc2c70fe0806e7081012e05980d510",
+      "meanSrgb": [
+        206.340625,
+        210.318125,
+        196.385625
+      ],
+      "stdSrgb": [
+        4.533502672809954,
+        4.538847897250715,
+        4.5373584258217425
+      ]
+    },
+    {
+      "style": "cotswold-estate",
+      "scope": "exterior",
+      "role": "wall",
+      "asset": "limestone",
+      "pigment": [
+        0.5840784178830671,
+        0.45641102317066595,
+        0.2704977910022518
+      ],
+      "basePigment": [
+        0.5840784178830671,
+        0.45641102317066595,
+        0.2704977910022518
+      ],
+      "sourceId": "Tiles139",
+      "sourceFile": "Tiles139_diffuse.jpg",
+      "meters": [
+        2,
+        2
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "cotswold-estate/facade",
+        "category": "facade",
+        "material": "limestone",
+        "color": "#c9b48e",
+        "texture": "pitted",
+        "seed": 1057101742,
+        "label": "Cotswold Estate · Limestone · Pitted stone",
+        "textureKey": "cotswold-estate/facade/limestone/pitted/1057101742",
+        "family": "stone",
+        "frequency": 9,
+        "fineFrequency": 26,
+        "amplitude": 0.064,
+        "roughness": 0.48000000000000004,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "cotswold-estate/exterior/wall",
+      "viewMeters": 0.8,
+      "file": "0e3262ff28bab6fd2a6e_swatch.jpg",
+      "bytes": 3710,
+      "sha256": "8b86e183a4cdaecd97673ad01dea060f76ecdce3a807557da3f98a1d7d9591af",
+      "meanSrgb": [
+        194.5622265625,
+        172.90375,
+        136.03921875
+      ],
+      "stdSrgb": [
+        7.255259065320888,
+        6.491469281873042,
+        5.763911921572698
+      ]
+    },
+    {
+      "style": "cotswold-estate",
+      "scope": "exterior",
+      "role": "wood",
+      "asset": "oak",
+      "pigment": [
+        0.31854677811435356,
+        0.17788841597328695,
+        0.07421356837213867
+      ],
+      "basePigment": [
+        0.31854677811435356,
+        0.17788841597328695,
+        0.07421356837213867
+      ],
+      "sourceId": "oak_veneer_02",
+      "sourceFile": "oak_veneer_02_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "cotswold-estate/timber",
+        "category": "timber",
+        "material": "oak",
+        "color": "#99754d",
+        "texture": "fine-grain",
+        "seed": 442342780,
+        "label": "Cotswold Estate · Oak · Fine grain",
+        "textureKey": "cotswold-estate/timber/oak/fine-grain/442342780",
+        "family": "wood",
+        "frequency": 7,
+        "fineFrequency": 26,
+        "amplitude": 0.055,
+        "roughness": 0.582,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "cotswold-estate/exterior/wood",
+      "viewMeters": 0.4,
+      "file": "92d727b91f613dab47af_swatch.jpg",
+      "bytes": 1423,
+      "sha256": "74cb35ff11933b305ebe119d564ce1a1be022cb0d836026d65e13aa16325be84",
+      "meanSrgb": [
+        149.1682421875,
+        114.1682421875,
+        74.2482421875
+      ],
+      "stdSrgb": [
+        1.1376438936884885,
+        1.1376438936874653,
+        1.1222087055647068
+      ]
+    },
+    {
+      "style": "cotswold-estate",
+      "scope": "exterior",
+      "role": "floor",
+      "asset": "limestone-unit",
+      "pigment": [
+        0.4396571738310091,
+        0.35640014413537763,
+        0.22696587349938613
+      ],
+      "basePigment": [
+        0.4396571738310091,
+        0.35640014413537763,
+        0.22696587349938613
+      ],
+      "sourceId": "Tiles139_unit",
+      "sourceFile": "Tiles139_unit_diffuse.jpg",
+      "meters": [
+        0.1953125,
+        0.1953125
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "cotswold-estate/terrace",
+        "category": "terrace",
+        "material": "limestone",
+        "color": "#b1a183",
+        "texture": "fluted",
+        "seed": 1575444890,
+        "label": "Cotswold Estate · Limestone · Fine flutes",
+        "textureKey": "cotswold-estate/terrace/limestone/fluted/1575444890",
+        "family": "stone",
+        "frequency": 5,
+        "fineFrequency": 58,
+        "amplitude": 0.055,
+        "roughness": 0.55,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "cotswold-estate/exterior/floor",
+      "viewMeters": 1.2,
+      "file": "de14bbd7e031ca679835_swatch.jpg",
+      "bytes": 3037,
+      "sha256": "8ffe858cd49526630b1b0135df70a6a6450ab972a01c1ac1b62fb22736054977",
+      "meanSrgb": [
+        170.1456640625,
+        155.108203125,
+        126.1753515625
+      ],
+      "stdSrgb": [
+        3.4266865071662798,
+        3.493522339092772,
+        3.170123265273416
+      ]
+    },
+    {
+      "style": "cotswold-estate",
+      "scope": "exterior",
+      "role": "fabric",
+      "asset": "wool",
+      "pigment": [
+        0.6444796819634361,
+        0.6307571363387763,
+        0.4793201830913402
+      ],
+      "basePigment": [
+        0.6444796819634361,
+        0.6307571363387763,
+        0.4793201830913402
+      ],
+      "sourceId": "wool_boucle",
+      "sourceFile": "wool_boucle_diffuse.jpg",
+      "meters": [
+        0.3147823709728821,
+        0.39010000228881836
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "cotswold-estate/outdoorFabric",
+        "category": "outdoorFabric",
+        "material": "wool",
+        "color": "#d2d0b8",
+        "texture": "plain-weave",
+        "seed": 2338337887,
+        "label": "Cotswold Estate · Wool · Plain weave",
+        "textureKey": "cotswold-estate/outdoorFabric/wool/plain-weave/2338337887",
+        "family": "fabric",
+        "frequency": 10,
+        "fineFrequency": 62,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.848,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "cotswold-estate/exterior/fabric",
+      "viewMeters": 0.18,
+      "file": "1cf896ec47f9fb41fe97_swatch.jpg",
+      "bytes": 14104,
+      "sha256": "0bd2c06ac2706e961e62aec87452b71cca3a31c2bf6ee59f69676da3d8126f3a",
+      "meanSrgb": [
+        157.1590234375,
+        155.462734375,
+        133.7444921875
+      ],
+      "stdSrgb": [
+        47.26044180902063,
+        46.29611739955299,
+        42.295217908709866
+      ]
+    },
+    {
+      "style": "cotswold-estate",
+      "scope": "interior",
+      "role": "wall",
+      "asset": "plaster",
+      "pigment": [
+        0.6444796819634361,
+        0.5332764040016892,
+        0.34670405634441115
+      ],
+      "basePigment": [
+        0.6444796819634361,
+        0.5332764040016892,
+        0.34670405634441115
+      ],
+      "sourceId": "white_stucco",
+      "sourceFile": "white_stucco_diffuse.jpg",
+      "meters": [
+        1.9980629682540894,
+        1.9980640411376953
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "cotswold-estate/wall",
+        "category": "wall",
+        "material": "sand-render",
+        "color": "#d2c19f",
+        "texture": "mineral-clouds",
+        "seed": 3635082456,
+        "label": "Cotswold Estate · Sand Render · Mineral clouds",
+        "textureKey": "cotswold-estate/wall/sand-render/mineral-clouds/3635082456",
+        "family": "plaster",
+        "frequency": 3,
+        "fineFrequency": 26,
+        "amplitude": 0.055,
+        "roughness": 0.8039999999999999,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "cotswold-estate/interior/wall",
+      "viewMeters": 0.8,
+      "file": "9b66b6cd5e163a50d5d9_swatch.jpg",
+      "bytes": 1331,
+      "sha256": "5ae2a277d712d2d072f5178e5f9fc430146c8d39d62c553089762483f1bb2a49",
+      "meanSrgb": [
+        204.2188671875,
+        188.2188671875,
+        155.2188671875
+      ],
+      "stdSrgb": [
+        1.6094288479881298,
+        1.6094288479881298,
+        1.6094288479881298
+      ]
+    },
+    {
+      "style": "cotswold-estate",
+      "scope": "interior",
+      "role": "wood",
+      "asset": "oak",
+      "pigment": [
+        0.3712376804636741,
+        0.21586050010324417,
+        0.09758734713304495
+      ],
+      "basePigment": [
+        0.3712376804636741,
+        0.21586050010324417,
+        0.09758734713304495
+      ],
+      "sourceId": "oak_veneer_02",
+      "sourceFile": "oak_veneer_02_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "cotswold-estate/joinery",
+        "category": "joinery",
+        "material": "oak",
+        "color": "#a48058",
+        "texture": "cross-grain",
+        "seed": 898206741,
+        "label": "Cotswold Estate · Oak · Cross grain",
+        "textureKey": "cotswold-estate/joinery/oak/cross-grain/898206741",
+        "family": "wood",
+        "frequency": 8,
+        "fineFrequency": 25,
+        "amplitude": 0.055,
+        "roughness": 0.666,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "cotswold-estate/interior/wood",
+      "viewMeters": 0.4,
+      "file": "8f5271dff5ef2bbc1995_swatch.jpg",
+      "bytes": 1463,
+      "sha256": "3109929a37c49e740cf728f534f80fc0416500fea52e9d0032e818217ad6593f",
+      "meanSrgb": [
+        159.1280859375,
+        124.1243359375,
+        84.6543359375
+      ],
+      "stdSrgb": [
+        1.4746160280270209,
+        1.4839932234164985,
+        1.13399560995432
+      ]
+    },
+    {
+      "style": "cotswold-estate",
+      "scope": "interior",
+      "role": "floor",
+      "asset": "oak-floor",
+      "pigment": [
+        0.37626212298046485,
+        0.21952619971859377,
+        0.10224173307914941
+      ],
+      "basePigment": [
+        0.37626212298046485,
+        0.21952619971859377,
+        0.10224173307914941
+      ],
+      "sourceId": "oak_wood_planks",
+      "sourceFile": "oak_wood_planks_diffuse.jpg",
+      "meters": [
+        1.2000000476837158,
+        1.2000000476837158
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "cotswold-estate/floor",
+        "category": "floor",
+        "material": "oak-floor",
+        "color": "#a5815a",
+        "texture": "fine-grain",
+        "seed": 3514778646,
+        "label": "Cotswold Estate · Oak Floor · Fine grain",
+        "textureKey": "cotswold-estate/floor/oak-floor/fine-grain/3514778646",
+        "family": "wood",
+        "frequency": 9,
+        "fineFrequency": 61,
+        "amplitude": 0.073,
+        "roughness": 0.6799999999999999,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "cotswold-estate/interior/floor",
+      "viewMeters": 1.2,
+      "file": "da2b03420f144af63c93_swatch.jpg",
+      "bytes": 2639,
+      "sha256": "416d0bebb0e37ffe108e444456b546712ed3845e168753fa675144886f06e467",
+      "meanSrgb": [
+        158.2667578125,
+        123.143671875,
+        85.75359375
+      ],
+      "stdSrgb": [
+        3.1496732897190554,
+        3.0121471191385294,
+        2.6001026825802533
+      ]
+    },
+    {
+      "style": "cotswold-estate",
+      "scope": "interior",
+      "role": "fabric",
+      "asset": "wool",
+      "pigment": [
+        0.5711248294565854,
+        0.5711248294565854,
+        0.4232676699760063
+      ],
+      "basePigment": [
+        0.5711248294565854,
+        0.5711248294565854,
+        0.4232676699760063
+      ],
+      "sourceId": "wool_boucle",
+      "sourceFile": "wool_boucle_diffuse.jpg",
+      "meters": [
+        0.3147823709728821,
+        0.39010000228881836
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "cotswold-estate/fabric",
+        "category": "fabric",
+        "material": "wool",
+        "color": "#c7c7ae",
+        "texture": "slub-weave",
+        "seed": 3812572019,
+        "label": "Cotswold Estate · Wool · Slub weave",
+        "textureKey": "cotswold-estate/fabric/wool/slub-weave/3812572019",
+        "family": "fabric",
+        "frequency": 6,
+        "fineFrequency": 27,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.834,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "cotswold-estate/interior/fabric",
+      "viewMeters": 0.18,
+      "file": "a0b15135bb576cd5222f_swatch.jpg",
+      "bytes": 13608,
+      "sha256": "d5856e76fc5fd70adc2d40813a15cb64d1241c4df8a1651198937fbfe07df379",
+      "meanSrgb": [
+        144.9181640625,
+        145.1883203125,
+        125.2888671875
+      ],
+      "stdSrgb": [
+        45.742016701735324,
+        45.1947794567846,
+        40.15841619991363
+      ]
+    },
+    {
+      "style": "patagonian-retreat",
+      "scope": "exterior",
+      "role": "wall",
+      "asset": "slate-floor",
+      "pigment": [
+        0.2874408377161099,
+        0.3277780980458375,
+        0.29613827078752575
+      ],
+      "basePigment": [
+        0.2874408377161099,
+        0.3277780980458375,
+        0.29613827078752575
+      ],
+      "sourceId": "slate_floor",
+      "sourceFile": "slate_floor_diffuse.jpg",
+      "meters": [
+        2.2899999618530273,
+        2.2900002002716064
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "patagonian-retreat/facade",
+        "category": "facade",
+        "material": "basalt",
+        "color": "#929b94",
+        "texture": "aggregate",
+        "seed": 2468073826,
+        "label": "Patagonian Retreat · Basalt · Mineral aggregate",
+        "textureKey": "patagonian-retreat/facade/basalt/aggregate/2468073826",
+        "family": "stone",
+        "frequency": 5,
+        "fineFrequency": 49,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.6200000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "patagonian-retreat/exterior/wall",
+      "viewMeters": 0.8,
+      "file": "6861fecc661d1931368c_swatch.jpg",
+      "bytes": 5633,
+      "sha256": "3b5ccb84afe511340e5ec8d6d42a7817876bda1eff22e075fd74be2214d70fcf",
+      "meanSrgb": [
+        136.3619921875,
+        144.177265625,
+        138.559375
+      ],
+      "stdSrgb": [
+        6.357385033855434,
+        6.502342031775396,
+        5.486559394044231
+      ]
+    },
+    {
+      "style": "patagonian-retreat",
+      "scope": "exterior",
+      "role": "wood",
+      "asset": "cedar-unit",
+      "pigment": [
+        0.2788942634659966,
+        0.14412847084818123,
+        0.061246054224174035
+      ],
+      "basePigment": [
+        0.2788942634659966,
+        0.14412847084818123,
+        0.061246054224174035
+      ],
+      "sourceId": "japanese_cedar_planks_unit",
+      "sourceFile": "japanese_cedar_planks_unit_diffuse.jpg",
+      "meters": [
+        0.06400391273200512,
+        1.0483399499207735
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "patagonian-retreat/timber",
+        "category": "timber",
+        "material": "cedar",
+        "color": "#906a46",
+        "texture": "ribbon-grain",
+        "seed": 1692013078,
+        "label": "Patagonian Retreat · Cedar · Ribbon grain",
+        "textureKey": "patagonian-retreat/timber/cedar/ribbon-grain/1692013078",
+        "family": "wood",
+        "frequency": 9,
+        "fineFrequency": 37,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.638,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "patagonian-retreat/exterior/wood",
+      "viewMeters": 0.4,
+      "file": "84315d12a4a8c02c6534_swatch.jpg",
+      "bytes": 2884,
+      "sha256": "4a29d7d05fd24cdfc91529c0c0c0b253a1733fa97005d52dfaebed321d59b820",
+      "meanSrgb": [
+        138.6558203125,
+        100.5520703125,
+        58.523203125
+      ],
+      "stdSrgb": [
+        1.881472503177067,
+        2.0758337018066366,
+        6.099853409303386
+      ]
+    },
+    {
+      "style": "patagonian-retreat",
+      "scope": "exterior",
+      "role": "floor",
+      "asset": "slate-floor-unit",
+      "pigment": [
+        0.20507873637973145,
+        0.23455058215026167,
+        0.22322795730611386
+      ],
+      "basePigment": [
+        0.20507873637973145,
+        0.23455058215026167,
+        0.22322795730611386
+      ],
+      "sourceId": "slate_floor_unit",
+      "sourceFile": "slate_floor_unit_diffuse.jpg",
+      "meters": [
+        0.25717773009091616,
+        0.17890626564621925
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "patagonian-retreat/terrace",
+        "category": "terrace",
+        "material": "slate-floor",
+        "color": "#7d8582",
+        "texture": "honed-veins",
+        "seed": 1549924450,
+        "label": "Patagonian Retreat · Slate Floor · Honed veins",
+        "textureKey": "patagonian-retreat/terrace/slate-floor/honed-veins/1549924450",
+        "family": "stone",
+        "frequency": 5,
+        "fineFrequency": 30,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.5780000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "patagonian-retreat/exterior/floor",
+      "viewMeters": 1.2,
+      "file": "d374e5bebcf9c01d6683_swatch.jpg",
+      "bytes": 4462,
+      "sha256": "385533f81b827c29da0e32b73488a61525dfcacfc62d3080555dbc3e330001ca",
+      "meanSrgb": [
+        116.39125,
+        123.139921875,
+        121.5398046875
+      ],
+      "stdSrgb": [
+        4.922482065736793,
+        4.563693336421242,
+        3.9703758432739003
+      ]
+    },
+    {
+      "style": "patagonian-retreat",
+      "scope": "exterior",
+      "role": "fabric",
+      "asset": "wool",
+      "pigment": [
+        0.26225065751888765,
+        0.34670405634441115,
+        0.38642943377667954
+      ],
+      "basePigment": [
+        0.26225065751888765,
+        0.34670405634441115,
+        0.38642943377667954
+      ],
+      "sourceId": "wool_boucle",
+      "sourceFile": "wool_boucle_diffuse.jpg",
+      "meters": [
+        0.3147823709728821,
+        0.39010000228881836
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "patagonian-retreat/outdoorFabric",
+        "category": "outdoorFabric",
+        "material": "wool",
+        "color": "#8c9fa7",
+        "texture": "basket-weave",
+        "seed": 923550093,
+        "label": "Patagonian Retreat · Wool · Basket weave",
+        "textureKey": "patagonian-retreat/outdoorFabric/wool/basket-weave/923550093",
+        "family": "fabric",
+        "frequency": 8,
+        "fineFrequency": 36,
+        "amplitude": 0.127,
+        "roughness": 0.932,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "patagonian-retreat/exterior/fabric",
+      "viewMeters": 0.18,
+      "file": "e574dee1a6c677fa83b9_swatch.jpg",
+      "bytes": 12274,
+      "sha256": "ad04f44e9aa22b01b8bffa136076e88661c444ab93e919fb839f8bdc2709fbe5",
+      "meanSrgb": [
+        101.0465625,
+        115.3756640625,
+        118.7924609375
+      ],
+      "stdSrgb": [
+        33.465228279642645,
+        36.1480572171541,
+        37.41260772253167
+      ]
+    },
+    {
+      "style": "patagonian-retreat",
+      "scope": "interior",
+      "role": "wall",
+      "asset": "clay-plaster",
+      "pigment": [
+        0.407240211891531,
+        0.43415363616478553,
+        0.3915724777393922
+      ],
+      "basePigment": [
+        0.407240211891531,
+        0.43415363616478553,
+        0.3915724777393922
+      ],
+      "sourceId": "clay_plaster",
+      "sourceFile": "clay_plaster_diffuse.jpg",
+      "meters": [
+        1.9999996423721313,
+        1.9999996423721313
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "patagonian-retreat/wall",
+        "category": "wall",
+        "material": "clay-render",
+        "color": "#abb0a8",
+        "texture": "fine-plaster",
+        "seed": 427855594,
+        "label": "Patagonian Retreat · Clay Render · Fine plaster",
+        "textureKey": "patagonian-retreat/wall/clay-render/fine-plaster/427855594",
+        "family": "plaster",
+        "frequency": 5,
+        "fineFrequency": 28,
+        "amplitude": 0.1,
+        "roughness": 0.846,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "patagonian-retreat/interior/wall",
+      "viewMeters": 0.8,
+      "file": "3ce1f790f877c6d9e7c8_swatch.jpg",
+      "bytes": 2067,
+      "sha256": "18b1f0eb8ff8253648090a6f86f4752b001999f1327013d020b4686e383fd93f",
+      "meanSrgb": [
+        167.5555859375,
+        170.9109765625,
+        163.75109375
+      ],
+      "stdSrgb": [
+        2.2201747292839236,
+        1.9168059735077843,
+        2.1121853443084717
+      ]
+    },
+    {
+      "style": "patagonian-retreat",
+      "scope": "interior",
+      "role": "wood",
+      "asset": "cedar-unit",
+      "pigment": [
+        0.3049873140591091,
+        0.171441100722554,
+        0.07036009568874305
+      ],
+      "basePigment": [
+        0.3049873140591091,
+        0.171441100722554,
+        0.07036009568874305
+      ],
+      "sourceId": "japanese_cedar_planks_unit",
+      "sourceFile": "japanese_cedar_planks_unit_diffuse.jpg",
+      "meters": [
+        0.06400391273200512,
+        1.0483399499207735
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "patagonian-retreat/joinery",
+        "category": "joinery",
+        "material": "cedar",
+        "color": "#96734b",
+        "texture": "fine-grain",
+        "seed": 852177913,
+        "label": "Patagonian Retreat · Cedar · Fine grain",
+        "textureKey": "patagonian-retreat/joinery/cedar/fine-grain/852177913",
+        "family": "wood",
+        "frequency": 4,
+        "fineFrequency": 52,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.6799999999999999,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "patagonian-retreat/interior/wood",
+      "viewMeters": 0.4,
+      "file": "809c41f2688dc8d5186b_swatch.jpg",
+      "bytes": 2953,
+      "sha256": "b3a72e08e037ff0bd14300a8637c0eb9be21a148ea4a3192c2f07158a4913447",
+      "meanSrgb": [
+        143.134375,
+        107.6148828125,
+        59.479375
+      ],
+      "stdSrgb": [
+        2.105348007901544,
+        2.525913585099946,
+        5.76356792571884
+      ]
+    },
+    {
+      "style": "patagonian-retreat",
+      "scope": "interior",
+      "role": "floor",
+      "asset": "slate-floor",
+      "pigment": [
+        0.3005437944049895,
+        0.158960835050774,
+        0.06301001764564068
+      ],
+      "basePigment": [
+        0.3005437944049895,
+        0.158960835050774,
+        0.06301001764564068
+      ],
+      "sourceId": "slate_floor",
+      "sourceFile": "slate_floor_diffuse.jpg",
+      "meters": [
+        2.2899999618530273,
+        2.2900002002716064
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "patagonian-retreat/floor",
+        "category": "floor",
+        "material": "slate-floor",
+        "color": "#956f47",
+        "texture": "honed-veins",
+        "seed": 1444193202,
+        "label": "Patagonian Retreat · Slate Floor · Honed veins",
+        "textureKey": "patagonian-retreat/floor/slate-floor/honed-veins/1444193202",
+        "family": "stone",
+        "frequency": 5,
+        "fineFrequency": 24,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.5920000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "patagonian-retreat/interior/floor",
+      "viewMeters": 1.2,
+      "file": "54a11c4335d96bc04af7_swatch.jpg",
+      "bytes": 4968,
+      "sha256": "17a7dac065e28870d32b7562caa33cf6053747621e45083ccb49811d89205ad1",
+      "meanSrgb": [
+        137.6766015625,
+        101.8377734375,
+        65.8742578125
+      ],
+      "stdSrgb": [
+        8.646245537117368,
+        6.679976121208817,
+        4.401385772092992
+      ]
+    },
+    {
+      "style": "patagonian-retreat",
+      "scope": "interior",
+      "role": "fabric",
+      "asset": "wool",
+      "pigment": [
+        0.2746773120495699,
+        0.3277780980458375,
+        0.34191442489801843
+      ],
+      "basePigment": [
+        0.2746773120495699,
+        0.3277780980458375,
+        0.34191442489801843
+      ],
+      "sourceId": "wool_boucle",
+      "sourceFile": "wool_boucle_diffuse.jpg",
+      "meters": [
+        0.3147823709728821,
+        0.39010000228881836
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "patagonian-retreat/fabric",
+        "category": "fabric",
+        "material": "wool",
+        "color": "#8f9b9e",
+        "texture": "looped",
+        "seed": 3903218323,
+        "label": "Patagonian Retreat · Wool · Looped weave",
+        "textureKey": "patagonian-retreat/fabric/wool/looped/3903218323",
+        "family": "fabric",
+        "frequency": 6,
+        "fineFrequency": 42,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.8200000000000001,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "patagonian-retreat/interior/fabric",
+      "viewMeters": 0.18,
+      "file": "171a454fbb1ca02503ec_swatch.jpg",
+      "bytes": 11809,
+      "sha256": "3e8dd687fda252a0270a4226757cabf4fbae27fee14aaa10a17ac212f45fae1d",
+      "meanSrgb": [
+        106.613203125,
+        115.3244921875,
+        114.9497265625
+      ],
+      "stdSrgb": [
+        33.985254119286665,
+        35.53234741236147,
+        36.74024546248952
+      ]
+    },
+    {
+      "style": "kyoto-indigo",
+      "scope": "exterior",
+      "role": "wall",
+      "asset": "clay-plaster",
+      "pigment": [
+        0.4178850708380236,
+        0.450785782828426,
+        0.35640014413537763
+      ],
+      "basePigment": [
+        0.4178850708380236,
+        0.450785782828426,
+        0.35640014413537763
+      ],
+      "sourceId": "clay_plaster",
+      "sourceFile": "clay_plaster_diffuse.jpg",
+      "meters": [
+        1.9999996423721313,
+        1.9999996423721313
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "kyoto-indigo/facade",
+        "category": "facade",
+        "material": "clay-render",
+        "color": "#adb3a1",
+        "texture": "mineral-clouds",
+        "seed": 483588586,
+        "label": "Kyoto Indigo · Clay Render · Mineral clouds",
+        "textureKey": "kyoto-indigo/facade/clay-render/mineral-clouds/483588586",
+        "family": "plaster",
+        "frequency": 5,
+        "fineFrequency": 39,
+        "amplitude": 0.127,
+        "roughness": 0.832,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "kyoto-indigo/exterior/wall",
+      "viewMeters": 0.8,
+      "file": "2a920131a4f0c374cfbf_swatch.jpg",
+      "bytes": 2044,
+      "sha256": "31c4bf3793edabd329f36ee5ae17b9f1275f4b43fe39ca4cf6e0c205115dcfee",
+      "meanSrgb": [
+        167.47703125,
+        172.0158203125,
+        155.3891015625
+      ],
+      "stdSrgb": [
+        4.89633350697469,
+        4.535039763355157,
+        4.217065216066899
+      ]
+    },
+    {
+      "style": "kyoto-indigo",
+      "scope": "exterior",
+      "role": "wood",
+      "asset": "cedar-unit",
+      "pigment": [
+        0.158960835050774,
+        0.09305896283800832,
+        0.04817182422013895
+      ],
+      "basePigment": [
+        0.158960835050774,
+        0.09305896283800832,
+        0.04817182422013895
+      ],
+      "sourceId": "japanese_cedar_planks_unit",
+      "sourceFile": "japanese_cedar_planks_unit_diffuse.jpg",
+      "meters": [
+        0.06400391273200512,
+        1.0483399499207735
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "kyoto-indigo/timber",
+        "category": "timber",
+        "material": "charred-wood",
+        "color": "#6f563e",
+        "texture": "brushed-grain",
+        "seed": 1453618120,
+        "label": "Kyoto Indigo · Charred Wood · Wire-brushed grain",
+        "textureKey": "kyoto-indigo/timber/charred-wood/brushed-grain/1453618120",
+        "family": "wood",
+        "frequency": 3,
+        "fineFrequency": 24,
+        "amplitude": 0.118,
+        "roughness": 0.666,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "kyoto-indigo/exterior/wood",
+      "viewMeters": 0.4,
+      "file": "5848a22e246c2c9900a1_swatch.jpg",
+      "bytes": 2554,
+      "sha256": "65662b83c08e283607aaeddd846291586702061064779e6cc7814b22d8c8766d",
+      "meanSrgb": [
+        104.0202734375,
+        78.950859375,
+        49.7258203125
+      ],
+      "stdSrgb": [
+        2.171859065462545,
+        2.5193329124938417,
+        5.535547528154944
+      ]
+    },
+    {
+      "style": "kyoto-indigo",
+      "scope": "exterior",
+      "role": "floor",
+      "asset": "slate-floor-unit",
+      "pigment": [
+        0.2704977910022518,
+        0.2917706498067337,
+        0.23839757380151394
+      ],
+      "basePigment": [
+        0.2704977910022518,
+        0.2917706498067337,
+        0.23839757380151394
+      ],
+      "sourceId": "slate_floor_unit",
+      "sourceFile": "slate_floor_unit_diffuse.jpg",
+      "meters": [
+        0.25717773009091616,
+        0.17890626564621925
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "kyoto-indigo/terrace",
+        "category": "terrace",
+        "material": "basalt",
+        "color": "#8e9386",
+        "texture": "mineral-clouds",
+        "seed": 3524979011,
+        "label": "Kyoto Indigo · Basalt · Mineral clouds",
+        "textureKey": "kyoto-indigo/terrace/basalt/mineral-clouds/3524979011",
+        "family": "stone",
+        "frequency": 6,
+        "fineFrequency": 23,
+        "amplitude": 0.091,
+        "roughness": 0.5920000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "kyoto-indigo/exterior/floor",
+      "viewMeters": 1.2,
+      "file": "fc46948255d28337da51_swatch.jpg",
+      "bytes": 4762,
+      "sha256": "954e3f3e2a37aa4bfac611c831f6b51022ee87b0611245ec6b9e23124360644d",
+      "meanSrgb": [
+        132.5153515625,
+        136.660703125,
+        125.51984375
+      ],
+      "stdSrgb": [
+        4.970380891292736,
+        4.646860782357721,
+        3.6548016328640918
+      ]
+    },
+    {
+      "style": "kyoto-indigo",
+      "scope": "exterior",
+      "role": "fabric",
+      "asset": "linen",
+      "pigment": [
+        0.08437621153575764,
+        0.14702726648767014,
+        0.21952619971859377
+      ],
+      "basePigment": [
+        0.08437621153575764,
+        0.14702726648767014,
+        0.21952619971859377
+      ],
+      "sourceId": "rough_linen",
+      "sourceFile": "rough_linen_diffuse.jpg",
+      "meters": [
+        0.2707081392676629,
+        0.27129998803138733
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "kyoto-indigo/outdoorFabric",
+        "category": "outdoorFabric",
+        "material": "linen",
+        "color": "#526b81",
+        "texture": "twill-weave",
+        "seed": 2271426249,
+        "label": "Kyoto Indigo · Linen · Twill weave",
+        "textureKey": "kyoto-indigo/outdoorFabric/linen/twill-weave/2271426249",
+        "family": "fabric",
+        "frequency": 4,
+        "fineFrequency": 50,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.918,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "kyoto-indigo/exterior/fabric",
+      "viewMeters": 0.18,
+      "file": "b0198966a68b971c2460_swatch.jpg",
+      "bytes": 2866,
+      "sha256": "942d73c4fe781d338e325ae8aeaa12346bbccc5cdb38a65666be3e10546afa0c",
+      "meanSrgb": [
+        76.901015625,
+        101.901015625,
+        123.191015625
+      ],
+      "stdSrgb": [
+        2.6980401856729697,
+        2.6980401856729697,
+        2.910178350377492
+      ]
+    },
+    {
+      "style": "kyoto-indigo",
+      "scope": "interior",
+      "role": "wall",
+      "asset": "clay-plaster",
+      "pigment": [
+        0.508881320845802,
+        0.5271151256969157,
+        0.4232676699760063
+      ],
+      "basePigment": [
+        0.508881320845802,
+        0.5271151256969157,
+        0.4232676699760063
+      ],
+      "sourceId": "clay_plaster",
+      "sourceFile": "clay_plaster_diffuse.jpg",
+      "meters": [
+        1.9999996423721313,
+        1.9999996423721313
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "kyoto-indigo/wall",
+        "category": "wall",
+        "material": "clay-render",
+        "color": "#bdc0ae",
+        "texture": "trowelled",
+        "seed": 2711663787,
+        "label": "Kyoto Indigo · Clay Render · Trowel marks",
+        "textureKey": "kyoto-indigo/wall/clay-render/trowelled/2711663787",
+        "family": "plaster",
+        "frequency": 6,
+        "fineFrequency": 56,
+        "amplitude": 0.127,
+        "roughness": 0.874,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "kyoto-indigo/interior/wall",
+      "viewMeters": 0.8,
+      "file": "ec270a5f40e21ea0f7da_swatch.jpg",
+      "bytes": 1918,
+      "sha256": "8eccaa706653e14edece079ff4d2782d87973ad96dc6577915c45b39a85c0966",
+      "meanSrgb": [
+        181.0621484375,
+        183.91421875,
+        166.8362890625
+      ],
+      "stdSrgb": [
+        5.194092655047336,
+        5.390861858473826,
+        5.4419266731961065
+      ]
+    },
+    {
+      "style": "kyoto-indigo",
+      "scope": "interior",
+      "role": "wood",
+      "asset": "walnut",
+      "pigment": [
+        0.20507873637973145,
+        0.12743768042608497,
+        0.06480326668529614
+      ],
+      "basePigment": [
+        0.20507873637973145,
+        0.12743768042608497,
+        0.06480326668529614
+      ],
+      "sourceId": "natural_walnut_veneer",
+      "sourceFile": "natural_walnut_veneer_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "kyoto-indigo/joinery",
+        "category": "joinery",
+        "material": "walnut",
+        "color": "#7d6448",
+        "texture": "ribbon-grain",
+        "seed": 3085512996,
+        "label": "Kyoto Indigo · Walnut · Ribbon grain",
+        "textureKey": "kyoto-indigo/joinery/walnut/ribbon-grain/3085512996",
+        "family": "wood",
+        "frequency": 7,
+        "fineFrequency": 34,
+        "amplitude": 0.073,
+        "roughness": 0.54,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "kyoto-indigo/interior/wood",
+      "viewMeters": 0.4,
+      "file": "d8df53f4732b65ad1666_swatch.jpg",
+      "bytes": 3395,
+      "sha256": "e8b34a05dfcd4177213adb565e42aec26b09145814ea24ab41b74e1bbb04b46a",
+      "meanSrgb": [
+        117.7089453125,
+        93.4987109375,
+        66.634921875
+      ],
+      "stdSrgb": [
+        6.353315914259665,
+        6.519645664322407,
+        5.877113914384042
+      ]
+    },
+    {
+      "style": "kyoto-indigo",
+      "scope": "interior",
+      "role": "floor",
+      "asset": "oak-floor",
+      "pigment": [
+        0.21223075740342198,
+        0.13563332964548108,
+        0.07036009568874305
+      ],
+      "basePigment": [
+        0.21223075740342198,
+        0.13563332964548108,
+        0.07036009568874305
+      ],
+      "sourceId": "oak_wood_planks",
+      "sourceFile": "oak_wood_planks_diffuse.jpg",
+      "meters": [
+        1.2000000476837158,
+        1.2000000476837158
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "kyoto-indigo/floor",
+        "category": "floor",
+        "material": "oak-floor",
+        "color": "#7f674b",
+        "texture": "brushed-grain",
+        "seed": 2875764012,
+        "label": "Kyoto Indigo · Oak Floor · Wire-brushed grain",
+        "textureKey": "kyoto-indigo/floor/oak-floor/brushed-grain/2875764012",
+        "family": "wood",
+        "frequency": 7,
+        "fineFrequency": 46,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.5539999999999999,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "kyoto-indigo/interior/floor",
+      "viewMeters": 1.2,
+      "file": "7d14deb26cff09c907e8_swatch.jpg",
+      "bytes": 2732,
+      "sha256": "70d61b8bc2749fb331963e68891857767e91bf23f44c0ddb50759eae7ed68fc7",
+      "meanSrgb": [
+        120.476953125,
+        96.5716796875,
+        70.6233984375
+      ],
+      "stdSrgb": [
+        3.148551268687352,
+        2.9479101957827516,
+        2.8241438438263637
+      ]
+    },
+    {
+      "style": "kyoto-indigo",
+      "scope": "interior",
+      "role": "fabric",
+      "asset": "linen",
+      "pigment": [
+        0.09084171117479915,
+        0.15292615198613213,
+        0.20507873637973145
+      ],
+      "basePigment": [
+        0.09084171117479915,
+        0.15292615198613213,
+        0.20507873637973145
+      ],
+      "sourceId": "rough_linen",
+      "sourceFile": "rough_linen_diffuse.jpg",
+      "meters": [
+        0.2707081392676629,
+        0.27129998803138733
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "kyoto-indigo/fabric",
+        "category": "fabric",
+        "material": "linen",
+        "color": "#556d7d",
+        "texture": "looped",
+        "seed": 1808117311,
+        "label": "Kyoto Indigo · Linen · Looped weave",
+        "textureKey": "kyoto-indigo/fabric/linen/looped/1808117311",
+        "family": "fabric",
+        "frequency": 10,
+        "fineFrequency": 43,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.862,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "kyoto-indigo/interior/fabric",
+      "viewMeters": 0.18,
+      "file": "503ee552cfb2e29da325_swatch.jpg",
+      "bytes": 2740,
+      "sha256": "13d6df053a3def409b586413c5ce71a90550d5888adbcd34e59f31d431030001",
+      "meanSrgb": [
+        81.4399609375,
+        104.1699609375,
+        120.1849609375
+      ],
+      "stdSrgb": [
+        2.4685183432524354,
+        2.492610171532035,
+        2.5249010652101047
+      ]
+    },
+    {
+      "style": "barcelona-mosaic",
+      "scope": "exterior",
+      "role": "wall",
+      "asset": "plaster",
+      "pigment": [
+        0.4793201830913402,
+        0.5583403896257968,
+        0.43415363616478553
+      ],
+      "basePigment": [
+        0.4793201830913402,
+        0.5583403896257968,
+        0.43415363616478553
+      ],
+      "sourceId": "white_stucco",
+      "sourceFile": "white_stucco_diffuse.jpg",
+      "meters": [
+        1.9980629682540894,
+        1.9980640411376953
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "barcelona-mosaic/facade",
+        "category": "facade",
+        "material": "sand-render",
+        "color": "#b8c5b0",
+        "texture": "fine-plaster",
+        "seed": 3174742813,
+        "label": "Barcelona Mosaic · Sand Render · Fine plaster",
+        "textureKey": "barcelona-mosaic/facade/sand-render/fine-plaster/3174742813",
+        "family": "plaster",
+        "frequency": 8,
+        "fineFrequency": 55,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.902,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "barcelona-mosaic/exterior/wall",
+      "viewMeters": 0.8,
+      "file": "b7acd052adf0d60f65a0_swatch.jpg",
+      "bytes": 2506,
+      "sha256": "a297a5f39d74c4ec687a6e3737b813dac56b5ad485579f0d5969d27fca2d4664",
+      "meanSrgb": [
+        178.6825390625,
+        191.4625390625,
+        171.4625390625
+      ],
+      "stdSrgb": [
+        2.156956360397752,
+        2.1716575876878,
+        2.1716575876878
+      ]
+    },
+    {
+      "style": "barcelona-mosaic",
+      "scope": "exterior",
+      "role": "wood",
+      "asset": "oak",
+      "pigment": [
+        0.3967552307153359,
+        0.20155625378383743,
+        0.08437621153575764
+      ],
+      "basePigment": [
+        0.3967552307153359,
+        0.20155625378383743,
+        0.08437621153575764
+      ],
+      "sourceId": "oak_veneer_02",
+      "sourceFile": "oak_veneer_02_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "barcelona-mosaic/timber",
+        "category": "timber",
+        "material": "oak",
+        "color": "#a97c52",
+        "texture": "cross-grain",
+        "seed": 375014930,
+        "label": "Barcelona Mosaic · Oak · Cross grain",
+        "textureKey": "barcelona-mosaic/timber/oak/cross-grain/375014930",
+        "family": "wood",
+        "frequency": 5,
+        "fineFrequency": 59,
+        "amplitude": 0.064,
+        "roughness": 0.624,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "barcelona-mosaic/exterior/wood",
+      "viewMeters": 0.4,
+      "file": "115b311b421483d96ff2_swatch.jpg",
+      "bytes": 1510,
+      "sha256": "0eeeb3b60cbcc3fec9e704d0be1dfa0b8267aed4448ca009203d86e6860e2d21",
+      "meanSrgb": [
+        164.1750390625,
+        119.6734765625,
+        79.1781640625
+      ],
+      "stdSrgb": [
+        2.346894972959241,
+        1.9293132540527358,
+        1.4336687219625166
+      ]
+    },
+    {
+      "style": "barcelona-mosaic",
+      "scope": "exterior",
+      "role": "floor",
+      "asset": "terrazzo-unit",
+      "pigment": [
+        0.5647115056965487,
+        0.35640014413537763,
+        0.24620132669705552
+      ],
+      "basePigment": [
+        0.5647115056965487,
+        0.35640014413537763,
+        0.24620132669705552
+      ],
+      "sourceId": "terrazzo_tiles_unit",
+      "sourceFile": "terrazzo_tiles_unit_diffuse.jpg",
+      "meters": [
+        0.83984375,
+        0.83984375
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "barcelona-mosaic/terrace",
+        "category": "terrace",
+        "material": "terrazzo",
+        "color": "#c6a188",
+        "texture": "split-strata",
+        "seed": 3780860849,
+        "label": "Barcelona Mosaic · Terrazzo · Split strata",
+        "textureKey": "barcelona-mosaic/terrace/terrazzo/split-strata/3780860849",
+        "family": "stone",
+        "frequency": 4,
+        "fineFrequency": 35,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.6060000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "barcelona-mosaic/exterior/floor",
+      "viewMeters": 1.2,
+      "file": "1cea8d2ae281029387ee_swatch.jpg",
+      "bytes": 5507,
+      "sha256": "402a72cd48f4745a2e5e7333a9d60f099a19b7c485c1692e7a9fbc6aa90ae86b",
+      "meanSrgb": [
+        181.951484375,
+        144.7037109375,
+        119.5340234375
+      ],
+      "stdSrgb": [
+        8.533769645304977,
+        8.145833020872873,
+        7.87114579687736
+      ]
+    },
+    {
+      "style": "barcelona-mosaic",
+      "scope": "exterior",
+      "role": "fabric",
+      "asset": "linen",
+      "pigment": [
+        0.7156935005005721,
+        0.4286904966038916,
+        0.3139887133649649
+      ],
+      "basePigment": [
+        0.7156935005005721,
+        0.4286904966038916,
+        0.3139887133649649
+      ],
+      "sourceId": "rough_linen",
+      "sourceFile": "rough_linen_diffuse.jpg",
+      "meters": [
+        0.2707081392676629,
+        0.27129998803138733
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "barcelona-mosaic/outdoorFabric",
+        "category": "outdoorFabric",
+        "material": "canvas",
+        "color": "#dcaf98",
+        "texture": "slub-weave",
+        "seed": 945949906,
+        "label": "Barcelona Mosaic · Canvas · Slub weave",
+        "textureKey": "barcelona-mosaic/outdoorFabric/canvas/slub-weave/945949906",
+        "family": "fabric",
+        "frequency": 5,
+        "fineFrequency": 31,
+        "amplitude": 0.127,
+        "roughness": 0.8200000000000001,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "barcelona-mosaic/exterior/fabric",
+      "viewMeters": 0.18,
+      "file": "81f4fa7d18173f7cd313_swatch.jpg",
+      "bytes": 3359,
+      "sha256": "fc0691e24f453cfb871618b19d043759cbfbf3f4e836f357254c4589354ad74e",
+      "meanSrgb": [
+        211.62640625,
+        167.6574609375,
+        145.6355859375
+      ],
+      "stdSrgb": [
+        5.3459788822962615,
+        4.221898246424688,
+        4.087277235954479
+      ]
+    },
+    {
+      "style": "barcelona-mosaic",
+      "scope": "interior",
+      "role": "wall",
+      "asset": "plaster",
+      "pigment": [
+        0.5775804404214573,
+        0.6375968739867731,
+        0.514917665367466
+      ],
+      "basePigment": [
+        0.5775804404214573,
+        0.6375968739867731,
+        0.514917665367466
+      ],
+      "sourceId": "white_stucco",
+      "sourceFile": "white_stucco_diffuse.jpg",
+      "meters": [
+        1.9980629682540894,
+        1.9980640411376953
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "barcelona-mosaic/wall",
+        "category": "wall",
+        "material": "sand-render",
+        "color": "#c8d1be",
+        "texture": "raked",
+        "seed": 3148012288,
+        "label": "Barcelona Mosaic · Sand Render · Raked lines",
+        "textureKey": "barcelona-mosaic/wall/sand-render/raked/3148012288",
+        "family": "plaster",
+        "frequency": 3,
+        "fineFrequency": 34,
+        "amplitude": 0.064,
+        "roughness": 0.832,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "barcelona-mosaic/interior/wall",
+      "viewMeters": 0.8,
+      "file": "3d061fe2d8cc669d4924_swatch.jpg",
+      "bytes": 1111,
+      "sha256": "f330479e2c151922c6154e3c0021e8c8f742f5e56d6259d5b30555e53ab6550f",
+      "meanSrgb": [
+        194.5596484375,
+        203.5596484375,
+        185.1246484375
+      ],
+      "stdSrgb": [
+        2.447790113327224,
+        2.447790113327224,
+        1.7306209014481424
+      ]
+    },
+    {
+      "style": "barcelona-mosaic",
+      "scope": "interior",
+      "role": "wood",
+      "asset": "oak",
+      "pigment": [
+        0.4232676699760063,
+        0.22696587349938613,
+        0.09989872823822872
+      ],
+      "basePigment": [
+        0.4232676699760063,
+        0.22696587349938613,
+        0.09989872823822872
+      ],
+      "sourceId": "oak_veneer_02",
+      "sourceFile": "oak_veneer_02_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "barcelona-mosaic/joinery",
+        "category": "joinery",
+        "material": "oak",
+        "color": "#ae8359",
+        "texture": "brushed-grain",
+        "seed": 3562486390,
+        "label": "Barcelona Mosaic · Oak · Wire-brushed grain",
+        "textureKey": "barcelona-mosaic/joinery/oak/brushed-grain/3562486390",
+        "family": "wood",
+        "frequency": 9,
+        "fineFrequency": 46,
+        "amplitude": 0.064,
+        "roughness": 0.624,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "barcelona-mosaic/interior/wood",
+      "viewMeters": 0.4,
+      "file": "36f179caf9f840ee5daa_swatch.jpg",
+      "bytes": 2033,
+      "sha256": "c7ae1a1a0c3371ed851b0001fa703dcd14420a4f2f239ff4531b5b7bc64f28dd",
+      "meanSrgb": [
+        168.6548046875,
+        126.5654296875,
+        86.3216796875
+      ],
+      "stdSrgb": [
+        1.6564800432627176,
+        1.6139335351846593,
+        1.658100001854503
+      ]
+    },
+    {
+      "style": "barcelona-mosaic",
+      "scope": "interior",
+      "role": "floor",
+      "asset": "terrazzo",
+      "pigment": [
+        0.43415363616478553,
+        0.24620132669705552,
+        0.10946171076915331
+      ],
+      "basePigment": [
+        0.43415363616478553,
+        0.24620132669705552,
+        0.10946171076915331
+      ],
+      "sourceId": "terrazzo_tiles",
+      "sourceFile": "terrazzo_tiles_diffuse.jpg",
+      "meters": [
+        2,
+        2
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "barcelona-mosaic/floor",
+        "category": "floor",
+        "material": "terrazzo",
+        "color": "#b0885d",
+        "texture": "split-strata",
+        "seed": 149979373,
+        "label": "Barcelona Mosaic · Terrazzo · Split strata",
+        "textureKey": "barcelona-mosaic/floor/terrazzo/split-strata/149979373",
+        "family": "stone",
+        "frequency": 8,
+        "fineFrequency": 34,
+        "amplitude": 0.127,
+        "roughness": 0.49400000000000005,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "barcelona-mosaic/interior/floor",
+      "viewMeters": 1.2,
+      "file": "d3ed94cedbb5fa463b98_swatch.jpg",
+      "bytes": 5608,
+      "sha256": "c34ee08ed4f2e7ea0265ad54a1575d7b123c5564f6653f0efb83b32b56a1c344",
+      "meanSrgb": [
+        161.9828125,
+        122.4481640625,
+        81.9469921875
+      ],
+      "stdSrgb": [
+        10.197484442981207,
+        8.832391587819492,
+        7.446604376110919
+      ]
+    },
+    {
+      "style": "barcelona-mosaic",
+      "scope": "interior",
+      "role": "fabric",
+      "asset": "linen",
+      "pigment": [
+        0.623960391667596,
+        0.4178850708380236,
+        0.3139887133649649
+      ],
+      "basePigment": [
+        0.623960391667596,
+        0.4178850708380236,
+        0.3139887133649649
+      ],
+      "sourceId": "rough_linen",
+      "sourceFile": "rough_linen_diffuse.jpg",
+      "meters": [
+        0.2707081392676629,
+        0.27129998803138733
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "barcelona-mosaic/fabric",
+        "category": "fabric",
+        "material": "woven",
+        "color": "#cfad98",
+        "texture": "plain-weave",
+        "seed": 3267806179,
+        "label": "Barcelona Mosaic · Woven · Plain weave",
+        "textureKey": "barcelona-mosaic/fabric/woven/plain-weave/3267806179",
+        "family": "fabric",
+        "frequency": 6,
+        "fineFrequency": 35,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.848,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "barcelona-mosaic/interior/fabric",
+      "viewMeters": 0.18,
+      "file": "2479c7330a43f23566e7_swatch.jpg",
+      "bytes": 3253,
+      "sha256": "5167585b9610284da8b80964c5ad83098787ebab1a6a2d8253c3c8f533e75c7a",
+      "meanSrgb": [
+        199.367890625,
+        167.364453125,
+        146.367890625
+      ],
+      "stdSrgb": [
+        3.1350912447708117,
+        3.1341095497250464,
+        3.1316629349338667
+      ]
+    },
+    {
+      "style": "bronze-pavilion",
+      "scope": "exterior",
+      "role": "wall",
+      "pigment": [
+        0.3231432091022285,
+        0.21586050010324417,
+        0.10946171076915331
+      ],
+      "basePigment": [
+        0.3231432091022285,
+        0.21586050010324417,
+        0.10946171076915331
+      ],
+      "sourceId": "procedural:bronze",
+      "colorMode": "procedural",
+      "meters": [
+        1,
+        1
+      ],
+      "width": 256,
+      "height": 256,
+      "key": "bronze-pavilion/exterior/wall",
+      "viewMeters": 0.8,
+      "file": "3c41bc0cc1dba728a74c_swatch.jpg",
+      "bytes": 1614,
+      "sha256": "ba27a9aa297ade0476076d40c7d939725787bc1e696f2cae50244968c28ff011",
+      "meanSrgb": [
+        144.5657421875,
+        120.4832421875,
+        86.7307421875
+      ],
+      "stdSrgb": [
+        2.226714191310328,
+        2.3522496786522593,
+        2.0646485579652634
+      ],
+      "asset": "procedural:bronze"
+    },
+    {
+      "style": "bronze-pavilion",
+      "scope": "exterior",
+      "role": "wood",
+      "asset": "walnut",
+      "pigment": [
+        0.13843161502267545,
+        0.08021982030622662,
+        0.04666508633021928
+      ],
+      "basePigment": [
+        0.13843161502267545,
+        0.08021982030622662,
+        0.04666508633021928
+      ],
+      "sourceId": "natural_walnut_veneer",
+      "sourceFile": "natural_walnut_veneer_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "bronze-pavilion/timber",
+        "category": "timber",
+        "material": "walnut",
+        "color": "#68503d",
+        "texture": "fine-grain",
+        "seed": 509853347,
+        "label": "Bronze Pavilion · Walnut · Fine grain",
+        "textureKey": "bronze-pavilion/timber/walnut/fine-grain/509853347",
+        "family": "wood",
+        "frequency": 6,
+        "fineFrequency": 62,
+        "amplitude": 0.118,
+        "roughness": 0.652,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "bronze-pavilion/exterior/wood",
+      "viewMeters": 0.4,
+      "file": "6809d572e404162c5f3c_swatch.jpg",
+      "bytes": 3654,
+      "sha256": "c395a1f265f563d20712de3f78ffaaaf959ac41f870340825f9caa901d5b47d0",
+      "meanSrgb": [
+        96.8304296875,
+        73.5711328125,
+        55.748203125
+      ],
+      "stdSrgb": [
+        6.152403288278412,
+        6.26067359578706,
+        6.064293927056988
+      ]
+    },
+    {
+      "style": "bronze-pavilion",
+      "scope": "exterior",
+      "role": "floor",
+      "asset": "marble",
+      "pigment": [
+        0.25818285291079235,
+        0.181164244239483,
+        0.12213877222015301
+      ],
+      "basePigment": [
+        0.25818285291079235,
+        0.181164244239483,
+        0.12213877222015301
+      ],
+      "sourceId": "Marble012",
+      "sourceFile": "Marble012_diffuse.jpg",
+      "meters": [
+        2,
+        2
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "bronze-pavilion/terrace",
+        "category": "terrace",
+        "material": "marble",
+        "color": "#8b7662",
+        "texture": "pitted",
+        "seed": 269085634,
+        "label": "Bronze Pavilion · Marble · Pitted stone",
+        "textureKey": "bronze-pavilion/terrace/marble/pitted/269085634",
+        "family": "stone",
+        "frequency": 5,
+        "fineFrequency": 59,
+        "amplitude": 0.118,
+        "roughness": 0.55,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "bronze-pavilion/exterior/floor",
+      "viewMeters": 1.2,
+      "file": "4953d1a2de75e64ccfe9_swatch.jpg",
+      "bytes": 4062,
+      "sha256": "42a755c2a497a9de27f0bb2ca03a1613ae35b53db27c47fe9304ff141bb4075c",
+      "meanSrgb": [
+        132.62078125,
+        112.220703125,
+        93.933515625
+      ],
+      "stdSrgb": [
+        6.69761660142237,
+        5.886660726219512,
+        5.383854783320285
+      ]
+    },
+    {
+      "style": "bronze-pavilion",
+      "scope": "exterior",
+      "role": "fabric",
+      "asset": "linen",
+      "pigment": [
+        0.5840784178830671,
+        0.4793201830913402,
+        0.3371636150376657
+      ],
+      "basePigment": [
+        0.5840784178830671,
+        0.4793201830913402,
+        0.3371636150376657
+      ],
+      "sourceId": "rough_linen",
+      "sourceFile": "rough_linen_diffuse.jpg",
+      "meters": [
+        0.2707081392676629,
+        0.27129998803138733
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "bronze-pavilion/outdoorFabric",
+        "category": "outdoorFabric",
+        "material": "linen",
+        "color": "#c9b89d",
+        "texture": "looped",
+        "seed": 3287132917,
+        "label": "Bronze Pavilion · Linen · Looped weave",
+        "textureKey": "bronze-pavilion/outdoorFabric/linen/looped/3287132917",
+        "family": "fabric",
+        "frequency": 8,
+        "fineFrequency": 43,
+        "amplitude": 0.064,
+        "roughness": 0.834,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "bronze-pavilion/exterior/fabric",
+      "viewMeters": 0.18,
+      "file": "bc8e6333c212c9f6ce42_swatch.jpg",
+      "bytes": 2911,
+      "sha256": "9808bf3968da170f8ebd11c90f7113f467f2f8981a444b3e0d271b90d9a8b525",
+      "meanSrgb": [
+        194.86078125,
+        177.86828125,
+        151.86828125
+      ],
+      "stdSrgb": [
+        2.4133565867168785,
+        2.4085122837342965,
+        2.4085122837342965
+      ]
+    },
+    {
+      "style": "bronze-pavilion",
+      "scope": "interior",
+      "role": "wall",
+      "asset": "concrete",
+      "pigment": [
+        0.4396571738310091,
+        0.33245153633549385,
+        0.20863687013464577
+      ],
+      "basePigment": [
+        0.4396571738310091,
+        0.33245153633549385,
+        0.20863687013464577
+      ],
+      "sourceId": "Concrete034",
+      "sourceFile": "Concrete034_diffuse.jpg",
+      "meters": [
+        1.1,
+        0.55
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "bronze-pavilion/wall",
+        "category": "wall",
+        "material": "microcement",
+        "color": "#b19c7e",
+        "texture": "aggregate",
+        "seed": 1365207518,
+        "label": "Bronze Pavilion · Microcement · Mineral aggregate",
+        "textureKey": "bronze-pavilion/wall/microcement/aggregate/1365207518",
+        "family": "plaster",
+        "frequency": 9,
+        "fineFrequency": 33,
+        "amplitude": 0.055,
+        "roughness": 0.888,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "bronze-pavilion/interior/wall",
+      "viewMeters": 0.8,
+      "file": "39ebdcfaa82589e88421_swatch.jpg",
+      "bytes": 1335,
+      "sha256": "228f5fdd3e57157f62ce64b79450e2ad9f9e0391dc7d44035070ca5068e86717",
+      "meanSrgb": [
+        172.8358203125,
+        152.2083203125,
+        123.0558203125
+      ],
+      "stdSrgb": [
+        1.2573681711069997,
+        1.4411641856144175,
+        1.2302062957942637
+      ]
+    },
+    {
+      "style": "bronze-pavilion",
+      "scope": "interior",
+      "role": "wood",
+      "asset": "walnut",
+      "pigment": [
+        0.171441100722554,
+        0.10946171076915331,
+        0.061246054224174035
+      ],
+      "basePigment": [
+        0.171441100722554,
+        0.10946171076915331,
+        0.061246054224174035
+      ],
+      "sourceId": "natural_walnut_veneer",
+      "sourceFile": "natural_walnut_veneer_diffuse.jpg",
+      "meters": [
+        1,
+        1
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "bronze-pavilion/joinery",
+        "category": "joinery",
+        "material": "walnut",
+        "color": "#735d46",
+        "texture": "cross-grain",
+        "seed": 1530113584,
+        "label": "Bronze Pavilion · Walnut · Cross grain",
+        "textureKey": "bronze-pavilion/joinery/walnut/cross-grain/1530113584",
+        "family": "wood",
+        "frequency": 3,
+        "fineFrequency": 36,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.5539999999999999,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "bronze-pavilion/interior/wood",
+      "viewMeters": 0.4,
+      "file": "5f8e5b507feaf8ac9944_swatch.jpg",
+      "bytes": 3280,
+      "sha256": "45939ebdfed2157bb281a88b2783c72fb086f8a8aa9f5fa18d52fa9b436422ec",
+      "meanSrgb": [
+        108.8783203125,
+        87.06890625,
+        64.4046875
+      ],
+      "stdSrgb": [
+        6.112947222179323,
+        6.1433476768542965,
+        5.742207482958427
+      ]
+    },
+    {
+      "style": "bronze-pavilion",
+      "scope": "interior",
+      "role": "floor",
+      "asset": "slate-floor",
+      "pigment": [
+        0.1844749944900301,
+        0.11443537381770343,
+        0.06480326668529614
+      ],
+      "basePigment": [
+        0.1844749944900301,
+        0.11443537381770343,
+        0.06480326668529614
+      ],
+      "sourceId": "slate_floor",
+      "sourceFile": "slate_floor_diffuse.jpg",
+      "meters": [
+        2.2899999618530273,
+        2.2900002002716064
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "bronze-pavilion/floor",
+        "category": "floor",
+        "material": "slate-floor",
+        "color": "#775f48",
+        "texture": "pitted",
+        "seed": 1300137391,
+        "label": "Bronze Pavilion · Slate Floor · Pitted stone",
+        "textureKey": "bronze-pavilion/floor/slate-floor/pitted/1300137391",
+        "family": "stone",
+        "frequency": 10,
+        "fineFrequency": 47,
+        "amplitude": 0.055,
+        "roughness": 0.49400000000000005,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "key": "bronze-pavilion/interior/floor",
+      "viewMeters": 1.2,
+      "file": "fc4c7db2652990ab7abf_swatch.jpg",
+      "bytes": 4569,
+      "sha256": "5c05ebe28cfcd9844c24b03e9441f565dd744ad90b6cd8e049001c151311f2b7",
+      "meanSrgb": [
+        111.529140625,
+        88.461953125,
+        67.4425
+      ],
+      "stdSrgb": [
+        5.396187387774265,
+        4.61496776102525,
+        3.205313947182082
+      ]
+    },
+    {
+      "style": "bronze-pavilion",
+      "scope": "interior",
+      "role": "fabric",
+      "asset": "linen",
+      "pigment": [
+        0.5583403896257968,
+        0.4396571738310091,
+        0.3005437944049895
+      ],
+      "basePigment": [
+        0.5583403896257968,
+        0.4396571738310091,
+        0.3005437944049895
+      ],
+      "sourceId": "rough_linen",
+      "sourceFile": "rough_linen_diffuse.jpg",
+      "meters": [
+        0.2707081392676629,
+        0.27129998803138733
+      ],
+      "colorMode": "palette",
+      "variant": {
+        "id": "bronze-pavilion/fabric",
+        "category": "fabric",
+        "material": "fine",
+        "color": "#c5b195",
+        "texture": "plain-weave",
+        "seed": 796173345,
+        "label": "Bronze Pavilion · Fine · Plain weave",
+        "textureKey": "bronze-pavilion/fabric/fine/plain-weave/796173345",
+        "family": "fabric",
+        "frequency": 4,
+        "fineFrequency": 53,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.904,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "key": "bronze-pavilion/interior/fabric",
+      "viewMeters": 0.18,
+      "file": "e616be2572b96327565c_swatch.jpg",
+      "bytes": 3416,
+      "sha256": "f7914778d471d9188cc3c7069d8dea4080554a4bf3576fd2844ac9d613557610",
+      "meanSrgb": [
+        189.9640234375,
+        169.9640234375,
+        142.9640234375
+      ],
+      "stdSrgb": [
+        3.4612467586767233,
+        3.4612467586767233,
+        3.4612467586767233
       ]
     }
   ]

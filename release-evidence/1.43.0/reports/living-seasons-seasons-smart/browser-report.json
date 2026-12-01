@@ -1,0 +1,1204 @@
+{
+  "version": "1.43.0",
+  "status": "passed",
+  "startedAt": "2026-12-01T16:29:37.736Z",
+  "checks": [
+    "Peak-winter snow changes real pixels, follows the selected date, respects the bounded budget and stops falling with motion off",
+    "Spring and autumn expose their own rendered seasonal accents without enabling snow",
+    "Warm, cinema and party modes produce distinct rendered night scenes; reduced motion and scene-motion off keep the party phase fixed",
+    "Interior and exterior smart dimmers are independent, including when legacy garden lights are disabled",
+    "The dedicated interior renderer includes the cove and kitchen fixtures and a bounded three-source task-light pool"
+  ],
+  "scenarios": [
+    {
+      "id": "winter",
+      "diagnostics": {
+        "season": {
+          "enabled": true,
+          "date": "2026-01-15",
+          "season": "winter",
+          "snow": 1,
+          "groundCells": 415,
+          "roofTriangles": 35,
+          "seasonalAccents": 0,
+          "snowflakes": 128,
+          "snowfallActive": false,
+          "maximumSnowflakes": 128,
+          "drawCalls": 3,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "weatherSource": "illustrative-selected-date",
+          "analysisGeometryChanged": false
+        },
+        "smart": {
+          "state": {
+            "enabled": true,
+            "scene": "warm",
+            "activation": 0,
+            "interiorLevel": 0.7,
+            "interiorStrength": 0,
+            "exteriorStrength": 0,
+            "taskStrength": 0,
+            "colors": [
+              "#ffd8a5",
+              "#ffe6c8",
+              "#f8bf82"
+            ],
+            "phase": 0,
+            "dynamic": false
+          },
+          "exterior": {
+            "enabled": true,
+            "eavesNodes": 51,
+            "fixtureCount": 69,
+            "additionalLights": 2,
+            "maximumAdditionalLights": 2,
+            "shadowMaps": 0,
+            "drawCalls": 4,
+            "deviceIntegration": false,
+            "sources": [
+              {
+                "role": "Exterior eaves",
+                "product": "Govee Permanent Outdoor Lights Pro",
+                "model": "H706A",
+                "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+                "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+              },
+              {
+                "role": "Interior coves and cabinets",
+                "product": "Govee COB Strip Light 2 Pro",
+                "model": "H1AA5",
+                "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+                "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+              },
+              {
+                "role": "Television bias",
+                "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+                "model": "H66A1",
+                "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+                "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+              },
+              {
+                "role": "Interior floor accents",
+                "product": "Govee Floor Lamp 3",
+                "model": "H16B0",
+                "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+                "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+              },
+              {
+                "role": "Terrace perimeter",
+                "product": "Govee RGBIC Outdoor Neon Rope Light",
+                "model": "H61A8",
+                "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+                "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+              }
+            ]
+          },
+          "interior": {
+            "enabled": true,
+            "interiorFixtures": 94,
+            "pointLights": 5,
+            "shadowMaps": 0
+          }
+        },
+        "motion": false,
+        "frames": 6
+      }
+    },
+    {
+      "id": "snow-toggle",
+      "pixels": {
+        "changed": 27699,
+        "pixels": 562686,
+        "ratio": 0.04922638914065749
+      }
+    },
+    {
+      "id": "autumn",
+      "diagnostics": {
+        "season": {
+          "enabled": true,
+          "date": "2026-10-10",
+          "season": "autumn",
+          "snow": 0,
+          "groundCells": 0,
+          "roofTriangles": 0,
+          "seasonalAccents": 144,
+          "snowflakes": 0,
+          "snowfallActive": false,
+          "maximumSnowflakes": 128,
+          "drawCalls": 1,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "weatherSource": "illustrative-selected-date",
+          "analysisGeometryChanged": false
+        },
+        "smart": {
+          "state": {
+            "enabled": true,
+            "scene": "warm",
+            "activation": 0,
+            "interiorLevel": 0.7,
+            "interiorStrength": 0,
+            "exteriorStrength": 0,
+            "taskStrength": 0,
+            "colors": [
+              "#ffd8a5",
+              "#ffe6c8",
+              "#f8bf82"
+            ],
+            "phase": 0,
+            "dynamic": false
+          },
+          "exterior": {
+            "enabled": true,
+            "eavesNodes": 51,
+            "fixtureCount": 69,
+            "additionalLights": 2,
+            "maximumAdditionalLights": 2,
+            "shadowMaps": 0,
+            "drawCalls": 4,
+            "deviceIntegration": false,
+            "sources": [
+              {
+                "role": "Exterior eaves",
+                "product": "Govee Permanent Outdoor Lights Pro",
+                "model": "H706A",
+                "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+                "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+              },
+              {
+                "role": "Interior coves and cabinets",
+                "product": "Govee COB Strip Light 2 Pro",
+                "model": "H1AA5",
+                "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+                "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+              },
+              {
+                "role": "Television bias",
+                "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+                "model": "H66A1",
+                "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+                "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+              },
+              {
+                "role": "Interior floor accents",
+                "product": "Govee Floor Lamp 3",
+                "model": "H16B0",
+                "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+                "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+              },
+              {
+                "role": "Terrace perimeter",
+                "product": "Govee RGBIC Outdoor Neon Rope Light",
+                "model": "H61A8",
+                "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+                "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+              }
+            ]
+          },
+          "interior": {
+            "enabled": true,
+            "interiorFixtures": 94,
+            "pointLights": 5,
+            "shadowMaps": 0
+          }
+        },
+        "motion": false,
+        "frames": 14
+      }
+    },
+    {
+      "id": "spring",
+      "diagnostics": {
+        "season": {
+          "enabled": true,
+          "date": "2026-04-20",
+          "season": "spring",
+          "snow": 0,
+          "groundCells": 0,
+          "roofTriangles": 0,
+          "seasonalAccents": 144,
+          "snowflakes": 0,
+          "snowfallActive": false,
+          "maximumSnowflakes": 128,
+          "drawCalls": 1,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "weatherSource": "illustrative-selected-date",
+          "analysisGeometryChanged": false
+        },
+        "smart": {
+          "state": {
+            "enabled": true,
+            "scene": "warm",
+            "activation": 0,
+            "interiorLevel": 0.7,
+            "interiorStrength": 0,
+            "exteriorStrength": 0,
+            "taskStrength": 0,
+            "colors": [
+              "#ffd8a5",
+              "#ffe6c8",
+              "#f8bf82"
+            ],
+            "phase": 0,
+            "dynamic": false
+          },
+          "exterior": {
+            "enabled": true,
+            "eavesNodes": 51,
+            "fixtureCount": 69,
+            "additionalLights": 2,
+            "maximumAdditionalLights": 2,
+            "shadowMaps": 0,
+            "drawCalls": 4,
+            "deviceIntegration": false,
+            "sources": [
+              {
+                "role": "Exterior eaves",
+                "product": "Govee Permanent Outdoor Lights Pro",
+                "model": "H706A",
+                "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+                "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+              },
+              {
+                "role": "Interior coves and cabinets",
+                "product": "Govee COB Strip Light 2 Pro",
+                "model": "H1AA5",
+                "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+                "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+              },
+              {
+                "role": "Television bias",
+                "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+                "model": "H66A1",
+                "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+                "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+              },
+              {
+                "role": "Interior floor accents",
+                "product": "Govee Floor Lamp 3",
+                "model": "H16B0",
+                "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+                "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+              },
+              {
+                "role": "Terrace perimeter",
+                "product": "Govee RGBIC Outdoor Neon Rope Light",
+                "model": "H61A8",
+                "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+                "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+              }
+            ]
+          },
+          "interior": {
+            "enabled": true,
+            "interiorFixtures": 94,
+            "pointLights": 5,
+            "shadowMaps": 0
+          }
+        },
+        "motion": false,
+        "frames": 18
+      }
+    },
+    {
+      "id": "warm",
+      "diagnostics": {
+        "season": {
+          "enabled": true,
+          "date": "2026-06-21",
+          "season": "summer",
+          "snow": 0,
+          "groundCells": 0,
+          "roofTriangles": 0,
+          "seasonalAccents": 50,
+          "snowflakes": 0,
+          "snowfallActive": false,
+          "maximumSnowflakes": 128,
+          "drawCalls": 1,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "weatherSource": "illustrative-selected-date",
+          "analysisGeometryChanged": false
+        },
+        "smart": {
+          "state": {
+            "enabled": true,
+            "scene": "warm",
+            "activation": 1,
+            "interiorLevel": 0.7,
+            "interiorStrength": 0.7,
+            "exteriorStrength": 0.6,
+            "taskStrength": 0.5249999999999999,
+            "colors": [
+              "#ffd8a5",
+              "#ffe6c8",
+              "#f8bf82"
+            ],
+            "phase": 0,
+            "dynamic": false
+          },
+          "exterior": {
+            "enabled": true,
+            "eavesNodes": 51,
+            "fixtureCount": 69,
+            "additionalLights": 2,
+            "maximumAdditionalLights": 2,
+            "shadowMaps": 0,
+            "drawCalls": 4,
+            "deviceIntegration": false,
+            "sources": [
+              {
+                "role": "Exterior eaves",
+                "product": "Govee Permanent Outdoor Lights Pro",
+                "model": "H706A",
+                "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+                "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+              },
+              {
+                "role": "Interior coves and cabinets",
+                "product": "Govee COB Strip Light 2 Pro",
+                "model": "H1AA5",
+                "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+                "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+              },
+              {
+                "role": "Television bias",
+                "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+                "model": "H66A1",
+                "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+                "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+              },
+              {
+                "role": "Interior floor accents",
+                "product": "Govee Floor Lamp 3",
+                "model": "H16B0",
+                "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+                "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+              },
+              {
+                "role": "Terrace perimeter",
+                "product": "Govee RGBIC Outdoor Neon Rope Light",
+                "model": "H61A8",
+                "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+                "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+              }
+            ]
+          },
+          "interior": {
+            "enabled": true,
+            "interiorFixtures": 94,
+            "pointLights": 5,
+            "shadowMaps": 0
+          }
+        },
+        "motion": false,
+        "frames": 24
+      }
+    },
+    {
+      "id": "cinema",
+      "diagnostics": {
+        "season": {
+          "enabled": true,
+          "date": "2026-06-21",
+          "season": "summer",
+          "snow": 0,
+          "groundCells": 0,
+          "roofTriangles": 0,
+          "seasonalAccents": 50,
+          "snowflakes": 0,
+          "snowfallActive": false,
+          "maximumSnowflakes": 128,
+          "drawCalls": 1,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "weatherSource": "illustrative-selected-date",
+          "analysisGeometryChanged": false
+        },
+        "smart": {
+          "state": {
+            "enabled": true,
+            "scene": "cinema",
+            "activation": 1,
+            "interiorLevel": 0.7,
+            "interiorStrength": 0.16799999999999998,
+            "exteriorStrength": 0.192,
+            "taskStrength": 0.5249999999999999,
+            "colors": [
+              "#b8cdf2",
+              "#e1e7f2",
+              "#e4bc83"
+            ],
+            "phase": 0,
+            "dynamic": false
+          },
+          "exterior": {
+            "enabled": true,
+            "eavesNodes": 51,
+            "fixtureCount": 69,
+            "additionalLights": 2,
+            "maximumAdditionalLights": 2,
+            "shadowMaps": 0,
+            "drawCalls": 4,
+            "deviceIntegration": false,
+            "sources": [
+              {
+                "role": "Exterior eaves",
+                "product": "Govee Permanent Outdoor Lights Pro",
+                "model": "H706A",
+                "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+                "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+              },
+              {
+                "role": "Interior coves and cabinets",
+                "product": "Govee COB Strip Light 2 Pro",
+                "model": "H1AA5",
+                "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+                "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+              },
+              {
+                "role": "Television bias",
+                "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+                "model": "H66A1",
+                "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+                "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+              },
+              {
+                "role": "Interior floor accents",
+                "product": "Govee Floor Lamp 3",
+                "model": "H16B0",
+                "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+                "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+              },
+              {
+                "role": "Terrace perimeter",
+                "product": "Govee RGBIC Outdoor Neon Rope Light",
+                "model": "H61A8",
+                "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+                "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+              }
+            ]
+          },
+          "interior": {
+            "enabled": true,
+            "interiorFixtures": 94,
+            "pointLights": 5,
+            "shadowMaps": 0
+          }
+        },
+        "motion": false,
+        "frames": 26
+      },
+      "pixels": {
+        "changed": 18129,
+        "pixels": 562686,
+        "ratio": 0.03221867968991587
+      }
+    },
+    {
+      "id": "party",
+      "diagnostics": {
+        "season": {
+          "enabled": true,
+          "date": "2026-06-21",
+          "season": "summer",
+          "snow": 0,
+          "groundCells": 0,
+          "roofTriangles": 0,
+          "seasonalAccents": 50,
+          "snowflakes": 0,
+          "snowfallActive": false,
+          "maximumSnowflakes": 128,
+          "drawCalls": 1,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "weatherSource": "illustrative-selected-date",
+          "analysisGeometryChanged": false
+        },
+        "smart": {
+          "state": {
+            "enabled": true,
+            "scene": "party",
+            "activation": 1,
+            "interiorLevel": 0.7,
+            "interiorStrength": 0.504,
+            "exteriorStrength": 0.552,
+            "taskStrength": 0.5249999999999999,
+            "colors": [
+              "#f28bbc",
+              "#76e5ec",
+              "#ffd48a"
+            ],
+            "phase": 0,
+            "dynamic": false
+          },
+          "exterior": {
+            "enabled": true,
+            "eavesNodes": 51,
+            "fixtureCount": 69,
+            "additionalLights": 2,
+            "maximumAdditionalLights": 2,
+            "shadowMaps": 0,
+            "drawCalls": 4,
+            "deviceIntegration": false,
+            "sources": [
+              {
+                "role": "Exterior eaves",
+                "product": "Govee Permanent Outdoor Lights Pro",
+                "model": "H706A",
+                "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+                "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+              },
+              {
+                "role": "Interior coves and cabinets",
+                "product": "Govee COB Strip Light 2 Pro",
+                "model": "H1AA5",
+                "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+                "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+              },
+              {
+                "role": "Television bias",
+                "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+                "model": "H66A1",
+                "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+                "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+              },
+              {
+                "role": "Interior floor accents",
+                "product": "Govee Floor Lamp 3",
+                "model": "H16B0",
+                "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+                "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+              },
+              {
+                "role": "Terrace perimeter",
+                "product": "Govee RGBIC Outdoor Neon Rope Light",
+                "model": "H61A8",
+                "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+                "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+              }
+            ]
+          },
+          "interior": {
+            "enabled": true,
+            "interiorFixtures": 94,
+            "pointLights": 5,
+            "shadowMaps": 0
+          }
+        },
+        "motion": false,
+        "frames": 27
+      },
+      "pixels": {
+        "changed": 16152,
+        "pixels": 562686,
+        "ratio": 0.028705174822192127
+      }
+    },
+    {
+      "id": "interior-off-exterior-on",
+      "diagnostics": {
+        "season": {
+          "enabled": true,
+          "date": "2026-06-21",
+          "season": "summer",
+          "snow": 0,
+          "groundCells": 0,
+          "roofTriangles": 0,
+          "seasonalAccents": 50,
+          "snowflakes": 0,
+          "snowfallActive": false,
+          "maximumSnowflakes": 128,
+          "drawCalls": 1,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "weatherSource": "illustrative-selected-date",
+          "analysisGeometryChanged": false
+        },
+        "smart": {
+          "state": {
+            "enabled": true,
+            "scene": "warm",
+            "activation": 1,
+            "interiorLevel": 0,
+            "interiorStrength": 0,
+            "exteriorStrength": 0.6,
+            "taskStrength": 0,
+            "colors": [
+              "#ffd8a5",
+              "#ffe6c8",
+              "#f8bf82"
+            ],
+            "phase": 0,
+            "dynamic": false
+          },
+          "exterior": {
+            "enabled": true,
+            "eavesNodes": 51,
+            "fixtureCount": 69,
+            "additionalLights": 2,
+            "maximumAdditionalLights": 2,
+            "shadowMaps": 0,
+            "drawCalls": 4,
+            "deviceIntegration": false,
+            "sources": [
+              {
+                "role": "Exterior eaves",
+                "product": "Govee Permanent Outdoor Lights Pro",
+                "model": "H706A",
+                "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+                "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+              },
+              {
+                "role": "Interior coves and cabinets",
+                "product": "Govee COB Strip Light 2 Pro",
+                "model": "H1AA5",
+                "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+                "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+              },
+              {
+                "role": "Television bias",
+                "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+                "model": "H66A1",
+                "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+                "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+              },
+              {
+                "role": "Interior floor accents",
+                "product": "Govee Floor Lamp 3",
+                "model": "H16B0",
+                "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+                "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+              },
+              {
+                "role": "Terrace perimeter",
+                "product": "Govee RGBIC Outdoor Neon Rope Light",
+                "model": "H61A8",
+                "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+                "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+              }
+            ]
+          },
+          "interior": {
+            "enabled": true,
+            "interiorFixtures": 94,
+            "pointLights": 5,
+            "shadowMaps": 0
+          }
+        },
+        "motion": false,
+        "frames": 30
+      }
+    },
+    {
+      "id": "exterior-off-interior-on",
+      "diagnostics": {
+        "season": {
+          "enabled": true,
+          "date": "2026-06-21",
+          "season": "summer",
+          "snow": 0,
+          "groundCells": 0,
+          "roofTriangles": 0,
+          "seasonalAccents": 50,
+          "snowflakes": 0,
+          "snowfallActive": false,
+          "maximumSnowflakes": 128,
+          "drawCalls": 1,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "weatherSource": "illustrative-selected-date",
+          "analysisGeometryChanged": false
+        },
+        "smart": {
+          "state": {
+            "enabled": true,
+            "scene": "warm",
+            "activation": 1,
+            "interiorLevel": 0.7,
+            "interiorStrength": 0.7,
+            "exteriorStrength": 0,
+            "taskStrength": 0.5249999999999999,
+            "colors": [
+              "#ffd8a5",
+              "#ffe6c8",
+              "#f8bf82"
+            ],
+            "phase": 0,
+            "dynamic": false
+          },
+          "exterior": {
+            "enabled": true,
+            "eavesNodes": 51,
+            "fixtureCount": 69,
+            "additionalLights": 2,
+            "maximumAdditionalLights": 2,
+            "shadowMaps": 0,
+            "drawCalls": 4,
+            "deviceIntegration": false,
+            "sources": [
+              {
+                "role": "Exterior eaves",
+                "product": "Govee Permanent Outdoor Lights Pro",
+                "model": "H706A",
+                "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+                "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+              },
+              {
+                "role": "Interior coves and cabinets",
+                "product": "Govee COB Strip Light 2 Pro",
+                "model": "H1AA5",
+                "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+                "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+              },
+              {
+                "role": "Television bias",
+                "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+                "model": "H66A1",
+                "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+                "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+              },
+              {
+                "role": "Interior floor accents",
+                "product": "Govee Floor Lamp 3",
+                "model": "H16B0",
+                "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+                "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+              },
+              {
+                "role": "Terrace perimeter",
+                "product": "Govee RGBIC Outdoor Neon Rope Light",
+                "model": "H61A8",
+                "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+                "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+              }
+            ]
+          },
+          "interior": {
+            "enabled": true,
+            "interiorFixtures": 94,
+            "pointLights": 5,
+            "shadowMaps": 0
+          }
+        },
+        "motion": false,
+        "frames": 31
+      }
+    },
+    {
+      "id": "legacy-garden-off",
+      "diagnostics": {
+        "season": {
+          "enabled": true,
+          "date": "2026-06-21",
+          "season": "summer",
+          "snow": 0,
+          "groundCells": 0,
+          "roofTriangles": 0,
+          "seasonalAccents": 50,
+          "snowflakes": 0,
+          "snowfallActive": false,
+          "maximumSnowflakes": 128,
+          "drawCalls": 1,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "weatherSource": "illustrative-selected-date",
+          "analysisGeometryChanged": false
+        },
+        "smart": {
+          "state": {
+            "enabled": true,
+            "scene": "warm",
+            "activation": 1,
+            "interiorLevel": 0.7,
+            "interiorStrength": 0.7,
+            "exteriorStrength": 0.6,
+            "taskStrength": 0.5249999999999999,
+            "colors": [
+              "#ffd8a5",
+              "#ffe6c8",
+              "#f8bf82"
+            ],
+            "phase": 0,
+            "dynamic": false
+          },
+          "exterior": {
+            "enabled": true,
+            "eavesNodes": 51,
+            "fixtureCount": 69,
+            "additionalLights": 2,
+            "maximumAdditionalLights": 2,
+            "shadowMaps": 0,
+            "drawCalls": 4,
+            "deviceIntegration": false,
+            "sources": [
+              {
+                "role": "Exterior eaves",
+                "product": "Govee Permanent Outdoor Lights Pro",
+                "model": "H706A",
+                "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+                "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+              },
+              {
+                "role": "Interior coves and cabinets",
+                "product": "Govee COB Strip Light 2 Pro",
+                "model": "H1AA5",
+                "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+                "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+              },
+              {
+                "role": "Television bias",
+                "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+                "model": "H66A1",
+                "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+                "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+              },
+              {
+                "role": "Interior floor accents",
+                "product": "Govee Floor Lamp 3",
+                "model": "H16B0",
+                "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+                "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+              },
+              {
+                "role": "Terrace perimeter",
+                "product": "Govee RGBIC Outdoor Neon Rope Light",
+                "model": "H61A8",
+                "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+                "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+              }
+            ]
+          },
+          "interior": {
+            "enabled": true,
+            "interiorFixtures": 94,
+            "pointLights": 5,
+            "shadowMaps": 0
+          }
+        },
+        "motion": false,
+        "frames": 32
+      }
+    },
+    {
+      "id": "interior-warm",
+      "diagnostics": {
+        "available": true,
+        "visible": true,
+        "interacting": false,
+        "view": "dollhouse",
+        "styleId": "hidden-bali",
+        "roomId": "dining",
+        "floor": "ground",
+        "layout": "renovation",
+        "wallCount": 11,
+        "furnitureCount": 50,
+        "meshes": 126,
+        "drawCalls": 135,
+        "triangles": 342341,
+        "frames": 3,
+        "framePending": false,
+        "camera": [
+          13.168423394377708,
+          16.381286107944,
+          20.605716261523657
+        ],
+        "eyeHeight": 1.57,
+        "contextSource": "shared-site-model",
+        "contextKey": "19:true,false,-10.395635022687257,2026-06-21,false,-0.6469869257143495,-0.7408426310093846,-0.18044421307924408,8.80748335718152,22.788454258433386,2.9645041689871197,1,0.45,0.65,0.3,0.6,0.7,true,warm,70,60|ground|dollhouse",
+        "renovationFeatures": [
+          "Teak canopy beds and woven seating",
+          "Cane cabinet doors and timber screens",
+          "Battened ceilings with basket pendants"
+        ],
+        "smartLighting": {
+          "enabled": true,
+          "fixtureCount": 30,
+          "coveRuns": 23,
+          "cabinetRuns": 2,
+          "tvBiasRuns": 4,
+          "floorAccents": 1,
+          "additionalLights": 0,
+          "shadowMaps": 0,
+          "pointLights": 3
+        },
+        "interiorDimensions": {
+          "enabled": false,
+          "total": 0,
+          "visible": 0,
+          "floor": null,
+          "roomId": null,
+          "layouts": 0,
+          "projectionFrames": 0,
+          "refreshIntervalMs": 100,
+          "occlusion": null
+        },
+        "equipmentLabels": {
+          "enabled": true,
+          "total": 20,
+          "visible": 0,
+          "floor": "ground",
+          "layoutPasses": 1,
+          "occlusion": {
+            "meshes": 147,
+            "queries": 0,
+            "triangleTests": 0,
+            "boxTests": 0,
+            "method": "cached-triangle-bvh"
+          }
+        },
+        "mirrors": {
+          "count": 1,
+          "captured": false,
+          "frames": 0,
+          "width": 0,
+          "height": 0,
+          "updateMode": "settled-only",
+          "updatesWhileMoving": 0
+        },
+        "performanceTiming": {
+          "scope": "continuous-navigation",
+          "windowFrames": 360,
+          "totalNavigationFrames": 0,
+          "frameTimeMs": {
+            "samples": 0,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0,
+            "mean": 0,
+            "onePercentLowFps": 0,
+            "stalls50ms": 0,
+            "stalls100ms": 0,
+            "stalls250ms": 0
+          },
+          "cpuFrameMs": {
+            "samples": 1,
+            "p50": 969,
+            "p95": 969,
+            "p99": 969,
+            "mean": 969,
+            "onePercentLowFps": 1.0319917440660475,
+            "stalls50ms": 1,
+            "stalls100ms": 1,
+            "stalls250ms": 1
+          },
+          "phasesMs": {}
+        },
+        "adaptiveQuality": {
+          "mode": "measured-motion-buffer",
+          "level": 0,
+          "scale": 1,
+          "changes": 0,
+          "lastP75Ms": 0,
+          "targetMs": 24,
+          "minimumScale": 0.54,
+          "cooldownMs": 900,
+          "pressureChanges": 0,
+          "lastPressureAgeMs": 0,
+          "pressureThresholdMs": 250,
+          "recoversAtRest": true,
+          "sampling": {
+            "control": null,
+            "latched": false,
+            "mode": "multisample",
+            "qualifyingSubmissions": 0,
+            "requiredSubmissions": 2,
+            "pressureMs": 0,
+            "requiredPressureMs": 900,
+            "pressureThresholdMs": 250,
+            "changes": 0,
+            "surface": null,
+            "lastTrigger": null
+          }
+        },
+        "contactShading": false,
+        "contactShadingSupported": true,
+        "aoWidth": 0,
+        "aoHeight": 0,
+        "msaaSamples": 0,
+        "toneMapping": "AgX",
+        "renderPath": "direct",
+        "sceneBufferWidth": 1120,
+        "sceneBufferHeight": 601,
+        "scenePixelRatio": 1,
+        "motionSupported": false,
+        "motionUnsupportedReason": "interior-renderer",
+        "motionSamples": 0,
+        "motionRequestedSamples": 0,
+        "motionStorageSamples": 0,
+        "motionMsaaDiagnostic": null,
+        "motionQualityScale": 1,
+        "motionSamplingMode": "idle",
+        "motionSamplingReason": null,
+        "canvasSamples": 4,
+        "motionDepthResolveSkipped": false,
+        "surfaceAssets": {
+          "requested": 81,
+          "loaded": 81,
+          "failed": [],
+          "liveTextures": 183,
+          "decodedBytes": 156524544,
+          "idleBytes": 50331648,
+          "totalRequests": 140
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    "peak-winter-noon.png",
+    "winter-snow-disabled.png",
+    "autumn-day.png",
+    "spring-day.png",
+    "warm-summer-night.png",
+    "cinema-summer-night.png",
+    "jacuzzi-party-night.png",
+    "interior-warm-night.png"
+  ],
+  "sceneCaptures": [
+    {
+      "name": "peak-winter-noon",
+      "status": "passed",
+      "deadlineMs": 120000,
+      "attempts": 1,
+      "readiness": {
+        "frame": 6,
+        "pending": false,
+        "width": 982,
+        "height": 572,
+        "path": "direct",
+        "fence": "signaled",
+        "polls": 1,
+        "restarts": 0,
+        "fencePolls": 237,
+        "fenceElapsedMs": 6046.700000000012,
+        "elapsedMs": 6047
+      },
+      "elapsedMs": 6381
+    },
+    {
+      "name": "winter-snow-disabled",
+      "status": "passed",
+      "deadlineMs": 120000,
+      "attempts": 1,
+      "readiness": {
+        "frame": 10,
+        "pending": false,
+        "width": 982,
+        "height": 572,
+        "path": "direct",
+        "fence": "signaled",
+        "polls": 1,
+        "restarts": 0,
+        "fencePolls": 184,
+        "fenceElapsedMs": 4619.299999999988,
+        "elapsedMs": 4619.800000000047
+      },
+      "elapsedMs": 4883
+    },
+    {
+      "name": "autumn-day",
+      "status": "passed",
+      "deadlineMs": 120000,
+      "attempts": 1,
+      "readiness": {
+        "frame": 14,
+        "pending": false,
+        "width": 982,
+        "height": 572,
+        "path": "direct",
+        "fence": "signaled",
+        "polls": 1,
+        "restarts": 0,
+        "fencePolls": 188,
+        "fenceElapsedMs": 4693.399999999965,
+        "elapsedMs": 4693.5
+      },
+      "elapsedMs": 4976
+    },
+    {
+      "name": "spring-day",
+      "status": "passed",
+      "deadlineMs": 120000,
+      "attempts": 1,
+      "readiness": {
+        "frame": 18,
+        "pending": false,
+        "width": 982,
+        "height": 572,
+        "path": "direct",
+        "fence": "signaled",
+        "polls": 1,
+        "restarts": 0,
+        "fencePolls": 175,
+        "fenceElapsedMs": 4369.199999999953,
+        "elapsedMs": 4369.299999999988
+      },
+      "elapsedMs": 4629
+    },
+    {
+      "name": "warm-summer-night",
+      "status": "passed",
+      "deadlineMs": 120000,
+      "attempts": 1,
+      "readiness": {
+        "frame": 25,
+        "pending": false,
+        "width": 982,
+        "height": 572,
+        "path": "direct",
+        "fence": "signaled",
+        "polls": 1,
+        "restarts": 0,
+        "fencePolls": 788,
+        "fenceElapsedMs": 19879.400000000023,
+        "elapsedMs": 19879.599999999977
+      },
+      "elapsedMs": 20120
+    },
+    {
+      "name": "cinema-summer-night",
+      "status": "passed",
+      "deadlineMs": 120000,
+      "attempts": 1,
+      "readiness": {
+        "frame": 26,
+        "pending": false,
+        "width": 982,
+        "height": 572,
+        "path": "direct",
+        "fence": "signaled",
+        "polls": 1,
+        "restarts": 0,
+        "fencePolls": 389,
+        "fenceElapsedMs": 9855.799999999988,
+        "elapsedMs": 9856
+      },
+      "elapsedMs": 10090
+    },
+    {
+      "name": "jacuzzi-party-night",
+      "status": "passed",
+      "deadlineMs": 120000,
+      "attempts": 1,
+      "readiness": {
+        "frame": 28,
+        "pending": false,
+        "width": 982,
+        "height": 572,
+        "path": "direct",
+        "fence": "signaled",
+        "polls": 1,
+        "restarts": 0,
+        "fencePolls": 745,
+        "fenceElapsedMs": 18786.600000000035,
+        "elapsedMs": 18786.79999999999
+      },
+      "elapsedMs": 19015
+    }
+  ],
+  "finishedAt": "2026-12-01T16:34:38.349Z",
+  "pageErrors": []
+}

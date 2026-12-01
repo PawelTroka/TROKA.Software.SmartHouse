@@ -1,0 +1,20 @@
+{
+  "id": 15511986347,
+  "node_id": "MDg6QXJ0aWZhY3QxNTUxMTk4NjM0Nw==",
+  "name": "living-seasons-seasons-smart",
+  "size_in_bytes": 3440549,
+  "url": "https://api.github.com/repos/PawelTroka/TROKA.Software.SmartHouse/actions/artifacts/15511986347",
+  "archive_download_url": "https://api.github.com/repos/PawelTroka/TROKA.Software.SmartHouse/actions/artifacts/15511986347/zip",
+  "expired": false,
+  "digest": "sha256:f6810a2b4285f142408a617f445663906bc00fbc6495f113a4f0d2388cd93341",
+  "created_at": "2026-12-01T16:34:39Z",
+  "updated_at": "2026-12-01T16:34:39Z",
+  "expires_at": "2026-12-08T16:34:38Z",
+  "workflow_run": {
+    "id": 46689623066,
+    "repository_id": 480730657,
+    "head_repository_id": 480730657,
+    "head_branch": "codex/garden-lab-1-43-living-seasons",
+    "head_sha": "112ff804958b20310e9dba2121e77c24a94a30d3"
+  }
+}

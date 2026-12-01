@@ -1,0 +1,902 @@
+{
+  "version": "1.43.0",
+  "group": "crosswall-media",
+  "status": "passed",
+  "checks": [
+    "crosswall-media renders the selected13 speakers, black source devices, eight sofa places and both eight/14-place dining modes"
+  ],
+  "layouts": [
+    {
+      "id": "crosswall-media",
+      "mounts": [
+        0,
+        0,
+        4
+      ],
+      "cinema": {
+        "id": "crosswall-media",
+        "label": "Crosswall cinema · both windows",
+        "recommended": true,
+        "hasCinema": true,
+        "sideWindows": {
+          "left": true,
+          "right": true
+        },
+        "listener": {
+          "x": 8.35,
+          "z": 1.7,
+          "earHeight": 1.05,
+          "forward": [
+            0,
+            1
+          ]
+        },
+        "screen": {
+          "diagonalInches": 85,
+          "width": 1.881732,
+          "height": 1.058474,
+          "planningEnvelope": true,
+          "technology": "OLED design envelope",
+          "pictureTarget": "Dolby Vision 2 Max",
+          "productNote": "85-inch space reservation. Philips 83OLED811 is an 83-inch OLED / Dolby Vision 2 Max candidate; confirm the final release and installation sheet.",
+          "x": 8.35,
+          "z": 4.79,
+          "mountHeight": 1.28,
+          "viewingDistance": 3.09,
+          "horizontalViewAngle": 33.869661
+        },
+        "audio": {
+          "bedChannels": 7,
+          "subwoofers": 2,
+          "overheadChannels": 4,
+          "amplifiedChannels": 11,
+          "channelLayout": "7.2.4",
+          "reference": "https://www.dolby.com/about/support/guide/speaker-setup-guides/7.1.4-overhead-speaker-setup-guide",
+          "note": "Seat-based placement with independent subwoofers. Final aiming, bass positions and delays are calibrated in the completed room.",
+          "onWallSurroundCount": 0,
+          "standSurroundCount": 4,
+          "mountingNote": "Four OBERON ON-WALL speakers on bespoke backed stands.",
+          "ownerEquipment": true,
+          "equipment": {
+            "receiver": {
+              "name": "Denon AVR-X6500H · black",
+              "width": 0.434,
+              "height": 0.167,
+              "depth": 0.379,
+              "amplifiedChannels": 11,
+              "finish": "black",
+              "url": "https://www.denon.com/en-us/product/archive-av-receivers/avrx6500h/137237-01-00-101.html"
+            },
+            "front": {
+              "name": "DALI OBERON 7 · White",
+              "width": 0.2,
+              "height": 1.015,
+              "depth": 0.34,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "center": {
+              "name": "DALI OBERON VOKAL · White",
+              "width": 0.441,
+              "height": 0.161,
+              "depth": 0.295,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "surround": {
+              "name": "DALI OBERON ON-WALL · White",
+              "width": 0.245,
+              "height": 0.385,
+              "depth": 0.12,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "height": {
+              "name": "SVS Prime Elevation · Piano Gloss White",
+              "width": 0.138176,
+              "height": 0.23495,
+              "depth": 0.228092,
+              "finish": "white",
+              "url": "https://www.svsound.com/products/prime-elevation"
+            },
+            "sub": {
+              "name": "DALI SUB E-12 F · White",
+              "width": 0.339,
+              "height": 0.385,
+              "depth": 0.391,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/en/products/subwoofers/sub-e-12-f/",
+              "specificationUrl": "https://www.dali-speakers.com/media/7229/dali_gesamtuebersicht_05-2021.pdf#page=61",
+              "dimensionBasis": "2021 manufacturer catalogue; verify dimensions of the owned production revision"
+            },
+            "xbox": {
+              "name": "Xbox Series X · black",
+              "width": 0.151,
+              "height": 0.301,
+              "depth": 0.151,
+              "finish": "black",
+              "url": "https://www.xbox.com/pl-pl/consoles/xbox-series-x"
+            },
+            "shield": {
+              "name": "NVIDIA SHIELD TV Pro · black",
+              "width": 0.159,
+              "height": 0.02593,
+              "depth": 0.098,
+              "finish": "black",
+              "url": "https://www.nvidia.com/en-eu/shield/shield-tv-pro/"
+            }
+          },
+          "voiceOfGod": false,
+          "joinerySurroundCount": 0,
+          "calibrationNote": "Audyssey can align level, timing and response; it cannot change the physical speaker direction. Dining-wall backs are a substantial rear-angle compromise; multi-channel stereo can serve dining guests.",
+          "signalNote": "X6500H is a 4K/60-era receiver. For Xbox 4K/120, route video directly to a compatible TV and return audio over eARC; final TV/firmware and format compatibility require verification."
+        },
+        "clearances": {
+          "rearGlazingStrip": 1,
+          "centralPassage": 0.9
+        },
+        "socialSeating": {
+          "sofaPlaces": 8,
+          "screenFacingPlaces": 4,
+          "diningPlaces": 8,
+          "diningExtended": false,
+          "note": "Eight social sofa places include four return seats. Fourteen-person dining is an occasional hosting arrangement; six chairs per side and two end chairs, with reduced end clearance."
+        },
+        "channels": [
+          {
+            "id": "cinema-fl",
+            "channel": "FL",
+            "layer": "ear-level",
+            "x": 9.55,
+            "z": 4.45,
+            "product": {
+              "name": "DALI OBERON 7 · White",
+              "width": 0.2,
+              "height": 1.015,
+              "depth": 0.34,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "ceilingMounted": false,
+            "mountHeight": 0.5075,
+            "mounting": "floor",
+            "wallId": null,
+            "mountingReason": null,
+            "azimuthDegrees": -23.574706,
+            "elevationDegrees": -10.248822,
+            "sagittalDegrees": -11.159603
+          },
+          {
+            "id": "cinema-fr",
+            "channel": "FR",
+            "layer": "ear-level",
+            "x": 7.15,
+            "z": 4.45,
+            "product": {
+              "name": "DALI OBERON 7 · White",
+              "width": 0.2,
+              "height": 1.015,
+              "depth": 0.34,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "ceilingMounted": false,
+            "mountHeight": 0.5075,
+            "mounting": "floor",
+            "wallId": null,
+            "mountingReason": null,
+            "azimuthDegrees": 23.574706,
+            "elevationDegrees": -10.248822,
+            "sagittalDegrees": -11.159603
+          },
+          {
+            "id": "cinema-c",
+            "channel": "C",
+            "layer": "ear-level",
+            "x": 8.35,
+            "z": 4.49,
+            "product": {
+              "name": "DALI OBERON VOKAL · White",
+              "width": 0.441,
+              "height": 0.161,
+              "depth": 0.295,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "ceilingMounted": false,
+            "mountHeight": 0.6205,
+            "mounting": "console",
+            "wallId": null,
+            "mountingReason": null,
+            "azimuthDegrees": 0,
+            "elevationDegrees": -8.751563,
+            "sagittalDegrees": -8.751563
+          },
+          {
+            "id": "cinema-sw1",
+            "channel": "SW1",
+            "layer": "subwoofer",
+            "x": 9.89,
+            "z": 4.45,
+            "product": {
+              "name": "DALI SUB E-12 F · White",
+              "width": 0.339,
+              "height": 0.385,
+              "depth": 0.391,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/en/products/subwoofers/sub-e-12-f/",
+              "specificationUrl": "https://www.dali-speakers.com/media/7229/dali_gesamtuebersicht_05-2021.pdf#page=61",
+              "dimensionBasis": "2021 manufacturer catalogue; verify dimensions of the owned production revision"
+            },
+            "ceilingMounted": false,
+            "mountHeight": 0.1925,
+            "mounting": "floor",
+            "wallId": null,
+            "mountingReason": null,
+            "azimuthDegrees": -29.248826,
+            "elevationDegrees": -15.2197,
+            "sagittalDegrees": -17.318428
+          },
+          {
+            "id": "cinema-sw2",
+            "channel": "SW2",
+            "layer": "subwoofer",
+            "x": 6.81,
+            "z": 4.45,
+            "product": {
+              "name": "DALI SUB E-12 F · White",
+              "width": 0.339,
+              "height": 0.385,
+              "depth": 0.391,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/en/products/subwoofers/sub-e-12-f/",
+              "specificationUrl": "https://www.dali-speakers.com/media/7229/dali_gesamtuebersicht_05-2021.pdf#page=61",
+              "dimensionBasis": "2021 manufacturer catalogue; verify dimensions of the owned production revision"
+            },
+            "ceilingMounted": false,
+            "mountHeight": 0.1925,
+            "mounting": "floor",
+            "wallId": null,
+            "mountingReason": null,
+            "azimuthDegrees": 29.248826,
+            "elevationDegrees": -15.2197,
+            "sagittalDegrees": -17.318428
+          },
+          {
+            "id": "cinema-sl",
+            "channel": "SL",
+            "layer": "ear-level",
+            "x": 10.22,
+            "z": 1.37,
+            "product": {
+              "name": "DALI OBERON ON-WALL · White",
+              "width": 0.245,
+              "height": 0.385,
+              "depth": 0.12,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "ceilingMounted": false,
+            "mountHeight": 1.08,
+            "mounting": "backed-stand",
+            "wallId": null,
+            "mountingReason": "Owner-selected custom backed stand aimed toward the listener; both side windows remain clear",
+            "azimuthDegrees": -100.00798,
+            "elevationDegrees": 0.905122,
+            "sagittalDegrees": 174.805571
+          },
+          {
+            "id": "cinema-sr",
+            "channel": "SR",
+            "layer": "ear-level",
+            "x": 6.46,
+            "z": 1.37,
+            "product": {
+              "name": "DALI OBERON ON-WALL · White",
+              "width": 0.245,
+              "height": 0.385,
+              "depth": 0.12,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "ceilingMounted": false,
+            "mountHeight": 1.08,
+            "mounting": "backed-stand",
+            "wallId": null,
+            "mountingReason": "Owner-selected custom backed stand aimed toward the listener; both side windows remain clear",
+            "azimuthDegrees": 99.904183,
+            "elevationDegrees": 0.89583,
+            "sagittalDegrees": 174.805571
+          },
+          {
+            "id": "cinema-sbl",
+            "channel": "SBL",
+            "layer": "ear-level",
+            "x": 9.22,
+            "z": 0.65,
+            "product": {
+              "name": "DALI OBERON ON-WALL · White",
+              "width": 0.245,
+              "height": 0.385,
+              "depth": 0.12,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "ceilingMounted": false,
+            "mountHeight": 1.08,
+            "mounting": "backed-stand",
+            "wallId": null,
+            "mountingReason": "Owner-selected custom backed stand aimed toward the listener; both side windows remain clear",
+            "azimuthDegrees": -140.355825,
+            "elevationDegrees": 1.260339,
+            "sagittalDegrees": 178.363423
+          },
+          {
+            "id": "cinema-sbr",
+            "channel": "SBR",
+            "layer": "ear-level",
+            "x": 7.48,
+            "z": 0.65,
+            "product": {
+              "name": "DALI OBERON ON-WALL · White",
+              "width": 0.245,
+              "height": 0.385,
+              "depth": 0.12,
+              "finish": "white",
+              "url": "https://www.dali-speakers.com/media/5320/oberon-manual.pdf"
+            },
+            "ceilingMounted": false,
+            "mountHeight": 1.08,
+            "mounting": "backed-stand",
+            "wallId": null,
+            "mountingReason": "Owner-selected custom backed stand aimed toward the listener; both side windows remain clear",
+            "azimuthDegrees": 140.355825,
+            "elevationDegrees": 1.260339,
+            "sagittalDegrees": 178.363423
+          },
+          {
+            "id": "cinema-tfl",
+            "channel": "TFL",
+            "layer": "overhead",
+            "x": 9.23,
+            "z": 2.82,
+            "product": {
+              "name": "SVS Prime Elevation · Piano Gloss White",
+              "width": 0.138176,
+              "height": 0.23495,
+              "depth": 0.228092,
+              "finish": "white",
+              "url": "https://www.svsound.com/products/prime-elevation"
+            },
+            "ceilingMounted": true,
+            "mountHeight": 2.56,
+            "mounting": "ceiling-bracket",
+            "wallId": null,
+            "mountingReason": "SVS ceiling bracket and locking insert; four discrete Atmos height channels",
+            "azimuthDegrees": -38.157227,
+            "elevationDegrees": 46.671726,
+            "sagittalDegrees": 53.434864
+          },
+          {
+            "id": "cinema-tfr",
+            "channel": "TFR",
+            "layer": "overhead",
+            "x": 7.47,
+            "z": 2.82,
+            "product": {
+              "name": "SVS Prime Elevation · Piano Gloss White",
+              "width": 0.138176,
+              "height": 0.23495,
+              "depth": 0.228092,
+              "finish": "white",
+              "url": "https://www.svsound.com/products/prime-elevation"
+            },
+            "ceilingMounted": true,
+            "mountHeight": 2.56,
+            "mounting": "ceiling-bracket",
+            "wallId": null,
+            "mountingReason": "SVS ceiling bracket and locking insert; four discrete Atmos height channels",
+            "azimuthDegrees": 38.157227,
+            "elevationDegrees": 46.671726,
+            "sagittalDegrees": 53.434864
+          },
+          {
+            "id": "cinema-trl",
+            "channel": "TRL",
+            "layer": "overhead",
+            "x": 9.23,
+            "z": 0.58,
+            "product": {
+              "name": "SVS Prime Elevation · Piano Gloss White",
+              "width": 0.138176,
+              "height": 0.23495,
+              "depth": 0.228092,
+              "finish": "white",
+              "url": "https://www.svsound.com/products/prime-elevation"
+            },
+            "ceilingMounted": true,
+            "mountHeight": 2.56,
+            "mounting": "ceiling-bracket",
+            "wallId": null,
+            "mountingReason": "SVS ceiling bracket and locking insert; four discrete Atmos height channels",
+            "azimuthDegrees": -141.842773,
+            "elevationDegrees": 46.671726,
+            "sagittalDegrees": 126.565136
+          },
+          {
+            "id": "cinema-trr",
+            "channel": "TRR",
+            "layer": "overhead",
+            "x": 7.47,
+            "z": 0.58,
+            "product": {
+              "name": "SVS Prime Elevation · Piano Gloss White",
+              "width": 0.138176,
+              "height": 0.23495,
+              "depth": 0.228092,
+              "finish": "white",
+              "url": "https://www.svsound.com/products/prime-elevation"
+            },
+            "ceilingMounted": true,
+            "mountHeight": 2.56,
+            "mounting": "ceiling-bracket",
+            "wallId": null,
+            "mountingReason": "SVS ceiling bracket and locking insert; four discrete Atmos height channels",
+            "azimuthDegrees": 141.842773,
+            "elevationDegrees": 46.671726,
+            "sagittalDegrees": 126.565136
+          }
+        ],
+        "furniture": [
+          {
+            "id": "table",
+            "kind": "diningTable",
+            "x": 2.98,
+            "z": 2.65,
+            "width": 2.7,
+            "depth": 1.04,
+            "seats": 8,
+            "extension": {
+              "enabled": true,
+              "extended": false,
+              "closedWidth": 2.7,
+              "openWidth": 3.6,
+              "leaves": 2,
+              "leafWidth": 0.45,
+              "sideSeats": 4,
+              "endSeats": 0,
+              "seatPitch": 0.675
+            }
+          },
+          {
+            "id": "sofa",
+            "kind": "sofa",
+            "x": 8.35,
+            "z": 2.38,
+            "width": 3.2,
+            "depth": 2.2,
+            "front": [
+              0,
+              1
+            ],
+            "seats": 8
+          },
+          {
+            "id": "lounge-table",
+            "kind": "coffeeTable",
+            "x": 8.35,
+            "z": 2.61,
+            "width": 1.12,
+            "depth": 0.56
+          },
+          {
+            "id": "cinema-acoustic-panel",
+            "kind": "cinemaPanel",
+            "x": 8.35,
+            "z": 4.823,
+            "width": 3.02,
+            "depth": 0.04,
+            "front": [
+              0,
+              -1
+            ]
+          },
+          {
+            "id": "cinema-console",
+            "kind": "cinemaConsole",
+            "x": 8.35,
+            "z": 4.53,
+            "width": 2.1,
+            "depth": 0.6,
+            "front": [
+              0,
+              -1
+            ],
+            "receiver": {
+              "name": "Denon AVR-X6500H · black",
+              "width": 0.434,
+              "height": 0.167,
+              "depth": 0.379,
+              "amplifiedChannels": 11,
+              "finish": "black",
+              "url": "https://www.denon.com/en-us/product/archive-av-receivers/avrx6500h/137237-01-00-101.html",
+              "requiredAmplifiedChannels": 11,
+              "referenceAmplifiedChannels": 11,
+              "reference": "Denon AVR-X6500H · black",
+              "referenceUrl": "https://www.denon.com/en-us/product/archive-av-receivers/avrx6500h/137237-01-00-101.html",
+              "ventilated": true
+            },
+            "sources": [
+              {
+                "name": "Xbox Series X · black",
+                "width": 0.151,
+                "height": 0.301,
+                "depth": 0.151,
+                "finish": "black",
+                "url": "https://www.xbox.com/pl-pl/consoles/xbox-series-x"
+              },
+              {
+                "name": "NVIDIA SHIELD TV Pro · black",
+                "width": 0.159,
+                "height": 0.02593,
+                "depth": 0.098,
+                "finish": "black",
+                "url": "https://www.nvidia.com/en-eu/shield/shield-tv-pro/"
+              }
+            ]
+          },
+          {
+            "id": "tv",
+            "kind": "wallTv",
+            "x": 8.35,
+            "z": 4.79,
+            "width": 1.881732,
+            "depth": 0.1
+          }
+        ]
+      },
+      "built": {
+        "sofaSeats": 8,
+        "diningSeats": 8,
+        "channels": [
+          {
+            "channel": "FL",
+            "product": "DALI OBERON 7 · White",
+            "mounting": "floor",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 7,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                9.449999998509885,
+                0,
+                4.2700000000000005
+              ],
+              "max": [
+                9.650000001490117,
+                1.0150000524520872,
+                4.6200000017881395
+              ]
+            }
+          },
+          {
+            "channel": "FR",
+            "product": "DALI OBERON 7 · White",
+            "mounting": "floor",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 7,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                7.049999998509884,
+                0,
+                4.2700000000000005
+              ],
+              "max": [
+                7.2500000014901165,
+                1.0150000524520872,
+                4.6200000017881395
+              ]
+            }
+          },
+          {
+            "channel": "C",
+            "product": "DALI OBERON VOKAL · White",
+            "mounting": "console",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 6,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                8.129499992728233,
+                0.5400000007748604,
+                4.3315
+              ],
+              "max": [
+                8.570500007271766,
+                0.7009999917745591,
+                4.637499993443489
+              ]
+            }
+          },
+          {
+            "channel": "SW1",
+            "product": "DALI SUB E-12 F · White",
+            "mounting": "floor",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 5,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                9.72050000667572,
+                0,
+                4.2435
+              ],
+              "max": [
+                10.05949999332428,
+                0.38499998033046723,
+                4.645500001311302
+              ]
+            }
+          },
+          {
+            "channel": "SW2",
+            "product": "DALI SUB E-12 F · White",
+            "mounting": "floor",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 5,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                6.64050000667572,
+                0,
+                4.2435
+              ],
+              "max": [
+                6.979499993324279,
+                0.38499998033046723,
+                4.645500001311302
+              ]
+            }
+          },
+          {
+            "channel": "SL",
+            "product": "DALI OBERON ON-WALL · White",
+            "mounting": "backed-stand",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 8,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                10.0328911270357,
+                1.1920928827402477e-10,
+                1.1747811404360777
+              ],
+              "max": [
+                10.4071088729643,
+                1.3250000196695328,
+                1.5652188595639225
+              ]
+            }
+          },
+          {
+            "channel": "SR",
+            "product": "DALI OBERON ON-WALL · White",
+            "mounting": "backed-stand",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 8,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                6.273144345889191,
+                1.1920928827402477e-10,
+                1.1750133840537957
+              ],
+              "max": [
+                6.646855654110809,
+                1.3250000196695328,
+                1.5649866159462045
+              ]
+            }
+          },
+          {
+            "channel": "SBL",
+            "product": "DALI OBERON ON-WALL · White",
+            "mounting": "backed-stand",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 8,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                8.987013477190827,
+                1.1920928827402477e-10,
+                0.41833351486050196
+              ],
+              "max": [
+                9.452986522809175,
+                1.3250000196695328,
+                0.8816664851394981
+              ]
+            }
+          },
+          {
+            "channel": "SBR",
+            "product": "DALI OBERON ON-WALL · White",
+            "mounting": "backed-stand",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 8,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                7.247013477190827,
+                1.1920928827402477e-10,
+                0.418333514860502
+              ],
+              "max": [
+                7.712986522809174,
+                1.3250000196695328,
+                0.881666485139498
+              ]
+            }
+          },
+          {
+            "channel": "TFL",
+            "product": "SVS Prime Elevation · Piano Gloss White",
+            "mounting": "ceiling-bracket",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 6,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                9.081313542184251,
+                2.4041096601160477,
+                2.6572197480538073
+              ],
+              "max": [
+                9.37868645781575,
+                2.7475,
+                2.9827802519461923
+              ]
+            }
+          },
+          {
+            "channel": "TFR",
+            "product": "SVS Prime Elevation · Piano Gloss White",
+            "mounting": "ceiling-bracket",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 6,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                7.3213135421842495,
+                2.4041096601160477,
+                2.6572197480538073
+              ],
+              "max": [
+                7.61868645781575,
+                2.7475,
+                2.9827802519461923
+              ]
+            }
+          },
+          {
+            "channel": "TRL",
+            "product": "SVS Prime Elevation · Piano Gloss White",
+            "mounting": "ceiling-bracket",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 6,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                9.081313542184251,
+                2.4041096601160477,
+                0.4172197480538077
+              ],
+              "max": [
+                9.37868645781575,
+                2.7475,
+                0.7427802519461922
+              ]
+            }
+          },
+          {
+            "channel": "TRR",
+            "product": "SVS Prime Elevation · Piano Gloss White",
+            "mounting": "ceiling-bracket",
+            "aimAt": [
+              8.35,
+              1.05,
+              1.7
+            ],
+            "meshes": 6,
+            "color": "#f4f3ef",
+            "bounds": {
+              "min": [
+                7.3213135421842495,
+                2.4041096601160477,
+                0.4172197480538077
+              ],
+              "max": [
+                7.61868645781575,
+                2.7475,
+                0.7427802519461922
+              ]
+            }
+          }
+        ],
+        "electronics": [
+          {
+            "id": "cinema-av-receiver",
+            "color": "#101215",
+            "model": "Denon AVR-X6500H · black"
+          },
+          {
+            "id": "xbox-series-x",
+            "color": "#101215",
+            "model": "Xbox Series X · black"
+          },
+          {
+            "id": "nvidia-shield-tv-pro",
+            "color": "#101215",
+            "model": "NVIDIA SHIELD TV Pro · black"
+          }
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    "crosswall-media-front-equipment.png",
+    "crosswall-media-surround-placement.png",
+    "crosswall-media-fourteen-dining.png"
+  ],
+  "errors": [],
+  "elapsedMs": 169306
+}

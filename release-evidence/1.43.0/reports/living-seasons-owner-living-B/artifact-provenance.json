@@ -1,0 +1,20 @@
+{
+  "id": 15511124450,
+  "node_id": "MDg6QXJ0aWZhY3QxNTUxMTEyNDQ1MA==",
+  "name": "living-seasons-owner-living-B",
+  "size_in_bytes": 1966519,
+  "url": "https://api.github.com/repos/PawelTroka/TROKA.Software.SmartHouse/actions/artifacts/15511124450",
+  "archive_download_url": "https://api.github.com/repos/PawelTroka/TROKA.Software.SmartHouse/actions/artifacts/15511124450/zip",
+  "expired": false,
+  "digest": "sha256:0c3f715dcbc45f3f49f1ca4840d5c24fe2acc14469566434deac6301043ea9ab",
+  "created_at": "2026-12-01T16:30:31Z",
+  "updated_at": "2026-12-01T16:30:31Z",
+  "expires_at": "2026-12-08T16:30:30Z",
+  "workflow_run": {
+    "id": 46689623066,
+    "repository_id": 480730657,
+    "head_repository_id": 480730657,
+    "head_branch": "codex/garden-lab-1-43-living-seasons",
+    "head_sha": "112ff804958b20310e9dba2121e77c24a94a30d3"
+  }
+}

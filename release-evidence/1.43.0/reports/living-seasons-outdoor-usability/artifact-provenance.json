@@ -1,0 +1,20 @@
+{
+  "id": 15513000328,
+  "node_id": "MDg6QXJ0aWZhY3QxNTUxMzAwMDMyOA==",
+  "name": "living-seasons-outdoor-usability",
+  "size_in_bytes": 4885333,
+  "url": "https://api.github.com/repos/PawelTroka/TROKA.Software.SmartHouse/actions/artifacts/15513000328",
+  "archive_download_url": "https://api.github.com/repos/PawelTroka/TROKA.Software.SmartHouse/actions/artifacts/15513000328/zip",
+  "expired": false,
+  "digest": "sha256:903c4f7207cf9bf03689bd10250c4f91c2a0bb9ecdefe17e3cfd50f1adca8187",
+  "created_at": "2026-12-01T16:32:18Z",
+  "updated_at": "2026-12-01T16:32:18Z",
+  "expires_at": "2026-12-08T16:32:16Z",
+  "workflow_run": {
+    "id": 46689623066,
+    "repository_id": 480730657,
+    "head_repository_id": 480730657,
+    "head_branch": "codex/garden-lab-1-43-living-seasons",
+    "head_sha": "112ff804958b20310e9dba2121e77c24a94a30d3"
+  }
+}

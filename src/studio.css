@@ -56,7 +56,8 @@ dialog.style-dialog{max-width:1160px;width:calc(100% - 48px);max-height:calc(100
 .studio-details .switch-row{font-size:14px}.studio-details .switch-row small,.studio-details .field-note{font-size:12px}
 @media(max-width:1100px){.studio-material-samples{grid-template-columns:1fr}.studio-material-samples .material-sample img{height:120px}}
 @media(max-width:760px){.studio-compare-row>span{width:100%}.studio-compare-row button{flex:1;font-size:12px;padding-inline:9px}.studio-material-samples .material-board{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-material-samples .material-sample-label{font-size:12px}}
-@media(max-width:420px){.style-card .material-board{grid-template-columns:1fr;height:100%}.style-card .material-sample{min-height:45px}.style-card .material-sample img{height:100%;min-height:45px}.style-card .material-sample-label{display:none}.studio-material-samples .material-sample img{height:105px}}
+/* Keep lazy-loaded swatches out of intrinsic card sizing: their decoded aspect ratio must not move a card after scrolling to it. */
+@media(max-width:420px){.style-card .material-board{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(45px,1fr));height:auto}.style-card .material-sample{min-height:45px}.style-card .material-sample img{position:absolute;inset:0;height:100%;min-height:0}.style-card .material-sample-label{display:none}.studio-material-samples .material-sample img{height:105px}}
 
 /* Custom finishes use the same category definitions as the 3D material system. */
 .custom-style-launch{margin-top:16px;min-height:44px;font-size:14px}

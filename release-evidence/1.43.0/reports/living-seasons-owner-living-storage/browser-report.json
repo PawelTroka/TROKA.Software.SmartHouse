@@ -1,0 +1,262 @@
+{
+  "version": "1.43.0",
+  "group": "storage",
+  "status": "passed",
+  "checks": [
+    "Save A, compare and reloaded schema39 sharing preserve actual eight/14-chair geometry",
+    "All three guest closets and the wardrobe side-wall banks appear in room views with the corrected apertures"
+  ],
+  "layouts": [],
+  "screenshots": [
+    "guest-1-storage.png",
+    "guest-2-storage.png",
+    "guest-3-storage.png",
+    "wardrobe-storage.png"
+  ],
+  "errors": [],
+  "builtStorage": [
+    {
+      "fixtureId": "guest1-storage",
+      "kind": "guestStorage",
+      "shelves": 4,
+      "drawers": 0,
+      "garments": 0,
+      "foldedStacks": 3,
+      "shoePairs": 0
+    },
+    {
+      "fixtureId": "guest2-storage",
+      "kind": "guestStorage",
+      "shelves": 4,
+      "drawers": 0,
+      "garments": 0,
+      "foldedStacks": 3,
+      "shoePairs": 0
+    },
+    {
+      "fixtureId": "guest3-storage",
+      "kind": "guestStorage",
+      "shelves": 4,
+      "drawers": 0,
+      "garments": 0,
+      "foldedStacks": 3,
+      "shoePairs": 0
+    },
+    {
+      "fixtureId": "bay-storage-west",
+      "kind": "clothesStorage",
+      "shelves": 4,
+      "drawers": 2,
+      "garments": 12,
+      "foldedStacks": 2,
+      "shoePairs": 2
+    },
+    {
+      "fixtureId": "bay-storage-east",
+      "kind": "clothesStorage",
+      "shelves": 4,
+      "drawers": 2,
+      "garments": 6,
+      "foldedStacks": 2,
+      "shoePairs": 3
+    },
+    {
+      "fixtureId": "bay-window-storage",
+      "kind": "windowStorage",
+      "shelves": 0,
+      "drawers": 3,
+      "garments": 0,
+      "foldedStacks": 0,
+      "shoePairs": 0
+    }
+  ],
+  "storage": {
+    "fixtures": [
+      {
+        "id": "guest1-storage",
+        "kind": "guestStorage",
+        "label": "Compact guest clothes cupboard · shelves and bag cubby",
+        "roomId": "guest-1",
+        "x": 10.18,
+        "z": 0.565,
+        "width": 0.44,
+        "depth": 0.4,
+        "rotation": 0,
+        "height": 1.9,
+        "front": [
+          -1,
+          0
+        ],
+        "approach": [
+          9.61,
+          0.565
+        ],
+        "fixedLayout": true,
+        "storage": {
+          "shelves": 4,
+          "foldedStacks": 3,
+          "bagCubbies": 1,
+          "hanging": false
+        }
+      },
+      {
+        "id": "guest2-storage",
+        "kind": "guestStorage",
+        "label": "Compact guest clothes cupboard · shelves and bag cubby",
+        "roomId": "guest-2",
+        "x": 3.83,
+        "z": 5.1375,
+        "width": 0.56,
+        "depth": 0.3,
+        "rotation": 0,
+        "height": 1.9,
+        "front": [
+          0,
+          1
+        ],
+        "approach": [
+          3.83,
+          5.61
+        ],
+        "fixedLayout": true,
+        "storage": {
+          "shelves": 4,
+          "foldedStacks": 3,
+          "bagCubbies": 1,
+          "hanging": false
+        }
+      },
+      {
+        "id": "guest3-storage",
+        "kind": "guestStorage",
+        "label": "Compact guest clothes cupboard · shelves and bag cubby",
+        "roomId": "guest-3",
+        "x": 2.91,
+        "z": 7.16,
+        "width": 0.54,
+        "depth": 0.3,
+        "rotation": 0,
+        "height": 1.9,
+        "front": [
+          0,
+          1
+        ],
+        "approach": [
+          2.91,
+          7.66
+        ],
+        "fixedLayout": true,
+        "storage": {
+          "shelves": 4,
+          "foldedStacks": 3,
+          "bagCubbies": 1,
+          "hanging": false
+        }
+      },
+      {
+        "id": "bay-storage-west",
+        "kind": "clothesStorage",
+        "label": "Fitted double-hanging wardrobe and folded-clothes shelves",
+        "roomId": "wardrobe",
+        "x": 4.16,
+        "z": 9.54,
+        "width": 0.58,
+        "depth": 1.48,
+        "rotation": 0,
+        "front": [
+          1,
+          0
+        ],
+        "height": 2.44,
+        "approach": [
+          5.14,
+          9.54
+        ],
+        "fixedLayout": true,
+        "storage": {
+          "arrangement": "double-hanging",
+          "hangingRails": 2,
+          "garments": 12,
+          "shelves": 4,
+          "drawers": 2,
+          "shoePairs": 2
+        }
+      },
+      {
+        "id": "bay-storage-east",
+        "kind": "clothesStorage",
+        "label": "Fitted long-hanging wardrobe, drawers and shoe shelves",
+        "roomId": "wardrobe",
+        "x": 6.61,
+        "z": 9.54,
+        "width": 0.58,
+        "depth": 1.48,
+        "rotation": 0,
+        "front": [
+          -1,
+          0
+        ],
+        "height": 2.44,
+        "approach": [
+          5.93,
+          9.54
+        ],
+        "fixedLayout": true,
+        "storage": {
+          "arrangement": "long-hanging",
+          "hangingRails": 1,
+          "garments": 6,
+          "shelves": 4,
+          "drawers": 2,
+          "shoePairs": 3
+        }
+      },
+      {
+        "id": "bay-window-storage",
+        "kind": "windowStorage",
+        "label": "Low folded-clothes drawers below the front window",
+        "roomId": "wardrobe",
+        "x": 5.385,
+        "z": 10.12,
+        "width": 1.7,
+        "depth": 0.34,
+        "rotation": 0,
+        "front": [
+          0,
+          -1
+        ],
+        "height": 0.52,
+        "approach": [
+          5.385,
+          9.55
+        ],
+        "fixedLayout": true,
+        "storage": {
+          "drawers": 3,
+          "windowSill": 0.8
+        }
+      }
+    ],
+    "openings": [
+      {
+        "wall": "bay-front",
+        "width": 2.48,
+        "sill": 0.13,
+        "height": 2.28,
+        "type": "window",
+        "offset": 0.345,
+        "panes": 2,
+        "transoms": 0,
+        "frameWidth": 0.065,
+        "operation": "sliding",
+        "glazing": "clear",
+        "architectureStyle": "hidden-bali",
+        "source": "style-renovation-proposal",
+        "privacy": false,
+        "roomId": "wardrobe"
+      }
+    ]
+  },
+  "shareUrl": "./?site=sternicza-11#v=39&site=sternicza-11&interiorLayout=renovation&planExteriorApplied=true&showEquipmentLabels=false&basementGarageEnabled=true&terraceWidth=10.77&canopyWidth=10.77&showDimensions=false&hedgeFullPerimeter=true&screeningTrees=%5B%7B%22id%22%3A%22pine-1%22%2C%22typeId%22%3A%22austrian-pine-tall%22%2C%22x%22%3A12.81%2C%22y%22%3A37.25%2C%22height%22%3A9.5%2C%22crownBase%22%3A2.5%2C%22crownWidth%22%3A5%2C%22crownDepth%22%3A5%2C%22rotation%22%3A0%2C%22enabled%22%3Atrue%2C%22unitPrice%22%3A0%7D%2C%7B%22id%22%3A%22pine-2%22%2C%22typeId%22%3A%22austrian-pine-tall%22%2C%22x%22%3A19.31%2C%22y%22%3A32.33%2C%22height%22%3A9.5%2C%22crownBase%22%3A2.5%2C%22crownWidth%22%3A5%2C%22crownDepth%22%3A5%2C%22rotation%22%3A0%2C%22enabled%22%3Atrue%2C%22unitPrice%22%3A0%7D%2C%7B%22id%22%3A%22pine-3%22%2C%22typeId%22%3A%22austrian-pine-tall%22%2C%22x%22%3A17.06%2C%22y%22%3A36.94%2C%22height%22%3A9.5%2C%22crownBase%22%3A2.5%2C%22crownWidth%22%3A5%2C%22crownDepth%22%3A5%2C%22rotation%22%3A0%2C%22enabled%22%3Atrue%2C%22unitPrice%22%3A0%7D%5D&gardenProgram=spa-pool-grove&terraceCoverType=balcony&designStyle=hidden-bali&styleHouseFinish=true&renderQuality=eco&sceneMotion=false&diningTableExtended=true",
+  "elapsedMs": 363734
+}

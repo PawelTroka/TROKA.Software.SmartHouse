@@ -10,9 +10,9 @@ The **Current** baseline retains its six asset aliases, original files, original
 
 See the [source library and provenance](../assets/materials/README.md) and [delivered material board](material-reference-board.jpg).
 
-## Conservative per-style transfer
+## Source-library transfer reference
 
-These are unique JPEG URL bytes, in decimal MB. Interior numbers include all optional material dictionary slots; runtime deferral excludes slots absent from the model. New combined bytes exclude the shared 8.44 MB baseline garden cache. The colour-calibrated catalogue has 184 style/role samples deduplicated to 118 JPEGs, totalling 1.142 MB. The 0.455 MB source-reference previews remain separate and are not used for style-card colours.
+These source-library measurements were captured for the original 22 renovations. They are unique JPEG URL bytes, in decimal MB. Interior numbers include all optional material dictionary slots; runtime deferral excludes slots absent from the model. New combined bytes exclude the shared 8.44 MB baseline garden cache. The later minimal and premium styles reuse this source library; their distinct authored finishes do not require new source downloads. The 0.455 MB source-reference previews remain separate and are not used for style-card colours. Current calibrated preview counts and hashes are recorded in `assets/materials/style-swatches/manifest.json`.
 
 | Style | Exterior MB | Interior upper bound MB | New combined MB |
 | --- | ---: | ---: | ---: |
@@ -51,4 +51,4 @@ The low-resolution reference board is an inspection aid made from the delivered 
 
 The generator uses the production `photographicReflectance` function in linear light, reproduces the renderer's 8-bit texture upload, multiplies the captured pigment, and applies linear mip filtering before JPEG output. Native wood and stone retain their source colour. Dyed linen, velvet, painted timber and other palette-treated surfaces acquire the selected material colour. Painted weatherboards use their actual procedural colour map. No browser per-pixel processing is needed. These images represent unlit material albedo; scene lighting, shadows and sheen still affect the final rendered appearance.
 
-All previews are 256 × 256, quality-86 JPEG with full 4:4:4 colour. The 184 interior/exterior role samples share 118 unique files (1,142,142 bytes). The manifest under `assets/materials/style-swatches/` records source, pigment, colour mode, hashes and statistics. The generated `src/style-material-swatches.js` maps each style/role to its immutable image. Tests compare every cached record with the actual production materials, check that ivory/aqua/plum fabrics no longer show the source blue/red dye, and verify every delivered JPEG hash.
+All previews are 160 × 160, quality-86 JPEG with full 4:4:4 colour. The 42 renovations and Current baseline produce 344 interior/exterior role samples, kept below the existing 2 MB total catalogue budget. The manifest under `assets/materials/style-swatches/` records the exact file count, total bytes, source, pigment, colour mode, hashes and statistics. The generated `src/style-material-swatches.js` maps each style/role to its immutable image. Tests compare every cached record with the actual production materials, check that ivory/aqua/plum fabrics no longer show the source blue/red dye, and verify every delivered JPEG hash. See [the premium styles and room-storage update](premium-styles-room-storage-1.43.md) for the current 798-finish catalogue and preserved earlier presets.
