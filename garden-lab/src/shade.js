@@ -3,18 +3,18 @@
  * Local axes and elevations match geometry.js (metres, absolute vertical datum).
  * One-metre sample fractions are a planning approximation, not solar irradiance.
  */
-import { terrainAt, gardenGroundAt, floorElevation, terraceGroundReference, hedgeSegments, hedgeGroundAt, hedgeTopAt, jacuzziBounds, pointInPolygon, poolEdgeBoxes, spaLevels, saunaOpaqueFaces, privacyStructures, terraceCover } from './geometry.js?v=1.42.0';
-import { sterniczaRoofEnvelope } from './house-roof.js?v=1.42.0';
-import { localRoofEnvelope } from './roof-envelope.js?v=1.42.0';
-import {sampledRoofFaces} from './roof-mesh.js?v=1.42.0';
-import {contextBuildingEnvelope} from './context-building-envelope.js?v=1.42.0';
-import { screeningTreeVolumes, treeSunIntersection } from './screening-trees.js?v=1.42.0';
-import {existingCanopyVolumes} from './existing-vegetation.js?v=1.42.0';
-import { gardenProgram, poolBounds } from './garden-program.js?v=1.42.0';
-import {jacuzziCoverLayout} from './spa-covers.js?v=1.42.0';
-import { terraceStairs } from './layout.js?v=1.42.0';
-import { PRIVACY_GEOMETRY_KEYS } from './privacy-structures.js?v=1.42.0';
-import { boundaryFenceLayout,boundaryMemberFaces,BOUNDARY_GEOMETRY_KEYS } from './boundary-fence.js?v=1.42.0';
+import { terrainAt, gardenGroundAt, floorElevation, terraceGroundReference, hedgeSegments, hedgeGroundAt, hedgeTopAt, jacuzziBounds, pointInPolygon, poolEdgeBoxes, spaLevels, saunaOpaqueFaces, privacyStructures, terraceCover } from './geometry.js?v=1.43.0';
+import { sterniczaRoofEnvelope } from './house-roof.js?v=1.43.0';
+import { localRoofEnvelope } from './roof-envelope.js?v=1.43.0';
+import {sampledRoofFaces} from './roof-mesh.js?v=1.43.0';
+import {contextBuildingEnvelope} from './context-building-envelope.js?v=1.43.0';
+import { screeningTreeVolumes, treeSunIntersection } from './screening-trees.js?v=1.43.0';
+import {existingCanopyVolumes} from './existing-vegetation.js?v=1.43.0';
+import { gardenProgram, poolBounds } from './garden-program.js?v=1.43.0';
+import {jacuzziCoverLayout} from './spa-covers.js?v=1.43.0';
+import { terraceStairs } from './layout.js?v=1.43.0';
+import { PRIVACY_GEOMETRY_KEYS } from './privacy-structures.js?v=1.43.0';
+import { boundaryFenceLayout,boundaryMemberFaces,BOUNDARY_GEOMETRY_KEYS } from './boundary-fence.js?v=1.43.0';
 
 const EPS = 1e-8;
 const RAY_OFFSET = .005;
@@ -124,7 +124,7 @@ function gableFaces(ring,eaves,ridge,axis='x') {
   return [[a,d,f],[a,f,e],[e,f,c],[e,c,b],[a,e,b],[d,c,f]];
 }
 
-export {sampledRoofFaces} from './roof-mesh.js?v=1.42.0';
+export {sampledRoofFaces} from './roof-mesh.js?v=1.43.0';
 
 const contextOccluderCache=new WeakMap();
 
@@ -146,6 +146,8 @@ function spaOccluders(settings,data) {
   for(const box of poolEdgeBoxes(program.pool,levels.pool)){
     add(prism('pool-'+box.part,box.label,rectangle(box.x0,box.y0,box.x1,box.y1),box.z0,box.z1));
   }
+  for(const panel of levels.pool?.cover?.panels||[])if(panel.visible)slab(panel.id,'Sliding pool cover',panel.exposedBounds,panel.baseZ,panel.topZ);
+  if(levels.pool?.cover?.apron){const a=levels.pool.cover.apron;slab('pool-cover-apron','Pool-cover cassette apron',a,a.baseZ,a.topZ);}
   if(!program.active)return objects;
   for(const face of saunaOpaqueFaces(settings,data))add(mesh(face.id,face.label,fanTriangles(face.vertices)));
   add(prism('sauna-base','Sauna floor base',program.sauna.footprint,levels.sauna.padBaseZ??levels.sauna.groundZ,levels.sauna.floorZ));
@@ -165,6 +167,11 @@ function spaOccluders(settings,data) {
   slab('firepit-table','Sunken lounge fire table',f.table,z.floorZ,z.floorZ+f.table.height);
 
   const c=program.coldPlunge,cz=levels.coldPlunge,r=c.rim;
+  if(c.kind==='shower'){
+    slab('outdoor-shower-pad','Outdoor rinse pad',c.surroundBounds,cz.padBaseZ,cz.padTopZ);
+    slab('outdoor-shower-column','Outdoor shower column',{x:c.shower.x-.018,y:c.shower.y-.018,width:.036,length:.036},cz.padTopZ,cz.showerHeadZ);
+    return objects;
+  }
   for(const wall of [
     {x:c.x,y:c.y,width:c.width,length:r},
     {x:c.x,y:c.y+c.length-r,width:c.width,length:r},
@@ -296,7 +303,7 @@ function makeReceivers(settings,data,size=1){
   const program=gardenProgram(settings,data),levels=spaLevels(settings,data),poolZ=levels.pool?.waterZ||0;
   const sauna=program.sauna,firepit=program.firepit,cold=program.coldPlunge;
   const pavilion=privacyStructures(settings,data).pavilion;
-  const coldWater=cold?rectBounds(cold,cold.rim):null;
+  const coldWater=cold&&cold.kind!=='shower'?rectBounds(cold,cold.rim):null;
   const floor=floorElevation(settings,data),segments=hedgeSegments(settings,data),cells=[];
   const stairs=t?terraceStairs(t,num(settings.terraceDepth,t.depth),terraceGroundReference(settings,data).drop,settings,data):null;
   for(let y=Math.floor(Math.min(...ys)/size)*size+size/2;y<Math.max(...ys);y+=size){
@@ -308,7 +315,7 @@ function makeReceivers(settings,data,size=1){
       const inPit=firepit&&rectContains(x,y,rectBounds(firepit));
       const pitStep=inPit&&levels.firepit.steps.find(r=>rectContains(x,y,rectBounds(r)));
       if(inPit&&!pitStep&&(!rectContains(x,y,rectBounds(firepit,firepit.wallThickness))||[...firepit.seats,firepit.table].some(r=>rectContains(x,y,rectBounds(r)))))continue;
-      const inCold=cold&&rectContains(x,y,rectBounds(cold));
+      const inCold=cold&&cold.kind!=='shower'&&rectContains(x,y,rectBounds(cold));
       if(inCold&&!rectContains(x,y,coldWater))continue; // coping is not water or garden
       const zone=tubWater&&roundedRectContains(x,y,tubWater,JACUZZI_WATER_CORNER_RADIUS)?'jacuzzi':terrace&&rectContains(x,y,terrace)?'terrace':pool&&rectContains(x,y,pool)?'pool':inCold?'coldPlunge':inPit?'firepit':y>=rear?'garden':'front';
       let z=zone==='jacuzzi'?tub.waterZ:zone==='terrace'?floor:zone==='pool'?poolZ:zone==='coldPlunge'?levels.coldPlunge.waterZ:zone==='firepit'?(pitStep?.topZ??levels.firepit.floorZ):bedSurface(x,y,gardenGroundAt(x,y,settings,data),settings,segments);
@@ -343,7 +350,7 @@ function makeReceivers(settings,data,size=1){
 }
 
 const geometryCache=new WeakMap();
-const geometryKeys=['summerPoolLayout','rearCornerPool','edgeAlignedSunbeds','poolSunbedSides','jacuzziCentered','jacuzziCoverClosed','coldPlungeCoverClosed','hstOpen','poolFreeboard','gardenProgram','designStyle','styleGardenLayout','hedgeRear','hedgeLeft','hedgeRight','hedgeFront','hedgeFullPerimeter','hedgeInset','gardenRaise','bedRaise','raiseNewHedges','floorHeight','removeGarage','terraceDepth','jacuzziOverflow','canopyEnabled','terraceCoverType','firstFloorRise','canopyDepth','canopyHeight','canopyWidth','fasciaDepth','basementGarageEnabled','garageRampWidth','garageSpaces',...PRIVACY_GEOMETRY_KEYS,...BOUNDARY_GEOMETRY_KEYS];
+const geometryKeys=['gradedSideGarden','coldPlungeUse','poolCoverEnabled','poolCoverClosed','summerPoolLayout','rearCornerPool','edgeAlignedSunbeds','poolSunbedSides','jacuzziCentered','jacuzziCoverClosed','coldPlungeCoverClosed','hstOpen','poolFreeboard','gardenProgram','designStyle','styleGardenLayout','hedgeRear','hedgeLeft','hedgeRight','hedgeFront','hedgeFullPerimeter','hedgeInset','gardenRaise','bedRaise','raiseNewHedges','floorHeight','removeGarage','terraceDepth','jacuzziOverflow','canopyEnabled','terraceCoverType','firstFloorRise','canopyDepth','canopyHeight','canopyWidth','fasciaDepth','basementGarageEnabled','garageRampWidth','garageSpaces',...PRIVACY_GEOMETRY_KEYS,...BOUNDARY_GEOMETRY_KEYS];
 /** Time changes reuse geometry; date/leaf mode and tree edits rebuild foliage. */
 export function prepareSunGeometry(settings,data){
   const signature=JSON.stringify([...geometryKeys.map(k=>settings[k]),settings.screeningTrees||[],settings.treeLeafMode||'auto',settings.sunDate||'2026-06-21',settings.existingVegetation,settings.existingCanopyAnalysis,settings.existingLeafMode]);
@@ -351,7 +358,7 @@ export function prepareSunGeometry(settings,data){
   if(cached?.signature===signature)return cached.geometry;
   const pool=poolBounds(settings,data),tub=data.site.terrace?jacuzziBounds(settings,data):null,program=gardenProgram(settings,data);
   const terrain={maxZ:Math.max(...data.terrain.elevations)+Math.max(0,num(settings.gardenRaise))+Math.max(0,num(settings.bedRaise)),segments:hedgeSegments(settings,data),
-    cutouts:[...(pool?[rectBounds(pool)]:[]),...(tub?[tub]:[]),...(program.active?[rectBounds(program.firepit),rectBounds(program.coldPlunge)]:[])]};
+    cutouts:[...(pool?[rectBounds(pool)]:[]),...(tub?[tub]:[]),...(program.active?[rectBounds(program.firepit),...(program.coldPlunge.kind==='shower'?[]:[rectBounds(program.coldPlunge)])]:[])]};
   const geometry={occluders:makeOccluders(settings,data),trees:[...screeningTreeVolumes(settings,data),...existingCanopyVolumes(settings,data)],cells:makeReceivers(settings,data),cellSize:1,terrain};
   geometryCache.set(data,{signature,geometry});
   return geometry;

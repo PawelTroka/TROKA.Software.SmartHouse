@@ -1,9 +1,11 @@
-import {closestBoundary} from './dimensions.js?v=1.42.0';
-import {footprintFit, overlapArea} from './footprint-fit.js?v=1.42.0';
-import {gardenProgram} from './garden-program.js?v=1.42.0';
-import {garageLayout} from './garage-ramp.js?v=1.42.0';
-import {gardenGroundAt, jacuzziBounds, privacyStructures, spaLevels, terraceCover, terraceGroundReference, terrainAt} from './geometry.js?v=1.42.0';
-import {rectCorners, terraceStairs} from './layout.js?v=1.42.0';
+import {closestBoundary} from './dimensions.js?v=1.43.0';
+import {footprintFit, overlapArea} from './footprint-fit.js?v=1.43.0';
+import {gardenProgram} from './garden-program.js?v=1.43.0';
+import {garageLayout} from './garage-ramp.js?v=1.43.0';
+import {gardenGroundAt, jacuzziBounds, privacyStructures, spaLevels, terraceCover, terraceGroundReference, terrainAt} from './geometry.js?v=1.43.0';
+import {rectCorners, terraceStairs, gardenFurniture} from './layout.js?v=1.43.0';
+import {poolCoverParkingCheck} from './spa-covers.js?v=1.43.0';
+import {gardenGradingSummary} from './garden-grading.js?v=1.43.0';
 
 const boxRing = b => [[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];
 const areaLabel = v => v < .01 ? 'less than 0.01 m²' : `${v.toFixed(2)} m²`;
@@ -20,7 +22,7 @@ function siteFeatures(settings, data, program, stairs, tub, cover, structures) {
     const {sauna,firepit,coldPlunge}=program;
     items.push(feature('sauna','Sauna and entrance steps',[sauna.footprint,...(sauna.entrySteps||[]).map(s=>s.footprint)]),
       feature('lounge','Sunken lounge',[firepit.outerFootprint||firepit.footprint]),
-      feature('plunge','Cold-plunge pad and steps',[rectCorners(coldPlunge,coldPlunge.pad),...coldPlunge.steps.map(s=>rectCorners(s))]));
+      feature('plunge',coldPlunge.kind==='shower'?'Outdoor rinse station pad':'Cold-plunge pad and steps',[rectCorners(coldPlunge,coldPlunge.pad),...coldPlunge.steps.map(s=>rectCorners(s))]));
   }
   const posts=(cover.supports||[]).map(boxRing);
   if(posts.length)items.push(feature('cover-posts',cover.type==='balcony'?'Balcony columns':'Canopy posts',posts));
@@ -155,13 +157,33 @@ export function evaluateDesignChecks(settings,data) {
   if(closestBoundaryResult)add('nearest-boundary','info','Nearest finished footprint to the parcel',
     `The minimum gap between the ${closestBoundaryResult.label.toLowerCase()} and the mapped edge is ${closestBoundaryResult.distanceM.toFixed(2)} m.`,
     'Inspect the parcel in Plan and verify the boundary on site.', garage?.enabled?'Shortest horizontal distance among contained garden features. The ramp intentionally meets the frontage.':'Shortest horizontal distance from contained garden features to all mapped parcel segments.');
+  let poolCover=null;
+  const grading=gardenGradingSummary(settings,data,(x,y)=>terrainAt(x,y,data));
+  if(grading)add('graded-side-garden','info','Continuous grass access beside the house',
+    `The ${grading.length.toFixed(1)} m transition replaces the rear-fill step. Maximum modelled route gradient is ${(grading.maximumLongitudinalGrade*100).toFixed(1)}%.`,
+    'Detail drainage, soil stability and foundation clearances with the landscape designer; follow the selected mower instructions.',
+    'The same analytic proposed surface drives the lawn mesh and walking height. This is not a certified accessible ramp.');
   if(program.pool){
     const levels=spaLevels(settings,data).pool;
+    if(levels.cover){
+      const furniture=gardenFurniture(data,settings),features=[
+        ...items.filter(item=>item.id!=='pool').flatMap(item=>item.rings.map(footprint=>({id:item.id,footprint}))),
+        ...(furniture.resort?.items||furniture.sunbeds||[]),
+        ...(furniture.pathNetwork?.segments||[]).map(segment=>({id:segment.id,footprint:segment.footprint})),
+      ];
+      poolCover=poolCoverParkingCheck(levels.cover,{boundary:site.boundary,features,trees:settings.screeningTrees||[]});
+      if(!poolCover.clear)add('pool-cover-parking','conflict','Pool-cover cassette conflicts with this layout',
+        poolCover.conflicts.map(c=>`${c.id}: ${c.reason}`).join('; '),
+        'Adjust the affected layout or specify a different pool-cover mechanism. The storage envelope is shown in the proposal.');
+      add('pool-cover-structure','verify','Specify the supported pool-cover deck',
+        'Six leaves telescope beneath the near-end apron. The model shows their actual open, moving and closed envelopes.',
+        'Have the supplier design load capacity, interlocks, restraint and entrapment protection; the visualisation does not certify a safety cover.');
+    }
     const nearFlush=levels.freeboard<.04;
     add('pool-level',nearFlush?'verify':'info','Pool waterline and coping levels',
       `Sampled ground varies by ${(levels.gradeHighZ-levels.gradeLowZ).toFixed(2)} m. Level water stands ${(levels.copingTopZ-levels.waterZ).toFixed(2)} m below the coping in this proposal.`,
       nearFlush?'Specify a high-water skimmer or overflow detail and verify its operating waterline.':'Choose the pool circulation system and survey the coping perimeter to set the finished levels.', 'Selected pool freeboard, independent of jacuzzi overflow. Coping follows proposed grade sampled at up to 0.25 m spacing.');
   }
   checks.sort((a,b)=>order[a.severity]-order[b.severity]);
-  return {checks,conflictCount:checks.filter(c=>c.severity==='conflict').length,verifyCount:checks.filter(c=>c.severity==='verify').length,closestBoundary:closestBoundaryResult};
+  return {checks,conflictCount:checks.filter(c=>c.severity==='conflict').length,verifyCount:checks.filter(c=>c.severity==='verify').length,closestBoundary:closestBoundaryResult,grading,poolCover};
 }

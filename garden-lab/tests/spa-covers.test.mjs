@@ -18,7 +18,7 @@ import {DESIGN_STYLES} from '../src/design-styles.js';
 import {spaCoverPlanMarkup} from '../src/diagrams.js';
 
 const source=JSON.parse(readFileSync(new URL('../data/site-data.json',import.meta.url)));
-const settings={...DEFAULTS,summerPoolLayout:true,jacuzziCoverClosed:false,coldPlungeCoverClosed:false};
+const settings={...DEFAULTS,coldPlungeUse:'plunge',gradedSideGarden:false,poolFacingSunbeds:false,poolCoverEnabled:false,summerPoolLayout:true,jacuzziCoverClosed:false,coldPlungeCoverClosed:false};
 const data=applyPlanExterior(source,settings);
 const near=(a,b,tolerance=1e-5)=>assert.ok(Math.abs(a-b)<tolerance,`${a} != ${b}`);
 const covers=s=>{const levels=spaLevels(s,data);return [jacuzziCoverLayout(jacuzziBounds(s,data),s),coldPlungeCoverLayout(gardenProgram(s,data).coldPlunge,levels.coldPlunge,s)];};

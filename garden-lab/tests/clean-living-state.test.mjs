@@ -5,12 +5,12 @@ import {getSiteProfile,resolveSiteId} from '../src/sites.js';
 import {CLOSE_GROVE_TREE_POSITIONS,PRIORITY_BOUNDARY_PINE_TREE_POSITIONS} from '../src/summer-garden.js';
 
 const model=createStateModel(getSiteProfile('sternicza-11'));
-const previous=()=>model.sanitizeState({...model.DEFAULTS,privateGardenSeating:false,bathroomPrivacyGlazing:false,edgeAlignedSunbeds:false,poolSunbedSides:1,
+const previous=()=>model.sanitizeState({...model.decodeState('v=38&site=sternicza-11'),privateGardenSeating:false,bathroomPrivacyGlazing:false,edgeAlignedSunbeds:false,poolSunbedSides:1,
   terraceLivingLayout:false,supportedTerraceCover:false,terraceAudioEnabled:false,alcoholFreeKitchen:false,onWallSurrounds:false,metalPalisadeFence:false,
   screeningTrees:model.DEFAULTS.screeningTrees.map((t,i)=>({...t,x:CLOSE_GROVE_TREE_POSITIONS[i][0],y:CLOSE_GROVE_TREE_POSITIONS[i][1],rotation:i*11,unitPrice:i*1000}))});
 
-test('schema 38 starts with the requested pool seating count and priority boundary pines',()=>{
-  assert.equal(STATE_VERSION,38);assert.equal(model.DEFAULTS.edgeAlignedSunbeds,true);assert.equal(model.DEFAULTS.poolSunbedSides,2);
+test('current schema starts with the requested pool seating count and priority boundary pines',()=>{
+  assert.equal(STATE_VERSION,39);assert.equal(model.DEFAULTS.edgeAlignedSunbeds,true);assert.equal(model.DEFAULTS.poolSunbedSides,2);
   assert.deepEqual(model.DEFAULTS.screeningTrees.map(t=>[t.x,t.y]),PRIORITY_BOUNDARY_PINE_TREE_POSITIONS);
   assert.equal(resolveSiteId('?site=nadmorska-17','#v=35&site=sternicza-11'),'sternicza-11');
   assert.deepEqual(model.decodeState(model.encodeState(model.DEFAULTS)),model.DEFAULTS);

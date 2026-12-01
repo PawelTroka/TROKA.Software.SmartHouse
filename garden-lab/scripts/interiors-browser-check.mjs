@@ -14,7 +14,7 @@ await mkdir(output,{recursive:true});
 const version=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;
 const report={version,checks:[],screenshots:[],plans:[],styles:[],errors:[]};
 const check=label=>{report.checks.push(label);console.log('INTERIOR_CHECK '+label);};
-let browser,server,page,base=process.env.BASE_URL?.replace(/\/$/,'');
+let browser,server,page,lastRenderRequest,base=process.env.BASE_URL?.replace(/\/$/,'');
 const q=selector=>page.locator(selector);
 const field=id=>q(`#interior-host [data-iw="${id}"]`);
 const info=()=>q('#interior-host').evaluate(host=>host.getInteriorDiagnostics());
@@ -30,6 +30,7 @@ async function chooseView(view){
   await button.click({timeout:view==='dollhouse'?sceneStartupTimeout:20000});
 }
 async function rendered(style,view,{timeout=30000}={}){
+  lastRenderRequest={style:style??null,view:view??null,timeout};
   await page.waitForFunction(({style,view})=>{
     const host=document.querySelector('#interior-host'),d=host?.getInteriorDiagnostics?.(),s=d?.scene;
     const requestedView=view||host?.querySelector('button[data-view][aria-pressed="true"]')?.dataset.view;
@@ -201,10 +202,12 @@ try{
   const ref=await rendered('hidden-bali','dollhouse');assert.ok(ref.drawCalls>0&&ref.furnitureCount>0);assert.equal(ref.layout,'renovation');
   assert.equal(await field('apply-exterior').isDisabled(),true,'The marked terrace/balcony must be linked automatically');
   const ids=await field('style').locator('option').evaluateAll(nodes=>nodes.map(n=>n.value).filter(v=>v!=='follow'));
-  assert.equal(new Set(ids).size,35);assert.ok(ids.includes('coastal'));assert.ok(ids.includes('beach-house'));
+  assert.equal(new Set(ids).size,43);assert.ok(ids.includes('coastal'));assert.ok(ids.includes('beach-house'));
   const geometryCounts=new Set(),featureSets=new Set();
   for(const id of ids.filter(id=>id!=='current')){
-    await field('style').selectOption(id);const s=await rendered(id,'dollhouse');
+    // A full style rebuild can load new materials and compile new shaders, like
+    // initial scene creation. Keep the same readiness checks and startup limit.
+    await field('style').selectOption(id);const s=await rendered(id,'dollhouse',{timeout:sceneStartupTimeout});
     assert.equal(s.floor,ref.floor);assert.equal(s.layout,ref.layout);assert.equal(s.wallCount,ref.wallCount);
     const expectedPlan=getInteriorPlan({floor:s.floor,layout:s.layout,styleId:id});
     assert.equal(s.furnitureCount,expectedPlan.fixtures.length,`${id}: rendered furniture must match its own curated plan`);
@@ -217,13 +220,13 @@ try{
     }
     report.styles.push(item);
   }
-  assert.ok(geometryCounts.size>=11,`Styles changed only ${geometryCounts.size} actual triangle counts`);assert.equal(featureSets.size,34);
+  assert.ok(geometryCounts.size>=11,`Styles changed only ${geometryCounts.size} actual triangle counts`);assert.equal(featureSets.size,42);
   const major=report.styles.filter(s=>['hidden-bali','japandi','space-age','coastal'].includes(s.id));assert.equal(new Set(major.map(s=>s.triangles)).size,4);
   assert.notEqual(report.styles.find(s=>s.id==='coastal').triangles,report.styles.find(s=>s.id==='baltic-dune').triangles,'Coastal is a distinct physical interior, not another name for Baltic Dune');
   for(const id of ['coastal','baltic-dune'])assert.notEqual(report.styles.find(s=>s.id==='beach-house').triangles,report.styles.find(s=>s.id===id).triangles,'Beach House has its own physical furniture and composition');
   await field('style').selectOption('current');await rendered('current','dollhouse');
   report.restoration=await pixels(originalFrame,await cameraFrame());assert.ok(report.restoration.fraction<.004,JSON.stringify(report.restoration));
-  check('All 34 renovations have physical features and varied rendered geometry; Beach House, Coastal and Baltic Dune are distinct, and Current restores the original layout/image');
+  check('All 42 renovations have physical features and varied rendered geometry; Beach House, Coastal and Baltic Dune are distinct, and Current restores the original layout/image');
   await field('furniture').uncheck();assert.equal((await rendered('current','dollhouse')).furnitureCount,0);await field('furniture').check();
   await field('style').selectOption('beach-house');await field('floor').selectOption('ground');await field('room').selectOption('lounge');
   report.fullscreen.handoff=await checkFullscreenHandoff(page,{fromButton:'#interior-host [data-iw="fullscreen"]',nextTarget:'#viewer',action:()=>field('enter').click(),settle:({afterFrame=null}={})=>walking('ground',{timeout:sceneStartupTimeout,settled:true,afterFrame})});
@@ -414,6 +417,14 @@ try{
 }catch(error){
   report.status='failed';report.error=error.stack||String(error);process.exitCode=1;console.error(report.error);
   if(page){
+    report.failureRenderRequest=lastRenderRequest;
+    try{report.failureInteriorState=await q('#interior-host').evaluate(host=>({
+      diagnostics:host.getInteriorDiagnostics?.(),dataset:{...host.dataset},
+      selectedStyle:host.querySelector('[data-iw="style"]')?.value,
+      selectedView:host.querySelector('button[data-view][aria-pressed="true"]')?.dataset.view,
+      selectedFloor:host.querySelector('[data-iw="floor"]')?.value,
+      selectedLayout:host.querySelector('button[data-layout][aria-pressed="true"]')?.dataset.layout,
+    }));}catch(diagnosticError){report.failureInteriorStateError=String(diagnosticError);}
     try{report.failureState=await walkSnapshot();}catch(diagnosticError){report.failureStateError=String(diagnosticError);}
     try{await shot('failure');}catch{}
   }

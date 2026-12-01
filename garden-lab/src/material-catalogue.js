@@ -1,12 +1,12 @@
 // DOM-free material selection used by the scene and the comparison catalogue.
 // These are representative renovation finishes, not photos of the existing house.
-import {getStyleFinish} from './style-finishes.js?v=1.42.0';
-import {MATERIAL_ASSETS} from './material-asset-data.js?v=1.42.0';
-import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.42.0';
-import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.42.0';
-import {getDesignStyle} from './design-styles.js?v=1.42.0';
-import {STYLE_MATERIAL_SWATCHES} from './style-material-swatches.js?v=1.42.0';
-import {MINIMAL_STYLE_DEFINITIONS} from './minimal-style-definitions.js?v=1.42.0';
+import {getStyleFinish} from './style-finishes.js?v=1.43.0';
+import {MATERIAL_ASSETS} from './material-asset-data.js?v=1.43.0';
+import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.43.0';
+import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.43.0';
+import {getDesignStyle} from './design-styles.js?v=1.43.0';
+import {STYLE_MATERIAL_SWATCHES} from './style-material-swatches.js?v=1.43.0';
+import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.43.0';
 export {MATERIAL_ASSETS};
 
 const finish=(asset,label,options={})=>Object.freeze({asset,label,...options});
@@ -67,7 +67,7 @@ export function getMaterialForFinish(name,{seams=true}={}){
 
 const timberFloors=new Set(['boards','wide-boards','dark-boards','pale-boards','bleached-boards','weathered-boards','narrow-boards']);
 const parquetFloors=new Set(['herringbone','dark-parquet','deco-parquet']);
-const interiorStoneByStyle=new Map(MINIMAL_STYLE_DEFINITIONS.map(style=>[style.id,style.interiorStone]));
+const interiorStoneByStyle=new Map(ADDITIONAL_STYLE_DEFINITIONS.map(style=>[style.id,style.interiorStone]));
 
 export function getInteriorMaterialFinishes(styleId){
   const id=typeof styleId==='string'?styleId:styleId?.id;
@@ -104,7 +104,10 @@ export function getStyleMaterialSamples(styleOrId,{interior=false,calibrated=tru
   const categories=interior?{wall:'wall',wood:'joinery',floor:'floor',fabric:'fabric'}:{wall:'facade',wood:'timber',floor:'terrace',fabric:'outdoorFabric'};
   return ['wall','wood','floor','fabric'].map(role=>{
     const variant=getStyleFinish(style,categories[role]),finish=variant?.material||choices[role];
-    const selection=getMaterialForFinish(finish,{seams:role!=='wood'&&!(role==='floor'&&!interior)});
+    const selection=getMaterialForFinish(finish,{seams:role!=='wood'&&!(role==='floor'&&!interior)})||{
+      asset:'procedural:'+finish,id:'procedural:'+finish,procedural:true,provider:'Garden Lab',
+      source:new URL('./exterior-materials.js',import.meta.url).href,license:null,meters:[1,1],colorMode:'procedural',
+    };
     return {role,...selection,finish,variant,label:variant?.label||selection?.label||finish.replaceAll('-',' ')};
   }).map(decorate);
 }

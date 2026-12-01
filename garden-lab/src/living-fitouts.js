@@ -1,5 +1,6 @@
 // Measured room fit-outs shared by the plan, walk collisions and furniture.
 // Dimensions below are design envelopes in metres, not an installation order.
+import {withGuestStorage} from './room-storage.js?v=1.43.0';
 const item=(id,kind,label,roomId,x,z,width,depth,extra={})=>({id,kind,label,roomId,x,z,width,depth,rotation:0,...extra});
 const bedroom=(n,x,z,width,depth,extra={})=>item(`guest${n}-bed`,'bed','140 × 200 cm double bed with storage',`guest-${n}`,x,z,width,depth,
   {mattressWidth:1.40,mattressLength:2.00,sleepingCapacity:2,underBedStorage:true,storageAccess:'lift-up',...extra});
@@ -16,7 +17,7 @@ export const LIVING_FIT_OUT_NOTES=Object.freeze({
   office:'260 cm desk · one or two workstations · convertible 90 × 200 cm single',
 });
 
-export function guestAndOfficeFixtures({officeCoworking=true,officeGuestBedOpen=false}={}){
+export function guestAndOfficeFixtures({officeCoworking=true,officeGuestBedOpen=false,roomStorageUpgrade=true}={}){
   const office=[
     item('office-desk','desk','260 cm shared work desk','office',4.99,1.85,.70,2.60,
       {front:[1,0],workstations:officeCoworking?2:1,computer:'desktop',fixedLayout:true,approach:[6.48,2.85]}),
@@ -26,7 +27,7 @@ export function guestAndOfficeFixtures({officeCoworking=true,officeGuestBedOpen=
     item('office-guest-bed','sofaBed',officeGuestBedOpen?'Emergency single bed · 90 × 200 cm':'Daybed sofa · converts to a single','office',7.46,2.58,.98,2.10,
       {front:[-1,0],...(officeGuestBedOpen?{headboard:[0,1]}:{}),open:officeGuestBedOpen,mattressWidth:.90,mattressLength:2,sleepingCapacity:1,underBedStorage:true,storageAccess:'lift-up',approach:[6.48,2.58]}),
   ];
-  return [...office,
+  const fixtures=[...office,
     // The garden guest room keeps a continuous west-side entry route and its
     // rear balcony approach. The TV swings from the east wall over the desk.
     bedroom(1,9.65,2.75,1.48,2.10,{headboard:[0,1],approach:[8.56,2.75]}),
@@ -45,6 +46,7 @@ export function guestAndOfficeFixtures({officeCoworking=true,officeGuestBedOpen=
     guestChair(3,3.22,7.75,[0,-1]),
     guestTV(3,3.30,7.475,.42,.94,[-.994,.108],[3.32,7.005]),
   ];
+  return roomStorageUpgrade?withGuestStorage(fixtures):fixtures;
 }
 
 // Manufacturer references checked 2026-11-27. Rounded planning envelopes are

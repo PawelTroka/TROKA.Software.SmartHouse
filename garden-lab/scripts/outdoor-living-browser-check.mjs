@@ -76,7 +76,7 @@ function checkCinema(design,rendered,id,count){
   report.layouts.push({id,wallMounted:mounted,rendered:rendered.livingCinema});
 }
 function checkOutdoor(design,rendered){
-  assert.equal(design.schemaVersion,38);
+  assert.equal(design.schemaVersion,39);
   for(const key of ['terraceLivingLayout','supportedTerraceCover','terraceAudioEnabled','alcoholFreeKitchen','onWallSurrounds','metalPalisadeFence'])assert.equal(design.settings[key],true,key);
   const cover=design.terraceCover,layout=design.gardenLayout.terraceLiving;
   assert.equal(cover.supportSystem,'two-corner-columns');assert.equal(cover.supports.length,2);
@@ -187,7 +187,7 @@ try{
   const beforeRestore=await frames();await q('#compare').click({timeout:remaining()});await ready({after:beforeRestore,finish});
   checkCustom(await exportDesign(),finish);assert.equal(await q('#designStyle').inputValue(),'custom');
   await q('#share').click({timeout:remaining()});const sharedURL=page.url(),shared=new URLSearchParams(new URL(sharedURL).hash.slice(1));
-  assert.equal(shared.get('v'),'38');assert.equal(shared.get('customStyleEnabled'),'true');assert.deepEqual(JSON.parse(shared.get('customMaterials')).fence,finish);
+  assert.equal(shared.get('v'),'39');assert.equal(shared.get('customStyleEnabled'),'true');assert.deepEqual(JSON.parse(shared.get('customMaterials')).fence,finish);
   report.sharedHash=new URL(sharedURL).hash;
   await page.reload({waitUntil:'domcontentloaded',timeout:remaining()});await q('#loading').waitFor({state:'hidden',timeout:remaining()});await ready({finish});
   const restored=await exportDesign('restored-scenario');checkCustom(restored,finish);

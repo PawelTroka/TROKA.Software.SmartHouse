@@ -8,7 +8,7 @@ const withoutFeedback=state=>Object.fromEntries(Object.entries(state)
   .filter(([key])=>!['privateGardenSeating','bathroomPrivacyGlazing'].includes(key)));
 
 test('new Sternicza designs adopt private seating and bathroom glazing without moving the chosen garden',()=>{
-  assert.equal(STATE_VERSION,38);
+  assert.equal(STATE_VERSION,39);
   assert.equal(model.DEFAULTS.privateGardenSeating,true);
   assert.equal(model.DEFAULTS.bathroomPrivacyGlazing,true);
   assert.equal(model.DEFAULTS.poolSunbedSides,2,'The default retains three actual sunbeds');

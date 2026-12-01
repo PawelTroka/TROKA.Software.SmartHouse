@@ -1,14 +1,14 @@
 /** Shared front-entry stairs and their gate-to-bottom approach, in site metres.
  * Feed the filtered house appearance layout: inactive garage frame proposals
  * must never select the side-return stair. All dimensions remain proposals. */
-import {facadePoint} from './house-appearance.js?v=1.42.0';
+import {facadePoint} from './house-appearance.js?v=1.43.0';
 
 const EPS=1e-7;
 const num=(value,fallback)=>Number.isFinite(Number(value))?Number(value):fallback;
 const rectangle=(x,y,width,length)=>[[x,y],[x+width,y],[x+width,y+length],[x,y+length]];
 const same=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<EPS;
 
-export function entranceAccessLayout(house,{groundAt=()=>house?.baseZ||0,gate}={}){
+export function entranceAccessLayout(house,{groundAt=()=>house?.baseZ||0,gate,straight=false}={}){
   if(!house?.supported)return {enabled:false,stairs:null,route:[],paving:[]};
   const {door,front,floorZ}=house,access=house.entryAccess;
   const returning=Boolean(access?.proposed&&access.landing),type=returning?'return':'front';
@@ -49,6 +49,28 @@ export function entranceAccessLayout(house,{groundAt=()=>house?.baseZ||0,gate}={
   const pathWidth=Math.min(1.2,num(gate.width,1.2)),half=pathWidth/2;
   const gateCentre=[(gate.a[0]+gate.b[0])/2,(gate.a[1]+gate.b[1])/2];
   const start=[gateCentre[0],Math.max(.04,gateCentre[1]-.35)];
+  if(straight){
+    // One straight centreline meets the clear foot of the actual stair. Every
+    // slab has the same width, length and joint; there are no overlapping
+    // square turn pads or tiny corrective pieces at a dogleg.
+    const end=returning?[bottom[0]-half,bottom[1]]:[bottom[0]+outward[0]*half,bottom[1]+outward[1]*half];
+    if(returning)for(let i=0;i<8;i++){
+      // The end slab is rotated with the straight path. Keep its actual east
+      // corner outside the first riser, including a narrow drainage joint.
+      const dx=end[0]-start[0],dy=end[1]-start[1],length=Math.hypot(dx,dy),pitch=length/Math.max(1,Math.ceil(length/.88));
+      const east=end[0]-dx/length*pitch/2+Math.abs(dy/length)*half+Math.abs(dx/length)*(pitch-.055)/2;
+      const overlap=east-(bottom[0]-.012);if(overlap<=1e-7)break;end[0]-=overlap;
+    }
+    const dx=end[0]-start[0],dy=end[1]-start[1],length=Math.hypot(dx,dy),ux=dx/length,uy=dy/length;
+    const count=Math.max(1,Math.ceil(length/.88)),pitch=length/count,joint=.055,unit=Math.max(.15,pitch-joint);
+    const paving=Array.from({length:count},(_,i)=>{
+      const along=(i+.5)*pitch,cx=start[0]+ux*along,cy=start[1]+uy*along;
+      const footprint=[[-half,-unit/2],[half,-unit/2],[half,unit/2],[-half,unit/2]].map(([across,run])=>[cx+uy*across+ux*run,cy-ux*across+uy*run]);
+      return {id:`front-entry-paver-${i+1}`,x:cx-pathWidth/2,y:cy-unit/2,width:pathWidth,length:unit,
+        centre:[cx,cy],footprint,z:groundAt(cx,cy)+.015,thickness:.035,kind:'uniform-straight'};
+    });
+    return {enabled:true,stairs,route:[start,end],paving,pathWidth,gateCentre,straight:true,joint,unitLength:unit};
+  }
   let route;
   if(returning){
     // Move sideways before reaching the stair, then approach its west foot.

@@ -16,7 +16,7 @@ const proposal=(screeningTrees=legacyTrees(),extra={})=>model.sanitizeState({
 const oldLink=(state,version=32)=>{const p=new URLSearchParams(model.encodeState(state));p.set('v',String(version));p.set('poolSunbedSides',String(state.poolSunbedSides));return p.toString();};
 
 test('schema 38 starts with priority boundary pines and resolves current links by property',()=>{
-  assert.equal(STATE_VERSION,38);
+  assert.equal(STATE_VERSION,39);
   assert.equal(model.DEFAULTS.poolSunbedSides,2);
   assert.equal(resolveSiteId('?site=sternicza-11','#v=34&site=nadmorska-17'),'nadmorska-17');
   assert.deepEqual(model.DEFAULTS.screeningTrees.map(t=>[t.x,t.y]),PRIORITY_BOUNDARY_PINE_TREE_POSITIONS);

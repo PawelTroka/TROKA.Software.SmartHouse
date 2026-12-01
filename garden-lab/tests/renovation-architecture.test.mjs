@@ -33,7 +33,7 @@ const physicalSignature=layout=>JSON.stringify(layout.windows.map(w=>{
 
 test('all renovation styles have distinct actual aperture geometry on shared, photo and mapped houses',()=>{
   assert.deepEqual(Object.keys(RENOVATION_ARCHITECTURES).sort(),styleIds.slice().sort());
-  assert.ok(styleIds.length>=34);assert.equal(getRenovationArchitecture('current'),null);
+  assert.ok(styleIds.length===42);assert.equal(getRenovationArchitecture('current'),null);
   const signatures=[new Set(),new Set(),new Set()],before=JSON.stringify(source);
   for(const designStyle of styleIds){
     const state={...settings,designStyle},data=applyPlanExterior(source,state);
@@ -128,8 +128,8 @@ test('bathroom glazing proposals preserve kitchen worktops, retained partitions 
     const landingWall=ground.walls.find(w=>w.id==='street-bay-screen'),divider=ground.walls.find(w=>w.id==='entrance-landing-divider');
     for(const o of landingWall.openings)assert.ok(landingWall.a[0]+o.offset+o.width<=divider.a[0]-divider.thickness/2||landingWall.a[0]+o.offset>=divider.a[0]+divider.thickness/2,'Window crosses the retained entrance landing divider');
     for(const side of ['bay-left','bay-right']){
-      const wall=first.walls.find(w=>w.id===side),o=wall.openings[0];
-      assert.ok(wall.a[1]+o.offset>=9.48,'Bay window intersects retained tall wardrobe');
+      const wall=first.walls.find(w=>w.id===side);
+      assert.deepEqual(wall.openings,[],'The owner-confirmed wardrobe side walls are solid');
     }
     const bedside=first.walls.find(w=>w.id==='left-facade').openings.find(o=>o.roomId==='guest-2');
     assert.ok(bedside.sill>=.8-1e-7,'Guest headboard needs a solid sill bay');

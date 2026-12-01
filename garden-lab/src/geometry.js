@@ -3,21 +3,22 @@
  * local x/y; z is absolute PL-EVRF2007-NH elevation. No render-library dependency.
  * Samples and ideal opaque screens are a design study, not a site survey.
  */
-import {screeningTreeVolumes,firstTreeIntersection} from './screening-trees.js?v=1.42.0';
-import {existingCanopyVolumes} from './existing-vegetation.js?v=1.42.0';
-import {gardenProgram,spaEnabled,poolBounds} from './garden-program.js?v=1.42.0';
-import {footprintFit,overlapArea} from './footprint-fit.js?v=1.42.0';
-import {rectCorners,terraceStairs,rectanglesOverlap} from './layout.js?v=1.42.0';
-import {upperFloorPreset,upperFloorWindowPosition} from './viewpoints.js?v=1.42.0';
-import {PRIVACY_DEFAULTS,privacyStructureLayout,firstPrivacyIntersection} from './privacy-structures.js?v=1.42.0';
-import {PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.42.0';
+import {screeningTreeVolumes,firstTreeIntersection} from './screening-trees.js?v=1.43.0';
+import {existingCanopyVolumes} from './existing-vegetation.js?v=1.43.0';
+import {gardenProgram,spaEnabled,poolBounds} from './garden-program.js?v=1.43.0';
+import {footprintFit,overlapArea} from './footprint-fit.js?v=1.43.0';
+import {rectCorners,terraceStairs,rectanglesOverlap} from './layout.js?v=1.43.0';
+import {upperFloorPreset,upperFloorWindowPosition} from './viewpoints.js?v=1.43.0';
+import {PRIVACY_DEFAULTS,privacyStructureLayout,firstPrivacyIntersection} from './privacy-structures.js?v=1.43.0';
+import {PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.43.0';
 
-import {garagePlanFrame} from './garage-ramp.js?v=1.42.0';
-import {terraceCoverLayout,terraceCoverIntersection,terraceCoverViewpoint} from './terrace-cover.js?v=1.42.0';
-import {houseWindowAnchor} from './house-appearance.js?v=1.42.0';
-import {contextBuildingEnvelope,contextEnvelopeIntersection} from './context-building-envelope.js?v=1.42.0';
-import {boundaryFenceLayout,firstBoundaryIntersection} from './boundary-fence.js?v=1.42.0';
-import {jacuzziCoverLayout,coldPlungeCoverLayout,spaCoverSurfaceAt} from './spa-covers.js?v=1.42.0';
+import {garagePlanFrame} from './garage-ramp.js?v=1.43.0';
+import {terraceCoverLayout,terraceCoverIntersection,terraceCoverViewpoint} from './terrace-cover.js?v=1.43.0';
+import {houseWindowAnchor} from './house-appearance.js?v=1.43.0';
+import {contextBuildingEnvelope,contextEnvelopeIntersection} from './context-building-envelope.js?v=1.43.0';
+import {boundaryFenceLayout,firstBoundaryIntersection} from './boundary-fence.js?v=1.43.0';
+import {jacuzziCoverLayout,coldPlungeCoverLayout,poolCoverLayout,spaCoverSurfaceAt} from './spa-covers.js?v=1.43.0';
+import {gardenGradingLayout,gradedGardenGroundAt} from './garden-grading.js?v=1.43.0';
 
 export const DEFAULT_SETTINGS = Object.freeze({
   hedgeRear: 2.5, hedgeLeft: 2.5, hedgeRight: 2.5, hedgeFront: 0, hedgeInset: 0, hedgeFullPerimeter: false,
@@ -73,18 +74,20 @@ function samePoint(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) < EPS; }
 
 /** Original grade and the explicit whole-garden fill, before local detailing. */
 function ungradedGardenGroundAt(x, y, settings, data) {
+  const natural=terrainAt(x,y,data),grading=gardenGradingLayout(settings,data);
+  if(grading&&pointInPolygon([x,y],data.site.boundary))return gradedGardenGroundAt(x,y,natural,grading,(px,py)=>terrainAt(px,py,data));
   const fill = y >= data.site.rearMidpoint[1] - EPS && pointInPolygon([x, y], data.site.boundary)
     ? number(settings.gardenRaise) : 0;
-  return terrainAt(x, y, data) + fill;
+  return natural + fill;
 }
 const plungeGradeCache=new WeakMap();
 function plungeGradeProfile(settings,data){
   if(settings.summerPoolLayout!==true||settings.pavilionEnabled||(data.site.id||settings.siteId||'sternicza-11')!=='sternicza-11'||!(settings.gardenProgram||'').startsWith('spa'))return null;
-  const key=[settings.gardenProgram,number(settings.gardenRaise),settings.designStyle,settings.styleGardenLayout].join(':');
+  const key=[settings.gardenProgram,number(settings.gardenRaise),settings.gradedSideGarden,settings.coldPlungeUse,settings.designStyle,settings.styleGardenLayout].join(':');
   const cached=plungeGradeCache.get(data);if(cached?.key===key)return cached.profile;
-  const c=gardenProgram(settings,data).coldPlunge;if(!c?.sunken)return null;
-  const pocket=coldPlungeCoverLayout(c,{rimZ:0}).parkedBounds;
-  const bounds={...c.surroundBounds,width:Math.max(c.surroundBounds.x+c.surroundBounds.width,pocket.x+pocket.width+.06)-c.surroundBounds.x};
+  const c=gardenProgram(settings,data).coldPlunge;if(!c?.sunken&&c?.kind!=='shower')return null;
+  const pocket=coldPlungeCoverLayout(c,{rimZ:0})?.parkedBounds;
+  const bounds={...c.surroundBounds,...(pocket?{width:Math.max(c.surroundBounds.x+c.surroundBounds.width,pocket.x+pocket.width+.06)-c.surroundBounds.x}:{})};
   const nx=Math.ceil(bounds.width/.25),ny=Math.ceil(bounds.length/.25);
   let low=Infinity,high=-Infinity;
   for(let ix=0;ix<=nx;ix++)for(let iy=0;iy<=ny;iy++){
@@ -158,6 +161,7 @@ export function spaLevels(settings={},data){
     const copingTopZ=high+p.copingRise,waterZ=copingTopZ-p.freeboard;
     pool={groundZ:high,waterZ,bottomZ:waterZ-p.waterDepth,freeboard:p.freeboard,
       copingTopZ,copingBaseZ:low-.08,gradeLowZ:low,gradeHighZ:high};
+    pool.cover=poolCoverLayout(p,pool,settings);
   }
   const result={active:program.active,pool,sauna:null,firepit:null,coldPlunge:null};
   if(!program.active)return result;
@@ -175,6 +179,12 @@ export function spaLevels(settings={},data){
   const c=program.coldPlunge,cp=c.pad??.18;
   const cr=edge||c.sunken?padGradeRange(footprintOf(c.surroundBounds),settings,data):null;
   const cg=cr?.high??highest(c),cw=cg+c.waterOffset;
+  if(c.kind==='shower'){
+    const padTopZ=(plungeGradeProfile(settings,data)?.groundZ??cg)+.02;
+    result.coldPlunge={kind:'shower',groundZ:padTopZ-.02,baseZ:padTopZ-.10,padBaseZ:padTopZ-.10,padTopZ,rimZ:padTopZ,
+      showerHeadZ:padTopZ+c.height,waterZ:null,bottomZ:padTopZ-.10,steps:[],cover:null,grading:plungeGradeProfile(settings,data)};
+    return result;
+  }
   result.coldPlunge={groundZ:cg,baseZ:cg,rimZ:cg+c.height,padTopZ:cg+.02,waterZ:cw,bottomZ:cw-c.waterDepth,
     steps:edge?[]:c.steps.map(step=>({...step,topZ:cg+step.height}))};
   if(c.sunken){
@@ -278,7 +288,9 @@ const withinRect=(x,y,r)=>x>=r.x-EPS&&x<=r.x+r.width+EPS&&y>=r.y-EPS&&y<=r.y+r.l
 export function spaSurfaceAt(x,y,settings={},data){
   const program=gardenProgram(settings,data);if(!program.active)return null;
   const levels=spaLevels(settings,data);
-  const cover=spaCoverSurfaceAt(x,y,levels.coldPlunge?.cover);if(cover)return cover;
+  const cover=spaCoverSurfaceAt(x,y,levels.pool?.cover)||spaCoverSurfaceAt(x,y,levels.coldPlunge?.cover);if(cover)return cover;
+  if(levels.pool?.cover?.apron&&withinRect(x,y,levels.pool.cover.apron))return {surface:'pool-cover-apron',groundZ:levels.pool.cover.apron.topZ};
+  if(program.coldPlunge.kind==='shower'&&withinRect(x,y,program.coldPlunge.surroundBounds))return {surface:'outdoor-shower',groundZ:levels.coldPlunge.padTopZ};
   if(pointInPolygon([x,y],program.sauna.footprint))return {surface:'sauna',groundZ:levels.sauna.floorZ};
   const saunaStep=levels.sauna.entrySteps?.find(step=>pointInPolygon([x,y],step.footprint));
   if(saunaStep)return {surface:'sauna-entry',groundZ:saunaStep.topZ};
@@ -344,6 +356,11 @@ export function observerForPreset(preset = 'sofa', settings = {}, data) {
   if(preset==='pool'){
     const pool=poolBounds(s,data),water=levels?.pool||spaLevels(s,data).pool;
     if(pool&&water){
+      if(water.cover?.closed){
+        const eyeHeight=number(settings.eyeHeight,1.65),groundZ=water.cover.rimZ;
+        return {x:pool.x+pool.width/2,y:pool.y+Math.min(1.1,pool.length/3),z:groundZ+eyeHeight,groundZ,
+          waterZ:water.waterZ,preset,label:'Pool cover · standing',surface:'pool-cover',eyeHeight,defaultLookYaw:0,defaultLookPitch:0};
+      }
       const eyeHeight=clamp(number(s.poolEyeAboveWater,.15),.05,.4);
       return {x:pool.x+pool.width/2,y:pool.y+Math.min(1.1,pool.length/3),z:water.waterZ+eyeHeight,
         groundZ:water.waterZ,waterZ:water.waterZ,preset,label:'Pool · swimming eye level',surface:'pool-water',eyeHeight,
@@ -382,7 +399,7 @@ export function observerForPreset(preset = 'sofa', settings = {}, data) {
     // A closed lid or its parked stack is the actual supporting surface,
     // including the half panels at different elevations. Resolve it before
     // the underlying terrace/soil; named upper-floor views return above.
-    supportingSurface=spaCoverSurfaceAt(x,y,jacuzziCoverLayout(tub,s))||spaCoverSurfaceAt(x,y,levels?.coldPlunge?.cover)
+    supportingSurface=spaCoverSurfaceAt(x,y,jacuzziCoverLayout(tub,s))||spaCoverSurfaceAt(x,y,levels?.pool?.cover)||spaCoverSurfaceAt(x,y,levels?.coldPlunge?.cover)
       ||(!onFloor?spaSurfaceAt(x,y,s,data):null);
     surface=supportingSurface?.surface||(onFloor?'floor':'garden');
   }
@@ -434,6 +451,8 @@ const fullPerimeterHedges=(settings,data)=>settings.hedgeFullPerimeter===true&&s
  * Historical rear-only programmes retain their previous height reference.
  */
 export function hedgeGroundAt(x,y,side,settings={},data,groundZone){
+  if(settings.gradedSideGarden===true&&(data.site.id||settings.siteId)==='sternicza-11')return gardenGroundAt(x,y,settings,data)+
+    (side==='front'||groundZone==='front'?0:number(settings.bedRaise));
   const originalGrade=side==='front'||groundZone==='front'
     ||(fullPerimeterHedges(settings,data)&&groundZone!=='rear'&&y<data.site.rearMidpoint[1]-EPS);
   return terrainAt(x,y,data)+(originalGrade?0:number(settings.gardenRaise)+number(settings.bedRaise));

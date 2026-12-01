@@ -16,7 +16,7 @@ test('every cached style swatch matches the actual production pigment, source an
     const actual=captureStyleMaterials(style,{interior}),samples=getStyleMaterialSamples(style,{interior});
     for(const [index,material] of actual.entries()){
       const record=byKey.get(`${style.id}/${interior?'interior':'exterior'}/${material.role}`);
-      assert.ok(record);assert.equal(record.sourceId,material.sourceId);
+      assert.ok(record);assert.equal(record.sourceId,material.sourceId);assert.equal(record.asset,material.asset);
       assert.equal(record.sourceFile,material.sourceFile);assert.equal(record.colorMode,material.colorMode);
       assert.deepEqual(record.variant||null,material.variant||null,record.key+' actual fabrication recipe');
       // Linear-light conversions can differ by one floating-point rounding
@@ -55,5 +55,5 @@ test('all published calibrated previews have verified bytes and stay a small sta
     assert.equal(bytes[0],0xff);assert.equal(bytes[1],0xd8);
   }
   assert.equal(total,manifest.totalBytes);assert.equal(unique.size,manifest.uniqueFiles);
-  assert.ok(total<2_000_000,'All 280 material/role previews together remain under 2 MB; individual cards are lazy-loaded');
+  assert.ok(total<2_000_000,'All 344 material/role previews together remain under 2 MB; individual cards are lazy-loaded');
 });

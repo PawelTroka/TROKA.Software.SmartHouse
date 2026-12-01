@@ -77,7 +77,7 @@ test('the exterior retains all interior furniture vertices and exactly one canon
 test('the full house keeps the basement gym and technical fittings while leaving both vehicles to the garage renderer',()=>{
   const previous=globalThis.document;globalThis.document=canvasDocument();let assembled,inside,finishes,tools;
   try{
-    const options={...settings,designStyle:'warm-minimal',basementGarageEnabled:true},data=applyPlanExterior(source,options);
+    const options={...settings,designStyle:'warm-minimal',basementGarageEnabled:true,smartLightsEnabled:false},data=applyPlanExterior(source,options);
     assembled=createSharedHouseModel(data,options,{terrainAt});
     const plan=getHouseFloorPlan({floor:'basement',settings:options,data});
     assert.equal(plan.fixtures.filter(f=>f.kind==='car').length,2);

@@ -21,7 +21,7 @@ import {gardenPathPlanMarkup} from '../src/diagrams.js';
 import {createWalkNavigation} from '../src/house-walk.js';
 
 const source=JSON.parse(readFileSync(new URL('../data/site-data.json',import.meta.url)));
-const settings={...DEFAULTS,terraceWidth:10.77,designStyle:'warm-minimal'};
+const settings={...DEFAULTS,coldPlungeUse:'plunge',gradedSideGarden:false,poolFacingSunbeds:false,poolCoverEnabled:false,terraceWidth:10.77,designStyle:'warm-minimal'};
 const data=applyPlanExterior(source,settings);
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<tolerance,`${a} differs from ${b}`);
 const material=new THREE.MeshStandardMaterial({color:'#d8ccb6'});
@@ -79,12 +79,12 @@ test('a custom tree stays fixed and either gets a clear path detour or an explic
 
 test('older spa programmes remain finite when the current pool toggle is adopted',()=>{
   for(const gardenProgram of ['spa','spa-edge','spa-compact','spa-screened','spa-grove','spa-aligned','spa-corner','spa-pool-grove']){
-    const s={...DEFAULTS,gardenProgram},d=applyPlanExterior(source,s),f=gardenFurniture(d,s),z=spaLevels(s,d).coldPlunge;
+    const s={...settings,gardenProgram},d=applyPlanExterior(source,s),f=gardenFurniture(d,s),z=spaLevels(s,d).coldPlunge;
     assert.ok(Number.isFinite(z.rimZ)&&Number.isFinite(z.waterZ));
     assert.ok(f.pathNetwork.connections.every(c=>c.connected)||f.pathNetwork.blocked.length>0,'A retained historical obstruction is reported explicitly');
   }
   for(const designStyle of ['current','warm-minimal','current']){
-    const s={...DEFAULTS,gardenProgram:'spa',designStyle},c=gardenProgram(s,data).coldPlunge,z=spaLevels(s,data).coldPlunge;
+    const s={...settings,gardenProgram:'spa',designStyle},c=gardenProgram(s,data).coldPlunge,z=spaLevels(s,data).coldPlunge;
     assert.equal(z.grading.bounds.x,c.surroundBounds.x,'Local grading follows a changed spa footprint on the same site data');
     assert.equal(z.grading.bounds.y,c.surroundBounds.y);
     assert.ok(z.grading.bounds.x+z.grading.bounds.width>=z.cover.parkedBounds.x+z.cover.parkedBounds.width,'The side pocket shares the approach level');

@@ -1,18 +1,20 @@
 import * as THREE from '../vendor/three.module.js';
-import {OrbitControls} from '../vendor/OrbitControls.js?v=1.42.0';
-import {buildArchitecture} from './interior-architecture.js?v=1.42.0';
-import {containsPoint,modelTools,ringBounds} from './interior-geometry.js?v=1.42.0';
-import {interiorEnvironment,interiorMaterials} from './interior-materials.js?v=1.42.0';
-import {roomPose,walkGeometry} from './interior-navigation.js?v=1.42.0';
-import {WALK_COMFORT,walkDelta,walkLook,walkFrameSeconds} from './walk-motion.js?v=1.42.0';
-import {renderBudget} from './render-quality.js?v=1.42.0';
-import {createArchitecturalRenderer} from './architectural-renderer.js?v=1.42.0';
-import {onSurfaceAssetsChanged,projectArchitecturalMaterialUVs,surfaceAssetDiagnostics} from './material-assets.js?v=1.42.0';
-import {createInteriorTaskLights,setInteriorLampMaterials} from './interior-lighting.js?v=1.42.0';
-import {createInteriorDimensionOverlay} from './scene-interior-dimensions.js?v=1.42.0';
-import {createEquipmentLabelOverlay} from './scene-equipment-labels.js?v=1.42.0';
-import {createMirrorReflections} from './scene-mirrors.js?v=1.42.0';
-import {createFramePerformance,createAdaptiveMotionQuality} from './frame-performance.js?v=1.42.0';
+import {OrbitControls} from '../vendor/OrbitControls.js?v=1.43.0';
+import {buildArchitecture} from './interior-architecture.js?v=1.43.0';
+import {containsPoint,modelTools,ringBounds} from './interior-geometry.js?v=1.43.0';
+import {interiorEnvironment,interiorMaterials} from './interior-materials.js?v=1.43.0';
+import {roomPose,walkGeometry} from './interior-navigation.js?v=1.43.0';
+import {WALK_COMFORT,walkDelta,walkLook,walkFrameSeconds} from './walk-motion.js?v=1.43.0';
+import {renderBudget} from './render-quality.js?v=1.43.0';
+import {createArchitecturalRenderer} from './architectural-renderer.js?v=1.43.0';
+import {onSurfaceAssetsChanged,projectArchitecturalMaterialUVs,surfaceAssetDiagnostics} from './material-assets.js?v=1.43.0';
+import {createInteriorTaskLights,setInteriorLampMaterials} from './interior-lighting.js?v=1.43.0';
+import {createSmartInteriorLighting} from './scene-smart-lighting.js?v=1.43.0';
+import {smartInteriorLayout} from './smart-lighting.js?v=1.43.0';
+import {createInteriorDimensionOverlay} from './scene-interior-dimensions.js?v=1.43.0';
+import {createEquipmentLabelOverlay} from './scene-equipment-labels.js?v=1.43.0';
+import {createMirrorReflections} from './scene-mirrors.js?v=1.43.0';
+import {createFramePerformance,createAdaptiveMotionQuality} from './frame-performance.js?v=1.43.0';
 
 const walkKeys=new Map([['KeyW','forward'],['ArrowUp','forward'],['KeyS','back'],['ArrowDown','back'],['KeyA','left'],['ArrowLeft','left'],['KeyD','right'],['ArrowRight','right']]);
 const DEFAULTS={view:'dollhouse',styleId:'current',roomId:null,showChanges:false,showFurniture:true,showCeiling:true,showDimensions:true};
@@ -35,7 +37,7 @@ export function createInteriorScene(container,callbacks={}) {
   const lamp=new THREE.PointLight(0xffd39a,0,8,2);world.add(lamp);
   const shadowMat=new THREE.ShadowMaterial({opacity:.145,depthWrite:false}),shadow=new THREE.Mesh(new THREE.PlaneGeometry(130,130),shadowMat);shadow.rotation.x=-Math.PI/2;shadow.receiveShadow=true;world.add(shadow);
   const abort=new AbortController(),listen=(node,e,fn,options={})=>node.addEventListener(e,fn,{...options,signal:abort.signal});
-  let plan,state={...DEFAULTS},model,finishes,taskLighting,clear,context,contextKey='',raf=0,visible=true,disposed=false,dirtyShadow=true,lastTime=0;
+  let plan,state={...DEFAULTS},model,finishes,taskLighting,smartLighting,clear,context,contextKey='',raf=0,visible=true,disposed=false,dirtyShadow=true,lastTime=0;
   const dimensions=createInteriorDimensionOverlay(container,world,()=>[model?.root,context?.root]);
   const equipmentLabels=createEquipmentLabelOverlay(container,world,()=>[model?.root,context?.root]);
   const mirrors=createMirrorReflections(renderer,world,camera),performanceTiming=createFramePerformance(),adaptiveQuality=createAdaptiveMotionQuality();
@@ -137,12 +139,13 @@ export function createInteriorScene(container,callbacks={}) {
     if(old.quality!==state.quality){adaptiveQuality.reset();performanceTiming.reset();}
     const sharedRoom=!!callbacks.getExteriorContext&&state.view==='room';
     state.showStairs=!sharedRoom;
-    const changedModel=changedPlan||old.materialSignature!==state.materialSignature||old.styleId!==state.styleId||old.showChanges!==state.showChanges||
+    const changedModel=changedPlan||old.materialSignature!==state.materialSignature||old.styleId!==state.styleId||old.showChanges!==state.showChanges||old.smartLightsEnabled!==state.smartLightsEnabled||
       (!!callbacks.getExteriorContext&&((old.view==='room')!==(state.view==='room')));
     if(changedModel){model?.dispose();if(!finishes||activeStyle!==(state.materialSignature||state.styleId)){finishes?.dispose();finishes=interiorMaterials(state.style||state.styleId);activeStyle=state.materialSignature||state.styleId;}
       const localPlan=callbacks.getExteriorContext?{...plan,outdoor:plan.outdoor.filter(p=>p.kind==='landing'),fixtures:sharedRoom?plan.fixtures.filter(f=>f.kind!=='car'):plan.fixtures}:plan;
       model=buildArchitecture(localPlan,{...state,showOutdoor:true,showExterior:true,showStairs:!sharedRoom},tools,finishes);world.add(model.root);projectArchitecturalMaterialUVs(model.root);clear=walkGeometry(plan);meshCount=0;model.root.traverse(o=>{if(o.isMesh)meshCount++;});
-      taskLighting?.dispose();taskLighting=createInteriorTaskLights((plan.interiorLights||[]).map(s=>({...s,elevation:plan.elevation})),finishes.style.palette.light);world.add(taskLighting.root);
+      smartLighting?.dispose();smartLighting=createSmartInteriorLighting(plan,state);world.add(smartLighting.group);
+      taskLighting?.dispose();taskLighting=createInteriorTaskLights(state.smartLightsEnabled===true?smartLighting.taskSpecs:(plan.interiorLights||[]).map(s=>({...s,elevation:plan.elevation})),finishes.style.palette.light);world.add(taskLighting.root);
       sun.target.position.set(plan.envelope.width/2,plan.elevation,3);sun.position.copy(sun.target.position).add(new THREE.Vector3(-7.5,12,-6.5));
       const lowest=Math.min(-.24,...(plan.stairs||[]).filter(s=>s.to===plan.floor).map(s=>-s.rise));shadow.position.set(plan.envelope.width/2,plan.elevation+lowest-.075,plan.envelope.depth/2);dirtyShadow=true;
     }
@@ -160,7 +163,9 @@ export function createInteriorScene(container,callbacks={}) {
     if(context?.lighting){const l=context.lighting;sun.color.setHex(l.sunColor);sun.intensity=l.sunIntensity;sky.color.setHex(l.skyColor);sky.groundColor.setHex(l.groundColor);sky.intensity=l.ambientIntensity*(state.view==='room'?.52:1);
       sun.position.copy(sun.target.position).add(new THREE.Vector3(...l.sunDirection).multiplyScalar(20));}
     const taskStrength=state.showFurniture?(context?.lighting?.interiorLightStrength??.12):0;
-    taskLighting?.update(taskStrength);if(finishes)setInteriorLampMaterials(finishes,taskStrength);
+    if(state.smartLightsEnabled===true&&(changedModel||old.roomId!==state.roomId||old.view!==state.view))taskLighting?.setSources(smartInteriorLayout(plan,{focusRoomId:state.view==='room'?state.roomId:null}).taskSpecs);
+    const smartState=state.showFurniture?context?.lighting?.smartLighting:{...context?.lighting?.smartLighting,enabled:false};
+    taskLighting?.update(taskStrength,smartState);smartLighting?.apply(smartState);if(smartLighting)smartLighting.group.visible=state.showFurniture!==false;if(finishes)setInteriorLampMaterials(finishes,smartState?.enabled?smartState.interiorStrength:taskStrength);
     // Indoor diffuse fill is bounded; otherwise the exterior sky illuminates
     // every enclosed surface equally and erases material shape and contact.
     const indoor=state.view==='room',environmentMaterials=new Set();
@@ -193,7 +198,7 @@ export function createInteriorScene(container,callbacks={}) {
   listen(canvas,'webglcontextlost',e=>{e.preventDefault();if(!disposed)callbacks.onError?.('The 3D graphics context was interrupted.');});
   const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;observer?.observe(container);listen(window,'resize',resize);
   function setVisible(value){visible=!!value;if(visible){resize();request();}else{keys.clear();drag=down=null;clearTimeout(interactionTimer);interactionTimer=0;interacting=false;cancelAnimationFrame(raf);raf=0;lastTime=0;}}
-  return {update,home,resize,setVisible,getDiagnostics(){const render=presentation.sceneInfo||renderer.info.render;return {available:!disposed,visible,interacting,view:state.view,styleId:state.styleId,roomId:state.roomId,floor:plan?.floor,layout:plan?.layout,wallCount:plan?.walls.length||0,furnitureCount:state.showFurniture?plan?.fixtures.length||0:0,meshes:meshCount,drawCalls:render.calls,triangles:render.triangles,frames:drawn,framePending:!!raf,camera:camera.position.toArray(),eyeHeight:eye,contextSource:context?.source||null,contextKey,renovationFeatures:finishes?.interiorRecipe?.features||[],interiorDimensions:dimensions.getDiagnostics(),equipmentLabels:equipmentLabels.getDiagnostics(),mirrors:mirrors.getDiagnostics(),performanceTiming:performanceTiming.getDiagnostics(),adaptiveQuality:adaptiveQuality.getDiagnostics(),...presentation.getDiagnostics(),surfaceAssets:surfaceAssetDiagnostics()};},
-    dispose(){if(disposed)return;disposed=true;unsubscribeSurfaceAssets();cancelAnimationFrame(raf);clearTimeout(interactionTimer);abort.abort();observer?.disconnect();orbit.dispose();dimensions.dispose();equipmentLabels.dispose();mirrors.dispose();model?.dispose();taskLighting?.dispose();context?.dispose();finishes?.dispose();tools.dispose();env.dispose();shadow.geometry.dispose();shadowMat.dispose();sun.shadow.dispose();presentation.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove();pad.remove();}
+  return {update,home,resize,setVisible,getDiagnostics(){const render=presentation.sceneInfo||renderer.info.render;return {available:!disposed,visible,interacting,view:state.view,styleId:state.styleId,roomId:state.roomId,floor:plan?.floor,layout:plan?.layout,wallCount:plan?.walls.length||0,furnitureCount:state.showFurniture?plan?.fixtures.length||0:0,meshes:meshCount,drawCalls:render.calls,triangles:render.triangles,frames:drawn,framePending:!!raf,camera:camera.position.toArray(),eyeHeight:eye,contextSource:context?.source||null,contextKey,renovationFeatures:finishes?.interiorRecipe?.features||[],smartLighting:smartLighting?{...smartLighting.diagnostics,pointLights:taskLighting?.count||0}:null,interiorDimensions:dimensions.getDiagnostics(),equipmentLabels:equipmentLabels.getDiagnostics(),mirrors:mirrors.getDiagnostics(),performanceTiming:performanceTiming.getDiagnostics(),adaptiveQuality:adaptiveQuality.getDiagnostics(),...presentation.getDiagnostics(),surfaceAssets:surfaceAssetDiagnostics()};},
+    dispose(){if(disposed)return;disposed=true;unsubscribeSurfaceAssets();cancelAnimationFrame(raf);clearTimeout(interactionTimer);abort.abort();observer?.disconnect();orbit.dispose();dimensions.dispose();equipmentLabels.dispose();mirrors.dispose();model?.dispose();taskLighting?.dispose();smartLighting?.dispose();context?.dispose();finishes?.dispose();tools.dispose();env.dispose();shadow.geometry.dispose();shadowMat.dispose();sun.shadow.dispose();presentation.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove();pad.remove();}
   };
 }

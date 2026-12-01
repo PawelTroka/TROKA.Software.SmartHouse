@@ -1,8 +1,9 @@
 import * as THREE from '../vendor/three.module.js';
-import {toWorld} from './orientation.js?v=1.42.0';
-import {existingCanopyRecords, existingFoliageActive} from './existing-vegetation.js?v=1.42.0';
-import {pointInPolygon} from './geometry.js?v=1.42.0';
-import {indexExactFoliageGeometry} from './foliage-vertex-index.js?v=1.42.0';
+import {toWorld} from './orientation.js?v=1.43.0';
+import {existingCanopyRecords, existingFoliageActive} from './existing-vegetation.js?v=1.43.0';
+import {pointInPolygon} from './geometry.js?v=1.43.0';
+import {indexExactFoliageGeometry} from './foliage-vertex-index.js?v=1.43.0';
+import {seasonalState} from './seasonal-effects.js?v=1.43.0';
 
 const TAU = Math.PI * 2;
 function randomFor(id) {
@@ -92,6 +93,7 @@ export function createExistingVegetationGroup(data,settings={}, {svgMode=false,o
   const bark=new THREE.MeshStandardMaterial({color:'#716b5a',roughness:1});bark.userData.transient=true;
   const batches=new Map(),branches=[];
   const palette=['#567444','#607b47','#6b814c','#4d714c','#708451','#526d45'];
+  const season=seasonalState(settings),tint=season.foliageTint?new THREE.Color(season.foliageTint):null;
   for(const [index,record] of records.entries()){
     const random=randomFor(record.id),distance=Math.hypot(record.x-origin[0],record.y-origin[1]);
     const near=distance<75,variant=index%4,key=`${near}:${variant}`;
@@ -102,6 +104,7 @@ export function createExistingVegetationGroup(data,settings={}, {svgMode=false,o
       // ALS RGB includes October foliage and photographic shadows, so it is a
       // modest hue hint rather than an unlit material albedo.
       if(/^#[0-9a-f]{6}$/i.test(record.sourceColor||''))color.lerp(new THREE.Color(record.sourceColor),.18);
+      if(tint&&record.leafType!=='evergreen')color.lerp(tint,season.foliageMix);
       batches.get(key).records.push({record,color});
     }
     // A real crown can overhang a building, placing its aggregate centre above

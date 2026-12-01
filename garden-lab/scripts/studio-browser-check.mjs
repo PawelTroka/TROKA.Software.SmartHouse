@@ -7,14 +7,16 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {MINIMAL_STYLE_DEFINITIONS} from '../src/minimal-style-definitions.js';
+import {PREMIUM_STYLE_DEFINITIONS} from '../src/premium-style-definitions.js';
 import {verifyGardenLiving} from './garden-living-browser-helpers.mjs';
 import {captureSceneScreenshot} from './scene-gpu-capture.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const scenarioGroup=process.env.STUDIO_SCENARIO_GROUP||'all';
-if(!['all','styles','styles-minimal','controls','properties','garden-living'].includes(scenarioGroup))throw new Error('Unknown STUDIO_SCENARIO_GROUP: '+scenarioGroup);
-const runsGroup=group=>scenarioGroup==='all'||scenarioGroup===group||(group==='styles'&&scenarioGroup==='styles-minimal');
+if(!['all','styles','styles-minimal','styles-premium','controls','properties','garden-living'].includes(scenarioGroup))throw new Error('Unknown STUDIO_SCENARIO_GROUP: '+scenarioGroup);
+const runsGroup=group=>scenarioGroup==='all'||scenarioGroup===group||(group==='styles'&&['styles-minimal','styles-premium'].includes(scenarioGroup));
 const minimalIds=new Set(MINIMAL_STYLE_DEFINITIONS.map(style=>style.id));
+const premiumIds=new Set(PREMIUM_STYLE_DEFINITIONS.map(style=>style.id));
 const evidence=path.join(root,'test-results','studio',...(scenarioGroup==='all'?[]:[scenarioGroup]));
 await mkdir(evidence,{recursive:true});
 const version=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;
@@ -202,10 +204,18 @@ function verifyPrivateGarden(exported,reference,id){
   assert.equal(beds.length,exported.settings.poolSunbedSides+1,id+' keeps the selected sunbed count');
   assert.ok(beds.length>=2&&beds.length<=4);
   assert.deepEqual(beds,reference.gardenLayout.sunbeds,id+' cannot move the shared poolside row');
-  assert.ok(beds.every(b=>b.kind==='lounger'&&b.width===.78&&b.length===2&&b.back==='north'&&b.y===beds[0].y&&b.poolEdge==='garden'),
-    id+' keeps matching head/foot lines and direction');
-  for(let i=1;i<beds.length;i++)assert.ok(Math.abs(beds[i].x-beds[i-1].x-beds[i-1].width-.32)<1e-8,
-    id+' keeps equal side-by-side gaps');
+  if(exported.settings.poolFacingSunbeds===true){
+    assert.ok(beds.every(b=>b.kind==='lounger'&&b.width===2&&b.length===.78&&b.back==='west'&&b.x===beds[0].x&&b.poolEdge==='garden'),
+      id+' keeps matching head/foot lines facing the pool');
+    assert.ok(beds.every(b=>b.x+b.width<garden.pool.x-garden.pool.coping),id+' keeps the feet clear of the pool coping');
+    for(let i=1;i<beds.length;i++)assert.ok(Math.abs(beds[i].y-beds[i-1].y-beds[i-1].length-.32)<1e-8,
+      id+' keeps equal side-by-side gaps along the pool');
+  }else{
+    assert.ok(beds.every(b=>b.kind==='lounger'&&b.width===.78&&b.length===2&&b.back==='north'&&b.y===beds[0].y&&b.poolEdge==='garden'),
+      id+' keeps the archived head/foot lines and direction');
+    for(let i=1;i<beds.length;i++)assert.ok(Math.abs(beds[i].x-beds[i-1].x-beds[i-1].width-.32)<1e-8,
+      id+' keeps the archived side-by-side gaps');
+  }
   assert.equal(garden.dining,null,id+' cannot restore the exposed dining area');
   assert.equal(garden.diningVisible,false,id+' has no displayed garden dining area');
   assert.deepEqual(garden.furniture,beds,id+' renders only the requested individual poolside chaises');
@@ -266,12 +276,12 @@ try{
   // Scrolling a control into view can resume a full software-WebGL frame.
   // Use the same bounded transition budget for actions and their render waits.
   page=await ctx.newPage();page.setDefaultTimeout(SCENE_TRANSITION_TIMEOUT);page.on('pageerror',error=>report.errors.push(error.message));
-  await page.goto(base+'/?site=sternicza-11',{waitUntil:'domcontentloaded'});await ready();
+  await page.goto(base+'/?site=sternicza-11'+(runsGroup('garden-living')?'#v=38&site=sternicza-11':''),{waitUntil:'domcontentloaded'});await ready();
   let before;
   if(runsGroup('garden-living'))await verifyGardenLiving({page,el,stats,sceneVisible,style,shot,exportDesign,check,report,details,settledInfo,ready});
   if(runsGroup('styles')){
   const options=await el('#designStyle option').evaluateAll(nodes=>nodes.map(n=>n.value));
-  assert.equal(new Set(options).size,36);assert.ok(options.includes('custom'));for(const id of minimalIds)assert.ok(options.includes(id),id+' must be selectable');assert.ok(options.includes('current'));assert.ok(options.includes('coastal'));assert.ok(options.includes('beach-house'));
+  assert.equal(new Set(options).size,44);assert.ok(options.includes('custom'));for(const id of [...minimalIds,...premiumIds])assert.ok(options.includes(id),id+' must be selectable');assert.ok(options.includes('current'));assert.ok(options.includes('coastal'));assert.ok(options.includes('beach-house'));
   assert.equal(await el('#basementGarageEnabled').isChecked(),true);
   assert.equal((await settledInfo()).garageVehicles,2,'The fresh scene must contain two actual vehicles');
   await el('#style-open').click();assert.equal(await el('#style-search').evaluate(e=>e===document.activeElement),true);
@@ -283,10 +293,13 @@ try{
   await el('#style-search').fill('Beach House');assert.equal(await el('#style-grid button:visible').count(),1);assert.equal(await el('[data-style-id="beach-house"]').isVisible(),true);
   await el('#style-search').fill('Japandi');assert.equal(await el('#style-grid button:visible').count(),2);
   await el('#style-family').selectOption('Statement');assert.equal(await el('#style-empty').isVisible(),true);
-  await el('#style-search').fill('');assert.equal(await el('#style-grid button:visible').count(),4);
+  await el('#style-search').fill('');
+  const statementChoices=await el('#style-grid button:visible').evaluateAll(nodes=>nodes.map(node=>node.dataset.styleId).sort());
+  assert.deepEqual(statementChoices,['space-age','party-club','riviera-deco','palm-springs','milanese-gallery','barcelona-mosaic','bronze-pavilion'].sort(),
+    'Statement filter shows the four established and three new designs, with no designs from another family');
   await page.keyboard.press('Escape');await el('#style-dialog').waitFor({state:'hidden'});
   assert.ok(await el('#style-open').evaluate(e=>e===document.activeElement));
-  check('All 36 choices including Custom are accessible; Beach House has its own searchable entry, Coastal retains Hamptons and seaside aliases, and filtering/focus return work');
+  check('All 44 choices including Custom are accessible; Beach House has its own searchable entry, Coastal retains Hamptons and seaside aliases, and filtering/focus return work');
 
   await el('button[data-mode="orbit"]').click();await details();
   await el('#renderQuality').selectOption('eco');await sceneVisible();
@@ -325,8 +338,9 @@ try{
   const reference=await houseScope(false),selectedShots=new Map(),selectedInfo=new Map(),geometrySignatures=new Set(),windowPatterns=new Set(),gardenSchemes=new Set();
   const sharedPrivateGarden=before.settings.privateGardenSeating===true&&before.settings.summerPoolLayout===true;
   assert.equal(await el('#styleHouseFinish').isDisabled(),true);
-  const sweep=options.filter(id=>id!=='current'&&id!=='custom'&&(scenarioGroup==='all'||minimalIds.has(id)===(scenarioGroup==='styles-minimal')));
-  assert.equal(sweep.length,scenarioGroup==='all'?34:scenarioGroup==='styles-minimal'?12:22);
+  const sweep=options.filter(id=>id!=='current'&&id!=='custom'&&(scenarioGroup==='all'||
+    (scenarioGroup==='styles-minimal'?minimalIds.has(id):scenarioGroup==='styles-premium'?premiumIds.has(id):!minimalIds.has(id)&&!premiumIds.has(id))));
+  assert.equal(sweep.length,scenarioGroup==='all'?42:scenarioGroup==='styles-minimal'?12:scenarioGroup==='styles-premium'?8:22);
   for(const id of sweep){
     await style(id);
     const info=await houseScope(true);
@@ -338,14 +352,14 @@ try{
     assert.equal(info.gardenKitchens,0,id+' omits outdoor kitchens');
     assert.ok(info.gardenPlantingBeds>0,id+' has no fitted planting bed');
     if(sharedPrivateGarden)(report.gardenLayouts??=[]).push(verifyPrivateGarden(await exportDesign(),before,id));
-    if(minimalIds.has(id)||['hidden-bali','space-age','mediterranean-villa','coastal','baltic-dune','beach-house','japandi'].includes(id)){
+    if(minimalIds.has(id)||premiumIds.has(id)||['hidden-bali','space-age','mediterranean-villa','coastal','baltic-dune','beach-house','japandi'].includes(id)){
       const frame=await shot('sternicza-'+id,'#scene-host canvas');
       const diff=await pixelChange(original,frame);
       assert.ok(diff.pixels>100,id+' changed only '+diff.pixels+' canvas pixels');
       selectedShots.set(id,frame);report.styles.push({id,diff,stats:info});
     }else report.styles.push({id,stats:info});
   }
-  const comparisons=[['space-age','hidden-bali'],['mediterranean-villa','space-age'],['coastal','baltic-dune'],['beach-house','coastal'],['beach-house','baltic-dune'],['nordic-minimal','nordic-blackwood'],['warm-minimal','sculptural-concrete'],['organic-limestone','monolithic-white'],['bali-stone','tropical-minimal']];
+  const comparisons=[['space-age','hidden-bali'],['mediterranean-villa','space-age'],['coastal','baltic-dune'],['beach-house','coastal'],['beach-house','baltic-dune'],['nordic-minimal','nordic-blackwood'],['warm-minimal','sculptural-concrete'],['organic-limestone','monolithic-white'],['bali-stone','tropical-minimal'],['parisian-atelier','cotswold-estate'],['milanese-gallery','bronze-pavilion'],['portuguese-courtyard','barcelona-mosaic'],['kyoto-indigo','patagonian-retreat']];
   for(const [a,b] of comparisons.filter(pair=>pair.every(id=>selectedShots.has(id)))){
     assert.ok((await pixelChange(selectedShots.get(a),selectedShots.get(b))).pixels>100,a+' and '+b+' look identical');
     assert.notEqual(selectedInfo.get(a).triangles,selectedInfo.get(b).triangles,a+' and '+b+' must change actual rendered geometry');
@@ -358,7 +372,7 @@ try{
       'Every current style retains the shared seating proposal');
     assert.equal(report.gardenLayouts.length,sweep.length,'Every rendered style is checked against its actual exported garden');
   }else{
-    assert.equal(gardenSchemes.size,scenarioGroup==='styles-minimal'?new Set(MINIMAL_STYLE_DEFINITIONS.map(style=>style.gardenLayout[0])).size:6,
+    assert.equal(gardenSchemes.size,scenarioGroup==='styles-minimal'?new Set(MINIMAL_STYLE_DEFINITIONS.map(style=>style.gardenLayout[0])).size:scenarioGroup==='styles-premium'?new Set(PREMIUM_STYLE_DEFINITIONS.map(style=>style.gardenLayout[0])).size:6,
       'Historical designs retain every required garden recipe family around the shared left-edge pool');
   }
   await style('current');const reset=await houseScope(false);report.returnedResources={reference,reset};
@@ -569,7 +583,7 @@ try{
   report.mobile=[];
   for(const width of [390,320]){
     await page.setViewportSize({width,height:844});await el('#style-open').click();
-    assert.equal(await el('#style-grid button:visible').count(),35);
+    assert.equal(await el('#style-grid button:visible').count(),43);
     const last=el('#style-grid button').last();await last.scrollIntoViewIfNeeded();
     assert.ok(await last.evaluate(e=>{const box=e.getBoundingClientRect();return box.bottom<=innerHeight+2&&box.top>=0;}));
     const measured=await page.evaluate(()=>({width:innerWidth,page:document.documentElement.scrollWidth,dialog:document.querySelector('#style-dialog').getBoundingClientRect().width,scroll:document.querySelector('#style-dialog').scrollWidth,client:document.querySelector('#style-dialog').clientWidth}));
@@ -578,7 +592,7 @@ try{
     await page.keyboard.press('Escape');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   }
-  check('390 px and 320 px editor and scrollable catalogue fit all 35 choices');
+  check('390 px and 320 px editor and scrollable catalogue fit all 43 cards');
   await page.setViewportSize({width:1280,height:900});await page.emulateMedia({reducedMotion:'reduce'});
   for(const [site,id] of [['korzeniowskiego-40','organic-japandi'],['nadmorska-17','party-club']]){
     await page.goto(base+'/?site='+site,{waitUntil:'domcontentloaded'});await ready();

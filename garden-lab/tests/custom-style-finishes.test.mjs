@@ -12,7 +12,7 @@ const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 test('every curated category has a distinct actual pigment, finish and fabrication texture',()=>{
   const result=finishUniqueness(DESIGN_STYLES);
-  assert.equal(result.presets,34);assert.equal(result.categories,19);
+  assert.equal(result.presets,42);assert.equal(result.categories,19);
   for(const category of STYLE_FINISH_CATEGORIES){
     const colors=DESIGN_STYLES.filter(s=>s.id!=='current').map(s=>getStyleFinish(s,category.id).color);
     for(let i=0;i<colors.length;i++)for(let j=0;j<i;j++)assert.ok(finishColorDistance(colors[i],colors[j])>=MIN_CATEGORY_COLOR_DISTANCE,category.id+' must have perceptually separated preset colours');

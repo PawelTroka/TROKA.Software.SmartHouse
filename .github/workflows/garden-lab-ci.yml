@@ -15,6 +15,67 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  living-seasons:
+    name: Living and seasons · ${{ matrix.feature }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - feature: owner-living-A
+            script: owner-living
+            group: right-media
+            output: owner-living/right-media
+          - feature: owner-living-B
+            script: owner-living
+            group: left-media
+            output: owner-living/left-media
+          - feature: owner-living-D
+            script: owner-living
+            group: crosswall-media
+            output: owner-living/crosswall-media
+          - feature: owner-living-storage
+            script: owner-living
+            group: storage
+            output: owner-living/storage
+          - feature: outdoor-usability
+            script: outdoor-usability
+            group: all
+            output: outdoor-usability
+          - feature: seasons-smart
+            script: seasons-smart
+            group: all
+            output: seasons-smart
+    defaults:
+      run:
+        working-directory: garden-lab
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: python3 scripts/install-ci-browser.py
+      - name: Verify the owner feedback in real WebGL
+        timeout-minutes: 14
+        env:
+          OWNER_LIVING_GROUP: ${{ matrix.group }}
+        run: node scripts/${{ matrix.script }}-browser-check.mjs
+      - name: Retain owner-feedback evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: living-seasons-${{ matrix.feature }}
+          path: garden-lab/test-results/${{ matrix.output }}/
+          if-no-files-found: ignore
+          retention-days: 7
+
   outdoor-living:
     name: Terrace, metal fence and custom finishes
     runs-on: ubuntu-24.04
@@ -25,6 +86,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -57,6 +119,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -66,6 +129,17 @@ jobs:
         run: npm test
       - name: Build the static site
         run: npm run build
+      - name: Bind the static build to the tested source commit
+        run: node scripts/write-build-provenance.mjs
+        env:
+          GARDEN_LAB_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      - name: Retain the exact static build for publication
+        uses: actions/upload-artifact@v5
+        with:
+          name: garden-lab-static-${{ github.event.pull_request.head.sha }}
+          path: garden-lab/public/
+          include-hidden-files: true
+          retention-days: 7
       - name: Install ephemeral browser test dependency
         run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
       - name: Install Chromium and system dependencies
@@ -92,6 +166,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Read the unchanged walking fixture
         uses: actions/checkout@v6
@@ -131,6 +206,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Read the unchanged walking fixture
         uses: actions/checkout@v6
@@ -160,6 +236,97 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  motion-point-lights:
+    name: Finite point-light fidelity · ${{ matrix.fixture }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [legacy-garden, current-garden, night-garden]
+    defaults:
+      run:
+        working-directory: garden-lab
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Read the unchanged walking fixture
+        uses: actions/checkout@v6
+        with:
+          ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
+          path: .walk-baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: python3 scripts/install-ci-browser.py
+      - name: Compare completed images with and without finite light culling
+        timeout-minutes: 18
+        env:
+          BASELINE_DIR: ../.walk-baseline/garden-lab
+          POINT_LIGHT_FIXTURE: ${{ matrix.fixture }}
+          GARDEN_LAB_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/motion-point-lights-browser-check.mjs
+      - name: Upload camera, light scope and pixel comparisons
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: motion-point-lights-evidence-${{ matrix.fixture }}
+          path: garden-lab/test-results/motion-point-lights/${{ matrix.fixture }}/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  motion-geometry-culling:
+    name: Conservative geometry fidelity · ${{ matrix.fixture }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [legacy-garden, current-garden, night-garden]
+    defaults:
+      run:
+        working-directory: garden-lab
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Read the unchanged walking fixture
+        uses: actions/checkout@v6
+        with:
+          ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
+          path: .walk-baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: python3 scripts/install-ci-browser.py
+      - name: Compare completed images with and without conservative geometry culling
+        timeout-minutes: 18
+        env:
+          BASELINE_DIR: ../.walk-baseline/garden-lab
+          POINT_LIGHT_FIXTURE: ${{ matrix.fixture }}
+          MOTION_FIDELITY: geometry-culling
+          GARDEN_LAB_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/motion-point-lights-browser-check.mjs
+      - name: Upload geometry counts and completed image comparisons
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: motion-geometry-culling-evidence-${{ matrix.fixture }}
+          path: garden-lab/test-results/motion-geometry-culling/${{ matrix.fixture }}/
+          if-no-files-found: ignore
+          retention-days: 7
+
   motion-msaa-diagnostic:
     name: Motion MSAA diagnostic
     runs-on: ubuntu-24.04
@@ -170,6 +337,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Read the unchanged walking fixture
         uses: actions/checkout@v6
@@ -215,6 +383,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -247,13 +416,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scenario: [styles, styles-minimal, controls, properties, garden-living]
+        scenario: [styles, styles-minimal, styles-premium, controls, properties, garden-living]
     defaults:
       run:
         working-directory: garden-lab
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -286,6 +456,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -321,6 +492,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -360,6 +532,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -392,6 +565,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Check out the previous renderer for identical-camera comparisons
         uses: actions/checkout@v6
@@ -429,6 +603,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -459,6 +634,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -495,6 +671,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -533,6 +710,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Check out the published 1.39 baseline
         uses: actions/checkout@v6

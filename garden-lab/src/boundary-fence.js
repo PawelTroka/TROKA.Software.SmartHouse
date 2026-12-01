@@ -1,10 +1,10 @@
 /** One metric boundary proposal shared by the plan, renderer, physical walk and rays.
  * Coordinates use site x/y and absolute elevation z. No planting is edited here. */
-import {frontHedgeLayout,gardenGroundAt} from './geometry.js?v=1.42.0';
-import {getDesignStyle} from './design-styles.js?v=1.42.0';
-import {getStyleFinish} from './style-finishes.js?v=1.42.0';
-import {boundaryProjectedCoverage} from './boundary-projection.js?v=1.42.0';
-export {boundaryProjectedCoverage} from './boundary-projection.js?v=1.42.0';
+import {frontHedgeLayout,gardenGroundAt} from './geometry.js?v=1.43.0';
+import {getDesignStyle} from './design-styles.js?v=1.43.0';
+import {getStyleFinish} from './style-finishes.js?v=1.43.0';
+import {boundaryProjectedCoverage} from './boundary-projection.js?v=1.43.0';
+export {boundaryProjectedCoverage} from './boundary-projection.js?v=1.43.0';
 
 export const BOUNDARY_HEIGHT=2.2;
 export const BOUNDARY_MIN_OPEN_FRACTION=.35;
