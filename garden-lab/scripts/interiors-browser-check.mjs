@@ -14,7 +14,7 @@ await mkdir(output,{recursive:true});
 const version=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;
 const report={version,checks:[],screenshots:[],plans:[],styles:[],errors:[]};
 const check=label=>{report.checks.push(label);console.log('INTERIOR_CHECK '+label);};
-let browser,server,page,base=process.env.BASE_URL?.replace(/\/$/,'');
+let browser,server,page,lastRenderRequest,base=process.env.BASE_URL?.replace(/\/$/,'');
 const q=selector=>page.locator(selector);
 const field=id=>q(`#interior-host [data-iw="${id}"]`);
 const info=()=>q('#interior-host').evaluate(host=>host.getInteriorDiagnostics());
@@ -30,6 +30,7 @@ async function chooseView(view){
   await button.click({timeout:view==='dollhouse'?sceneStartupTimeout:20000});
 }
 async function rendered(style,view,{timeout=30000}={}){
+  lastRenderRequest={style:style??null,view:view??null,timeout};
   await page.waitForFunction(({style,view})=>{
     const host=document.querySelector('#interior-host'),d=host?.getInteriorDiagnostics?.(),s=d?.scene;
     const requestedView=view||host?.querySelector('button[data-view][aria-pressed="true"]')?.dataset.view;
@@ -204,7 +205,9 @@ try{
   assert.equal(new Set(ids).size,43);assert.ok(ids.includes('coastal'));assert.ok(ids.includes('beach-house'));
   const geometryCounts=new Set(),featureSets=new Set();
   for(const id of ids.filter(id=>id!=='current')){
-    await field('style').selectOption(id);const s=await rendered(id,'dollhouse');
+    // A full style rebuild can load new materials and compile new shaders, like
+    // initial scene creation. Keep the same readiness checks and startup limit.
+    await field('style').selectOption(id);const s=await rendered(id,'dollhouse',{timeout:sceneStartupTimeout});
     assert.equal(s.floor,ref.floor);assert.equal(s.layout,ref.layout);assert.equal(s.wallCount,ref.wallCount);
     const expectedPlan=getInteriorPlan({floor:s.floor,layout:s.layout,styleId:id});
     assert.equal(s.furnitureCount,expectedPlan.fixtures.length,`${id}: rendered furniture must match its own curated plan`);
@@ -414,6 +417,14 @@ try{
 }catch(error){
   report.status='failed';report.error=error.stack||String(error);process.exitCode=1;console.error(report.error);
   if(page){
+    report.failureRenderRequest=lastRenderRequest;
+    try{report.failureInteriorState=await q('#interior-host').evaluate(host=>({
+      diagnostics:host.getInteriorDiagnostics?.(),dataset:{...host.dataset},
+      selectedStyle:host.querySelector('[data-iw="style"]')?.value,
+      selectedView:host.querySelector('button[data-view][aria-pressed="true"]')?.dataset.view,
+      selectedFloor:host.querySelector('[data-iw="floor"]')?.value,
+      selectedLayout:host.querySelector('button[data-layout][aria-pressed="true"]')?.dataset.layout,
+    }));}catch(diagnosticError){report.failureInteriorStateError=String(diagnosticError);}
     try{report.failureState=await walkSnapshot();}catch(diagnosticError){report.failureStateError=String(diagnosticError);}
     try{await shot('failure');}catch{}
   }

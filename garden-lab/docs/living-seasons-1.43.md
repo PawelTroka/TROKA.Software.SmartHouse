@@ -80,6 +80,8 @@ Schema 39 stores the new controls. Fresh Sternicza designs and the active older 
 
 The release adds geometry/state tests, checks for actual generated equipment and storage meshes, and three bounded real-WebGL CI suites for owner living, outdoor usability and seasonal lighting. Existing geometry, material, privacy, room, mobile, lifecycle and walking-performance checks remain in the release workflow. The eight new styles have a separate real-WebGL catalogue group. Acceptance reports and screenshots are retained with the tested build.
 
+Moving garden views also omit unshadowed point lights whose entire finite lighting range lies outside the camera frustum. This avoids evaluating lights that cannot illuminate any visible surface. The original light visibility is restored after the colour pass, including after an error; reflections, shadows and settled views retain their original lights. The optimization does not change geometry, lighting intensity, image resolution or the walking benchmark limits. Conservative boundary tests and paired rendered-image checks cover its scope. Full interior style rebuilds use the existing scene-startup readiness allowance, and failure reports retain the active interior diagnostics.
+
 ## Primary equipment references
 
 - [Denon X6500H receiver](https://www.denon.com/en-us/product/archive-av-receivers/avrx6500h/137237-01-00-101.html) and [European AVC-X6500H dimensions](https://assets.denon.com/documentmaster/au/denon_avc-x6500h_au_22112018.pdf).

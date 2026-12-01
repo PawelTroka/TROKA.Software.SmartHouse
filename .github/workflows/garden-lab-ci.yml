@@ -236,6 +236,50 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  motion-point-lights:
+    name: Finite point-light fidelity · ${{ matrix.fixture }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [legacy-garden, current-garden, night-garden]
+    defaults:
+      run:
+        working-directory: garden-lab
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Read the unchanged walking fixture
+        uses: actions/checkout@v6
+        with:
+          ref: 66c096a94b6ada93e015a98bce07b4b3a643f933
+          path: .walk-baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: python3 scripts/install-ci-browser.py
+      - name: Compare completed images with and without finite light culling
+        timeout-minutes: 18
+        env:
+          BASELINE_DIR: ../.walk-baseline/garden-lab
+          POINT_LIGHT_FIXTURE: ${{ matrix.fixture }}
+        run: node scripts/motion-point-lights-browser-check.mjs
+      - name: Upload camera, light scope and pixel comparisons
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: motion-point-lights-evidence-${{ matrix.fixture }}
+          path: garden-lab/test-results/motion-point-lights/${{ matrix.fixture }}/
+          if-no-files-found: ignore
+          retention-days: 7
+
   motion-msaa-diagnostic:
     name: Motion MSAA diagnostic
     runs-on: ubuntu-24.04

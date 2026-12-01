@@ -19,6 +19,7 @@ import { renderSurfaceBudgets } from './render-quality.js?v=1.43.0';
 import {createFramePerformance,createAdaptiveMotionQuality} from './frame-performance.js?v=1.43.0';
 import {createGpuSubmissionPacer} from './gpu-submission-pacer.js?v=1.43.0';
 import {createVegetationInstanceCuller} from './scene-spatial-instances.js?v=1.43.0';
+import {createPointLightFrustumCuller} from './scene-point-light-culling.js?v=1.43.0';
 import {createMirrorReflections} from './scene-mirrors.js?v=1.43.0';
 import {livingCinemaDiagnostics} from './living-cinema.js?v=1.43.0';
 import {latestIntersectionEntry} from './render-visibility.js?v=1.43.0';
@@ -471,7 +472,9 @@ export function createScene(container, data, callbacks = {}) {
   const equipmentLabels=createEquipmentLabelOverlay(container,scene,()=>[houseGroup],{shared:true});
   const performanceTiming=createFramePerformance(),adaptiveQuality=createAdaptiveMotionQuality({motionMsaaDiagnostic});
   const vegetationCulling=createVegetationInstanceCuller();
+  const pointLightCulling=createPointLightFrustumCuller();
   const optimizeOpaqueCoverage=new URLSearchParams(window.location.search).get('motionAlphaCoverage')!=='keep';
+  const optimizePointLights=new URLSearchParams(window.location.search).get('motionPointLights')!=='keep';
   const sceneOptimization={repeatedGardenDetails:null,dimensionOcclusion:'cached-triangle-bvh',dimensionLayoutHz:10};
   let terraceDiagnostics={terraceCover:null,terraceAudio:null,terraceLiving:null};
   let outdoorDiagnostics={entrance:null,gardenLoungers:[]};
@@ -1553,7 +1556,7 @@ export function createScene(container, data, callbacks = {}) {
       interiorDimensions:interiorDimensionOverlay.getDiagnostics(),
       gardenDimensions:dimensionOverlay.getDiagnostics(),equipmentLabels:equipmentLabels.getDiagnostics(),
       performanceTiming:performanceTiming.getDiagnostics(),gpuSubmission:gpuPacer?.getDiagnostics()||null,
-      adaptiveQuality:adaptiveQuality.getDiagnostics(),sceneOptimization:{...sceneOptimization,vegetation:vegetationCulling.getDiagnostics()},
+      adaptiveQuality:adaptiveQuality.getDiagnostics(),sceneOptimization:{...sceneOptimization,vegetation:vegetationCulling.getDiagnostics(),pointLights:pointLightCulling.getDiagnostics()},
       mirrors:mirrors?.getDiagnostics()||null,
       livingCinema:walkModel?.plans?.ground?livingCinemaDiagnostics(walkModel.plans.ground):null,luxuryKitchen:walkModel?.plans?.ground?.kitchenFitOut||null,
       socialSeating:walkModel?.plans?.ground?.livingCinema?.socialSeating||null,
@@ -1677,7 +1680,12 @@ export function createScene(container, data, callbacks = {}) {
       mainCulling=culling;
       performanceTiming.phase('instanceCulling',performance.now()-phaseStart,navigationActive);phaseStart=performance.now();
       vegetationCulling.withOpaqueDepthOrder(renderer,()=>{
-        if(presentation)presentation.render();else renderer.render(scene,camera);
+        // Point-light spheres outside this view have exactly zero support.
+        // Other-camera captures above, shadow frames and idle renders retain
+        // every light; the scoped wrapper restores even if rendering throws.
+        pointLightCulling.withCulledLights(scene,camera,()=>{
+          if(presentation)presentation.render();else renderer.render(scene,camera);
+        },{enabled:optimizePointLights&&!svgMode&&navigationActive&&!shadowPassPending});
       },{enabled:!!culling?.compacted,optimizeOpaqueCoverage});
       performanceTiming.phase('sceneRender',performance.now()-phaseStart,navigationActive);
     }finally{
