@@ -1,10 +1,11 @@
 /** Shared metric layout helpers. All positions are local metres. */
-import {gardenProgram,spaEnabled,poolBounds} from './garden-program.js?v=1.43.0';
-import {resortGardenFurniture} from './resort-garden.js?v=1.43.0';
-import {terraceGroundReference,privacyStructures} from './geometry.js?v=1.43.0';
-import {footprintFit,overlapArea} from './footprint-fit.js?v=1.43.0';
-import {summerGardenEnabled} from './summer-garden.js?v=1.43.0';
-import {gardenPathNetwork} from './garden-paths.js?v=1.43.0';
+import {gardenProgram,spaEnabled,poolBounds} from './garden-program.js?v=1.44.0';
+import {resortGardenFurniture} from './resort-garden.js?v=1.44.0';
+import {terraceGroundReference,privacyStructures} from './geometry.js?v=1.44.0';
+import {footprintFit,overlapArea} from './footprint-fit.js?v=1.44.0';
+import {summerGardenEnabled} from './summer-garden.js?v=1.44.0';
+import {gardenPathNetwork} from './garden-paths.js?v=1.44.0';
+import {retainedSiteBuildings} from './buildings.js?v=1.44.0';
 export function boundsOf(points) {
   return {minX:Math.min(...points.map(p=>p[0])),maxX:Math.max(...points.map(p=>p[0])),
     minY:Math.min(...points.map(p=>p[1])),maxY:Math.max(...points.map(p=>p[1]))};
@@ -30,6 +31,7 @@ export function gardenFurniture(data,settings={}) {
   const stairs=terraceStairs({...t,y:rear},depth,terraceGroundReference(settings,data).drop,settings,data);
   const program=gardenProgram(settings,data),pool=poolBounds(settings,data);
   const obstacles=[data.site.house.footprint,rectCorners({x:t.x,y:rear,width:t.width,length:depth},.15)];
+  obstacles.push(...retainedSiteBuildings(data).map(building=>building.footprint));
   if(stairs.count)obstacles.push(rectCorners(stairs,.15));
   if(pool)obstacles.push(rectCorners(pool,pool.coping+.12));
   if(program.active)obstacles.push(program.sauna.footprint,program.firepit.outerFootprint,rectCorners(program.coldPlunge,.24),

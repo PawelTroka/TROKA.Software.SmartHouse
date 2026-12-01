@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
-import {toWorld} from './orientation.js?v=1.43.0';
+import {toWorld} from './orientation.js?v=1.44.0';
 
 /** Snapshot actual scene assemblies once after a geometry rebuild, never in
  * the walking loop. Positions are site [x, depth, elevation] in metres. */

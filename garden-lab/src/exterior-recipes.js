@@ -1,6 +1,6 @@
 // Architectural and furniture recipes shared by all interior/exterior renderers.
 // Pure data: importing style choices never creates a WebGL renderer or loads images.
-import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.43.0';
+import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.44.0';
 const spec=(wall,roof,wood,paving,fabric,metal,coverage,dining,guard,gable='mineral')=>Object.freeze({wall,roof,wood,paving,fabric,metal,coverage,dining,guard,gable});
 export const EXTERIOR_SURFACES=Object.freeze({
   'organic-modern':spec('limewash','standing-seam','oak','travertine','boucle','bronze','stone-volumes','oval-six','glass'),

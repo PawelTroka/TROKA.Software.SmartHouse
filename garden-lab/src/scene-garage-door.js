@@ -1,6 +1,6 @@
 import * as THREE from '../vendor/three.module.js';
-import {sectionalDoorAtProgress} from './garage-door.js?v=1.43.0';
-import {toWorld} from './orientation.js?v=1.43.0';
+import {sectionalDoorAtProgress} from './garage-door.js?v=1.44.0';
+import {toWorld} from './orientation.js?v=1.44.0';
 
 export function createSectionalGarageDoorGroup(layout,materials){
   const group=new THREE.Group();group.name='garage-sectional-door';if(!layout)return group;

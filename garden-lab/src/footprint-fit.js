@@ -32,6 +32,30 @@ export function footprintArea(ring) {
   return Math.abs(segments(ring).reduce((sum, {a, b}) => sum + cross(a[0], a[1], b[0], b[1]), 0)) / 2;
 }
 
+/** Disjoint convex pieces of a simple ring, independent of winding. Between
+ * vertex heights, the ordered left/right edges form exact trapezoids. This
+ * lets convex-only clipping retain the full area of concave mapped buildings. */
+export function convexFootprintPieces(ring) {
+  const edges=segments(ring),heights=[...new Set(ring.map(p=>p[1]))].sort((a,b)=>a-b),pieces=[];
+  const at=(edge,y)=>edge.a[0]+(y-edge.a[1])*(edge.b[0]-edge.a[0])/(edge.b[1]-edge.a[1]);
+  for(let i=1;i<heights.length;i++){
+    const bottom=heights[i-1],top=heights[i];
+    if(top-bottom<=EPS)continue;
+    const middle=(bottom+top)/2;
+    const active=edges.filter(({a,b})=>(a[1]>middle)!==(b[1]>middle)).sort((a,b)=>at(a,middle)-at(b,middle));
+    for(let j=0;j+1<active.length;j+=2){
+      const left=active[j],right=active[j+1];
+      const corners=[[at(left,bottom),bottom],[at(right,bottom),bottom],[at(right,top),top],[at(left,top),top]];
+      const piece=corners.filter((point,k)=>{
+        const previous=corners[(k+corners.length-1)%corners.length];
+        return Math.hypot(point[0]-previous[0],point[1]-previous[1])>EPS;
+      });
+      if(piece.length>=3&&footprintArea(piece)>EPS)pieces.push(piece);
+    }
+  }
+  return pieces;
+}
+
 /** Split at all vertices and proper edge crossings. Between these elevations,
  * intersection width is linear, so its midpoint integral gives the exact slab
  * area (up to floating-point error). Edge or point contact has zero area. */

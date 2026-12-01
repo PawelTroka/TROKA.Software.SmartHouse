@@ -1,6 +1,6 @@
 // Movable furniture and light positions, in the same measured local metres as
 // the architectural plan. These arrangements never move walls or wet fittings.
-import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.43.0';
+import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.44.0';
 const intent=(name,layout,tableWidth,tableDepth,tableX,tableZ,seatSpan,readingX,lamp)=>Object.freeze({
   name,layout,tableWidth,tableDepth,tableX,tableZ,seatSpan,readingX,lamp,
 });

@@ -1,5 +1,5 @@
-import {DESIGN_STYLES,getDesignStyle} from './design-styles.js?v=1.43.0';
-import {STYLE_FINISH_CATEGORIES,MATERIAL_TEXTURES,sanitizeCustomMaterials,getStyleFinish,materialLabel,texturesForMaterial} from './style-finishes.js?v=1.43.0';
+import {DESIGN_STYLES,getDesignStyle} from './design-styles.js?v=1.44.0';
+import {STYLE_FINISH_CATEGORIES,MATERIAL_TEXTURES,sanitizeCustomMaterials,getStyleFinish,materialLabel,texturesForMaterial} from './style-finishes.js?v=1.44.0';
 const el=(tag,text,className)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(className)node.className=className;return node;};
 function option(select,value,label){const node=el('option',label);node.value=value;select.append(node);}
 function labeledInput(label,input){const node=el('label');node.append(el('span',label),input);return node;}
