@@ -20,6 +20,14 @@ export function getBuildingTargets(data) {
   return Object.freeze((data.buildings || []).filter(b => b.kind === 'target' && Number.isInteger(b.index)).map(targetDescriptor));
 }
 
+/** Mapped on-plot structures retained by the property's design proposal. */
+export function retainedSiteBuildings(data) {
+  const ids=data?.site?.retainedBuildingIds;
+  if(!ids?.length)return [];
+  const retained=new Set(ids);
+  return (data.buildings||[]).filter(building=>retained.has(building.id));
+}
+
 export function buildingFields(data) {
   const targets = Array.isArray(data) ? data : getBuildingTargets(data);
   return Object.freeze(Object.fromEntries(targets.flatMap(b => [

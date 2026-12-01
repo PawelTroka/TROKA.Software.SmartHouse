@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three.module.js';
 import {createMeshClusterCuller} from '../src/scene-mesh-clusters.js';
-import {createGardenLightBoundary} from '../src/scene-light-boundary.js?v=1.43.0';
+import {createGardenLightBoundary} from '../src/scene-light-boundary.js?v=1.44.0';
 import {createScreeningTreeGroup} from '../src/scene-trees.js';
 
 const triangle=(x,y,z)=>[[x-.1,y,z],[x+.1,y,z],[x,y+.15,z]];

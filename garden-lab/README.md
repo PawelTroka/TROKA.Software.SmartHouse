@@ -1,8 +1,18 @@
 # Gdańsk · Garden Lab
 
-An interactive, browser-only garden privacy and sunlight simulator for **Sternicza 11 and Konrada Korzeniowskiego 40 in Brzeźno, and Nadmorska 17 in Jelitkowo**. Each property uses its own mapped plot, house, neighbourhood, terrain, proposals and saved scenarios.
+An interactive, browser-only garden privacy and sunlight simulator for **Sternicza 11, Konrada Korzeniowskiego 40, Orla 1 and Emilii Plater 43 in Brzeźno, and Nadmorska 17 in Jelitkowo**. Each property uses its own mapped plot, house, neighbourhood, terrain, proposals and saved scenarios.
 
-**[Open Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.43.0)** · **[Open Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.43.0)** · **[Open Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.43.0)**
+**[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.44.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.44.0)**
+
+[Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.44.0) · [Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.44.0) · [Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.44.0)
+
+## Two more Brzeźno properties · 1.44.0
+
+Orla 1 and Emilii Plater 43 now have independent official address points, cadastral outlines, mapped houses, neighbourhood buildings, terrain and sampled roof geometry. Each property has a fitted terrace, pool and compact jacuzzi proposal, its own compass frame and viewpoints, and isolated saved designs and share links. These exterior proposals do not imply an available measured interior plan.
+
+Orla's mapped low outbuilding is retained. Furniture fit checks, design conflicts and garden quantities respect its footprint. The two new budgets include their actual pool-and-jacuzzi concepts with explicit planning allowances and quote gaps. They do not inherit another property's spa programme or utility assumptions.
+
+See [parcel evidence, layout assumptions and validation](docs/brzezno-properties-1.44.md). State schema 39 remains compatible; the existing properties keep their own saved scenarios.
 
 ## Selected cinema, hosting and seasonal living · 1.43.0
 

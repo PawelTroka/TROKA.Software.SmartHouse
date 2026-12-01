@@ -3,17 +3,19 @@
  * and selected perimeter hedges. Price anchors are dated supplier observations; labour,
  * logistics and uncertainty remain visible allowances, not contractor quotes.
  */
-import { hedgeSegments, jacuzziBounds, canopyBounds, terraceGroundReference, terraceCover, privacyStructures, spaLevels } from './geometry.js?v=1.43.0';
-import {PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.43.0';
-import { getTreeType, screeningTreeLabel, TREE_CATALOG_REVIEWED_AT } from './tree-catalog.js?v=1.43.0';
-import { gardenProgram, poolBounds } from './garden-program.js?v=1.43.0';
-import { GARDEN_PLANNING_RATES as RATES, GARDEN_BUDGET_REVIEWED_AT } from './garden-budget-catalog.js?v=1.43.0';
-import { gardenFurniture, terraceStairs } from './layout.js?v=1.43.0';
-import { pendantLightingLayout } from './pendant-layout.js?v=1.43.0';
-import { getDesignStyle } from './design-styles.js?v=1.43.0';
-import { upgradeSingleCarGarage } from './garage-options.js?v=1.43.0';
-import { boundaryFenceLayout } from './boundary-fence.js?v=1.43.0';
-import { pathUnionArea } from './garden-paths.js?v=1.43.0';
+import { hedgeSegments, jacuzziBounds, canopyBounds, terraceGroundReference, terraceCover, privacyStructures, spaLevels } from './geometry.js?v=1.44.0';
+import {PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.44.0';
+import { getTreeType, screeningTreeLabel, TREE_CATALOG_REVIEWED_AT } from './tree-catalog.js?v=1.44.0';
+import { gardenProgram, poolBounds } from './garden-program.js?v=1.44.0';
+import { GARDEN_PLANNING_RATES as RATES, GARDEN_BUDGET_REVIEWED_AT } from './garden-budget-catalog.js?v=1.44.0';
+import { gardenFurniture, terraceStairs } from './layout.js?v=1.44.0';
+import { pendantLightingLayout } from './pendant-layout.js?v=1.44.0';
+import { getDesignStyle } from './design-styles.js?v=1.44.0';
+import { upgradeSingleCarGarage } from './garage-options.js?v=1.44.0';
+import { boundaryFenceLayout } from './boundary-fence.js?v=1.44.0';
+import { pathUnionArea } from './garden-paths.js?v=1.44.0';
+import { retainedSiteBuildings } from './buildings.js?v=1.44.0';
+import { convexFootprintPieces } from './footprint-fit.js?v=1.44.0';
 
 const field = (label, value, min, max, step, unit, help = '') => ({
   label, value, min, max, step, unit, help, group: 'cost', input: 'number',
@@ -186,6 +188,7 @@ export function gardenQuantities(settings, data) {
     rectangle(t.x, rearY, t.width, positive(settings.terraceDepth ?? t.depth))];
   if(pool)exclusions.push(rectangle(pool.x, pool.y, pool.width, pool.length));
   if (settings.removeGarage === false && data.site.garage?.footprint) exclusions.push(data.site.garage.footprint);
+  exclusions.push(...retainedSiteBuildings(data).flatMap(building=>convexFootprintPieces(building.footprint)));
   if(program.active)for(const item of [program.sauna,program.firepit,program.coldPlunge])exclusions.push(item.footprint);
   const pavilion=privacyStructures(settings,data).pavilion;
   if(pavilion?.enabled)exclusions.push(pavilion.footprint);
@@ -299,13 +302,17 @@ export function estimateBalconyCosts(settings,data) {
 }
 
 export function estimateSpaCosts(settings,data) {
-  const program=gardenProgram(settings,data),c=costSettings(settings),nadmorska=data.site.id==='nadmorska-17',enabled=program.active||nadmorska;
+  const program=gardenProgram(settings,data),c=costSettings(settings),nadmorska=data.site.id==='nadmorska-17';
+  const poolAndJacuzzi=nadmorska||data.site.gardenBudgetScope==='pool-and-jacuzzi',enabled=program.active||poolAndJacuzzi;
   if(!enabled)return installationGroup(false,[],c);
   const tub=jacuzziBounds(settings,data),pool=poolBounds(settings,data),compact=['spa-pavilion','spa-compact','spa-screened','spa-grove','spa-aligned','spa-corner','spa-pool-grove'].includes(program.id);
-  if(nadmorska){
+  if(poolAndJacuzzi){
     const rows=[];
+    const poolBenchmarkNote=pool?.width===3&&pool?.length===8
+      ?'The 8 × 3 m catalog package matches the proposed water footprint, but installation scope still needs confirmation.'
+      :'The 8 × 3 m catalog package differs from this proposal.';
     if(pool)rows.push(installedLine(c,'costSpaPool',scaledRange(RATES.pool),`${pool.width.toFixed(1)} × ${pool.length.toFixed(1)} m water · ${(pool.width*pool.length).toFixed(1)} m² · 1 proposed pool`,
-      'Shell, filtration, heating, cover, excavation and disposal, base, coping, delivery, local connections and commissioning. The existing 150,000–230,000 PLN whole-pool planning range is a benchmark, not a quotation or a price scaled to these dimensions. The 8 × 3 m catalog package differs from this proposal. Confirm the mapped ks200 sewer route and service access before fixing the pool position; utility diversion is not priced.',['pool']));
+      `Shell, filtration, heating, cover, excavation and disposal, base, coping, delivery, local connections and commissioning. The existing 150,000–230,000 PLN whole-pool planning range is a benchmark, not a quotation or a price scaled to these dimensions. ${poolBenchmarkNote} ${nadmorska?'Confirm the mapped ks200 sewer route and service access':'Confirm underground services and service access'} before fixing the pool position; utility diversion is not priced.`,['pool']));
     const jacuzzi=installedLine(c,'costSpaJacuzzi',scaledRange(RATES.jacuzzi),`${tub.width.toFixed(2)} × ${tub.length.toFixed(2)} m · factory-style spa concept · seating capacity unverified`,
       'Factory spa, reinforced support, service access, local connections, delivery and commissioning. The 75,000–105,000 PLN installed range is an existing planning benchmark. The referenced Vienna Life is 2.30 × 2.30 m and is not the specified model for this smaller concept; capacity, shell dimensions and technical access need supplier confirmation. Removable terrace access is in the terrace line.',['jacuzzi'],'Compact jacuzzi · installed');
     jacuzzi.referenceLabels={jacuzzi:'Wellis Polska · Vienna Life · comparison product, different footprint'};
@@ -336,7 +343,7 @@ export function estimateSpaCosts(settings,data) {
 /** Finishes and enabling work; no plant supply, spa objects or bulk fill repeated. */
 export function estimateGardenCosts(settings,data,quantities=gardenQuantities(settings,data)) {
   const c=costSettings(settings),program=gardenProgram(settings,data),nadmorska=data.site.id==='nadmorska-17';
-  const enabled=nadmorska||['spa-pavilion','spa-compact','spa-screened','spa-grove','spa-aligned','spa-corner','spa-pool-grove'].includes(program.id)||c.costUsePlanningAllowances||
+  const enabled=nadmorska||data.site.gardenBudgetScope==='pool-and-jacuzzi'||['spa-pavilion','spa-compact','spa-screened','spa-grove','spa-aligned','spa-corner','spa-pool-grove'].includes(program.id)||c.costUsePlanningAllowances||
     Object.entries(COST_FIELDS).some(([key,f])=>f.group==='cost-garden'&&!['costBalconyQuote','costBoundaryFenceQuote'].includes(key)&&c[key]>0);
   if(!enabled)return installationGroup(false,[],c,{quantities:{}});
   const terrace=data.site.terrace,tub=jacuzziBounds(settings,data);
@@ -356,6 +363,7 @@ export function estimateGardenCosts(settings,data,quantities=gardenQuantities(se
   if(pool){baseExclusions.push(rectangle(pool.x,pool.y,pool.width,pool.length));extra.push(rectangle(pool.x-pool.coping,pool.y-pool.coping,pool.width+2*pool.coping,pool.length+2*pool.coping));}
   if(settings.poolCoverEnabled){const apron=spaLevels(settings,data).pool?.cover?.apron;if(apron)extra.push(rectangle(apron.x,apron.y,apron.width,apron.length));}
   if(settings.removeGarage===false&&data.site.garage?.footprint)baseExclusions.push(data.site.garage.footprint);
+  baseExclusions.push(...retainedSiteBuildings(data).flatMap(building=>convexFootprintPieces(building.footprint)));
   const pavilion=privacyStructures(settings,data).pavilion;
   if(pavilion?.enabled){baseExclusions.push(pavilion.footprint);for(const f of pavilion.footprints.filter(f=>f.id!=='corner-pavilion'))extra.push(rectangle(f.x,f.y,f.width,f.length));}
   if(program.active){
@@ -391,7 +399,7 @@ export function estimateGardenCosts(settings,data,quantities=gardenQuantities(se
       network?`${dining?'Dining pad plus ':''}${pathSurfaceArea.toFixed(1)} m² of connected route including ${pathStoneArea.toFixed(1)} m² inset stone, mineral joints and borders. Shared junctions are counted once. Finish and local sub-base; excludes pool coping, terrace, access stairs and the ${program.coldPlunge?.kind==='shower'?'rinse pad':'recessed plunge surround'} priced with the spa.`:'Dining pad plus a 1.15 m path with 90% stone coverage. Finish and local sub-base; excludes pool coping, terrace, access stairs and spa foundations.'),
     installedLine(c,'costGardenFurniture',addRanges([scaledRange(RATES.diningSet,diningSets),scaledRange(RATES.lounger,loungers),scaledRange(RATES.furnitureDelivery)]),
       `${diningSets?'1 dining set (6 seats) + ':''}${loungers} loungers + delivery / handling allowance`,
-      `${nadmorska?'Movable furniture only.':'Movable furniture only. Built-in lounge seats/cushions are in the fire-lounge line.'} The named Cloveris benchmarks advertise free delivery; the generic range reserves 500–1,500 PLN for alternative delivery or placement assistance. Product references are not additional costs.`,['furniture','lounger']),
+      `Movable furniture only.${program.active&&program.firepit?' Built-in lounge seats/cushions are in the fire-lounge line.':''} The named Cloveris benchmarks advertise free delivery; the generic range reserves 500–1,500 PLN for alternative delivery or placement assistance. Product references are not additional costs.`,['furniture','lounger']),
     installedLine(c,'costGardenPlanting',scaledRange(RATES.plantingPerM2,ornamentalArea),`${quantityText(ornamentalArea,'m² assumed beds')} × 180–350 PLN/m²`,
       'Assume 20% of garden left after hedge beds and paving. Ornamental plants, mulch and planting labour; excludes thujas, specimen trees and added bulk topsoil.'),
     installedLine(c,'costGardenLawn',scaledRange(RATES.lawnPerM2,lawnArea),`${quantityText(lawnArea,'m²')} × 40–75 PLN/m²`,
@@ -597,7 +605,7 @@ export function estimateCosts(settings = {}, data) {
     ?'The selected design style changes finish and furniture concepts, without a supplier specification or price premium. Style-specific upgrades are unquoted and excluded from the known subtotal. Existing base allowances remain visible.'
     :'The selected style upgrade is counted once as an incremental quote above the existing base finish allowances. Reconcile it with supplier scope and reconfirm after changing the style or house finish preview.');
   if(spa.enabled)notes.push(spa.scopeId==='pool-and-jacuzzi'
-    ?'Nadmorska spa scope includes the proposed pool and compact jacuzzi only. Installed ranges are existing planning benchmarks, not supplier quotations. Confirm the mapped ks200 sewer route before fixing pool siting; diversion work is not priced. Jacuzzi seating capacity and service access remain unverified.'
+    ?`${data.site.id==='nadmorska-17'?'Nadmorska spa scope':'The spa scope'} includes the proposed pool and compact jacuzzi only. Installed ranges are existing planning benchmarks, not supplier quotations. ${data.site.id==='nadmorska-17'?'Confirm the mapped ks200 sewer route':'Confirm underground services'} before fixing pool siting; diversion work is not priced. Jacuzzi seating capacity and service access remain unverified.`
     :c.costUsePlanningAllowances
       ?'Installed spa ranges are planning assumptions, supported by separate product references. They include each object’s foundations, local connections and commissioning. They are not supplier quotations for this site.'
       :'Spa structures use installed contractor allowances, not catalog estimates. Fill excludes sauna, sunken lounge and cold-plunge footprints. The fire lounge needs its own excavation, waterproofing and drainage design; pool and jacuzzi hydraulics, structural support and overflow collection are included only when quoted.');

@@ -1,6 +1,6 @@
 import * as THREE from '../vendor/three.module.js';
-import {createFinishVariantPixels,normalizeVariantPhotograph} from './style-texture-variants.js?v=1.43.0';
-import {MATERIAL_ASSETS} from './material-asset-data.js?v=1.43.0';
+import {createFinishVariantPixels,normalizeVariantPhotograph} from './style-texture-variants.js?v=1.44.0';
+import {MATERIAL_ASSETS} from './material-asset-data.js?v=1.44.0';
 export {MATERIAL_ASSETS};
 
 // Original 1K PBR files from Poly Haven, vendored for offline/self-hosted use.

@@ -1,20 +1,20 @@
-import {COST_FIELDS,COST_DEFAULTS} from './costs.js?v=1.43.0';
-import {BUILDING_FIELDS,buildingFields} from './buildings.js?v=1.43.0';
-import {DEFAULT_SITE_ID,getSiteProfile} from './sites.js?v=1.43.0';
-import {SOLAR_DEFAULTS,sanitizeSolarDate} from './solar.js?v=1.43.0';
-import {sanitizeScreeningTrees,TREE_LEAF_MODES} from './screening-trees.js?v=1.43.0';
-import {getScreeningLayouts,STERNICZA_EXCELSA_TREES} from './screening-layouts.js?v=1.43.0';
-import {UPPER_FLOOR_PRESETS} from './viewpoints.js?v=1.43.0';
-import {NIGHT_DEFAULTS} from './night-lighting.js?v=1.43.0';
-import {PRIVACY_FIELDS,PRIVACY_DEFAULTS} from './privacy-options.js?v=1.43.0';
-import {PAVILION_FIELDS,PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.43.0';
-import {GARAGE_FIELDS,GARAGE_DEFAULTS,upgradeSingleCarGarage} from './garage-options.js?v=1.43.0';
-import {DESIGN_STYLES,DEFAULT_DESIGN_STYLE} from './design-styles.js?v=1.43.0';
-import {restoreSummerTreePreset,restoreCloseGrovePreset,restoreBoundaryPinePreset,restorePriorityBoundaryPinePreset,BOUNDARY_PINE_TREE_POSITIONS,CLOSE_GROVE_TREE_POSITIONS,LEGACY_SUMMER_TREE_POSITIONS} from './summer-garden.js?v=1.43.0';
+import {COST_FIELDS,COST_DEFAULTS} from './costs.js?v=1.44.0';
+import {BUILDING_FIELDS,buildingFields} from './buildings.js?v=1.44.0';
+import {DEFAULT_SITE_ID,getSiteProfile} from './sites.js?v=1.44.0';
+import {SOLAR_DEFAULTS,sanitizeSolarDate} from './solar.js?v=1.44.0';
+import {sanitizeScreeningTrees,TREE_LEAF_MODES} from './screening-trees.js?v=1.44.0';
+import {getScreeningLayouts,STERNICZA_EXCELSA_TREES} from './screening-layouts.js?v=1.44.0';
+import {UPPER_FLOOR_PRESETS} from './viewpoints.js?v=1.44.0';
+import {NIGHT_DEFAULTS} from './night-lighting.js?v=1.44.0';
+import {PRIVACY_FIELDS,PRIVACY_DEFAULTS} from './privacy-options.js?v=1.44.0';
+import {PAVILION_FIELDS,PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.44.0';
+import {GARAGE_FIELDS,GARAGE_DEFAULTS,upgradeSingleCarGarage} from './garage-options.js?v=1.44.0';
+import {DESIGN_STYLES,DEFAULT_DESIGN_STYLE} from './design-styles.js?v=1.44.0';
+import {restoreSummerTreePreset,restoreCloseGrovePreset,restoreBoundaryPinePreset,restorePriorityBoundaryPinePreset,BOUNDARY_PINE_TREE_POSITIONS,CLOSE_GROVE_TREE_POSITIONS,LEGACY_SUMMER_TREE_POSITIONS} from './summer-garden.js?v=1.44.0';
 
-import {INTERIOR_DEFAULTS,INTERIOR_STRING_KEYS,sanitizeInteriorState} from './interior-state.js?v=1.43.0';
-import {changePresentationSettings} from './studio-state.js?v=1.43.0';
-import {sanitizeCustomMaterials} from './style-finishes.js?v=1.43.0';
+import {INTERIOR_DEFAULTS,INTERIOR_STRING_KEYS,sanitizeInteriorState} from './interior-state.js?v=1.44.0';
+import {changePresentationSettings} from './studio-state.js?v=1.44.0';
+import {sanitizeCustomMaterials} from './style-finishes.js?v=1.44.0';
 
 export const STATE_VERSION = 39;
 export const LIVING_SEASONS_KEYS=Object.freeze(['ownerLivingUpgrade','roomStorageUpgrade','gradedSideGarden','straightFrontPath','poolFacingSunbeds','sectionalGarageDoor','poolCoverEnabled','seasonalEffects','winterSnow','smartLightsEnabled']);

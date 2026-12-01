@@ -1,6 +1,6 @@
 import * as THREE from '../vendor/three.module.js';
-import {seasonalSurfaceLayout,SEASONAL_BUDGET} from './seasonal-effects.js?v=1.43.0';
-import {toWorldRoofTriangle} from './orientation.js?v=1.43.0';
+import {seasonalSurfaceLayout,SEASONAL_BUDGET} from './seasonal-effects.js?v=1.44.0';
+import {toWorldRoofTriangle} from './orientation.js?v=1.44.0';
 
 /** Date-based scene decoration. It deliberately adds no analytical blocker,
  * snow load, measured weather, collision surface or reflective water plane. */

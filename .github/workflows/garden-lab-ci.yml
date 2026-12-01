@@ -15,6 +15,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  brzezno-properties:
+    name: Brzeźno · Orla and Emilii Plater plots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: garden-lab
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - run: python3 scripts/install-ci-browser.py
+      - name: Verify both mapped properties in real WebGL
+        timeout-minutes: 16
+        run: node scripts/brzezno-properties-browser-check.mjs
+      - name: Retain the new property views and checks
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: brzezno-properties-evidence
+          path: garden-lab/test-results/brzezno-properties/
+          if-no-files-found: ignore
+          retention-days: 7
+
   living-seasons:
     name: Living and seasons · ${{ matrix.feature }}
     runs-on: ubuntu-24.04

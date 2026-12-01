@@ -1,6 +1,6 @@
 /** Presentation of the editable planning budget; calculations live in costs.js. */
-import {getSiteProfile} from './sites.js?v=1.43.0';
-import {GARDEN_PRICE_REFERENCES} from './garden-budget-catalog.js?v=1.43.0';
+import {getSiteProfile} from './sites.js?v=1.44.0';
+import {GARDEN_PRICE_REFERENCES} from './garden-budget-catalog.js?v=1.44.0';
 const $=id=>document.getElementById(id);
 const n=(value,d=1)=>Number(value).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
 const money=value=>`${Math.round(value).toLocaleString('pl-PL')} zł`;
@@ -32,6 +32,8 @@ export function budgetSideLabels(data){
 export function renderBudget(cost,settings,data){
   const h=cost.hedges,e=cost.earthworks,t=cost.screeningTrees;
   const spa=cost.spa,garden=cost.garden,privacy=cost.privacy,basementGarage=cost.basementGarage,boundaryFence=cost.boundaryFence,balcony=cost.balcony,style=cost.style;
+  const compactSpaNote='The compact jacuzzi is a size placeholder; seating capacity, model and service access need supplier confirmation.'+
+    (data?.site?.id==='nadmorska-17'?' Confirm the mapped ks200 sewer route before fixing pool siting.':'');
   const balconyMissing=balcony?.unquoted.length?' The first-floor balcony also needs a complete installed quote; its unquoted scope is excluded.':'';
   if($('balcony-cost-summary'))$('balcony-cost-summary').textContent=balcony?.enabled
     ?balcony.unquoted.length?'First-floor balcony: quote required. Its structure, foundations, deck, guards and access door are excluded from the known subtotal, even with planning allowances on.':`First-floor balcony: ${amount(balcony.knownBase)} installed quote, before the shared uncertainty allowance. Replaces the canopy cost.`
@@ -45,7 +47,7 @@ export function renderBudget(cost,settings,data){
     ?`${spa.rows.length} installed items · ${spa.rows.filter(row=>row.quoted).length} quote overrides`
     :`${spa.rows.filter(row=>row.quoted).length} of ${spa.rows.length} installed allowances entered`:'No spa programme selected';
   if($('spa-cost-detail'))$('spa-cost-detail').innerHTML=spa?.enabled?table(escape(spa.scopeLabel||'Spa construction · installed scope'),installedRows(spa.rows))+
-    `<p class="field-note">Each full installation is counted once. Catalog product prices are separate benchmarks, not extra additions or received site quotations. ${spa.scopeId==='pool-and-jacuzzi'?'The compact jacuzzi is a size placeholder; seating capacity, model and service access need supplier confirmation. Confirm the mapped ks200 sewer route before fixing pool siting.':spa.overflow?'Custom overflow is a complete bespoke allowance; the factory Vienna spa is not certified for this conversion.':'The seven-seat spa retains its factory shell; removable terrace hatches preserve technical access.'}</p>`:'';
+    `<p class="field-note">Each full installation is counted once. Catalog product prices are separate benchmarks, not extra additions or received site quotations. ${spa.scopeId==='pool-and-jacuzzi'?compactSpaNote:spa.overflow?'Custom overflow is a complete bespoke allowance; the factory Vienna spa is not certified for this conversion.':'The seven-seat spa retains its factory shell; removable terrace hatches preserve technical access.'}</p>`:'';
   if($('garden-cost-card'))$('garden-cost-card').hidden=!garden?.enabled;
   if($('garden-cost'))$('garden-cost').textContent=garden?.enabled?`${amount(garden.total||garden.knownSubtotal,true)}${garden.status==='quote-required'?' + quotes':''}`:money(0);
   if($('garden-quantity'))$('garden-quantity').textContent=garden?.enabled?`${garden.rows.length} garden-work lines · ${n(garden.quantities.terraceNet)} m² terrace finish`:'Additional garden scope not selected';

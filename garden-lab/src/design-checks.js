@@ -1,11 +1,12 @@
-import {closestBoundary} from './dimensions.js?v=1.43.0';
-import {footprintFit, overlapArea} from './footprint-fit.js?v=1.43.0';
-import {gardenProgram} from './garden-program.js?v=1.43.0';
-import {garageLayout} from './garage-ramp.js?v=1.43.0';
-import {gardenGroundAt, jacuzziBounds, privacyStructures, spaLevels, terraceCover, terraceGroundReference, terrainAt} from './geometry.js?v=1.43.0';
-import {rectCorners, terraceStairs, gardenFurniture} from './layout.js?v=1.43.0';
-import {poolCoverParkingCheck} from './spa-covers.js?v=1.43.0';
-import {gardenGradingSummary} from './garden-grading.js?v=1.43.0';
+import {closestBoundary} from './dimensions.js?v=1.44.0';
+import {footprintFit, overlapArea} from './footprint-fit.js?v=1.44.0';
+import {gardenProgram} from './garden-program.js?v=1.44.0';
+import {garageLayout} from './garage-ramp.js?v=1.44.0';
+import {gardenGroundAt, jacuzziBounds, privacyStructures, spaLevels, terraceCover, terraceGroundReference, terrainAt} from './geometry.js?v=1.44.0';
+import {rectCorners, terraceStairs, gardenFurniture} from './layout.js?v=1.44.0';
+import {poolCoverParkingCheck} from './spa-covers.js?v=1.44.0';
+import {gardenGradingSummary} from './garden-grading.js?v=1.44.0';
+import {retainedSiteBuildings} from './buildings.js?v=1.44.0';
 
 const boxRing = b => [[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];
 const areaLabel = v => v < .01 ? 'less than 0.01 m²' : `${v.toFixed(2)} m²`;
@@ -88,6 +89,7 @@ export function evaluateDesignChecks(settings,data) {
   }
 
   const obstacles=[...items,{id:'house',label:'Mapped house',rings:[site.house.footprint]}];
+  obstacles.push(...retainedSiteBuildings(data).map(building=>({id:'retained-'+building.id,label:building.label||'Retained outbuilding',rings:[building.footprint]})));
   if(settings.removeGarage===false&&site.garage)obstacles.push({id:'garage',label:'Retained detached garage',rings:[site.garage.footprint]});
   for(let i=0;i<items.length;i++)for(let j=i+1;j<obstacles.length;j++){
     const a=items[i],b=obstacles[j];
