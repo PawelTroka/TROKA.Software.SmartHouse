@@ -1,4 +1,4 @@
-// Same-head visual control for finite point lights outside the moving camera frustum.
+// Same-head visual controls for conservative moving-camera culling.
 // No private scene mutation, performance gate, or baseline browser render.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -13,14 +13,21 @@ import {motionDiagnosticUrl,diagnosticSamplingMatches} from './motion-diagnostic
 
 assert.notEqual(process.env.SITES_MANAGED_LINUX_CONTAINER,'1','Run real WebGL pixel checks in GitHub Actions, not the managed workspace.');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const comparisonMode=process.env.MOTION_FIDELITY||'point-lights';
+assert.ok(['point-lights','geometry-culling'].includes(comparisonMode),'Unknown motion fidelity comparison');
+const geometryCullingMode=comparisonMode==='geometry-culling';
 const fixtureName=process.env.POINT_LIGHT_FIXTURE||'legacy-garden';
 assert.ok(['legacy-garden','current-garden','night-garden'].includes(fixtureName),'Unknown point-light fidelity fixture');
-const output=path.join(root,'test-results','motion-point-lights',fixtureName);await mkdir(output,{recursive:true});
+const output=path.join(root,'test-results','motion-'+comparisonMode,fixtureName);await mkdir(output,{recursive:true});
 const setupLimitMs=120000,motionLimitMs=120000,captureLimitMs=120000,idleLimitMs=120000;
 const pollIntervalMs=150,minimumScale=.54,minimumStableDraws=4,pixelThreshold=15,maximumChangedFraction=.001;
-const report={status:'running',head:process.env.GITHUB_SHA||null,route:'garden',fixtureName,
-  method:'Two fresh contexts of the same build and Share fixture explicitly pin motionMsaa=single. A keeps all point lights; B uses default conservative finite-light culling. Both enter the garden through the same public walking route. Real zero-displacement held-pointer events request moving frames without changing the public camera; four actual compacted minimum-scale submissions precede fenced captures.',
-  acceptance:'A/A must be identical decoded RGBA on distinct actual submissions. A/B uses the existing strict changed-pixel fraction < .001 with a 15-code-value per-channel tolerance; exact RGBA differences are also reported. Both cases must restore every light and the original idle pipeline. The night fixture also requires retained contributing-range lights.',
+const report={status:'running',head:process.env.GITHUB_SHA||null,sourceHead:process.env.GARDEN_LAB_SOURCE_SHA||null,route:'garden',fixtureName,comparisonMode,
+  method:'Two fresh contexts of the same build and Share fixture explicitly pin motionMsaa=single. '+(geometryCullingMode?
+    'A retains the original instance spheres and complete mesh indices, including no-output analytical surfaces; B uses conservative affine boxes and static mesh clusters and omits surfaces with no framebuffer writes. Both retain identical finite-light culling. ':
+    'A keeps all point lights; B uses default conservative finite-light culling. ')+
+    'Both enter the garden through the same public walking route. Real zero-displacement held-pointer events request moving frames without changing the public camera; four actual compacted minimum-scale submissions precede fenced captures.',
+  acceptance:'A/A must be identical decoded RGBA on distinct actual submissions. A/B uses the existing strict changed-pixel fraction < .001 with a 15-code-value per-channel tolerance; exact RGBA differences are also reported. Both cases must restore the complete model and original idle pipeline. '+
+    (geometryCullingMode?'The optimized case must omit additional provably off-screen instances and mesh clusters, plus no-output analytical surfaces.':'The night fixture also requires retained contributing-range lights.'),
   limitations:['This is a fixed-camera visual regression, not a walking performance result or speedup claim.',
     'The public camera position is reported to millimetres and yaw/pitch to four decimal places; unchanged zero-displacement input and decoded pixels provide additional evidence.',
     'GPU capture fences establish completion of preceding context work; they are not isolated GPU-duration measurements.'],
@@ -103,7 +110,7 @@ function isStableMinimumFrame(snapshot){
   return Number.isInteger(snapshot.frames)&&snapshot.frames>0&&snapshot.summaryFrames===snapshot.frames&&
     isMinimumTarget(snapshot)&&v?.compacted===true&&v.shadowUploadGuard===null;
 }
-function assertLightScope(snapshot,optimized){
+function assertPointLightScope(snapshot,optimized){
   const scope=snapshot.sceneOptimization?.pointLights;
   assert.ok(scope,'Actual per-pass finite-light diagnostics are missing');
   assert.equal(scope.restored,true,'Scoped point-light visibility was not restored');
@@ -122,6 +129,44 @@ function assertLightScope(snapshot,optimized){
     }
   }
   if(optimized&&fixtureName==='night-garden')assert.ok(scope.retainedLights>0,'The night view must retain finite lights whose influence may be visible');
+}
+function assertLightScope(snapshot,optimized){
+  if(!geometryCullingMode)return assertPointLightScope(snapshot,optimized);
+  const bounds=snapshot.sceneOptimization?.vegetation;
+  const clusters=snapshot.sceneOptimization?.meshClusters;
+  const surfaces=snapshot.sceneOptimization?.analyticalSurfaces;
+  assert.ok(bounds,'Actual per-pass instance diagnostics are missing');
+  assert.ok(clusters,'Actual per-pass mesh-cluster diagnostics are missing');
+  assert.ok(surfaces,'Actual per-pass analytical-surface diagnostics are missing');
+  assert.equal(clusters.restored,true,'Original mesh indices and draw ranges were not restored');
+  assert.equal(surfaces.restored,true,'Original analytical-surface visibility was not restored');
+  assert.equal(surfaces.completed,true,'Analytical-surface diagnostics must belong to a completed pass');
+  // Both comparisons retain the established light optimization unchanged.
+  assertPointLightScope(snapshot,bounds.compacted===true);
+  if(!bounds.compacted){
+    assert.equal(bounds.boxCulledInstances,0,'The idle pass retained tight-bound culling');
+    assert.equal(clusters.active,false);assert.equal(clusters.culledTriangles,0);
+    assert.equal(surfaces.enabled,false);assert.equal(surfaces.culledCount,0);
+    return;
+  }
+  assert.equal(bounds.boundsMode,optimized?'affine-box':'sphere');
+  assert.ok(optimized?bounds.boxCulledInstances>0:bounds.boxCulledInstances===0,
+    'The completed frame did not use the requested instance bounds: '+JSON.stringify(bounds));
+  if(optimized){
+    assert.ok(bounds.boxCulledInstances<=bounds.culledInstances);
+    assert.ok(bounds.boxCulledTriangles>0,'Tighter bounds must avoid actual geometry submissions');
+  }
+  assert.equal(clusters.active,optimized);
+  assert.equal(clusters.drawCallsAdded,0);assert.equal(clusters.positionsChanged,false);assert.equal(clusters.triangleOrderChanged,false);
+  assert.ok(optimized?clusters.culledTriangles>0:clusters.culledTriangles===0,
+    'The completed frame did not use the requested mesh-cluster scope: '+JSON.stringify(clusters));
+  if(optimized){
+    assert.ok(clusters.compactedMeshes>0&&clusters.culledClusters>0);
+    assert.equal(clusters.sourceTriangles,clusters.visibleTriangles+clusters.culledTriangles);
+  }
+  assert.equal(surfaces.enabled,optimized);
+  assert.ok(optimized?surfaces.culledCount>0:surfaces.culledCount===0,
+    'The completed frame did not use the requested analytical-surface scope: '+JSON.stringify(surfaces));
 }
 function assertMotion(snapshot,before,optimized){
   assertSceneUnchanged(snapshot,before);assert.ok(isStableMinimumFrame(snapshot),'Capture requires an actual compacted .54 single-sampled motion target');
@@ -193,7 +238,10 @@ async function runCase(base,id,optimized){
     page=await context.newPage();page.setDefaultTimeout(setupLimitMs);
     page.on('pageerror',error=>record.pageErrors.push(error.message));page.on('console',message=>{if(message.type()==='error')record.consoleErrors.push(message.text());});
     const caseUrl=new URL(motionDiagnosticUrl(base,fixtureHash,{sampling:'single'}));
-    if(!optimized)caseUrl.searchParams.set('motionPointLights','keep');record.url=caseUrl.href;
+    if(!optimized){
+      for(const key of geometryCullingMode?['motionInstanceBounds','motionMeshClusters','motionAnalyticalSurfaces']:['motionPointLights'])caseUrl.searchParams.set(key,'keep');
+    }
+    record.url=caseUrl.href;
     await page.goto(record.url,{waitUntil:'domcontentloaded',timeout:remaining(deadline)});
     await page.locator('#loading').waitFor({state:'hidden',timeout:remaining(deadline)});await settled(page,deadline);
     await page.locator('#interior-open').click({timeout:remaining(deadline)});const host=page.locator('#interior-host');
@@ -276,7 +324,7 @@ async function runCase(base,id,optimized){
         const first=report.cases[0].images['control-a1'].snapshot;
         assertSceneUnchanged(result.snapshot,first);assert.deepEqual(result.snapshot.scene,first.scene,'A/B scene targets or multisampling differ');
         report.comparisons.ab=await pixelDifference(page,captures.get('control-a1'),result.buffer,deadline);
-        assert.ok(report.comparisons.ab.fraction<maximumChangedFraction,'Finite point-light culling changed too many pixels: '+JSON.stringify(report.comparisons.ab));
+        assert.ok(report.comparisons.ab.fraction<maximumChangedFraction,comparisonMode+' culling changed too many pixels: '+JSON.stringify(report.comparisons.ab));
       }
     }
     record.stages.capture={...record.stages.capture,status:'passed',elapsedMs:Date.now()-started};record.status='passed';await save();

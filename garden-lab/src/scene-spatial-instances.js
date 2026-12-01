@@ -48,9 +48,10 @@ function opaqueCoverageRedundant(mesh,material){
  * color pass. Shadow updates and other-camera passes see every instance.
  */
 export function createVegetationInstanceCuller(){
-  const entries=new Map(),coverageConsumers=new Set(),matrix=new THREE.Matrix4(),projection=new THREE.Matrix4(),cameraProjection=new THREE.Matrix4(),view=new THREE.Matrix4(),frustum=new THREE.Frustum(),sphere=new THREE.Sphere();
+  const entries=new Map(),coverageConsumers=new Set(),matrix=new THREE.Matrix4(),projection=new THREE.Matrix4(),cameraProjection=new THREE.Matrix4(),view=new THREE.Matrix4(),frustum=new THREE.Frustum(),sphere=new THREE.Sphere(),boxCenter=new THREE.Vector3(),boxHalfSize=new THREE.Vector3();
   let postShadowFullPass=false;
   let diagnostics={method:'instance-frustum-compaction',sourceBatches:0,nonemptyBatches:0,instances:0,visibleInstances:0,culledInstances:0,
+    boundsMode:'affine-box',boxCulledInstances:0,boxCulledTriangles:0,
     compacted:false,shadowUploadGuard:null,orderedBatches:0,orderedInstances:0,passes:0,opaqueOrder:'default',
     opaqueCoverageMaterials:0,opaqueCoverageMeshes:0,opaqueCoverageRestored:true,drawCallsAdded:0,geometryChanged:false,positionsChanged:false};
   function opaqueDepthOrder(a,b){
@@ -131,8 +132,12 @@ export function createVegetationInstanceCuller(){
     for(const mesh of sources){
       if(entries.has(mesh))continue;
       const count=mesh.count,matrices=mesh.instanceMatrix.array.slice(0,count*16),colorSize=mesh.instanceColor?.itemSize||0;
-      const colors=mesh.instanceColor?.array.slice(0,count*colorSize)||null,bounds=new Float64Array(count*4);
+      const colors=mesh.instanceColor?.array.slice(0,count*colorSize)||null,bounds=new Float64Array(count*4),affineRadii=new Float64Array(count),boxes=new Float64Array(count*12).fill(NaN);
       if(!mesh.geometry.boundingSphere)mesh.geometry.computeBoundingSphere();
+      if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
+      const box=mesh.geometry.boundingBox;
+      const finiteBox=box&&!box.isEmpty()&&[...box.min.toArray(),...box.max.toArray()].every(Number.isFinite);
+      if(finiteBox){box.getCenter(boxCenter);box.getSize(boxHalfSize).multiplyScalar(.5);}
       // Keep the whole-batch bound conservative for every compacted view and
       // for the next full shadow/reflection pass.
       if(!mesh.boundingSphere)mesh.computeBoundingSphere();
@@ -140,12 +145,39 @@ export function createVegetationInstanceCuller(){
         matrix.fromArray(matrices,i*16);sphere.copy(mesh.geometry.boundingSphere).applyMatrix4(matrix);
         const offset=i*4;bounds[offset]=sphere.center.x;bounds[offset+1]=sphere.center.y;bounds[offset+2]=sphere.center.z;
         bounds[offset+3]=sphere.radius+Math.max(1e-5,sphere.radius*1e-5);
+        affineRadii[i]=bounds[offset+3];
+        // The spherical broad phase expands by the largest instance scale.
+        // Tall, thin hedges and branches then retain a large empty volume.
+        // Keep the affine image of the geometry's complete local box as a
+        // second conservative bound: centre plus its three half-axis vectors.
+        // Do not assume orthogonal axes; reflected or sheared instances remain
+        // valid. Non-affine/invalid transforms retain the old sphere alone.
+        const e=matrix.elements;
+        if(finiteBox&&e.every(Number.isFinite)&&e[3]===0&&e[7]===0&&e[11]===0&&e[15]===1){
+          const b=i*12,c=boxCenter;
+          boxes[b]=e[0]*c.x+e[4]*c.y+e[8]*c.z+e[12];
+          boxes[b+1]=e[1]*c.x+e[5]*c.y+e[9]*c.z+e[13];
+          boxes[b+2]=e[2]*c.x+e[6]*c.y+e[10]*c.z+e[14];
+          for(let axis=0;axis<3;axis++)for(let component=0;component<3;component++)
+            boxes[b+3+axis*3+component]=e[axis*4+component]*boxHalfSize.getComponent(axis);
+          // Sphere.applyMatrix4's longest column assumes orthogonal axes.
+          // Preserve that exact legacy control, but make the tight mode's
+          // broad phase conservative even for shear. The largest absolute
+          // row sum of A^T A bounds its largest eigenvalue (squared stretch).
+          const xx=e[0]**2+e[1]**2+e[2]**2,yy=e[4]**2+e[5]**2+e[6]**2,zz=e[8]**2+e[9]**2+e[10]**2;
+          const xy=Math.abs(e[0]*e[4]+e[1]*e[5]+e[2]*e[6]),xz=Math.abs(e[0]*e[8]+e[1]*e[9]+e[2]*e[10]),yz=Math.abs(e[4]*e[8]+e[5]*e[9]+e[6]*e[10]);
+          const radius=mesh.geometry.boundingSphere.radius*Math.sqrt(Math.max(xx+xy+xz,yy+xy+yz,zz+xz+yz));
+          affineRadii[i]=Math.max(affineRadii[i],radius+Math.max(1e-5,radius*1e-5));
+        }
       }
-      entries.set(mesh,{mesh,count,matrices,colors,colorSize,bounds,selected:[],depths:new Float64Array(count),compacted:false,repacked:false});
+      const elements=mesh.geometry.index?.count??mesh.geometry.attributes.position.count;
+      const start=Math.max(0,Math.min(elements,mesh.geometry.drawRange.start));
+      const triangles=Math.floor(Math.max(0,Math.min(elements-start,mesh.geometry.drawRange.count))/3);
+      entries.set(mesh,{mesh,count,matrices,colors,colorSize,bounds,affineRadii,boxes,triangles,selected:[],depths:new Float64Array(count),compacted:false,repacked:false});
     }
     diagnostics={...diagnostics,sourceBatches:entries.size,instances:[...entries.values()].reduce((sum,e)=>sum+e.count,0)};
   }
-  function prepare(camera,{enabled=true,shadowPassPending=false}={}){
+  function prepare(camera,{enabled=true,shadowPassPending=false,tightBounds=true}={}){
     restore();camera.updateMatrixWorld(true);
     // Three r160 increments its render frame between the main object upload
     // and shadow rendering. A shadow upload is therefore cached under the
@@ -156,17 +188,34 @@ export function createVegetationInstanceCuller(){
     const shadowUploadGuard=shadowPassPending?'shadow-pass':postShadowFullPass?'post-shadow-full-pass':null;
     postShadowFullPass=Boolean(shadowPassPending);
     const cullingEnabled=Boolean(enabled&&!shadowUploadGuard);
-    diagnostics={...diagnostics,nonemptyBatches:0,visibleInstances:0,culledInstances:0,compacted:cullingEnabled,shadowUploadGuard,orderedBatches:0,orderedInstances:0,passes:diagnostics.passes+1};
+    diagnostics={...diagnostics,nonemptyBatches:0,visibleInstances:0,culledInstances:0,boundsMode:tightBounds?'affine-box':'sphere',boxCulledInstances:0,boxCulledTriangles:0,compacted:cullingEnabled,shadowUploadGuard,orderedBatches:0,orderedInstances:0,passes:diagnostics.passes+1};
     cameraProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     for(const entry of entries.values()){
-      const {mesh,count,matrices,colors,colorSize,bounds,selected:indices,depths}=entry;
+      const {mesh,count,matrices,colors,colorSize,bounds,affineRadii,boxes,triangles,selected:indices,depths}=entry;
       if(!visible(mesh))continue;
       if(!cullingEnabled){diagnostics.visibleInstances+=count;diagnostics.nonemptyBatches++;continue;}
       mesh.updateWorldMatrix(true,false);projection.multiplyMatrices(cameraProjection,mesh.matrixWorld);frustum.setFromProjectionMatrix(projection);
       indices.length=0;
       for(let i=0;i<count;i++){
-        const offset=i*4;sphere.center.set(bounds[offset],bounds[offset+1],bounds[offset+2]);sphere.radius=bounds[offset+3];
+        const offset=i*4;sphere.center.set(bounds[offset],bounds[offset+1],bounds[offset+2]);sphere.radius=tightBounds?affineRadii[i]:bounds[offset+3];
         if(!frustum.intersectsSphere(sphere))continue;
+        if(tightBounds){
+          const b=i*12;
+          // A transformed box is wholly outside one frustum plane only when
+          // its centre distance plus its exact plane support is negative.
+          // The padding admits touching edges and floating-point uncertainty.
+          // NaN bounds naturally fail open and preserve the sphere result.
+          let outside=false;
+          for(const plane of frustum.planes){
+            const n=plane.normal,centre=n.x*boxes[b]+n.y*boxes[b+1]+n.z*boxes[b+2];
+            const support=Math.abs(n.x*boxes[b+3]+n.y*boxes[b+4]+n.z*boxes[b+5])+
+              Math.abs(n.x*boxes[b+6]+n.y*boxes[b+7]+n.z*boxes[b+8])+
+              Math.abs(n.x*boxes[b+9]+n.y*boxes[b+10]+n.z*boxes[b+11]);
+            const padding=Math.max(1e-4,(Math.abs(centre)+Math.abs(plane.constant)+support)*1e-5);
+            if(centre+plane.constant+support < -padding){outside=true;break;}
+          }
+          if(outside){diagnostics.boxCulledInstances++;diagnostics.boxCulledTriangles+=triangles;continue;}
+        }
         indices.push(i);
       }
       const selected=indices.length;
