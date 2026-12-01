@@ -1,6 +1,6 @@
 // Short design notes for the actual furnishing and lighting recipes. They
 // describe a proposal, not additional rooms, measured planting or quoted work.
-import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.43.0';
+import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.44.0';
 const intent = (headline, retreat, gathering, evening, signature) => Object.freeze({
   headline, retreat, gathering, evening, signature,
 });

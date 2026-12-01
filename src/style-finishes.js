@@ -2,8 +2,8 @@
 // its own pigment, fabrication texture and microsurface recipe in every category.
 // Existing glazing, water, appliances, vegetation and neighbouring houses are
 // functional/context materials and are intentionally outside this finish editor.
-import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.43.0';
-import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.43.0';
+import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.44.0';
+import {getInteriorStyleRecipe} from './interior-style-recipes.js?v=1.44.0';
 
 const woods=['oak','ash','walnut','teak','cedar','whitewashed-oak','silvered-wood','charred-wood','reclaimed-wood','painted-wood','painted-weatherboard','weatherboard'];
 const minerals=['limewash','sand-render','smooth-render','clay-render','travertine','limestone','sandstone','marble','porcelain','concrete','microcement','board-concrete','terracotta','clinker','terrazzo','slate-floor','basalt'];

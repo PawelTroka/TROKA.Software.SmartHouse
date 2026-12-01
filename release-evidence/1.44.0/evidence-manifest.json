@@ -1,0 +1,161 @@
+{
+  "version": "1.44.0",
+  "sourceCommit": "0f4a82b7108393997a8d731c120816a3e3e86797",
+  "workflowRunId": 46757084008,
+  "workflowURL": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46757084008",
+  "sourceSuite": "brzezno-properties",
+  "capturePolicy": "Images, scene exports and browser report are copied unchanged from the recorded GitHub Actions artifact. This gallery does not establish full release CI status.",
+  "properties": [
+    {
+      "id": "orla-1",
+      "address": "Orla 1, Gdańsk Brzeźno",
+      "parcel": "226101_1.0034.197",
+      "polygonAreaM2": 669.16,
+      "frontageM": 18.71,
+      "gardenTrueBearingDegrees": 269.08
+    },
+    {
+      "id": "emilii-plater-43",
+      "address": "Emilii Plater 43, Gdańsk Brzeźno",
+      "parcel": "226101_1.0034.250",
+      "polygonAreaM2": 467.73,
+      "frontageM": 16.33,
+      "gardenTrueBearingDegrees": 202.54
+    }
+  ],
+  "views": [
+    {
+      "site": "orla-1",
+      "property": "Orla 1",
+      "phase": "current",
+      "title": "Current exterior · daytime",
+      "image": "orla-1-current-day.png",
+      "design": "orla-1-current.json",
+      "caption": "The mapped house and retained outbuilding establish the starting envelope. The terrace, 8 × 3 m pool, jacuzzi and garden arrangement are proposed additions.",
+      "alt": "Daytime model of the long Orla 1 plot, showing its mapped house, retained outbuilding, proposed pool and rear seating."
+    },
+    {
+      "site": "orla-1",
+      "property": "Orla 1",
+      "phase": "day",
+      "title": "Organic Japandi · daytime",
+      "image": "orla-1-organic-japandi-day.png",
+      "design": "orla-1-renovated.json",
+      "caption": "A calm exterior renovation on the same house footprint, with the west-facing garden fitted around the existing low outbuilding.",
+      "alt": "Orla 1 in the Organic Japandi renovation style, with a pale facade, garden terrace and retained outbuilding beside the proposed pool."
+    },
+    {
+      "site": "orla-1",
+      "property": "Orla 1",
+      "phase": "night",
+      "title": "Organic Japandi · after dark",
+      "image": "orla-1-organic-japandi-night.png",
+      "design": "orla-1-night.json",
+      "caption": "The same proposal after dark, with coordinated house, terrace, path and boundary lighting. Window openings and nighttime occupancy are illustrative.",
+      "alt": "Nighttime Organic Japandi model of Orla 1, showing illuminated terrace, pool, garden route and perimeter planting."
+    },
+    {
+      "site": "emilii-plater-43",
+      "property": "Emilii Plater 43",
+      "phase": "current",
+      "title": "Current exterior · daytime",
+      "image": "emilii-plater-43-current-day.png",
+      "design": "emilii-plater-43-current.json",
+      "caption": "The mapped house keeps its stepped rear outline. A proposed 7.3 × 2.2 m pool sits beside the garden, with a terrace, compact jacuzzi and seating.",
+      "alt": "Daytime model of Emilii Plater 43, with its mapped house, proposed narrow side pool, terrace and rear garden seating."
+    },
+    {
+      "site": "emilii-plater-43",
+      "property": "Emilii Plater 43",
+      "phase": "day",
+      "title": "Portuguese Courtyard · daytime",
+      "image": "emilii-plater-43-portuguese-courtyard-day.png",
+      "design": "emilii-plater-43-renovated.json",
+      "caption": "Limewash, blue accents, warm roof tones and terracotta surfaces form an exterior proposal for the south-southwest-facing garden.",
+      "alt": "Emilii Plater 43 in the Portuguese Courtyard style, with a pale facade, blue accents, terracotta terrace and narrow side pool."
+    },
+    {
+      "site": "emilii-plater-43",
+      "property": "Emilii Plater 43",
+      "phase": "night",
+      "title": "Portuguese Courtyard · after dark",
+      "image": "emilii-plater-43-portuguese-courtyard-night.png",
+      "design": "emilii-plater-43-night.json",
+      "caption": "A nighttime comparison of the same layout, showing the house, terrace and garden lighting as a visual proposal.",
+      "alt": "Nighttime Portuguese Courtyard model of Emilii Plater 43, showing warm exterior and garden lighting around the pool and terrace."
+    }
+  ],
+  "files": [
+    {
+      "path": "images/emilii-plater-43-current-day.png",
+      "bytes": 346062,
+      "sha256": "90e7522dc6d8064fdbf09767a78c148240398bced390a81dc6205c6e4cb0196e"
+    },
+    {
+      "path": "images/emilii-plater-43-portuguese-courtyard-day.png",
+      "bytes": 385866,
+      "sha256": "912d63d9cfba8334889e6a97ca8a85c9ad9e2bb788599ff9860ee4865f045dde"
+    },
+    {
+      "path": "images/emilii-plater-43-portuguese-courtyard-night.png",
+      "bytes": 256273,
+      "sha256": "e892dafa777babc50e1124eada11d0a0556e1f05fc49420fa1aa16fcb5716ff0"
+    },
+    {
+      "path": "images/orla-1-current-day.png",
+      "bytes": 420027,
+      "sha256": "bef9d55a7f61d39c83d75f9cc0a477975c732052d6f6ee0e71c9b4952d04baa1"
+    },
+    {
+      "path": "images/orla-1-organic-japandi-day.png",
+      "bytes": 434669,
+      "sha256": "866a6754bc0f1bea00fe1d75731671462c90224a7cb9a2525a71103c3b42e747"
+    },
+    {
+      "path": "images/orla-1-organic-japandi-night.png",
+      "bytes": 259621,
+      "sha256": "e9a5286c1cff0db2dbbecc298a7057e2bc3b94c6488e658cdba718915ed06653"
+    },
+    {
+      "path": "reports/browser-report.json",
+      "bytes": 33974,
+      "sha256": "0715a544eb9eab59a3fbb75c73b0dc4e8296763de3f07a4d829acae57ba1200e"
+    },
+    {
+      "path": "reports/emilii-plater-43-current.json",
+      "bytes": 137201,
+      "sha256": "41bbf3b79ce22e5f8cb6f2978de1c012b3d9494ca9b16cbf64b65ea270984712"
+    },
+    {
+      "path": "reports/emilii-plater-43-night.json",
+      "bytes": 155228,
+      "sha256": "c5e3559cdcee0f52fc3a94a168516f7303ab27fd9c01acdcc8b53969e768745c"
+    },
+    {
+      "path": "reports/emilii-plater-43-renovated.json",
+      "bytes": 155259,
+      "sha256": "ff024da4257943173a4bbf107991b9b0d2c6eea669f497fdda38366b368dc243"
+    },
+    {
+      "path": "reports/orla-1-current.json",
+      "bytes": 144473,
+      "sha256": "a7ba30ea21037430980edd5c18d4bf31228cb1301ecd1b143b1147edb28344d6"
+    },
+    {
+      "path": "reports/orla-1-night.json",
+      "bytes": 161324,
+      "sha256": "2bfc9b4e17564c9f55668516a15c593197ffbaf41369d766f838852cd3f3d61a"
+    },
+    {
+      "path": "reports/orla-1-renovated.json",
+      "bytes": 161353,
+      "sha256": "9ece484cae4dba523e08082d8131f8150940feb94414b8d40c5464c0fe9c9bac"
+    }
+  ],
+  "sourceTree": "3f2f1e545735fcad8951c4c38d310f1757d53c18",
+  "artifactId": 15546727838,
+  "artifactName": "brzezno-properties-evidence",
+  "archiveSha256": "b7272fa566ba1a940dc1a79b8bda8cce5cb784f1db06cfe5f9880b7499d75094",
+  "artifactSourceCommit": "0f4a82b7108393997a8d731c120816a3e3e86797",
+  "suiteStatus": "passed"
+}

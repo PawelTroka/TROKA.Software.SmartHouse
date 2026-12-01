@@ -1,11 +1,13 @@
-import {getBuildingTargets} from './buildings.js?v=1.43.0';
-import {getScreeningLayouts} from './screening-layouts.js?v=1.43.0';
+import {getBuildingTargets} from './buildings.js?v=1.44.0';
+import {getScreeningLayouts} from './screening-layouts.js?v=1.44.0';
 
 export const DEFAULT_SITE_ID = 'sternicza-11';
 export const SITE_OPTIONS = Object.freeze([
   Object.freeze({id:DEFAULT_SITE_ID,label:'Sternicza 11',address:'Sternicza 11, Gdańsk Brzeźno',streetLabel:'STERNICZA',dataPath:'data/site-data.json'}),
   Object.freeze({id:'korzeniowskiego-40',label:'Korzeniowskiego 40',address:'Korzeniowskiego 40, Gdańsk Brzeźno',streetLabel:'KORZENIOWSKIEGO',dataPath:'data/korzeniowskiego-40.json'}),
   Object.freeze({id:'nadmorska-17',label:'Nadmorska 17',address:'Nadmorska 17, Gdańsk Jelitkowo',streetLabel:'NADMORSKA',dataPath:'data/nadmorska-17.json'}),
+  Object.freeze({id:'orla-1',label:'Orla 1',address:'Orla 1, Gdańsk Brzeźno',streetLabel:'ORLA',dataPath:'data/orla-1.json'}),
+  Object.freeze({id:'emilii-plater-43',label:'Emilii Plater 43',address:'Emilii Plater 43, Gdańsk Brzeźno',streetLabel:'EMILII PLATER',dataPath:'data/emilii-plater-43.json'}),
 ]);
 const known = id => SITE_OPTIONS.some(site=>site.id===id);
 const finite = (value,fallback) => Number.isFinite(value)?value:fallback;
@@ -65,7 +67,7 @@ export function getSiteProfile(siteId=DEFAULT_SITE_ID,data) {
     hedgeRear:finite(defaultHedges.rear,4),hedgeLeft:finite(defaultHedges.left,4),hedgeRight:finite(defaultHedges.right,4),
     hedgeFront:hasFrontHedge?finite(defaultHedges.front,4):0,hedgeFullPerimeter:hasFullPerimeterHedges,
     gardenRaise:finite(site.defaultGardenRaise,korzeniowskiego?.5:0),removeGarage:true,
-    costUsePlanningAllowances:option.id==='nadmorska-17',
+    costUsePlanningAllowances:option.id==='nadmorska-17'||site.gardenBudgetScope==='pool-and-jacuzzi',
   };
   const fieldOverrides={
     ...(!legacy?{garageSpaces:{min:1},terraceWidth:{min:finite(site.terrace?.width,8.5),max:finite(site.terrace?.width,8.5),value:finite(site.terrace?.width,8.5)}}:{}),

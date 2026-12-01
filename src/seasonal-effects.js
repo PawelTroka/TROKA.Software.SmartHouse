@@ -1,8 +1,8 @@
-import {gardenGroundAt,pointInPolygon,terraceGroundReference,terraceCover,spaLevels} from './geometry.js?v=1.43.0';
-import {gardenProgram,poolBounds} from './garden-program.js?v=1.43.0';
-import {terraceStairs,gardenFurniture} from './layout.js?v=1.43.0';
-import {overlapArea} from './footprint-fit.js?v=1.43.0';
-import {sterniczaRoofEnvelope} from './house-roof.js?v=1.43.0';
+import {gardenGroundAt,pointInPolygon,terraceGroundReference,terraceCover,spaLevels} from './geometry.js?v=1.44.0';
+import {gardenProgram,poolBounds} from './garden-program.js?v=1.44.0';
+import {terraceStairs,gardenFurniture} from './layout.js?v=1.44.0';
+import {overlapArea} from './footprint-fit.js?v=1.44.0';
+import {sterniczaRoofEnvelope} from './house-roof.js?v=1.44.0';
 
 export const SEASONAL_DEFAULTS=Object.freeze({seasonalEffects:true,winterSnow:true});
 export const SEASONAL_BUDGET=Object.freeze({maximumGroundCells:4096,maximumAccents:144,maximumSnowflakes:128,updateHz:10});

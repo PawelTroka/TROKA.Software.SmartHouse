@@ -1,11 +1,11 @@
 {
-  "version": "1.43.0",
-  "sourceCommit": "112ff804958b20310e9dba2121e77c24a94a30d3",
-  "sourceTree": "04e0225aba92882787d74948f8e057d90f19dbb9",
+  "version": "1.44.0",
+  "sourceCommit": "0f4a82b7108393997a8d731c120816a3e3e86797",
+  "sourceTree": "3f2f1e545735fcad8951c4c38d310f1757d53c18",
   "buildSystem": "GitHub Actions",
-  "workflowRun": "46689623066",
+  "workflowRun": "46757084008",
   "manifestScope": "Every build file except this manifest",
-  "fileCount": 786,
+  "fileCount": 791,
   "files": [
     {
       "path": ".nojekyll",
@@ -2598,6 +2598,16 @@
       "sha256": "cf2da66819f7510bb4e0f51808e8b54f3e61800c03b3f2a053aa5c960214c31d"
     },
     {
+      "path": "data/emilii-plater-43.json",
+      "bytes": 314451,
+      "sha256": "94b05451a2fbb621f70a8ac077455c8625a43e9f88976246b912c2fffc21883b"
+    },
+    {
+      "path": "data/emilii-plater-source.json",
+      "bytes": 71703,
+      "sha256": "d3167a8b3b0830c418496142d8f71371892890acc53ceba58140efe76063b71f"
+    },
+    {
       "path": "data/garage-sources.json",
       "bytes": 8832,
       "sha256": "b4c1fa7106f46acd7a025a31ff000f57dc5b368eef04f6e39b546d85f150ec90"
@@ -2631,6 +2641,16 @@
       "path": "data/nadmorska-source.json",
       "bytes": 36719,
       "sha256": "4a62e3a0367f225e64e14ad57c121dc2323097b6a3c4c48545ed1c810691cd1c"
+    },
+    {
+      "path": "data/orla-1.json",
+      "bytes": 325960,
+      "sha256": "459e7055aa8a2fdc9894b3a71a97eba6a10f8e704aeb92e7608170bb0aeae9d7"
+    },
+    {
+      "path": "data/orla-source.json",
+      "bytes": 72074,
+      "sha256": "6e6d14781eadf8392b3acba7e3c7712d7ea1d723434e68376f96aee8bdf4c773"
     },
     {
       "path": "data/priority-pine-screening-1.42.json",
@@ -2701,6 +2721,11 @@
       "path": "data/tree-sources.json",
       "bytes": 14370,
       "sha256": "8d851ae3c079b37020f602de9d9d221fe4e81bd45815fbf6e3fb7359859a824b"
+    },
+    {
+      "path": "docs/brzezno-properties-1.44.md",
+      "bytes": 6588,
+      "sha256": "0c71598cb6305dcfe603c74f85cee5f11abcd111662682e6926841f3c31f751f"
     },
     {
       "path": "docs/clean-living-1.39.md",
@@ -2915,22 +2940,22 @@
     {
       "path": "index.html",
       "bytes": 71418,
-      "sha256": "2b4f9bf8c4b6ee73c977c9fa4764687a8ebd20f526fb4d2cea4eebb5772fe58b"
+      "sha256": "135110919b74effb94242ca872a28d8719331241212c5951325dcb1ff92a009f"
     },
     {
       "path": "src/additional-style-definitions.js",
       "bytes": 438,
-      "sha256": "842063278675cb91ed72d46ae503811b57a0d24b1eef1ef838a04cef4ecd92b0"
+      "sha256": "4e943bc13223d9e6551b4ae29159b02d4a2ad1404f45358a3bbfc010a87b2b22"
     },
     {
       "path": "src/app.js",
-      "bytes": 104168,
-      "sha256": "41f2c47e87428e8e149ecd7dce102631277a1f80a7d3ce11e2d5db9add530efc"
+      "bytes": 104576,
+      "sha256": "9105b86df0c249ec844c1b63e0c100aff9796db5e4817f9a7c13c19f30d0b2d7"
     },
     {
       "path": "src/architectural-renderer.js",
       "bytes": 15115,
-      "sha256": "afe03163fc637c1c9c44ec806d21894ac7ca2ee207503098d79e64a8a5b62997"
+      "sha256": "f0a585e808e8269801ea74811b66e5ea75ac4e31c8b8449dc3cb75595c34fd9a"
     },
     {
       "path": "src/architectural-roof.js",
@@ -2940,7 +2965,7 @@
     {
       "path": "src/boundary-fence.js",
       "bytes": 25667,
-      "sha256": "2e4b25b143c7021106d7fed9fcb09c62abf625679d8e70969c389ba2f9369847"
+      "sha256": "58df45102cc295093c33a87c9e48bd4ea40af07d7490b2b5db6356dbb457d762"
     },
     {
       "path": "src/boundary-projection.js",
@@ -2949,18 +2974,18 @@
     },
     {
       "path": "src/budget-view.js",
-      "bytes": 20514,
-      "sha256": "f06e6a69ab77ca7dcd8d123fc830bdb01e91556ffb7d6dd65ba0842ce5cb0271"
+      "bytes": 20598,
+      "sha256": "325785b56066338cc6363d1c0fa68334ed448900f8e092feabb622e3e0ce25d0"
     },
     {
       "path": "src/buildings.js",
-      "bytes": 6069,
-      "sha256": "a65352c380756c9c028826c0a4ea9b5fd71cc63c87fa72f227d8db4d69cf748a"
+      "bytes": 6375,
+      "sha256": "c9e13bc2c3db98f96bdfd217b4c568942105604564d094d2ae4818e321469b17"
     },
     {
       "path": "src/context-building-envelope.js",
       "bytes": 3074,
-      "sha256": "68dc711db7e3e5ec66f1ba0eb80801913ca32bdcf6b7d58ca0e6366272472d28"
+      "sha256": "0743f9f3b80cf8474a034eb66e7c7fe3afe10e0d741fc43937e2aed229c4744d"
     },
     {
       "path": "src/context-ground.js",
@@ -2974,18 +2999,18 @@
     },
     {
       "path": "src/costs.js",
-      "bytes": 66105,
-      "sha256": "02e95d4df322f46923cd667355c83f03f5aeb1c5f4a74f086881017353e8fae5"
+      "bytes": 67010,
+      "sha256": "b3e76850f7750854940eae2e7320f6aee8a6f5dc281404e2d840eeb7ec9ca6eb"
     },
     {
       "path": "src/custom-style-controls.js",
       "bytes": 5834,
-      "sha256": "ce36c3e6bf9859e2ead7e746fa639e3020661de3deb1f669f1c0099b414b1f60"
+      "sha256": "ec01950575282fc899593df3fcef9e7735df03a5a155bf366b71897f52834339"
     },
     {
       "path": "src/design-checks.js",
-      "bytes": 15342,
-      "sha256": "9f9d017272d8c257b21b5c3ab08d20629f14f50c2c3153bceec7afad813ebc8a"
+      "bytes": 15573,
+      "sha256": "045ef68034bcb0e669c1777039603f35fbc23949d67b020726ef7b337bb2de59"
     },
     {
       "path": "src/design-history.js",
@@ -3000,7 +3025,7 @@
     {
       "path": "src/design-styles.js",
       "bytes": 18610,
-      "sha256": "30fec408374becde32a04a35df8a9509ac6085a6a14f5477e82fafa2c3af9b9d"
+      "sha256": "a85335fc35cc73be184bc0363f0b4c7af20490984cbd63ade793ddaa739dcfbf"
     },
     {
       "path": "src/detailed-geometry.js",
@@ -3010,7 +3035,7 @@
     {
       "path": "src/diagrams.js",
       "bytes": 64674,
-      "sha256": "cabf1488386a2aa8efaf766fc538212b06c2287cfbe34618de91224aa67dcb43"
+      "sha256": "ee9f8f318238c55bf3660a39eea3e46e496c262535b1af5b051bf7150eb48ffe"
     },
     {
       "path": "src/dimension-occlusion.js",
@@ -3020,12 +3045,12 @@
     {
       "path": "src/dimensions.js",
       "bytes": 43950,
-      "sha256": "3bf26f0aeb2441eef97c26c599c6896bc0ff876f67dfe13c9e4eeed8ae93d13c"
+      "sha256": "79735122b71855603dde69d7ef32236fec59555adf64a66a3434b7f97159425d"
     },
     {
       "path": "src/entrance-access.js",
       "bytes": 6404,
-      "sha256": "b1aa738dc058bb98db9b604a8dc22e5db4f7f004a0e96783f50c76350f4add9a"
+      "sha256": "7812610e48aa54bd23390f5c589ba45c4f7a69936000c6b4bc6978a778623e79"
     },
     {
       "path": "src/existing-vegetation.js",
@@ -3035,17 +3060,17 @@
     {
       "path": "src/exterior-materials.js",
       "bytes": 14646,
-      "sha256": "8e013ecf69591d5776df466e4d798f58047457e8c881a04c8644bd7b5e68d0b3"
+      "sha256": "6ade46c4369011c97c060dbb9b8aa3296ada401a09ebde0949ff2b4ca48d2201"
     },
     {
       "path": "src/exterior-recipes.js",
       "bytes": 4116,
-      "sha256": "ca7abfa313fb7683601733245589ecafac29b457c7e161731e76d0834417ee65"
+      "sha256": "9da11fa630e533039b6e9099b28aca8d2f45fdf96622852b95c64df16f12ae2d"
     },
     {
       "path": "src/facade-visibility.js",
       "bytes": 4868,
-      "sha256": "f15b628a7520408e1ade1dd257cf42c93423b35217429e160aebe6c3ccced592"
+      "sha256": "29796751bb691b846d2435dbc6d0f162201100e335a1d697c254ff5b7f577d29"
     },
     {
       "path": "src/foliage-vertex-index.js",
@@ -3054,8 +3079,8 @@
     },
     {
       "path": "src/footprint-fit.js",
-      "bytes": 2715,
-      "sha256": "9f6b7c9194aa021b0f7ede6bb1590f28c26deee0a0089828ad3b19895a3e3024"
+      "bytes": 3942,
+      "sha256": "d695d3162f3d1dae8360fce7f3add38064f8341e80e3512fffc1ebf63b10727b"
     },
     {
       "path": "src/frame-performance.js",
@@ -3065,7 +3090,7 @@
     {
       "path": "src/garage-controls.js",
       "bytes": 22386,
-      "sha256": "226e299ce38df21ffcd5d34df6c1e6bebb06f8adbb07fed2ab7104afba2f68bb"
+      "sha256": "31c7da08ead9269cba61c2c89797c81872f99f7f558cc1cd917af8f670c69ca1"
     },
     {
       "path": "src/garage-door.js",
@@ -3080,7 +3105,7 @@
     {
       "path": "src/garage-ramp.js",
       "bytes": 31652,
-      "sha256": "dd271d6dd94052653781ab98783ccb97dce5dc441f3be134eca3d1d537d63517"
+      "sha256": "05987f36f529db6f9f1262784343c2fd00155c141bc0bc8423caecc776bf2e8a"
     },
     {
       "path": "src/garage-vehicle.js",
@@ -3105,12 +3130,12 @@
     {
       "path": "src/garden-paths.js",
       "bytes": 9577,
-      "sha256": "bfb5b980d02b98bb68dd7fd7ca9c93376e57cc7a7427241552d06cc3c0327e82"
+      "sha256": "eeda586c54a32c597fb988d83ff03ee7c1260aa9357eb14ed52452de92b0454c"
     },
     {
       "path": "src/garden-program.js",
       "bytes": 10218,
-      "sha256": "093a6ce72ca1f51b2610fee2d789e59cb3165c2c1515c50e9517a83e85ec5d63"
+      "sha256": "1e3fc4ca8e122498723481edfb7846ca667e48798701ed1a5dde98ed6244fb19"
     },
     {
       "path": "src/garden-warnings.js",
@@ -3120,7 +3145,7 @@
     {
       "path": "src/geometry.js",
       "bytes": 51890,
-      "sha256": "c5510b77c105c79f730c3a388ccfc5d1265ffe5761fa45792a18c40f09ee59d9"
+      "sha256": "288e1a365a56469d1ce97826641605f63aa022bca9b5a5811d8a2ad19c4f4370"
     },
     {
       "path": "src/gpu-phase-profiler.js",
@@ -3135,32 +3160,32 @@
     {
       "path": "src/home-fitout-controls.js",
       "bytes": 1825,
-      "sha256": "000847120664c98d71cabb1d2acf1b9188510d47712ce32046c66677961d50d4"
+      "sha256": "2133826ce5218fcc63c65c95fd47365dd9f7d4c3cb3eb17a1d9de77164cd0d2f"
     },
     {
       "path": "src/house-appearance.js",
       "bytes": 11192,
-      "sha256": "df16c57dbe999a0f70d67be50c8b42913a16ed1de6fb135d9275c4b019359a13"
+      "sha256": "d7df97318cf26c8a92f90a8178a5ee58d1b76cd21d8f10d970acadef74d04a53"
     },
     {
       "path": "src/house-model.js",
       "bytes": 10943,
-      "sha256": "2bca5368a15e70608bbef9e12727c3ebc4b4478b9ff6cf565d6ffcef7b7fec25"
+      "sha256": "072acfcf8be9dbecca23575cc7a93bd9dd7ee72862bfc2b2ae269f14fbdc15f9"
     },
     {
       "path": "src/house-renovation.js",
       "bytes": 18516,
-      "sha256": "6d721d949cb794ca764c5a510ee71d4e2b78a6610e2bffb360f044b3d3455ab3"
+      "sha256": "b921327e87f803333581d4cab0e1e6c03c5b768fa5af66377001ce571893b22c"
     },
     {
       "path": "src/house-roof.js",
       "bytes": 7235,
-      "sha256": "683f1823db323b4b94f3d273638336dcd4612e4606413235271271093585a8a6"
+      "sha256": "4aff1d98f161a2556b8e20628075a88cb41f7801bb84f6e560f64eb04e5288f6"
     },
     {
       "path": "src/house-walk.js",
       "bytes": 24732,
-      "sha256": "975e13242d42c45728cfecade16098e6730ba447af49d1a24fad3ccd4c3f5dfb"
+      "sha256": "5f290478a6a2f2f2e7b42e8c655326c3747b48d7070d37597bc3b095d5cba9c2"
     },
     {
       "path": "src/hst-system.js",
@@ -3170,27 +3195,27 @@
     {
       "path": "src/interior-architecture.js",
       "bytes": 44883,
-      "sha256": "babf820c8fc53de1bf9e273b6329dba2851f57895d3e9743ff9f3d7a06578ef2"
+      "sha256": "f145b241821d5db383d3e5e4ee95e734aa30c04aa26d3c3f28fdfc41d3bb7830"
     },
     {
       "path": "src/interior-curation.js",
       "bytes": 10489,
-      "sha256": "911950b83c56ef9ee4f2a158308e6fb5f9e46092e601daddf8f6b12d095c9d59"
+      "sha256": "b5b38fdb38fbfe96c4a132378f2e15f5da19dc0ab81c73fa2d71434fa6e08f78"
     },
     {
       "path": "src/interior-dimensions.js",
       "bytes": 10456,
-      "sha256": "455a1c7142a26ad19e10806d28f071ebf0ed8253c8cb1b6a78ed759dee80db23"
+      "sha256": "42435445ad9ce3da0f99e8987313d614f1334ebe76e77f8457ad6eac1a6d5685"
     },
     {
       "path": "src/interior-furniture.js",
       "bytes": 68323,
-      "sha256": "57c835d9d6e05a695c233553e5fb2c754056c5346a0d1545c022db4da76586bb"
+      "sha256": "427787df2af2ea6fc4435337852af1836f103be94e65c2d3b37d26534ec89e44"
     },
     {
       "path": "src/interior-geometry.js",
       "bytes": 8933,
-      "sha256": "6b66090841c9d9f6ada8b11205a7223e2577601ba0aa1a165c849d2638750191"
+      "sha256": "00a16b1b28a1395acd2350a1d615d1bf664a50dccfaa7e004fb94d603e27d49f"
     },
     {
       "path": "src/interior-lighting.js",
@@ -3200,22 +3225,22 @@
     {
       "path": "src/interior-materials.js",
       "bytes": 25121,
-      "sha256": "80f116c5970710532d8778be72f718bb91fdf14ee46be7a206be5e34c256e70c"
+      "sha256": "3d0f819e7c053b5e093eff33bdc1b198b63af66c418f85534de20ff3b42a8c88"
     },
     {
       "path": "src/interior-navigation.js",
       "bytes": 4831,
-      "sha256": "1e0267a276ef5944d39febbb0ce13dc0e2f9c8a50f28ef9ac4905a3efe3c0c9c"
+      "sha256": "c5874ff0144fe9f153daa5bf1401d2b515cec0107273fec2436333b5b04381ff"
     },
     {
       "path": "src/interior-plan-view.js",
       "bytes": 18783,
-      "sha256": "ad391e7737281ac140efb5c34b354705f9f12addc9244364347efc9122585e2d"
+      "sha256": "3293c337369c2dc66ba68dcf9fec400d220160d88b7c4d84be50edc603b932f1"
     },
     {
       "path": "src/interior-plan.js",
       "bytes": 44982,
-      "sha256": "edd2f8a2901b19cb5c65e2689c05061ae78fcef046b45bfc7ec48256305202f6"
+      "sha256": "5fd91466da41f0a4617ebe3b2120d26115893d91f23df4c8044ace1154a2ab41"
     },
     {
       "path": "src/interior-sources.js",
@@ -3225,17 +3250,17 @@
     {
       "path": "src/interior-state.js",
       "bytes": 1938,
-      "sha256": "e1f09186857a6e60d8b636b62d84b24594fb6423b67c030fd1509446b3f66a92"
+      "sha256": "47776db59eee3ba4ce5a03c81f317c7d4561704637a13e361413accc3eae8ed7"
     },
     {
       "path": "src/interior-style-recipes.js",
       "bytes": 7234,
-      "sha256": "4021fb40e6a7eb833f8be3db32a2aed4cacee17ff5861f8a4be4667423f8b3ae"
+      "sha256": "61ed6616bc1f056191a466fc9d0fc692907bc5f3a44b946c5d359aea0a0680e7"
     },
     {
       "path": "src/interior-workspace.js",
       "bytes": 30379,
-      "sha256": "f7f085341d024ddfdb3f885030e19fdc0b8c774e925e3d326e4adf01ee79dfff"
+      "sha256": "4220ffb49d343edd9f98b1bdf6d51a74733ed1942971322c2767b409fcb966bf"
     },
     {
       "path": "src/interior.css",
@@ -3244,13 +3269,13 @@
     },
     {
       "path": "src/layout.js",
-      "bytes": 6584,
-      "sha256": "6368e2dfb9af75a8a57b3c35196667d0682fdf125b5f582ebb0666d67422d746"
+      "bytes": 6731,
+      "sha256": "619b02c93844c3bf7694187f3ae43c5ddb0551e720b19a80675b3cbcb23e7c38"
     },
     {
       "path": "src/living-cinema-furniture.js",
       "bytes": 3630,
-      "sha256": "d3482763d9f5e854ec40d0e272cf15f1a59d7098ca77c8d40240316e00e27bdc"
+      "sha256": "2a95ab312a80be217ffb1c77bd8d061317cfec288b7363dd73fcd01d764aec0d"
     },
     {
       "path": "src/living-cinema.js",
@@ -3260,7 +3285,7 @@
     {
       "path": "src/living-fitouts.js",
       "bytes": 7160,
-      "sha256": "120c407a836951e5cd0187dc6b93f1cad1bb6aa76078f2f852658e4798224cb5"
+      "sha256": "3877c98d765e5abb4235b287c4238aef967f7faa43e08fd2fb9967d5a92e82dc"
     },
     {
       "path": "src/luxury-kitchen-furniture.js",
@@ -3275,7 +3300,7 @@
     {
       "path": "src/mapped-house-facades.js",
       "bytes": 4345,
-      "sha256": "6ef6eaae71ea6ae104878bed1499c639f5668502cfdaa8f5b95b6696334abe51"
+      "sha256": "b210f049ce421796fbabc37042e81e8e3bc00efadaebcbfdfc6652bb92cc6414"
     },
     {
       "path": "src/material-asset-data.js",
@@ -3285,12 +3310,12 @@
     {
       "path": "src/material-assets.js",
       "bytes": 16161,
-      "sha256": "0469d20c043d1defa696d118991cd9f6d5a39893196be4f8b73d438ebf2ac709"
+      "sha256": "d6e7d6eb887b7f0449992c9ab742047bfc4ad4002664b83a87ef1c4d21dba334"
     },
     {
       "path": "src/material-catalogue.js",
       "bytes": 8399,
-      "sha256": "d06ed56cbb2364928a2651b48f0d790e1a39aae36ed57781ea3de733f700c840"
+      "sha256": "c20ddaf2e040a5bd4fcc3c427533d126618dab675a66f06a3e51f99bcf36d4a2"
     },
     {
       "path": "src/minimal-style-definitions.js",
@@ -3310,7 +3335,7 @@
     {
       "path": "src/neighborhood-appearance.js",
       "bytes": 16499,
-      "sha256": "f0fb7d8600278053195eb1f312d6cd5dbb014ae50e0b6a2ca81dc0ebab0db7fb"
+      "sha256": "d3326dcade1fd4efcfd96af9bca2291eb86d5433d17229baf7ba48121b0da1c3"
     },
     {
       "path": "src/neighborhood.css",
@@ -3320,7 +3345,7 @@
     {
       "path": "src/neighborhood.js",
       "bytes": 3697,
-      "sha256": "c4a483041af27055b3f0e481fc5570250b6a5229bde9bf758aa4fae4feaf9148"
+      "sha256": "172edd5ac463b27adf616097dcf5305fa94ddb6a6aaf48772f5ea8d06ea281b5"
     },
     {
       "path": "src/night-lighting.js",
@@ -3330,7 +3355,7 @@
     {
       "path": "src/night-view.js",
       "bytes": 3496,
-      "sha256": "10a5a87fba0e61f1079a40839d91d7c4cbcfaf3cf90a187019e23ecc1a69fa8f"
+      "sha256": "d8a4b6efc6c5b58cfce7eb601a1823006f320b6ef06c7c6b7d86b818debae7e0"
     },
     {
       "path": "src/night.css",
@@ -3345,12 +3370,12 @@
     {
       "path": "src/observed-neighbor-roofs.js",
       "bytes": 7709,
-      "sha256": "d99c96b7ecd518c28302d1c73386cc887fe6a9c8897d3596ed2fe5e2104c5830"
+      "sha256": "4b68e2fea3bf299807a224094a2a6bd04f9e3dbc90abad810cd66b79411696ae"
     },
     {
       "path": "src/observed-roof-patches.js",
       "bytes": 12421,
-      "sha256": "7323f2b2f8b3ca9bcf5a27be32a4e2bb9aeae4725748d9ae9b6e9e982503d669"
+      "sha256": "06f17750956e770eddcbbbfdebb34a6f374c5977730f1d900a0a23c2e48f3f13"
     },
     {
       "path": "src/orientation.js",
@@ -3370,22 +3395,22 @@
     {
       "path": "src/pavilion-controls.js",
       "bytes": 5789,
-      "sha256": "d3f8de4ab6f11d5660d9c739df720012a2682b575b16257fad136dff7af3a58c"
+      "sha256": "382977f69bf9c7c76cfbe488446a6f170cc13c68c927c8618ec850154c77e2ad"
     },
     {
       "path": "src/pavilion-study.js",
       "bytes": 10527,
-      "sha256": "16b01c615fca27d74fbcd58460d58b75211c2adcc5598e5f4abe67747b9fa978"
+      "sha256": "90ea3cd29ab69a94b54f67d468839e7ae49d7db8e2ac060d5375a99a0d73165b"
     },
     {
       "path": "src/pendant-layout.js",
       "bytes": 11882,
-      "sha256": "cdc427ba8752ba2268b6816c5dec4e2a32c9dd4e3fe6be40539309dc4dfd22cd"
+      "sha256": "49a1c7252e0f079829ba26f977fc86ddef18af293090771e2a8300488a2f4524"
     },
     {
       "path": "src/plan-exterior.js",
       "bytes": 2143,
-      "sha256": "a390404dd8f9b82444094f902d43a19cb2063579083ffe6508d93fe7b4004fd6"
+      "sha256": "a9a803da8fb323d90f67e0405399ebdfe090e9ba15faf84bb830b3649f248539"
     },
     {
       "path": "src/premium-style-definitions.js",
@@ -3395,7 +3420,7 @@
     {
       "path": "src/privacy-controls.js",
       "bytes": 5403,
-      "sha256": "847954f3f6405c96b18f64d17d7d083479b4af70fded1fe2ca27857782d303f2"
+      "sha256": "75a2b398218bb9f49c91c512b63bc40482c61e9ad5adf3a25e5da61d38a2cb58"
     },
     {
       "path": "src/privacy-glazing.js",
@@ -3410,7 +3435,7 @@
     {
       "path": "src/privacy-structures.js",
       "bytes": 8659,
-      "sha256": "f01d7a65a318ced4adbe9c13e520bdc453e083bb1e0f1242c23b31ff7fd10701"
+      "sha256": "d044a186851b10fdc756227f07b3cf2779d56009457cf0f6295bef63b28cb766"
     },
     {
       "path": "src/privacy.css",
@@ -3420,7 +3445,7 @@
     {
       "path": "src/reference-planting.js",
       "bytes": 1988,
-      "sha256": "d20b265441ea0711e6d3669799a278db7d99105b81dafabae39b6c9e512a3b82"
+      "sha256": "d991e1b8c9bd4645fc6cc0f7800f923960cff8a08a9d2fbd5e96084333f14851"
     },
     {
       "path": "src/render-quality.js",
@@ -3435,22 +3460,22 @@
     {
       "path": "src/renovation-architecture.js",
       "bytes": 25160,
-      "sha256": "2f3f51199efa39a81b65bf1d545d7512a6c95afb0bb0e219af99678882659d5d"
+      "sha256": "83a8ce3d6cd2d3047c6b1a4d499e4ac8872df505a18b5fbb2579ebdb237bcecc"
     },
     {
       "path": "src/renovation-garden.js",
       "bytes": 5686,
-      "sha256": "0d2d57d65c76e190ea6a25a4dd5d9845c080e72ed31e53142e5069ddd5d61d40"
+      "sha256": "880a92e2307b0e720ccd353302c34ab2b55d22a70044b278b146f7602221ffcf"
     },
     {
       "path": "src/resort-design-intents.js",
       "bytes": 8211,
-      "sha256": "884dce24432792cbd3bd76e9a2ffc9aba07d810de44aeaebb71a7ca2924e7d21"
+      "sha256": "3a02575bd4e8dfaf846134f97b1eb5ad381a8d768fb5da0f896cd35aaf0d4c67"
     },
     {
       "path": "src/resort-garden.js",
       "bytes": 11268,
-      "sha256": "d895ba84b7bcb1ba550292900807ae8405e25aa3a22c50d6d187fc27ba6e5bae"
+      "sha256": "96d47b88299e598fb206ec30245c1a61cfcceea55c4dbdf11502ca2577f6ff35"
     },
     {
       "path": "src/roof-envelope.js",
@@ -3460,7 +3485,7 @@
     {
       "path": "src/roof-mesh.js",
       "bytes": 3404,
-      "sha256": "22a5c7bfb0be086fbbee0a95e77f46994a057226f04a1cab9288106fcbbb48ce"
+      "sha256": "723359d72e162601ebb0cf7bb5efccf4110de68345e6c9dabd350ab171aa10d2"
     },
     {
       "path": "src/room-storage-furniture.js",
@@ -3475,82 +3500,82 @@
     {
       "path": "src/scene-analytical-surfaces.js",
       "bytes": 5235,
-      "sha256": "de7a38a6bbd559416179a5716b1919d733ac7c5cafcfead7b137ecff46cdaa57"
+      "sha256": "e50ac9a49980a20ec1c8e6f259d89b291aea7e699bd19e55851a662e405a8586"
     },
     {
       "path": "src/scene-boundary-fence.js",
       "bytes": 3352,
-      "sha256": "e5426839d0af5d1ad42694a1cf71004bf6b408f5ff48d721b487a883fa93e09e"
+      "sha256": "e42103eadf194fe451f64488bbd60bf99c57c1c2ece94e795af857e16f9158cc"
     },
     {
       "path": "src/scene-context-roof.js",
       "bytes": 1803,
-      "sha256": "f4fab2cda84eb1077b19d2f65d54e03634f234251bfe65fb70d9a6050cdf6a4c"
+      "sha256": "7890057e72a17247b64e08bba7edbaffafc5070816152d33ac46cefb959ef4b8"
     },
     {
       "path": "src/scene-corner-pavilion.js",
       "bytes": 5905,
-      "sha256": "fa8a49f665ca2a68584c35f4ba9ec299d499f92840ad482dcb0b5e5886fa731d"
+      "sha256": "f11c629045aebb5e6296364d6567c8924ee7b51a6874bedb1c8655fe7356516d"
     },
     {
       "path": "src/scene-dimensions.js",
       "bytes": 6168,
-      "sha256": "82a8da21de34e9d64b4c084a04f4548ba7b6c8f20ba947579742c6bd865698a8"
+      "sha256": "cdf546fd0fdc4f63542a3e7f39050de26ac2378b107ad6b3af94c1e5d19231d1"
     },
     {
       "path": "src/scene-equipment-labels.js",
       "bytes": 6495,
-      "sha256": "e182b3a2007ee66a6a23773e7130ef1218a70b216434af1f8d2ba2ef99746da3"
+      "sha256": "ec39f0dbdc0e90a582b110a38558183533418b72c48018d71599a12a8be7472d"
     },
     {
       "path": "src/scene-existing-vegetation.js",
       "bytes": 10206,
-      "sha256": "0dc73b85e5cea3e61c1d73ce5fe58233cfb298fddac844f04e13ad21c6149f25"
+      "sha256": "2e6d86bdb2152dfca6d3c6f36513164ea8b770970385342d1f8b0abbe4f621e9"
     },
     {
       "path": "src/scene-garage-door.js",
       "bytes": 3104,
-      "sha256": "237e8dc6f669a8c8841a387c020336e688fd60e58445703d290d06f22895de09"
+      "sha256": "0391c2f014d548507c624ca18d9cf1915a7c2394304570f68ce7373dd33ba7af"
     },
     {
       "path": "src/scene-garage.js",
       "bytes": 24304,
-      "sha256": "8290585c4b7982ccb5a170a7fc60293eb34b22e3798b373e927a95a05928eb72"
+      "sha256": "6409e73d8053b3203be00605d296eff4f1c9afb747c864ebfe4284dd1511a1b0"
     },
     {
       "path": "src/scene-garden-paths.js",
       "bytes": 4387,
-      "sha256": "f749cd26c74411293efe1cce2b6067c1c9b2d6b387b7fd073b31cf2be12616eb"
+      "sha256": "79f765d314e545642dd26fc8bf1c203b8f93d0dfd4fc551a6e73e21abacd1ce8"
     },
     {
       "path": "src/scene-house-model.js",
       "bytes": 11076,
-      "sha256": "7c28521a794bd56596eba4d4f02a8d6ced0713263e20428845d9dff162b663b9"
+      "sha256": "34ec5cfb108cb539bc9bed3b4478ffa5faeb643403478105c21d318f2b5c8f52"
     },
     {
       "path": "src/scene-house-renovation.js",
       "bytes": 4991,
-      "sha256": "a684d587db23c3944e2541a152b092eaadd7d839d3c4922366934dbc003352af"
+      "sha256": "768914d6982c5e04be509717ba6ace8cb9cf130e995fcbe42e788dcf35f90902"
     },
     {
       "path": "src/scene-house.js",
       "bytes": 16548,
-      "sha256": "3324b79671347fd5cd638d8ff1c28bd9d37ebd1e60ac75551894f0b4b53c1e91"
+      "sha256": "571b7c87b5bf02ff31e3ea4937d2fcb2d0a91fdb673e27bcd6ea1f6d54957e8f"
     },
     {
       "path": "src/scene-interior-dimensions.js",
       "bytes": 8397,
-      "sha256": "7051151b5865b8a57e46ef2e05d3d4401488bf784541a95bac80f49df1398190"
+      "sha256": "0af8faf09a7cfcb5fc73344ade95cd727f8747f3b9865ef44ea20cbc7b0a0ba2"
     },
     {
       "path": "src/scene-interior.js",
       "bytes": 21117,
-      "sha256": "3ae0d386b4eb4f99ba2eab3daf16cca82944288f91b94d38bfb15edaa8bf7e52"
+      "sha256": "939732faeeb9f5b2ab9663ffb09fa07fdc7a30fb0d0bee902295d569e5839f57"
     },
     {
       "path": "src/scene-jacuzzi-effects.js",
       "bytes": 3523,
-      "sha256": "5dcc78fe74662dc451b48d42dfdd0513f364bdabc050843de3927889c0815c99"
+      "sha256": "1fde99deb91ead409b252f285e7e8e5371546ca01302db47092572d18d401451"
     },
     {
       "path": "src/scene-light-boundary.js",
@@ -3560,12 +3585,12 @@
     {
       "path": "src/scene-materials.js",
       "bytes": 12730,
-      "sha256": "300321218664f4b2c6604ab928d3ad3ffc55d56b19d20db9938ec783630fb789"
+      "sha256": "6c74b52459c7264e743dff3e2196b276f593ab81a535068d1ccdc7798991cce7"
     },
     {
       "path": "src/scene-mesh-clusters.js",
       "bytes": 11882,
-      "sha256": "9383146c0acc9c00697c9dc69de6a1fbbb22bad759e3de6751eade186d8586be"
+      "sha256": "3dddbd55c0b52ec610b62168a931199456fd43e5a2d61e2f7e6173ddc93a52c5"
     },
     {
       "path": "src/scene-mirrors.js",
@@ -3575,12 +3600,12 @@
     {
       "path": "src/scene-neighborhood-appearance.js",
       "bytes": 6184,
-      "sha256": "5c0dba17fd21c0eea2178013eaf4afc316e77f5468816a4fc6b4503b7b009d90"
+      "sha256": "e7eb0696e9da3f667c838309dcdf89d3c70218fc43ca42449bfdd5488c2e41f3"
     },
     {
       "path": "src/scene-night-lights.js",
       "bytes": 21437,
-      "sha256": "404dd6f4114b1fe57cc09a843692a7dfcbe244870c36c57626f933174d5887f6"
+      "sha256": "008b384b40f9f238b58fe429a75317f5e84e0534e4f323414a6b3bfd6c16fc39"
     },
     {
       "path": "src/scene-point-light-culling.js",
@@ -3590,7 +3615,7 @@
     {
       "path": "src/scene-privacy-structures.js",
       "bytes": 1656,
-      "sha256": "a7782cd73a7a784d73ccd1b0cf815636503637f182b01abbb6321c8a9ec0491a"
+      "sha256": "6f4c2818f91863213d49570976ead6f38697d9d55b393c682f3482de8416cbe9"
     },
     {
       "path": "src/scene-reflections.js",
@@ -3600,92 +3625,92 @@
     {
       "path": "src/scene-renovation-facades.js",
       "bytes": 6059,
-      "sha256": "d5139532fdef176f8e5fabe5596f73947d589b3ae7e4fcf6ef6d7d1fd92f0648"
+      "sha256": "8729df466a99d0d4b95929425e7f9ee2bda5026a256759773df191a2e180bf1e"
     },
     {
       "path": "src/scene-renovation-garden.js",
       "bytes": 3382,
-      "sha256": "e95db0c251011c6c29376661e57cedf29ca48ebb43d599e7a75b71e4baf3f994"
+      "sha256": "6e550afb817ab3106fcccd27444d427ea41a2d7a40e24c57fb0cf64400219ccf"
     },
     {
       "path": "src/scene-rinse-station.js",
       "bytes": 3071,
-      "sha256": "7c78767e60b23aefda1560a35391700b5954713b4f5ee460f62b6ef64898f528"
+      "sha256": "5b3e49da264cf252199b5c370629777f8d9c719163c92b6884de26d28124991b"
     },
     {
       "path": "src/scene-seasonal-effects.js",
       "bytes": 5017,
-      "sha256": "c33504f11dcebc274f9f6b46303ff269be2bc1d5e43c8b9669dc29e39ea3bc8c"
+      "sha256": "3c58bd81c654a4cedb56ce065e0dc09a1215a8a2469dca771cb7eca66f6e4cc0"
     },
     {
       "path": "src/scene-smart-lighting.js",
       "bytes": 9206,
-      "sha256": "dd54c685f9ac505795f9f34985c07c7164b546ad5f59dc237f59b30d1da9b08a"
+      "sha256": "efeb3098555a9cadcdb3fb76165ef94862b8b54154039295b9726b4375b232f3"
     },
     {
       "path": "src/scene-spa-covers.js",
       "bytes": 6209,
-      "sha256": "2b49d720a1cec8010b6333f33e5b4ad2568d42787ba74f33ac3b02075c58600e"
+      "sha256": "90a8babc2f535f408104d8cf54a1b9cd61d31e7be7432b1d91d6bd5d3c6f705c"
     },
     {
       "path": "src/scene-spa.js",
       "bytes": 14152,
-      "sha256": "a86c4e172c96de9e06d96c295203181e78e8e344806ff4d1de5ac9422d3c8bb1"
+      "sha256": "137d3881ec57d2787a98bf7aa408f4548ca14800d0542923d8041977bd88bf08"
     },
     {
       "path": "src/scene-spatial-instances.js",
       "bytes": 17516,
-      "sha256": "d1e0864b4fdaa4e3e8b2066cd996ff2d72b656b1404af7cfe441329527e2ecd9"
+      "sha256": "cc00ee4bdcc8883889d1ce416cbe10b3a2a04c06bd595be68f5f8349fcc7ec8b"
     },
     {
       "path": "src/scene-static-details.js",
       "bytes": 7988,
-      "sha256": "cda773372c6e68364cde9cfbe4274ad9c7f10186b3c549bddc563e5ceab7c5f8"
+      "sha256": "0f4d547cdc173462440fa82ad69620238dad50bc846e933692e1104e4e8dea4f"
     },
     {
       "path": "src/scene-style-details.js",
       "bytes": 30308,
-      "sha256": "7df2da9874ed629dcf3110488c8ce450b9ab179bd4d26ec40ffcd6157a4452f9"
+      "sha256": "84dc3c33f32863ee1ebeea5ee17fc5a0416d6189b109d6996b650719ed7cee43"
     },
     {
       "path": "src/scene-terrace-audio.js",
       "bytes": 1826,
-      "sha256": "137d9bc488ab671415e68a8aca3e7e658f736820190dfa3109158fb39551316a"
+      "sha256": "16b53c5e69cf31de1a08bb4053d57ce3bf7cde422e1d6f101c6bb4528d92388a"
     },
     {
       "path": "src/scene-terrace-cover.js",
       "bytes": 6575,
-      "sha256": "c6424c06b2b45b37f1297d3eef9fb438ab35db13d8b89ace62f36ec60295a4b1"
+      "sha256": "5e20f63bbd7ff0eeea78e2d2a1a7a204c48112aabe33a92a09c13641ad1e5e79"
     },
     {
       "path": "src/scene-trees.js",
       "bytes": 26073,
-      "sha256": "d74628135c63ce824fe6034da43357c958167e033a3bfa170dff13a71931f31b"
+      "sha256": "470efd95bfa3e6710e1e1ead312918817b5fee1b6adc15c840c2fe4935fea492"
     },
     {
       "path": "src/scene-vegetation.js",
       "bytes": 20077,
-      "sha256": "a13d891badfcd329ccc0bb0edd8f9e206e7eaea944515b6f35703a173b12511b"
+      "sha256": "a7decfd513aa709824e22313d7e8843f12641113c299d799a2e8ce9e003d2c76"
     },
     {
       "path": "src/scene.js",
-      "bytes": 150124,
-      "sha256": "2b6f7543c9f32ac9a720fa90c336331a06e94c07582e1787a0603b7509066a88"
+      "bytes": 150170,
+      "sha256": "b5dc94dfb78e8f3318e52f3543d7f490065d1be90c2eee6f7c05cd43f5bad03f"
     },
     {
       "path": "src/screening-layouts.js",
       "bytes": 31324,
-      "sha256": "5c741bd1b72442cfae739ce7596e85fabd57f01339b4d5bfdf50c8dae6e7719c"
+      "sha256": "c2c21ccc0daca32e9c75550769bbff4dca31581b7b1014b04d7f3df264e0364f"
     },
     {
       "path": "src/screening-trees.js",
       "bytes": 18353,
-      "sha256": "14244aef9305aaf0af3cc833db06d4b365a4accce55b118b41e722f474ddc91f"
+      "sha256": "f639cb8d6385a9e31d5c73764d1a8f8a775cca5fe3ccad914f45b03688f54ba4"
     },
     {
       "path": "src/sea-view.js",
       "bytes": 19800,
-      "sha256": "3a7e85ea6cca7062bb1b85cc3e3f69bac70c0139ef2d28f9b2709cfc96439e6e"
+      "sha256": "d3f00a4c62a14379f92bf5ab373ec0b1144c25b590d172026f075142db84ee70"
     },
     {
       "path": "src/sea-visibility.js",
@@ -3700,22 +3725,22 @@
     {
       "path": "src/seasonal-effects.js",
       "bytes": 7766,
-      "sha256": "718ed4350c7a7e0add42909037b609fa31ce8340b339cfecfac4948d5827a2f7"
+      "sha256": "97f703364eec73ecff859c18463c2b179f4e5a0f1db7a5a274812d6559f629cc"
     },
     {
       "path": "src/shade.js",
       "bytes": 28944,
-      "sha256": "72a748dd4f50bc91663da5d65e120f6eec05e01ce5db5576c13fd825785371ac"
+      "sha256": "15ff8ee41ee0901188b1e7daf683af308e562c8d9018e1320cd486600f827641"
     },
     {
       "path": "src/sites.js",
-      "bytes": 8041,
-      "sha256": "1071a28b888e03b1e2f04b6fdc252497ffe815c02b45a2b7a0c227f01302d7dc"
+      "bytes": 8393,
+      "sha256": "e0e98ad7bdd010bea2d514f0d518747ee3900ce37dc1732a412f303efe2379da"
     },
     {
       "path": "src/smart-lighting.js",
       "bytes": 11010,
-      "sha256": "5ad1750c6dcac36ff68955ad828a101cab8e2b2775f568febbb82ee90da47be8"
+      "sha256": "b8163c1785624409de3cb05082efdfb43d9719a1aae4d5ad0f4a7389ee26a28c"
     },
     {
       "path": "src/solar.js",
@@ -3725,27 +3750,27 @@
     {
       "path": "src/spa-covers.js",
       "bytes": 7437,
-      "sha256": "14dc0ff33952fbcb570530937319f3e30918224f8f28710c90875d7b6a16cda6"
+      "sha256": "2ba5172415103f7af1e0ddc1455a615440cd8ebf1b040cf9b8adecac599c269c"
     },
     {
       "path": "src/stair-guards.js",
       "bytes": 3885,
-      "sha256": "ce065ab118f268808e9341fb51dbe4ad841582727cb5018ad89c17cfd4619779"
+      "sha256": "ae0fba79fb2015a71494801a3097d397af8056fac39bdebe9e8dfaf99f238e41"
     },
     {
       "path": "src/stair-surfaces.js",
       "bytes": 1930,
-      "sha256": "91ebda1044aa569cb73e16b2ada8df398a6a125f827e784c906bb95eb575a551"
+      "sha256": "16ee076b4b0297734278146a68ef637b61ee162f90fbcec070704cbc30c57845"
     },
     {
       "path": "src/state.js",
       "bytes": 37770,
-      "sha256": "91c1e32496e024cb1a332331cf856bb7b7e8c922fbaa9569a0b7d9c17d17fa27"
+      "sha256": "4a63d7ed1e1f695419f5d24c95f1993d3f9a4b8d0a78d4c505389ee2e46c707f"
     },
     {
       "path": "src/studio-controls.js",
       "bytes": 13992,
-      "sha256": "23c37fc36efff0daf7f373f935191b4c93c0efb1bd64c5e67a4b4920c3f46810"
+      "sha256": "82bb8b9bc96207428634f7af4e9a0a4a3eaaa48f85d89dab8af1b894d1bc837f"
     },
     {
       "path": "src/studio-state.js",
@@ -3760,12 +3785,12 @@
     {
       "path": "src/style-finishes.js",
       "bytes": 16255,
-      "sha256": "67a20fcc8ebe237b372d30df76ce7c86c6d527722e46d395866ec9d159afa709"
+      "sha256": "4eac95ec3738710b7338cee841c82f2a398a8e7363214999915f0d1c977ff5ea"
     },
     {
       "path": "src/style-material-preview.js",
       "bytes": 2088,
-      "sha256": "993dcd60a6be06b112bd77fb3d3426347bd09481a6e64636c8b16d3566ed8596"
+      "sha256": "319396b5fbbfb93886c1cc69640d9f5612d7af73fb154c7a336b10058e384ce1"
     },
     {
       "path": "src/style-material-swatches.js",
@@ -3780,12 +3805,12 @@
     {
       "path": "src/summer-garden.js",
       "bytes": 10895,
-      "sha256": "79501859ea7e36e91e429be8ea6c29b37d50639fcc2f7489d334eb46c2ae0036"
+      "sha256": "e5a07768aac56fb6ab4d5b375b7148334ebbb7c3e7cd013202fe21987503bc4d"
     },
     {
       "path": "src/sun-view.js",
       "bytes": 17019,
-      "sha256": "be1fcae107a71d2dabfa4b9224fd8cf7adaceaa6031c0e38a0f4cdde21ea005e"
+      "sha256": "94fc598a7e25900be5fa4ac870c52db15d6b096f8a3341931a22e49046c66a36"
     },
     {
       "path": "src/sun.css",
@@ -3795,7 +3820,7 @@
     {
       "path": "src/terrace-cover.js",
       "bytes": 14907,
-      "sha256": "8d27a896cb26b2e14bb9380244ed427d2f5c4a6c04fa6606f2e4418add4898ba"
+      "sha256": "ba13fc0954f748518ecf33468d65ef90e5e0ccd1d33b60af66cfef508f3d30f7"
     },
     {
       "path": "src/terrace-living.js",
@@ -3805,12 +3830,12 @@
     {
       "path": "src/terrace-render-diagnostics.js",
       "bytes": 2073,
-      "sha256": "be632f1576c2e4f296c3fa5745315b36e33c1a45dd37f982011b303c6338434b"
+      "sha256": "5affaaba6033a4d423aac7318817d59616ef4d9d1ef06d49af3c33de8570814e"
     },
     {
       "path": "src/terrain-mesh.js",
       "bytes": 6247,
-      "sha256": "110cc28ce16be6a8884ce600503e504f63570711c5da2ce234f8892620acd4e7"
+      "sha256": "22be31e6cd4cb9234114d065dca3c023328b31b00833f4be19a15cce3665ac0c"
     },
     {
       "path": "src/tree-catalog.js",
@@ -3820,7 +3845,7 @@
     {
       "path": "src/tree-controls.js",
       "bytes": 21883,
-      "sha256": "edf9e2c289eb4c629e739ba03aabbf1b9c08690469fca17b079eb845cdcbba26"
+      "sha256": "fc4e2822615bc7bba653cfbf13532e77b3e2afa89de19b56f56f99b7345b60ef"
     },
     {
       "path": "src/tree-drawing.js",
@@ -3830,7 +3855,7 @@
     {
       "path": "src/tree-selection.js",
       "bytes": 1515,
-      "sha256": "0700eff3ebd49ff4b20e449c4d4dc334afdc29c444f4a7905d1fcea96a298a55"
+      "sha256": "2e6821f11b33733e2ab7b13687936e3fcf9f5f47b8a3e3edc77f0bcc5522acb3"
     },
     {
       "path": "src/viewpoints.js",

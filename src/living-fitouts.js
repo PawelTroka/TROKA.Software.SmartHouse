@@ -1,6 +1,6 @@
 // Measured room fit-outs shared by the plan, walk collisions and furniture.
 // Dimensions below are design envelopes in metres, not an installation order.
-import {withGuestStorage} from './room-storage.js?v=1.43.0';
+import {withGuestStorage} from './room-storage.js?v=1.44.0';
 const item=(id,kind,label,roomId,x,z,width,depth,extra={})=>({id,kind,label,roomId,x,z,width,depth,rotation:0,...extra});
 const bedroom=(n,x,z,width,depth,extra={})=>item(`guest${n}-bed`,'bed','140 × 200 cm double bed with storage',`guest-${n}`,x,z,width,depth,
   {mattressWidth:1.40,mattressLength:2.00,sleepingCapacity:2,underBedStorage:true,storageAccess:'lift-up',...extra});
