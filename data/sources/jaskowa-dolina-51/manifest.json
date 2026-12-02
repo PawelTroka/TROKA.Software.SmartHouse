@@ -1,0 +1,81 @@
+{
+  "created": "2026-12-02",
+  "files": [
+    {
+      "file": "address.json",
+      "sha256": "2b6d83fcd02fb1e89dc8ff714251aa5259161873df21240b917328a7892cbf69",
+      "bytes": 571
+    },
+    {
+      "file": "parcel-492-2.txt",
+      "sha256": "68b73f2279ce7064a5f98e90643f597e7d9a5c12dd5dfc3d294417de7a64e96c",
+      "bytes": 225
+    },
+    {
+      "file": "parcel-492-1.txt",
+      "sha256": "d086323eb9bfaf3c20f99c82ad411de96ba358c46723473419978c313999dab2",
+      "bytes": 226
+    },
+    {
+      "file": "road-parcel.txt",
+      "sha256": "a3a79e5db62c41cc0533e7b7a785e8decf1d0a4f9249629d9db20c9917247f91",
+      "bytes": 2544
+    },
+    {
+      "file": "dtm-index.html",
+      "sha256": "a9c7acb7abbe9567e3480ed54ca06fb855db1e696451e3c91b4cf5365093a77d",
+      "bytes": 8891
+    },
+    {
+      "file": "lidar-index.html",
+      "sha256": "411fa6325fd5b531f2966a563b69e28500090ea16c54b7dc99b8cd16067d2573",
+      "bytes": 8969
+    },
+    {
+      "file": "dtm-index-url.txt",
+      "sha256": "b3bfe31844a07f3d525f01ac1ce1bf2002c62efab3b3cd300bdd0a2b39fd73a2",
+      "bytes": 411
+    },
+    {
+      "file": "lidar-index-url.txt",
+      "sha256": "5da9e35593893c32acb60c856a276d7a4c15615d9286ee6bb45bcac5102a8288",
+      "bytes": 436
+    },
+    {
+      "file": "bdot-jaskowa-context.json",
+      "sha256": "ed3f9643d8694d6dd4a9ef09ed887e29ccf541eaec1dad310c40f4b79c70c3b0",
+      "bytes": 164936
+    },
+    {
+      "file": "jaskowa-environment-evidence.json",
+      "sha256": "4c3b4aa495eab8de8441cf47d24a885711cb24c5cda48838751ecd067556606a",
+      "bytes": 5715
+    },
+    {
+      "file": "jaskowa-orthophoto.png",
+      "sha256": "ca0bbea7677aaaa30ae7dd0937df2f65ad466c37b6536044a1eab937da4aca19",
+      "bytes": 3486302
+    },
+    {
+      "file": "gdansk-landuse-map.png",
+      "sha256": "fe403cb792561d6cc313fdcd975fcef9698de8d6f8c83fad705d4b87f6d4f563",
+      "bytes": 181989
+    },
+    {
+      "file": "gdansk-wms-capabilities.xml",
+      "sha256": "386c853cd2d973ac650680b475e4c3ccd20589aaca2a896d6def0888ad25bb5d",
+      "bytes": 105672
+    },
+    {
+      "file": "isok-hydro-capabilities.xml",
+      "sha256": "a1ae800a1e3f3fc4d160a2d422cd3a01848d84aea4c89d95cfb238cdb10d59df",
+      "bytes": 144089
+    },
+    {
+      "file": "lod1-native-buildings.xml",
+      "sha256": "1bbec13e5f2d499543b074d7fd62cd8811958d45561570e042298f7461dbc946",
+      "bytes": 254016,
+      "meaning": "Verbatim source feature values; XML namespace serialization may differ from original archive bytes."
+    }
+  ]
+}

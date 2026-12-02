@@ -1,0 +1,435 @@
+{
+  "version": "1.45.0",
+  "sourceCommit": "991356805108118a1ff9b72d6a42bf5f7997bd57",
+  "sourceTree": "3f6edd3ca20788e5d7125568b1f83132a1bdde1f",
+  "mergedSourceCommit": "9c82dc11d17da352a05659094927c7a8f4fccba0",
+  "mergedTreeMatchesTestedTree": true,
+  "workflowRunId": 46954461825,
+  "workflowURL": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825",
+  "localTests": {
+    "passed": 1177,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "jobCount": 41,
+  "passedJobs": 41,
+  "retainedPreviousJobDefinitions": 40,
+  "jobs": [
+    {
+      "id": 143746009240,
+      "name": "Walking performance · living",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746009240",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T20:10:15Z",
+      "completed_at": "2026-12-02T20:20:23Z"
+    },
+    {
+      "id": 143746011675,
+      "name": "Motion MSAA diagnostic",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746011675",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:05Z",
+      "completed_at": "2026-12-02T19:49:18Z"
+    },
+    {
+      "id": 143746012558,
+      "name": "Living and seasons · seasons-smart",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746012558",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:52:31Z"
+    },
+    {
+      "id": 143746012641,
+      "name": "Conservative geometry fidelity · legacy-garden",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746012641",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:48:29Z",
+      "completed_at": "2026-12-02T19:53:06Z"
+    },
+    {
+      "id": 143746012788,
+      "name": "WebGL regression · garage",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746012788",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:47:55Z",
+      "completed_at": "2026-12-02T19:52:52Z"
+    },
+    {
+      "id": 143746013241,
+      "name": "Living and seasons · owner-living-D",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746013241",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:49:21Z",
+      "completed_at": "2026-12-02T19:53:32Z"
+    },
+    {
+      "id": 143746013865,
+      "name": "WebGL regression · nadmorska",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746013865",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:05Z",
+      "completed_at": "2026-12-02T19:47:34Z"
+    },
+    {
+      "id": 143746013932,
+      "name": "Cinema and kitchen · kitchen",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746013932",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:07Z",
+      "completed_at": "2026-12-02T19:43:11Z"
+    },
+    {
+      "id": 143746013975,
+      "name": "Design studio · properties",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746013975",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:49:46Z"
+    },
+    {
+      "id": 143746014462,
+      "name": "Design studio · garden-living",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746014462",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:48:48Z",
+      "completed_at": "2026-12-02T20:08:25Z"
+    },
+    {
+      "id": 143746071993,
+      "name": "Conservative geometry fidelity · current-garden",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746071993",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:44:43Z"
+    },
+    {
+      "id": 143746073434,
+      "name": "Living and seasons · owner-living-A",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746073434",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:44:55Z",
+      "completed_at": "2026-12-02T19:48:46Z"
+    },
+    {
+      "id": 143746073436,
+      "name": "Finite point-light fidelity · night-garden",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746073436",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:50:16Z",
+      "completed_at": "2026-12-02T19:57:39Z"
+    },
+    {
+      "id": 143746073490,
+      "name": "Living fit-outs · architecture",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746073490",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:45:33Z"
+    },
+    {
+      "id": 143746074296,
+      "name": "Geometry, build and WebGL browser checks",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746074296",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:45:33Z",
+      "completed_at": "2026-12-02T19:50:13Z"
+    },
+    {
+      "id": 143746075703,
+      "name": "Finite point-light fidelity · legacy-garden",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746075703",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:07Z",
+      "completed_at": "2026-12-02T19:44:56Z"
+    },
+    {
+      "id": 143746077738,
+      "name": "Design studio · styles-minimal",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746077738",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:44:05Z",
+      "completed_at": "2026-12-02T19:58:54Z"
+    },
+    {
+      "id": 143746077914,
+      "name": "Brzeźno · Orla and Emilii Plater plots",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746077914",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:44:52Z"
+    },
+    {
+      "id": 143746079137,
+      "name": "Measured neighbourhood and sea-height browser checks",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746079137",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:47:37Z",
+      "completed_at": "2026-12-02T19:50:30Z"
+    },
+    {
+      "id": 143746081016,
+      "name": "Design studio · styles-premium",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746081016",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:58:33Z"
+    },
+    {
+      "id": 143746082770,
+      "name": "Covers and glazing · garden",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746082770",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:43:33Z"
+    },
+    {
+      "id": 143746083284,
+      "name": "Corner pavilion alternatives and mobile checks",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746083284",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:49:50Z",
+      "completed_at": "2026-12-02T20:00:16Z"
+    },
+    {
+      "id": 143746084742,
+      "name": "Living fit-outs · office-basement",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746084742",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:46:17Z",
+      "completed_at": "2026-12-02T19:50:52Z"
+    },
+    {
+      "id": 143746086591,
+      "name": "Interior layouts, materials and mobile walkthrough",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746086591",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:46:25Z",
+      "completed_at": "2026-12-02T20:08:41Z"
+    },
+    {
+      "id": 143746086628,
+      "name": "Walking performance · garden",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746086628",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:49:43Z"
+    },
+    {
+      "id": 143746089162,
+      "name": "Design studio · controls",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746089162",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:43:36Z",
+      "completed_at": "2026-12-02T19:57:03Z"
+    },
+    {
+      "id": 143746089650,
+      "name": "Terrace, metal fence and custom finishes",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746089650",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:43:14Z",
+      "completed_at": "2026-12-02T19:48:06Z"
+    },
+    {
+      "id": 143746093836,
+      "name": "Living and seasons · owner-living-storage",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746093836",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:44:45Z",
+      "completed_at": "2026-12-02T19:51:46Z"
+    },
+    {
+      "id": 143746097514,
+      "name": "Living and seasons · owner-living-B",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746097514",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:44:44Z",
+      "completed_at": "2026-12-02T19:48:27Z"
+    },
+    {
+      "id": 143746097739,
+      "name": "Design studio · styles",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746097739",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:43:33Z",
+      "completed_at": "2026-12-02T20:07:02Z"
+    },
+    {
+      "id": 143746099415,
+      "name": "Finite point-light fidelity · current-garden",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746099415",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:45:36Z",
+      "completed_at": "2026-12-02T19:51:08Z"
+    },
+    {
+      "id": 143746105893,
+      "name": "Architectural rendering comparison",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746105893",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:49:46Z",
+      "completed_at": "2026-12-02T19:55:55Z"
+    },
+    {
+      "id": 143746109262,
+      "name": "Opaque foliage coverage fidelity",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746109262",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:05Z",
+      "completed_at": "2026-12-02T19:43:58Z"
+    },
+    {
+      "id": 143746109588,
+      "name": "Cinema and kitchen · layouts",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746109588",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:47:52Z"
+    },
+    {
+      "id": 143746110398,
+      "name": "Jaśkowa Dolina · mapped plot and renovation",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746110398",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:44:42Z"
+    },
+    {
+      "id": 143746111096,
+      "name": "GPU phase diagnostic",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746111096",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:43:30Z"
+    },
+    {
+      "id": 143746111704,
+      "name": "Living and seasons · outdoor-usability",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746111704",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:44:58Z",
+      "completed_at": "2026-12-02T19:52:57Z"
+    },
+    {
+      "id": 143746113898,
+      "name": "WebGL regression · sternicza",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746113898",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:46:14Z"
+    },
+    {
+      "id": 143746114521,
+      "name": "Living fit-outs · guests",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746114521",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:06Z",
+      "completed_at": "2026-12-02T19:45:30Z"
+    },
+    {
+      "id": 143746123634,
+      "name": "Conservative geometry fidelity · night-garden",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746123634",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:40:07Z",
+      "completed_at": "2026-12-02T19:46:22Z"
+    },
+    {
+      "id": 143746128618,
+      "name": "Covers and glazing · interiors",
+      "html_url": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825/job/143746128618",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "started_at": "2026-12-02T19:48:09Z",
+      "completed_at": "2026-12-02T19:51:49Z"
+    }
+  ],
+  "materialLimits": [
+    "The reported stream alignment and banks remain unlocated.",
+    "The separate frontage strip is excluded; sale inclusion and access rights are unverified.",
+    "Crown aggregates are not surveyed trunks or roots; proposed excavation remains subject to a field survey."
+  ]
+}

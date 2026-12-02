@@ -1,9 +1,9 @@
 import * as THREE from '../vendor/three.module.js';
-import {smartInteriorLayout,SMART_LIGHT_SOURCES} from './smart-lighting.js?v=1.44.0';
-import {terraceCover,terraceGroundReference} from './geometry.js?v=1.44.0';
-import {terraceStairs} from './layout.js?v=1.44.0';
-import {sterniczaRoofEnvelope} from './house-roof.js?v=1.44.0';
-import {toWorld} from './orientation.js?v=1.44.0';
+import {smartInteriorLayout,SMART_LIGHT_SOURCES} from './smart-lighting.js?v=1.45.0';
+import {terraceCover,terraceGroundReference} from './geometry.js?v=1.45.0';
+import {terraceStairs} from './layout.js?v=1.45.0';
+import {sterniczaRoofEnvelope} from './house-roof.js?v=1.45.0';
+import {toWorld} from './orientation.js?v=1.45.0';
 
 const clamp=v=>Math.max(0,Math.min(1,Number.isFinite(v)?v:0));
 

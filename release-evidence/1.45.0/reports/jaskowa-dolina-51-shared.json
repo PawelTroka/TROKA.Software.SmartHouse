@@ -1,0 +1,5769 @@
+{
+  "schemaVersion": 39,
+  "project": "Jaśkowa Dolina 51 · Garden Lab",
+  "siteId": "jaskowa-dolina-51",
+  "site": {
+    "address": "Jaśkowa Dolina 51, Gdańsk Wrzeszcz Górny",
+    "parcels": [
+      "226101_1.0041.492/2"
+    ],
+    "coordinates": {
+      "localOriginEN": [
+        473929.019866497,
+        723085.035596346
+      ],
+      "xUnitEN": [
+        -0.7127017922586554,
+        -0.7014671448551959
+      ],
+      "yUnitEN": [
+        -0.7014671448551959,
+        0.7127017922586554
+      ],
+      "horizontalCRS": "EPSG:2180",
+      "verticalDatum": "PL-EVRF2007-NH",
+      "latitude": 54.37123334283457,
+      "longitude": 18.598201884562393,
+      "yGridAzimuth": 315.4551679239535,
+      "gridConvergenceDegrees": -0.32658670868433065,
+      "meridianConvergence": -0.32658670868433065,
+      "yTrueAzimuth": 315.1285812152692
+    },
+    "sources": [
+      {
+        "title": "GUGiK UUG — Jaśkowa Dolina 51 address",
+        "url": "https://services.gugik.gov.pl/uug?request=GetAddress&address=Gda%C5%84sk%2C+Ja%C5%9Bkowa+Dolina+51",
+        "details": "Exact official address match retrieved 2026-12-02; point is inside parcel 492/2 and the selected LoD1 house footprint."
+      },
+      {
+        "title": "GUGiK ULDK — 226101_1.0041.492/2",
+        "url": "https://uldk.gugik.gov.pl/?request=GetParcelById&id=226101_1.0041.492/2&result=geom_wkt&srid=2180",
+        "details": "Official EPSG:2180 polygon retrieved 2026-12-02; computed area 935.20 m². Geometry does not verify ownership."
+      },
+      {
+        "title": "GUGiK ULDK — separate frontage strip 492/1",
+        "url": "https://uldk.gugik.gov.pl/?request=GetParcelById&id=226101_1.0041.492/1&result=geom_wkt&srid=2180",
+        "details": "Separate 59.01 m² parcel between the modelled plot and street. Not included in site area; sale scope and access rights are unverified."
+      },
+      {
+        "title": "GUGiK ULDK — Jaśkowa Dolina road parcel 1/1",
+        "url": "https://uldk.gugik.gov.pl/?request=GetParcelById&id=226101_1.0054.1/1&result=id,geom_wkt&srid=2180",
+        "details": "Official road parcel is shown as context, separated from the modelled plot by parcel 492/1. Carriageway, gates and paving details are not surveyed."
+      },
+      {
+        "title": "GUGiK 2024 3D buildings (LoD1)",
+        "url": "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/22/2261.zip",
+        "details": "Official footprints and median ALS roof/base elevations; tile 2261_N-34-50-c-c-4-2.gml. Native extract retained in data/jaskowa-dolina-source.json."
+      },
+      {
+        "title": "GUGiK 1 m digital terrain model",
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81008/81008_1561320_N-34-50-C-c-4-2.asc",
+        "details": "Acquired 2024-09-30; native EPSG:2180 ground grid, PL-EVRF2007-NH. Separate 1 m analytical and 4 m context-rendering crops retain the rising forest terrain."
+      },
+      {
+        "title": "GUGiK 2024 classified LiDAR — tile 1559874",
+        "url": "https://opendata.geoportal.gov.pl/NumDaneWys/DanePomiaroweLAZ/81005/81005_1559874_N-34-50-C-c-4-2-1-1.laz",
+        "details": "Acquired 2024-09-30. Class 6 covers the complete house and five selected neighboring roofs. Classes 3–5 support measured canopy aggregates within 120 m; no surveyed stems or species are inferred."
+      },
+      {
+        "title": "GUGiK BDOT10k Gdańsk county",
+        "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/22/2261_GML.zip",
+        "details": "Forest landcover polygons support the wooded rear context. The current national hydrography extract has no stream, canal or ditch feature within 200 m of the address and cannot locate the reported crossing."
+      },
+      {
+        "title": "MARGO property listing MO04283",
+        "url": "https://ogloszenia.trojmiasto.pl/nieruchomosci-sprzedam-rynek-wtorny/dom-wolnostojacy-gdansk-wrzeszcz-ogl66136834.html",
+        "details": "Broker listing updated 2026-11-23 matches the supplied property description and reports Potok Jaśkowy crossing and forest backing. The retrieved text does not state number 51; its claims remain reported context, not independent exact-address verification. Advertised areas do not replace cadastral geometry."
+      }
+    ],
+    "limitations": [
+      "Official cadastral geometry is not ownership/title verification, boundary staking or a current land survey.",
+      "Parcel 492/1 is a separately mapped frontage strip, excluded from the 935.20 m² modelled site. Sale inclusion, ownership and access rights across it are unverified.",
+      "The 2024 footprints, roof returns and bare-ground model may differ from current conditions; context without roof samples is shown at LoD1 median height.",
+      "Potok Jaśkowy is reported to cross the plot, but no georeferenced axis or surveyed banks are available. Watercourse clearance is unverified for all proposals; no stream, bridge, culvert or bank geometry is invented.",
+      "Stream survey, crossing works, channel alteration, water-related excavation and retaining structures are excluded from the pool-and-jacuzzi garden budget.",
+      "The interior arrangement, floor offsets, windows, facade details, finishes, night occupation, terrace, pool, jacuzzi, furniture and access openings are assumptions or design proposals.",
+      "LiDAR canopy aggregates can combine several crowns and are not surveyed trunks or a tree census. Species, root zones and seasonal foliage density are unknown; existing on-plot crowns are not assumed removable.",
+      "Opaque proposed hedges omit foliage gaps. Blocked target rays describe one observer and selected building samples, not guaranteed privacy over the whole garden.",
+      "A fitted concept does not establish structural, drainage, utility, tree-removal or planning feasibility."
+    ]
+  },
+  "exportedAt": "2026-12-02T19:42:59.000Z",
+  "settings": {
+    "interiorEnabled": false,
+    "interiorLayout": "renovation",
+    "interiorFloor": "ground",
+    "interiorStyle": "follow",
+    "interiorView": "dollhouse",
+    "interiorRoomId": "",
+    "interiorFurniture": true,
+    "interiorChanges": false,
+    "planExteriorApplied": false,
+    "officeCoworking": true,
+    "officeGuestBedOpen": false,
+    "gymBenchParked": true,
+    "livingCinemaLayout": "right-media",
+    "showEquipmentLabels": true,
+    "costSpacing": 0.8,
+    "costTreePriceRear": 0,
+    "costTreePriceLeft": 0,
+    "costTreePriceRight": 0,
+    "costTreePriceFront": 0,
+    "costPriceFactor": 100,
+    "costPlantingRate": 75,
+    "costHedgeDelivery": 1000,
+    "costHedgeEquipment": 0,
+    "costScreeningPlanting": 0,
+    "costScreeningAnchoring": 0,
+    "costScreeningDelivery": 0,
+    "costScreeningCrane": 0,
+    "costScreeningEstablishment": 0,
+    "costSpaPool": 0,
+    "costSpaJacuzzi": 0,
+    "costSpaSauna": 0,
+    "costSpaColdPlunge": 0,
+    "costSpaRinseStation": 0,
+    "costSpaFirepit": 0,
+    "costGardenTerrace": 0,
+    "costGardenPaving": 0,
+    "costGardenFurniture": 0,
+    "costGardenPlanting": 0,
+    "costGardenLawn": 0,
+    "costGardenIrrigation": 0,
+    "costGardenLighting": 0,
+    "costGardenUtilities": 0,
+    "costGardenDemolition": 0,
+    "costGardenDesign": 0,
+    "costGardenCanopy": 0,
+    "costBalconyQuote": 0,
+    "costSideGardenGradingQuote": 0,
+    "costStyleUpgradeQuote": 0,
+    "costBoundaryFenceQuote": 0,
+    "costPavilionQuote": 0,
+    "costPrivacyPergolaQuote": 0,
+    "costSpaScreenQuote": 0,
+    "costBasementGarageQuote": 0,
+    "costAreaOverride": 0,
+    "costBedWidth": 1,
+    "costTopsoilDepth": 0.15,
+    "costLooseFactor": 1.2,
+    "costFillRate": 75,
+    "costTopsoilRate": 110,
+    "costEarthworkRate": 50,
+    "costTruckCapacity": 10,
+    "costSoilDelivery": 500,
+    "costRetainingAllowance": 8000,
+    "costDrainageAllowance": 3000,
+    "costAccessAllowance": 1500,
+    "costContingency": 20,
+    "buyNewThujas": true,
+    "costUsePlanningAllowances": true,
+    "sunEnabled": true,
+    "sunDate": "2026-06-21",
+    "sunMinutes": 1410,
+    "nightGardenLights": true,
+    "nightPendantLights": true,
+    "nightHedgeLights": true,
+    "nightWindowLights": true,
+    "nightGardenIntensity": 45,
+    "nightPendantIntensity": 65,
+    "nightHedgeIntensity": 30,
+    "nightWindowActivity": 70,
+    "nightWindowIntensity": 60,
+    "privacyPergolaHeight": 5,
+    "privacyPergolaWidth": 5,
+    "privacyPergolaDepth": 2,
+    "privacyPergolaX": 10.5,
+    "privacyPergolaY": 23.5,
+    "spaScreenHeight": 2.2,
+    "spaScreenWidth": 3.6,
+    "spaScreenReturn": 1.5,
+    "spaScreenGap": 0.65,
+    "privacyPergolaEnabled": false,
+    "privacyPergolaFoliage": false,
+    "spaScreensEnabled": false,
+    "pavilionEnabled": false,
+    "pavilionHeight": 6.5,
+    "pavilionWidth": 5,
+    "pavilionDepth": 5.8,
+    "pavilionX": 12.2,
+    "pavilionY": 29,
+    "garageClearHeight": 2.3,
+    "garageSlabThickness": 0.3,
+    "garageExtraDepth": 0,
+    "garageSpaces": 1,
+    "garageRampWidth": 3.2,
+    "garageInsideRun": 2,
+    "garageBottomApron": 0.4,
+    "garageMaxGrade": 25,
+    "garageClearanceMm": 105.6,
+    "garageReserveMm": 30,
+    "garageProgress": 40,
+    "basementGarageEnabled": false,
+    "garageReverse": false,
+    "smartInteriorIntensity": 70,
+    "smartExteriorIntensity": 60,
+    "hstOpen": 1,
+    "balconyOpen": 1,
+    "poolSunbedSides": 2,
+    "hedgeRear": 3.4,
+    "hedgeLeft": 2.5,
+    "hedgeRight": 2.5,
+    "hedgeFront": 1.6,
+    "gardenRaise": 0,
+    "bedRaise": 0,
+    "terraceWidth": 9,
+    "terraceDepth": 3.2,
+    "canopyDepth": 3.2,
+    "canopyHeight": 2.7,
+    "fasciaDepth": 0.3,
+    "canopyWidth": 9,
+    "floorHeight": 0.45,
+    "firstFloorRise": 3,
+    "atticRise": 6,
+    "eyeHeight": 1.2,
+    "poolEyeAboveWater": 0.15,
+    "poolFreeboard": 0.1,
+    "hedgeInset": 0.5,
+    "observerX": 17.5,
+    "observerY": 40,
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "b1HeightDelta": 0,
+    "b1DistanceDelta": 0,
+    "b2HeightDelta": 0,
+    "b2DistanceDelta": 0,
+    "b3HeightDelta": 0,
+    "b3DistanceDelta": 0,
+    "b4HeightDelta": 0,
+    "b4DistanceDelta": 0,
+    "b5HeightDelta": 0,
+    "b5DistanceDelta": 0,
+    "preset": "sofa",
+    "mode": "orbit",
+    "raiseNewHedges": true,
+    "canopyEnabled": false,
+    "removeGarage": true,
+    "showRays": false,
+    "showDimensions": false,
+    "includeHighFeatures": false,
+    "linkedHedges": false,
+    "hedgeFullPerimeter": true,
+    "sunPathVisible": false,
+    "jacuzziOverflow": false,
+    "screeningTrees": [],
+    "treeLeafMode": "auto",
+    "existingVegetation": true,
+    "existingCanopyAnalysis": true,
+    "existingLeafMode": "auto",
+    "gardenProgram": "classic",
+    "terraceCoverType": "canopy",
+    "designStyle": "organic-japandi",
+    "styleHouseFinish": true,
+    "styleGardenLayout": true,
+    "renderQuality": "eco",
+    "sceneMotion": false,
+    "summerPoolLayout": false,
+    "rearCornerPool": true,
+    "edgeAlignedSunbeds": true,
+    "privateGardenSeating": false,
+    "bathroomPrivacyGlazing": false,
+    "jacuzziCentered": true,
+    "jacuzziMood": "aurora",
+    "walkNavigation": "free",
+    "jacuzziCoverClosed": false,
+    "coldPlungeCoverClosed": false,
+    "poolCoverClosed": false,
+    "garageDoorOpen": false,
+    "diningTableExtended": false,
+    "coldPlungeUse": "plunge",
+    "smartLightScene": "warm",
+    "ownerLivingUpgrade": false,
+    "roomStorageUpgrade": false,
+    "gradedSideGarden": false,
+    "straightFrontPath": false,
+    "poolFacingSunbeds": false,
+    "sectionalGarageDoor": false,
+    "poolCoverEnabled": false,
+    "seasonalEffects": false,
+    "winterSnow": false,
+    "smartLightsEnabled": false,
+    "customStyleEnabled": false,
+    "customMaterials": {},
+    "terraceLivingLayout": false,
+    "supportedTerraceCover": false,
+    "terraceAudioEnabled": false,
+    "alcoholFreeKitchen": false,
+    "onWallSurrounds": false,
+    "metalPalisadeFence": false,
+    "perimeterFenceEnabled": false,
+    "pedestrianGateOpen": false,
+    "garageGateOpen": false,
+    "siteId": "jaskowa-dolina-51"
+  },
+  "existingNature": {
+    "available": true,
+    "count": 206,
+    "shown": true,
+    "includedInAnalysis": true,
+    "leafOnCount": 206,
+    "acquisition": "2024-09-30",
+    "maxHeight": 42.668,
+    "note": "Measured canopy locations and heights; grouped crowns can contain more than one tree. Branches and stems are reconstructed. Species are unknown unless linked to a municipal inventory record. Dense leaf-on envelopes approximate shade and screening; leaf-off envelopes receive no opaque-foliage credit.",
+    "sources": [
+      {
+        "id": "gugik-als-2024",
+        "provider": "GUGiK",
+        "title": "Classified airborne LiDAR, 2024-09-30",
+        "url": "https://www.geoportal.gov.pl/pl/dane/dane-pomiarowe-lidar-lidar/",
+        "retrieved": "2026-12-02",
+        "acquired": "2024-09-30",
+        "classes": [
+          3,
+          4,
+          5
+        ],
+        "nominalDensityPerM2": 12,
+        "tiles": [
+          {
+            "url": "https://opendata.geoportal.gov.pl/NumDaneWys/DanePomiaroweLAZ/81005/81005_1559874_N-34-50-C-c-4-2-1-1.laz",
+            "sha256": "7a6f6f6aeef6c78364261627a6e5c1039b2b0168efd54c80f42c28fb74c10c92",
+            "bounds": {
+              "min": [
+                473615.06,
+                722931.08,
+                1.86
+              ],
+              "max": [
+                474125.72000000003,
+                723513.37,
+                121.17
+              ],
+              "pointCount": 46429340
+            },
+            "acquired": "2024-09-30",
+            "verticalDatum": "PL-EVRF2007-NH"
+          }
+        ],
+        "terrain": {
+          "url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/81008/81008_1561320_N-34-50-C-c-4-2.asc",
+          "sha256": "dcb8a7e48bf1f62d357925c431b0042b21183c283655058c9e13d801559884e9",
+          "spacingM": 1,
+          "datum": "PL-EVRF2007-NH"
+        }
+      }
+    ],
+    "limitations": [
+      "A canopy aggregate may represent part of one crown or overlapping crowns from multiple trees; the count is not a tree census.",
+      "Canopy centres are not surveyed trunk positions; generated trunks and leaf forms are visual approximations and receive no trunk-screening credit.",
+      "Species and deciduous/evergreen identity cannot be established from these classified returns. Unknown groups use the app seasonal foliage assumption.",
+      "The scan was acquired 2024-09-30; later growth, removals and planting are not represented.",
+      "Crown extents and top are robust sampled envelopes, with 0.35 m visual padding; foliage gaps and root protection areas are not measured.",
+      "On-plot observations remain present. A proposed excavation does not establish permission to remove trees or clearance from roots."
+    ]
+  },
+  "seaView": null,
+  "designPresentation": {
+    "id": "organic-japandi",
+    "label": "Organic Japandi",
+    "family": "Nordic & Japanese",
+    "description": "Offset stone courses, pillowed low seats and walnut-toned double rails bring asymmetry into the terrace finish.",
+    "bespoke": "",
+    "aliases": [],
+    "renovation": {
+      "field": "paired",
+      "pitch": 0.32,
+      "trim": "cap",
+      "belt": 0,
+      "description": "Walnut paired piers, clay-plaster walls, travertine paving, slate roofing and softly rounded six-seat dining.",
+      "relief": 0.125
+    },
+    "construction": {
+      "wall": "clay-render",
+      "roof": "slate",
+      "wood": "walnut",
+      "paving": "travertine",
+      "fabric": "boucle",
+      "metal": "bronze",
+      "coverage": "piers",
+      "dining": "oval-six",
+      "guard": "vertical-timber",
+      "gable": "mineral"
+    },
+    "palette": {
+      "surface": "#a49b87",
+      "edge": "#d1c3a9",
+      "wood": "#74604b",
+      "frame": "#49483e",
+      "fabric": "#d7cbb2",
+      "accent": "#8e926e",
+      "light": "#ffcb92",
+      "houseWall": "#c6bda8",
+      "houseRoof": "#696054",
+      "houseFrame": "#625342"
+    },
+    "swatches": [
+      "#a49b87",
+      "#74604b",
+      "#d7cbb2",
+      "#8e926e"
+    ],
+    "recipe": {
+      "paving": "ashlar",
+      "module": [
+        1.05,
+        0.48
+      ],
+      "furniture": "low-pebble",
+      "canopy": "paired",
+      "fixture": "oval"
+    },
+    "finishes": {
+      "surface": "Unequal stone courses",
+      "furniture": "Low rounded platform and cushion",
+      "canopy": "Paired timber rails",
+      "lighting": "Oval ribbed lanterns"
+    },
+    "materials": {
+      "facade": {
+        "id": "organic-japandi/facade",
+        "category": "facade",
+        "material": "clay-render",
+        "color": "#c6bda8",
+        "texture": "raked",
+        "seed": 1360559772,
+        "label": "Organic Japandi · Clay Render · Raked lines",
+        "textureKey": "organic-japandi/facade/clay-render/raked/1360559772",
+        "family": "plaster",
+        "frequency": 7,
+        "fineFrequency": 57,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.818,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "roof": {
+        "id": "organic-japandi/roof",
+        "category": "roof",
+        "material": "slate",
+        "color": "#696054",
+        "texture": "split-strata",
+        "seed": 804759912,
+        "label": "Organic Japandi · Slate · Split strata",
+        "textureKey": "organic-japandi/roof/slate/split-strata/804759912",
+        "family": "stone",
+        "frequency": 3,
+        "fineFrequency": 30,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.6060000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "timber": {
+        "id": "organic-japandi/timber",
+        "category": "timber",
+        "material": "walnut",
+        "color": "#74604b",
+        "texture": "brushed-grain",
+        "seed": 4254292444,
+        "label": "Organic Japandi · Walnut · Wire-brushed grain",
+        "textureKey": "organic-japandi/timber/walnut/brushed-grain/4254292444",
+        "family": "wood",
+        "frequency": 7,
+        "fineFrequency": 48,
+        "amplitude": 0.091,
+        "roughness": 0.624,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "terrace": {
+        "id": "organic-japandi/terrace",
+        "category": "terrace",
+        "material": "travertine",
+        "color": "#a49b87",
+        "texture": "aggregate",
+        "seed": 2232112934,
+        "label": "Organic Japandi · Travertine · Mineral aggregate",
+        "textureKey": "organic-japandi/terrace/travertine/aggregate/2232112934",
+        "family": "stone",
+        "frequency": 9,
+        "fineFrequency": 31,
+        "amplitude": 0.1,
+        "roughness": 0.55,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "outdoorFabric": {
+        "id": "organic-japandi/outdoorFabric",
+        "category": "outdoorFabric",
+        "material": "boucle",
+        "color": "#d7cbb2",
+        "texture": "looped",
+        "seed": 3285071235,
+        "label": "Organic Japandi · Boucle · Looped weave",
+        "textureKey": "organic-japandi/outdoorFabric/boucle/looped/3285071235",
+        "family": "fabric",
+        "frequency": 6,
+        "fineFrequency": 59,
+        "amplitude": 0.091,
+        "roughness": 0.89,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "metal": {
+        "id": "organic-japandi/metal",
+        "category": "metal",
+        "material": "bronze",
+        "color": "#49483e",
+        "texture": "powder-coat",
+        "seed": 2247449753,
+        "label": "Organic Japandi · Bronze · Fine powder coat",
+        "textureKey": "organic-japandi/metal/bronze/powder-coat/2247449753",
+        "family": "metal",
+        "frequency": 4,
+        "fineFrequency": 26,
+        "amplitude": 0.055,
+        "roughness": 0.42800000000000005,
+        "metalness": 0.79,
+        "normalStrength": 0.22
+      },
+      "fence": {
+        "id": "organic-japandi/fence",
+        "category": "fence",
+        "material": "bronze",
+        "color": "#50463c",
+        "texture": "satin",
+        "seed": 1112973935,
+        "label": "Organic Japandi · Bronze · Satin",
+        "textureKey": "organic-japandi/fence/bronze/satin/1112973935",
+        "family": "metal",
+        "frequency": 10,
+        "fineFrequency": 51,
+        "amplitude": 0.118,
+        "roughness": 0.456,
+        "metalness": 0.79,
+        "normalStrength": 0.22
+      },
+      "wall": {
+        "id": "organic-japandi/wall",
+        "category": "wall",
+        "material": "clay-render",
+        "color": "#d3cbb7",
+        "texture": "mineral-clouds",
+        "seed": 1214947564,
+        "label": "Organic Japandi · Clay Render · Mineral clouds",
+        "textureKey": "organic-japandi/wall/clay-render/mineral-clouds/1214947564",
+        "family": "plaster",
+        "frequency": 7,
+        "fineFrequency": 29,
+        "amplitude": 0.091,
+        "roughness": 0.86,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "ceiling": {
+        "id": "organic-japandi/ceiling",
+        "category": "ceiling",
+        "material": "walnut",
+        "color": "#e1ded3",
+        "texture": "fine-grain",
+        "seed": 4023258821,
+        "label": "Organic Japandi · Walnut · Fine grain",
+        "textureKey": "organic-japandi/ceiling/walnut/fine-grain/4023258821",
+        "family": "wood",
+        "frequency": 8,
+        "fineFrequency": 62,
+        "amplitude": 0.118,
+        "roughness": 0.54,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "joinery": {
+        "id": "organic-japandi/joinery",
+        "category": "joinery",
+        "material": "walnut",
+        "color": "#7f6a52",
+        "texture": "ribbon-grain",
+        "seed": 958004244,
+        "label": "Organic Japandi · Walnut · Ribbon grain",
+        "textureKey": "organic-japandi/joinery/walnut/ribbon-grain/958004244",
+        "family": "wood",
+        "frequency": 7,
+        "fineFrequency": 24,
+        "amplitude": 0.073,
+        "roughness": 0.624,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "floor": {
+        "id": "organic-japandi/floor",
+        "category": "floor",
+        "material": "oak-floor",
+        "color": "#816c55",
+        "texture": "brushed-grain",
+        "seed": 758692540,
+        "label": "Organic Japandi · Oak Floor · Wire-brushed grain",
+        "textureKey": "organic-japandi/floor/oak-floor/brushed-grain/758692540",
+        "family": "wood",
+        "frequency": 7,
+        "fineFrequency": 56,
+        "amplitude": 0.064,
+        "roughness": 0.568,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "wetFloor": {
+        "id": "organic-japandi/wetFloor",
+        "category": "wetFloor",
+        "material": "limestone",
+        "color": "#b0aa98",
+        "texture": "satin",
+        "seed": 999431002,
+        "label": "Organic Japandi · Limestone · Satin",
+        "textureKey": "organic-japandi/wetFloor/limestone/satin/999431002",
+        "family": "stone",
+        "frequency": 5,
+        "fineFrequency": 37,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.508,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "stone": {
+        "id": "organic-japandi/stone",
+        "category": "stone",
+        "material": "travertine",
+        "color": "#d3c8af",
+        "texture": "fluted",
+        "seed": 57163178,
+        "label": "Organic Japandi · Travertine · Fine flutes",
+        "textureKey": "organic-japandi/stone/travertine/fluted/57163178",
+        "family": "stone",
+        "frequency": 5,
+        "fineFrequency": 23,
+        "amplitude": 0.10899999999999999,
+        "roughness": 0.48000000000000004,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "cabinet": {
+        "id": "organic-japandi/cabinet",
+        "category": "cabinet",
+        "material": "walnut",
+        "color": "#a1a07f",
+        "texture": "ribbon-grain",
+        "seed": 2892432486,
+        "label": "Organic Japandi · Walnut · Ribbon grain",
+        "textureKey": "organic-japandi/cabinet/walnut/ribbon-grain/2892432486",
+        "family": "wood",
+        "frequency": 9,
+        "fineFrequency": 65,
+        "amplitude": 0.073,
+        "roughness": 0.54,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "fabric": {
+        "id": "organic-japandi/fabric",
+        "category": "fabric",
+        "material": "boucle",
+        "color": "#cfc6ab",
+        "texture": "looped",
+        "seed": 2029173613,
+        "label": "Organic Japandi · Boucle · Looped weave",
+        "textureKey": "organic-japandi/fabric/boucle/looped/2029173613",
+        "family": "fabric",
+        "frequency": 8,
+        "fineFrequency": 33,
+        "amplitude": 0.13599999999999998,
+        "roughness": 0.932,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "linen": {
+        "id": "organic-japandi/linen",
+        "category": "linen",
+        "material": "washed-linen",
+        "color": "#e7dbc7",
+        "texture": "twill-weave",
+        "seed": 1288176975,
+        "label": "Organic Japandi · Washed Linen · Twill weave",
+        "textureKey": "organic-japandi/linen/washed-linen/twill-weave/1288176975",
+        "family": "fabric",
+        "frequency": 10,
+        "fineFrequency": 33,
+        "amplitude": 0.055,
+        "roughness": 0.96,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "rug": {
+        "id": "organic-japandi/rug",
+        "category": "rug",
+        "material": "wool",
+        "color": "#a6a483",
+        "texture": "slub-weave",
+        "seed": 779408247,
+        "label": "Organic Japandi · Wool · Slub weave",
+        "textureKey": "organic-japandi/rug/wool/slub-weave/779408247",
+        "family": "fabric",
+        "frequency": 10,
+        "fineFrequency": 58,
+        "amplitude": 0.064,
+        "roughness": 0.848,
+        "metalness": 0,
+        "normalStrength": 0.42
+      },
+      "ceramic": {
+        "id": "organic-japandi/ceramic",
+        "category": "ceramic",
+        "material": "porcelain",
+        "color": "#f5ebda",
+        "texture": "aggregate",
+        "seed": 1707311729,
+        "label": "Organic Japandi · Porcelain · Mineral aggregate",
+        "textureKey": "organic-japandi/ceramic/porcelain/aggregate/1707311729",
+        "family": "stone",
+        "frequency": 4,
+        "fineFrequency": 55,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.6200000000000001,
+        "metalness": 0,
+        "normalStrength": 0.48
+      },
+      "frames": {
+        "id": "organic-japandi/frames",
+        "category": "frames",
+        "material": "bronze",
+        "color": "#625342",
+        "texture": "bead-blast",
+        "seed": 1158550074,
+        "label": "Organic Japandi · Bronze · Bead-blasted",
+        "textureKey": "organic-japandi/frames/bronze/bead-blast/1158550074",
+        "family": "metal",
+        "frequency": 5,
+        "fineFrequency": 25,
+        "amplitude": 0.08199999999999999,
+        "roughness": 0.442,
+        "metalness": 0.79,
+        "normalStrength": 0.22
+      }
+    },
+    "materialSignature": "organic-japandi",
+    "houseFinishPreview": true,
+    "houseRenovation": {
+      "active": true,
+      "styleId": "organic-japandi",
+      "description": "Walnut paired piers, clay-plaster walls, travertine paving, slate roofing and softly rounded six-seat dining.",
+      "partCount": 82,
+      "accentBayCount": 3,
+      "trimmedOpeningCount": 13,
+      "claddingAreaM2": 9.350616448636769,
+      "maxProjectionM": 0.34,
+      "coverage": "piers",
+      "surfaceSpecification": {
+        "wall": "clay-render",
+        "roof": "slate",
+        "wood": "walnut",
+        "paving": "travertine",
+        "fabric": "boucle",
+        "metal": "bronze",
+        "coverage": "piers",
+        "dining": "oval-six",
+        "guard": "vertical-timber",
+        "gable": "mineral"
+      },
+      "architecture": {
+        "id": "organic-japandi",
+        "description": "Offset picture windows and generous mineral reveals around the full-width garden HST.",
+        "width": 2.82,
+        "height": 1.94,
+        "sill": 0.45,
+        "shift": -0.19,
+        "panes": 1,
+        "transoms": 0,
+        "frameWidth": 0.052,
+        "gardenBays": 2,
+        "gardenPanels": 2,
+        "pier": 0.56,
+        "reveal": 0.34,
+        "header": 0.27,
+        "operation": "picture",
+        "doorWidth": 1.16,
+        "gardenHeight": 2.19,
+        "doorHeight": 2.14,
+        "privacySill": 1.5
+      }
+    },
+    "architecturalOpenings": {
+      "id": "organic-japandi",
+      "description": "Offset picture windows and generous mineral reveals around the full-width garden HST.",
+      "width": 2.82,
+      "height": 1.94,
+      "sill": 0.45,
+      "shift": -0.19,
+      "panes": 1,
+      "transoms": 0,
+      "frameWidth": 0.052,
+      "gardenBays": 2,
+      "gardenPanels": 2,
+      "pier": 0.56,
+      "reveal": 0.34,
+      "header": 0.27,
+      "operation": "picture",
+      "doorWidth": 1.16,
+      "gardenHeight": 2.19,
+      "doorHeight": 2.14,
+      "privacySill": 1.5
+    },
+    "gardenArrangement": null,
+    "scope": "Exterior renovation concept within the mapped house envelope: illustrative facade openings, surface materials, terrace and garden features. Current restores the mapped exterior massing. Interior rooms and structural alterations are not documented for this property; floor levels and openings remain adjustable assumptions."
+  },
+  "designChecks": {
+    "checks": [
+      {
+        "id": "watercourse-survey",
+        "severity": "verify",
+        "title": "Locate the reported stream before fixing the garden layout",
+        "detail": "Potok Jaśkowy is reported to cross the property. Its channel alignment and banks are unverified, so the mapped-boundary checks cannot establish clearance from the stream.",
+        "action": "Survey the channel, banks, existing crossings and trees before setting pool, terrace, earthwork or access positions. No bridge or channel alteration is assumed.",
+        "evidence": "Property listing reports the crossing; available mapping and the tree-covered orthophoto do not locate the channel reliably."
+      },
+      {
+        "id": "existing-tree-survey",
+        "severity": "verify",
+        "title": "Survey existing trees before excavation",
+        "detail": "Measured canopy groups on and around this plot remain in the model. Crown centres do not locate trunks or root protection areas; the proposed pool remains beneath part of the sampled crown projection.",
+        "action": "Locate stems and roots, assess tree condition and resolve excavation clearance before fixing the pool, terrace or paths. No tree removal is assumed.",
+        "evidence": "Classified LiDAR crown envelopes and a provisional plan-footprint comparison; no field tree survey."
+      },
+      {
+        "id": "nearest-boundary",
+        "severity": "info",
+        "title": "Nearest finished footprint to the parcel",
+        "detail": "The minimum gap between the terrace deck and the mapped edge is 4.67 m.",
+        "action": "Inspect the parcel in Plan and verify the boundary on site.",
+        "evidence": "Shortest horizontal distance from contained garden features to all mapped parcel segments."
+      },
+      {
+        "id": "pool-level",
+        "severity": "info",
+        "title": "Pool waterline and coping levels",
+        "detail": "Sampled ground varies by 0.79 m. Level water stands 0.10 m below the coping in this proposal.",
+        "action": "Choose the pool circulation system and survey the coping perimeter to set the finished levels.",
+        "evidence": "Selected pool freeboard, independent of jacuzzi overflow. Coping follows proposed grade sampled at up to 0.25 m spacing."
+      }
+    ],
+    "conflictCount": 0,
+    "verifyCount": 2,
+    "closestBoundary": {
+      "label": "Terrace deck",
+      "distanceM": 4.668308642562438
+    },
+    "grading": null,
+    "poolCover": null
+  },
+  "dimensions": [
+    {
+      "id": "terrace-width",
+      "feature": "terrace",
+      "kind": "width",
+      "value": 9,
+      "a": [
+        6,
+        15.61610209,
+        37.593270594117776
+      ],
+      "b": [
+        15,
+        15.61610209,
+        37.593270594117776
+      ],
+      "lineA": [
+        6,
+        15.39610209,
+        37.593270594117776
+      ],
+      "lineB": [
+        15,
+        15.39610209,
+        37.593270594117776
+      ],
+      "anchor": [
+        10.5,
+        15.39610209,
+        37.673270594117774
+      ],
+      "text": "9.00 m",
+      "sceneText": "9.00 × 3.20 m",
+      "planText": "9.00 m",
+      "priority": 1,
+      "offset": [
+        0,
+        -0.22
+      ],
+      "description": "Terrace width",
+      "scope": "garden"
+    },
+    {
+      "id": "terrace-length",
+      "feature": "terrace",
+      "kind": "length",
+      "value": 3.200000000000001,
+      "a": [
+        15,
+        15.61610209,
+        37.593270594117776
+      ],
+      "b": [
+        15,
+        18.81610209,
+        37.593270594117776
+      ],
+      "lineA": [
+        15.22,
+        15.61610209,
+        37.593270594117776
+      ],
+      "lineB": [
+        15.22,
+        18.81610209,
+        37.593270594117776
+      ],
+      "anchor": [
+        15.22,
+        17.21610209,
+        37.673270594117774
+      ],
+      "text": "3.20 m",
+      "sceneText": null,
+      "planText": "3.20 m",
+      "priority": 2,
+      "offset": [
+        0.22,
+        0
+      ],
+      "description": "Terrace length",
+      "scope": "garden"
+    },
+    {
+      "id": "terrace-drop",
+      "feature": "terrace",
+      "kind": "drop",
+      "value": 0.7231224107419081,
+      "a": [
+        10.5,
+        19.416102090000003,
+        36.76014818337587
+      ],
+      "b": [
+        10.5,
+        19.416102090000003,
+        37.483270594117776
+      ],
+      "lineA": [
+        10.5,
+        19.416102090000003,
+        36.76014818337587
+      ],
+      "lineB": [
+        10.5,
+        19.416102090000003,
+        37.483270594117776
+      ],
+      "anchor": [
+        10.5,
+        19.416102090000003,
+        37.12170938874682
+      ],
+      "text": "0.72 m",
+      "sceneText": "0.72 m deck / garden",
+      "planText": "deck +0.72 m",
+      "planAnchor": [
+        12.3,
+        18.46610209
+      ],
+      "priority": 1,
+      "description": "Terrace floor to proposed garden at the reference point",
+      "datum": "garden at terrace centreline, 0.60 m beyond deck",
+      "scope": "garden"
+    },
+    {
+      "id": "jacuzzi-width",
+      "feature": "jacuzzi",
+      "kind": "width",
+      "value": 2.200000000000001,
+      "a": [
+        9.4,
+        18.316102089999998,
+        37.61327059411778
+      ],
+      "b": [
+        11.600000000000001,
+        18.316102089999998,
+        37.61327059411778
+      ],
+      "lineA": [
+        9.4,
+        18.536102089999996,
+        37.61327059411778
+      ],
+      "lineB": [
+        11.600000000000001,
+        18.536102089999996,
+        37.61327059411778
+      ],
+      "anchor": [
+        10.5,
+        18.536102089999996,
+        37.69327059411778
+      ],
+      "text": "2.20 m",
+      "sceneText": "2.20 × 2.20 m",
+      "planText": "2.20 m",
+      "priority": 1,
+      "offset": [
+        0,
+        0.22
+      ],
+      "description": "Jacuzzi outer rim width",
+      "scope": "garden"
+    },
+    {
+      "id": "jacuzzi-length",
+      "feature": "jacuzzi",
+      "kind": "length",
+      "value": 2.1999999999999993,
+      "a": [
+        9.4,
+        16.11610209,
+        37.61327059411778
+      ],
+      "b": [
+        9.4,
+        18.316102089999998,
+        37.61327059411778
+      ],
+      "lineA": [
+        9.18,
+        16.11610209,
+        37.61327059411778
+      ],
+      "lineB": [
+        9.18,
+        18.316102089999998,
+        37.61327059411778
+      ],
+      "anchor": [
+        9.18,
+        17.21610209,
+        37.69327059411778
+      ],
+      "text": "2.20 m",
+      "sceneText": null,
+      "planText": "2.20 m",
+      "priority": 2,
+      "offset": [
+        -0.22,
+        0
+      ],
+      "description": "Jacuzzi outer rim length",
+      "scope": "garden"
+    },
+    {
+      "id": "jacuzzi-water-depth",
+      "feature": "jacuzzi",
+      "kind": "waterDepth",
+      "value": 0.5649999999999977,
+      "a": [
+        11.350000000000001,
+        18.066102089999998,
+        36.80327059411778
+      ],
+      "b": [
+        11.350000000000001,
+        18.066102089999998,
+        37.368270594117774
+      ],
+      "lineA": [
+        11.350000000000001,
+        18.066102089999998,
+        36.80327059411778
+      ],
+      "lineB": [
+        11.350000000000001,
+        18.066102089999998,
+        37.368270594117774
+      ],
+      "anchor": [
+        11.350000000000001,
+        18.066102089999998,
+        37.085770594117776
+      ],
+      "text": "0.56 m",
+      "sceneText": null,
+      "planText": "water 0.56 m",
+      "planAnchor": [
+        10.5,
+        17.700102089999998
+      ],
+      "priority": 2,
+      "description": "Jacuzzi modeled water depth",
+      "datum": "water surface to tub floor",
+      "scope": "garden"
+    },
+    {
+      "id": "pool-width",
+      "feature": "pool",
+      "kind": "width",
+      "value": 3.5,
+      "a": [
+        11.2,
+        31.2,
+        37.43099615903854
+      ],
+      "b": [
+        14.7,
+        31.2,
+        37.43099615903854
+      ],
+      "lineA": [
+        11.2,
+        30.98,
+        37.43099615903854
+      ],
+      "lineB": [
+        14.7,
+        30.98,
+        37.43099615903854
+      ],
+      "anchor": [
+        12.95,
+        30.98,
+        37.51099615903854
+      ],
+      "text": "3.50 m",
+      "sceneText": "3.50 × 10.00 m",
+      "planText": "3.50 m",
+      "priority": 1,
+      "offset": [
+        0,
+        -0.22
+      ],
+      "description": "Pool water footprint width",
+      "scope": "garden"
+    },
+    {
+      "id": "pool-length",
+      "feature": "pool",
+      "kind": "length",
+      "value": 10.000000000000004,
+      "a": [
+        11.2,
+        31.2,
+        37.43099615903854
+      ],
+      "b": [
+        11.2,
+        41.2,
+        37.43099615903854
+      ],
+      "lineA": [
+        10.979999999999999,
+        31.2,
+        37.43099615903854
+      ],
+      "lineB": [
+        10.979999999999999,
+        41.2,
+        37.43099615903854
+      ],
+      "anchor": [
+        10.979999999999999,
+        36.2,
+        37.51099615903854
+      ],
+      "text": "10.00 m",
+      "sceneText": null,
+      "planText": "10.00 m",
+      "priority": 2,
+      "offset": [
+        -0.22,
+        0
+      ],
+      "description": "Pool water footprint length",
+      "scope": "garden"
+    },
+    {
+      "id": "pool-water-depth",
+      "feature": "pool",
+      "kind": "waterDepth",
+      "value": 1.3999999999999986,
+      "a": [
+        13.475,
+        38.2,
+        35.810996159038545
+      ],
+      "b": [
+        13.475,
+        38.2,
+        37.210996159038544
+      ],
+      "lineA": [
+        13.475,
+        38.2,
+        35.810996159038545
+      ],
+      "lineB": [
+        13.475,
+        38.2,
+        37.210996159038544
+      ],
+      "anchor": [
+        13.475,
+        38.2,
+        37.36099615903854
+      ],
+      "text": "1.40 m",
+      "sceneText": "water 1.40 m",
+      "planText": "water 1.40 m",
+      "planAnchor": [
+        13.475,
+        38.2
+      ],
+      "priority": 3,
+      "description": "Pool water depth",
+      "datum": "water surface to pool floor",
+      "scope": "garden"
+    },
+    {
+      "id": "pool-boundary",
+      "feature": "pool",
+      "kind": "clearance",
+      "value": 4.688227413593278,
+      "a": [
+        14.979999999999999,
+        41.480000000000004,
+        37.98615560875623
+      ],
+      "b": [
+        15.409759135316751,
+        46.148488338550216,
+        37.98615560875623
+      ],
+      "lineA": [
+        14.979999999999999,
+        41.480000000000004,
+        37.98615560875623
+      ],
+      "lineB": [
+        15.409759135316751,
+        46.148488338550216,
+        37.98615560875623
+      ],
+      "anchor": [
+        15.194879567658376,
+        43.81424416927511,
+        38.066155608756226
+      ],
+      "text": "≈ 4.69 m",
+      "sceneText": "≈ 4.69 m",
+      "planText": "≈ 4.69 m",
+      "priority": 1,
+      "description": "Pool outer coping to mapped parcel boundary",
+      "datum": "horizontal finished-edge gap",
+      "scope": "garden"
+    },
+    {
+      "id": "hedge-rear-height",
+      "feature": "hedge-rear",
+      "kind": "height",
+      "value": 3.3999999999999915,
+      "a": [
+        12.112468537876818,
+        45.94990736682593,
+        37.64741529441491
+      ],
+      "b": [
+        12.112468537876818,
+        45.94990736682593,
+        41.047415294414904
+      ],
+      "lineA": [
+        12.112468537876818,
+        45.94990736682593,
+        37.64741529441491
+      ],
+      "lineB": [
+        12.112468537876818,
+        45.94990736682593,
+        41.047415294414904
+      ],
+      "anchor": [
+        12.112468537876818,
+        45.94990736682593,
+        39.34741529441491
+      ],
+      "text": "3.40 m",
+      "sceneText": "rear hedge 3.4 m",
+      "planText": "rear h 3.4 m",
+      "planAnchor": [
+        12.112468537876818,
+        45.299907366825934
+      ],
+      "priority": 3,
+      "description": "rear hedge exposed height",
+      "datum": "current planting soil to hedge top",
+      "scope": "garden"
+    },
+    {
+      "id": "hedge-left-height",
+      "feature": "hedge-left",
+      "kind": "height",
+      "value": 2.5,
+      "a": [
+        20.80408339218541,
+        35.40509193111771,
+        37.39099539137676
+      ],
+      "b": [
+        20.80408339218541,
+        35.40509193111771,
+        39.89099539137676
+      ],
+      "lineA": [
+        20.80408339218541,
+        35.40509193111771,
+        37.39099539137676
+      ],
+      "lineB": [
+        20.80408339218541,
+        35.40509193111771,
+        39.89099539137676
+      ],
+      "anchor": [
+        20.80408339218541,
+        35.40509193111771,
+        38.64099539137676
+      ],
+      "text": "2.50 m",
+      "sceneText": "left hedge 2.5 m",
+      "planText": "left h 2.5 m",
+      "planAnchor": [
+        19.30408339218541,
+        35.40509193111771
+      ],
+      "priority": 3,
+      "description": "left hedge exposed height",
+      "datum": "current planting soil to hedge top",
+      "scope": "garden"
+    },
+    {
+      "id": "hedge-right-height",
+      "feature": "hedge-right",
+      "kind": "height",
+      "value": 2.5,
+      "a": [
+        2.688002895345823,
+        31.166570725783878,
+        37.09841541998097
+      ],
+      "b": [
+        2.688002895345823,
+        31.166570725783878,
+        39.59841541998097
+      ],
+      "lineA": [
+        2.688002895345823,
+        31.166570725783878,
+        37.09841541998097
+      ],
+      "lineB": [
+        2.688002895345823,
+        31.166570725783878,
+        39.59841541998097
+      ],
+      "anchor": [
+        2.688002895345823,
+        31.166570725783878,
+        38.34841541998097
+      ],
+      "text": "2.50 m",
+      "sceneText": "right hedge 2.5 m",
+      "planText": "right h 2.5 m",
+      "planAnchor": [
+        4.188002895345823,
+        31.166570725783878
+      ],
+      "priority": 3,
+      "description": "right hedge exposed height",
+      "datum": "current planting soil to hedge top",
+      "scope": "garden"
+    },
+    {
+      "id": "hedge-front-height",
+      "feature": "hedge-front",
+      "kind": "height",
+      "value": 1.6000000000000014,
+      "a": [
+        16.72931973914811,
+        0.5000000000000018,
+        37.309620726061446
+      ],
+      "b": [
+        16.72931973914811,
+        0.5000000000000018,
+        38.90962072606145
+      ],
+      "lineA": [
+        16.72931973914811,
+        0.5000000000000018,
+        37.309620726061446
+      ],
+      "lineB": [
+        16.72931973914811,
+        0.5000000000000018,
+        38.90962072606145
+      ],
+      "anchor": [
+        16.72931973914811,
+        0.5000000000000018,
+        38.10962072606145
+      ],
+      "text": "1.60 m",
+      "sceneText": "front hedge 1.6 m",
+      "planText": "front h 1.6 m",
+      "planAnchor": [
+        16.72931973914811,
+        1.1500000000000017
+      ],
+      "priority": 3,
+      "description": "front hedge exposed height",
+      "datum": "existing front grade to hedge top; rear fill and hedge-bed raise excluded",
+      "scope": "site",
+      "groupType": "hedge"
+    },
+    {
+      "id": "front-hedge-span-1",
+      "feature": "hedge-front",
+      "kind": "plantedLength",
+      "value": 1,
+      "a": [
+        0.5363112767048253,
+        0.5000000000000071,
+        36.9949550693949
+      ],
+      "b": [
+        1.5363112767048253,
+        0.5000000000000068,
+        36.9949550693949
+      ],
+      "lineA": [
+        0.5363112767048253,
+        1.500000000000007,
+        36.9949550693949
+      ],
+      "lineB": [
+        1.5363112767048253,
+        1.5000000000000067,
+        36.9949550693949
+      ],
+      "anchor": [
+        1.0363112767048253,
+        1.5000000000000069,
+        37.074955069394896
+      ],
+      "text": "1.00 m",
+      "sceneText": null,
+      "planText": "H4 · span 1 1.00 m",
+      "priority": 3,
+      "description": "Front thuja planted span 1",
+      "datum": "Concept 1.2 m pedestrian and 3.0 m side-access gaps are measured along the inset front hedge. Their positions and access rights over separate parcel 492/1 are unverified; gaps receive no screening credit.",
+      "offset": [
+        0,
+        1
+      ],
+      "scope": "site",
+      "groupType": "hedge"
+    },
+    {
+      "id": "front-hedge-span-2",
+      "feature": "hedge-front",
+      "kind": "plantedLength",
+      "value": 5.6,
+      "a": [
+        4.536311276704826,
+        0.5000000000000058,
+        37.181178095397705
+      ],
+      "b": [
+        10.136311276704825,
+        0.500000000000004,
+        37.181178095397705
+      ],
+      "lineA": [
+        4.536311276704826,
+        1.5000000000000058,
+        37.181178095397705
+      ],
+      "lineB": [
+        10.136311276704825,
+        1.500000000000004,
+        37.181178095397705
+      ],
+      "anchor": [
+        7.3363112767048255,
+        1.5000000000000049,
+        37.2611780953977
+      ],
+      "text": "5.60 m",
+      "sceneText": null,
+      "planText": "H4 · span 2 5.60 m",
+      "priority": 3,
+      "description": "Front thuja planted span 2",
+      "datum": "Concept 1.2 m pedestrian and 3.0 m side-access gaps are measured along the inset front hedge. Their positions and access rights over separate parcel 492/1 are unverified; gaps receive no screening credit.",
+      "offset": [
+        0,
+        1
+      ],
+      "scope": "site",
+      "groupType": "hedge"
+    },
+    {
+      "id": "front-hedge-span-3",
+      "feature": "hedge-front",
+      "kind": "plantedLength",
+      "value": 10.786016924886571,
+      "a": [
+        11.336311276704826,
+        0.5000000000000036,
+        37.687880472647684
+      ],
+      "b": [
+        22.122328201591397,
+        0.5,
+        37.687880472647684
+      ],
+      "lineA": [
+        11.336311276704826,
+        1.5000000000000036,
+        37.687880472647684
+      ],
+      "lineB": [
+        22.122328201591397,
+        1.5,
+        37.687880472647684
+      ],
+      "anchor": [
+        16.72931973914811,
+        1.5000000000000018,
+        37.76788047264768
+      ],
+      "text": "10.79 m",
+      "sceneText": null,
+      "planText": "H4 · span 3 10.79 m",
+      "priority": 3,
+      "description": "Front thuja planted span 3",
+      "datum": "Concept 1.2 m pedestrian and 3.0 m side-access gaps are measured along the inset front hedge. Their positions and access rights over separate parcel 492/1 are unverified; gaps receive no screening credit.",
+      "offset": [
+        0,
+        1
+      ],
+      "scope": "site",
+      "groupType": "hedge"
+    },
+    {
+      "id": "front-vehicle-opening",
+      "feature": "front-vehicle-opening",
+      "kind": "width",
+      "value": 3.0000000000000004,
+      "a": [
+        1.5363112767048253,
+        0.5000000000000068,
+        37.06262028529264
+      ],
+      "b": [
+        4.536311276704826,
+        0.5000000000000058,
+        37.06262028529264
+      ],
+      "lineA": [
+        1.5363112767048253,
+        1.5000000000000067,
+        37.06262028529264
+      ],
+      "lineB": [
+        4.536311276704826,
+        1.5000000000000058,
+        37.06262028529264
+      ],
+      "anchor": [
+        3.0363112767048257,
+        1.5000000000000062,
+        37.14262028529264
+      ],
+      "text": "3.00 m",
+      "sceneText": "access 3.00 m",
+      "planText": "3.00 m",
+      "priority": 2,
+      "description": "Proposed side access opening",
+      "datum": "Proposed clear boundary opening; no gate leaf or screen credit",
+      "offset": [
+        0,
+        1
+      ],
+      "scope": "site",
+      "groupKey": "PG",
+      "groupLabel": "Proposed side access opening",
+      "groupType": "feature"
+    },
+    {
+      "id": "front-pedestrian-opening",
+      "feature": "front-pedestrian-opening",
+      "kind": "width",
+      "value": 1.200000000000001,
+      "a": [
+        10.136311276704825,
+        0.500000000000004,
+        37.231360979475205
+      ],
+      "b": [
+        11.336311276704826,
+        0.5000000000000036,
+        37.231360979475205
+      ],
+      "lineA": [
+        10.136311276704825,
+        1.500000000000004,
+        37.231360979475205
+      ],
+      "lineB": [
+        11.336311276704826,
+        1.5000000000000036,
+        37.231360979475205
+      ],
+      "anchor": [
+        10.736311276704825,
+        1.5000000000000038,
+        37.311360979475204
+      ],
+      "text": "1.20 m",
+      "sceneText": "access 1.20 m",
+      "planText": "1.20 m",
+      "priority": 2,
+      "description": "Proposed pedestrian opening",
+      "datum": "Proposed clear boundary opening; no gate leaf or screen credit",
+      "offset": [
+        0,
+        1
+      ],
+      "scope": "site",
+      "groupKey": "VG",
+      "groupLabel": "Proposed pedestrian opening",
+      "groupType": "feature"
+    },
+    {
+      "id": "plot-width",
+      "feature": "plot",
+      "kind": "width",
+      "value": 22.64179586,
+      "a": [
+        0,
+        0,
+        38.08529278396745
+      ],
+      "b": [
+        22.64179586,
+        0,
+        38.08529278396745
+      ],
+      "lineA": [
+        0,
+        -1.05,
+        38.08529278396745
+      ],
+      "lineB": [
+        22.64179586,
+        -1.05,
+        38.08529278396745
+      ],
+      "anchor": [
+        11.32089793,
+        -1.05,
+        38.16529278396745
+      ],
+      "text": "22.64 m",
+      "sceneText": "plot 22.64 m",
+      "planText": "22.64 m",
+      "priority": 2,
+      "offset": [
+        0,
+        -1.05
+      ],
+      "description": "Plot maximum width in local street-aligned coordinates",
+      "datum": "bounding span; individual parcel segments listed separately",
+      "scope": "site"
+    },
+    {
+      "id": "plot-depth",
+      "feature": "plot",
+      "kind": "length",
+      "value": 47.26177581,
+      "a": [
+        0,
+        0,
+        38.08529278396745
+      ],
+      "b": [
+        0,
+        47.26177581,
+        38.08529278396745
+      ],
+      "lineA": [
+        -1.05,
+        0,
+        38.08529278396745
+      ],
+      "lineB": [
+        -1.05,
+        47.26177581,
+        38.08529278396745
+      ],
+      "anchor": [
+        -1.05,
+        23.630887905,
+        38.16529278396745
+      ],
+      "text": "47.26 m",
+      "sceneText": "plot depth 47.26 m",
+      "planText": "47.26 m",
+      "priority": 2,
+      "offset": [
+        -1.05,
+        0
+      ],
+      "description": "Plot maximum depth in local street-aligned coordinates",
+      "datum": "bounding span; individual parcel segments listed separately",
+      "scope": "site"
+    },
+    {
+      "id": "plot-area",
+      "feature": "plot",
+      "kind": "area",
+      "value": 935.1952711125773,
+      "unit": "m²",
+      "a": [
+        11.635076125230938,
+        22.266527172669193,
+        38.08529278396745
+      ],
+      "b": [
+        11.635076125230938,
+        22.266527172669193,
+        38.08529278396745
+      ],
+      "lineA": [
+        11.635076125230938,
+        22.266527172669193,
+        38.08529278396745
+      ],
+      "lineB": [
+        11.635076125230938,
+        22.266527172669193,
+        38.08529278396745
+      ],
+      "anchor": [
+        11.635076125230938,
+        22.266527172669193,
+        38.08529278396745
+      ],
+      "planAnchor": [
+        11.635076125230938,
+        22.266527172669193
+      ],
+      "text": "935.20 m²",
+      "planText": "935.20 m²",
+      "sceneText": null,
+      "priority": 5,
+      "description": "Mapped parcel polygon area",
+      "datum": "shoelace area of the complete mapped boundary",
+      "scope": "site"
+    },
+    {
+      "id": "plot-edge-1",
+      "feature": "parcel-edge-1",
+      "kind": "boundary",
+      "value": 22.64179586,
+      "a": [
+        0,
+        0,
+        37.65467222702172
+      ],
+      "b": [
+        22.64179586,
+        0,
+        37.65467222702172
+      ],
+      "lineA": [
+        0,
+        0,
+        37.65467222702172
+      ],
+      "lineB": [
+        22.64179586,
+        0,
+        37.65467222702172
+      ],
+      "anchor": [
+        11.32089793,
+        0,
+        37.73467222702172
+      ],
+      "text": "22.64 m",
+      "sceneText": null,
+      "planText": "22.64 m",
+      "priority": 4,
+      "description": "Parcel edge 1 · front",
+      "datum": "actual finite cadastral boundary segment",
+      "groupKey": "E1",
+      "groupLabel": "Parcel edge 1 · front",
+      "groupType": "site",
+      "scope": "site"
+    },
+    {
+      "id": "plot-edge-2",
+      "feature": "parcel-edge-2",
+      "kind": "boundary",
+      "value": 25.664817013917933,
+      "a": [
+        22.64179586,
+        0,
+        37.65467222702172
+      ],
+      "b": [
+        21.6619673,
+        25.6461063,
+        37.65467222702172
+      ],
+      "lineA": [
+        22.64179586,
+        0,
+        37.65467222702172
+      ],
+      "lineB": [
+        21.6619673,
+        25.6461063,
+        37.65467222702172
+      ],
+      "anchor": [
+        22.15188158,
+        12.82305315,
+        37.73467222702172
+      ],
+      "text": "25.66 m",
+      "sceneText": null,
+      "planText": "25.66 m",
+      "priority": 4,
+      "description": "Parcel edge 2 · left",
+      "datum": "actual finite cadastral boundary segment",
+      "groupKey": "E2",
+      "groupLabel": "Parcel edge 2 · left",
+      "groupType": "site",
+      "scope": "site"
+    },
+    {
+      "id": "plot-edge-3",
+      "feature": "parcel-edge-3",
+      "kind": "boundary",
+      "value": 20.007682946947572,
+      "a": [
+        21.6619673,
+        25.6461063,
+        38.08529278396745
+      ],
+      "b": [
+        20.92941993,
+        45.64037426,
+        38.08529278396745
+      ],
+      "lineA": [
+        21.6619673,
+        25.6461063,
+        38.08529278396745
+      ],
+      "lineB": [
+        20.92941993,
+        45.64037426,
+        38.08529278396745
+      ],
+      "anchor": [
+        21.295693615,
+        35.64324028,
+        38.16529278396745
+      ],
+      "text": "20.01 m",
+      "sceneText": null,
+      "planText": "20.01 m",
+      "priority": 4,
+      "description": "Parcel edge 3 · left",
+      "datum": "actual finite cadastral boundary segment",
+      "groupKey": "E3",
+      "groupLabel": "Parcel edge 3 · left",
+      "groupType": "site",
+      "scope": "site"
+    },
+    {
+      "id": "plot-edge-4",
+      "feature": "parcel-edge-4",
+      "kind": "boundary",
+      "value": 17.6878129409628,
+      "a": [
+        20.92941993,
+        45.64037426,
+        38.08529278396745
+      ],
+      "b": [
+        3.31607886,
+        47.26177581,
+        38.08529278396745
+      ],
+      "lineA": [
+        20.92941993,
+        45.64037426,
+        38.08529278396745
+      ],
+      "lineB": [
+        3.31607886,
+        47.26177581,
+        38.08529278396745
+      ],
+      "anchor": [
+        12.122749395000001,
+        46.451075035,
+        38.16529278396745
+      ],
+      "text": "17.69 m",
+      "sceneText": null,
+      "planText": "17.69 m",
+      "priority": 4,
+      "description": "Parcel edge 4 · rear",
+      "datum": "actual finite cadastral boundary segment",
+      "groupKey": "E4",
+      "groupLabel": "Parcel edge 4 · rear",
+      "groupType": "site",
+      "scope": "site"
+    },
+    {
+      "id": "plot-edge-5",
+      "feature": "parcel-edge-5",
+      "kind": "boundary",
+      "value": 47.37796778799656,
+      "a": [
+        3.31607886,
+        47.26177581,
+        37.62857854393019
+      ],
+      "b": [
+        0,
+        0,
+        37.62857854393019
+      ],
+      "lineA": [
+        3.31607886,
+        47.26177581,
+        37.62857854393019
+      ],
+      "lineB": [
+        0,
+        0,
+        37.62857854393019
+      ],
+      "anchor": [
+        1.65803943,
+        23.630887905,
+        37.70857854393019
+      ],
+      "text": "47.38 m",
+      "sceneText": null,
+      "planText": "47.38 m",
+      "priority": 4,
+      "description": "Parcel edge 5 · right",
+      "datum": "actual finite cadastral boundary segment",
+      "groupKey": "E5",
+      "groupLabel": "Parcel edge 5 · right",
+      "groupType": "site",
+      "scope": "site"
+    },
+    {
+      "id": "house-width",
+      "feature": "house",
+      "kind": "width",
+      "value": 13.606513237148906,
+      "a": [
+        4.800186079458222,
+        6.438213459329717,
+        48.04
+      ],
+      "b": [
+        18.379451486401496,
+        5.577543092405136,
+        48.04
+      ],
+      "lineA": [
+        4.800186079458222,
+        6.438213459329717,
+        48.04
+      ],
+      "lineB": [
+        18.379451486401496,
+        5.577543092405136,
+        48.04
+      ],
+      "anchor": [
+        11.589818782929859,
+        6.0078782758674265,
+        48.12
+      ],
+      "text": "13.61 m",
+      "sceneText": null,
+      "planText": "13.61 m",
+      "priority": 4,
+      "scope": "site",
+      "groupKey": "H",
+      "groupLabel": "Jaśkowa Dolina 51",
+      "groupType": "site",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Jaśkowa Dolina 51 footprint envelope long span"
+    },
+    {
+      "id": "house-length",
+      "feature": "house",
+      "kind": "length",
+      "value": 9.21202729998716,
+      "a": [
+        18.379451486401496,
+        5.577543092405136,
+        48.04
+      ],
+      "b": [
+        18.962151754884133,
+        14.77112277459743,
+        48.04
+      ],
+      "lineA": [
+        18.379451486401496,
+        5.577543092405136,
+        48.04
+      ],
+      "lineB": [
+        18.962151754884133,
+        14.77112277459743,
+        48.04
+      ],
+      "anchor": [
+        18.670801620642813,
+        10.174332933501283,
+        48.12
+      ],
+      "text": "9.21 m",
+      "sceneText": null,
+      "planText": "9.21 m",
+      "priority": 4,
+      "scope": "site",
+      "groupKey": "H",
+      "groupLabel": "Jaśkowa Dolina 51",
+      "groupType": "site",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Jaśkowa Dolina 51 footprint envelope short span"
+    },
+    {
+      "id": "house-roof-height",
+      "feature": "house",
+      "kind": "height",
+      "value": 11.25,
+      "a": [
+        19.055950763359544,
+        11.962432659613754,
+        36.61
+      ],
+      "b": [
+        19.055950763359544,
+        11.962432659613754,
+        47.86
+      ],
+      "lineA": [
+        19.055950763359544,
+        11.962432659613754,
+        36.61
+      ],
+      "lineB": [
+        19.055950763359544,
+        11.962432659613754,
+        47.86
+      ],
+      "anchor": [
+        19.055950763359544,
+        11.962432659613754,
+        48.18
+      ],
+      "text": "11.25 m",
+      "sceneText": "House h 11.3 m",
+      "planText": "roof h 11.25 m",
+      "planAnchor": [
+        19.055950763359544,
+        11.962432659613754
+      ],
+      "priority": 4,
+      "scope": "site",
+      "groupKey": "H",
+      "groupLabel": "Jaśkowa Dolina 51",
+      "groupType": "site",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "fixed building base to maximum roof envelope; LiDAR roof envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Jaśkowa Dolina 51 maximum modeled roof height above building base"
+    },
+    {
+      "id": "house-footprint-area",
+      "feature": "house",
+      "kind": "area",
+      "value": 115.33269998145644,
+      "unit": "m²",
+      "a": [
+        11.881168917171177,
+        10.604668116963575,
+        48.06
+      ],
+      "b": [
+        11.881168917171177,
+        10.604668116963575,
+        48.06
+      ],
+      "lineA": [
+        11.881168917171177,
+        10.604668116963575,
+        48.06
+      ],
+      "lineB": [
+        11.881168917171177,
+        10.604668116963575,
+        48.06
+      ],
+      "anchor": [
+        11.881168917171177,
+        10.604668116963575,
+        48.06
+      ],
+      "planAnchor": [
+        11.881168917171177,
+        10.604668116963575
+      ],
+      "text": "115.33 m²",
+      "planText": "115.33 m²",
+      "sceneText": null,
+      "priority": 5,
+      "scope": "site",
+      "groupKey": "H",
+      "groupLabel": "Jaśkowa Dolina 51",
+      "groupType": "site",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "polygon area, excluding empty parts of the enclosing rectangle; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Jaśkowa Dolina 51 actual footprint area"
+    },
+    {
+      "id": "house-front-boundary",
+      "feature": "house",
+      "kind": "clearance",
+      "value": 5.57770099,
+      "a": [
+        18.37696025,
+        5.57770099,
+        37.23735407606633
+      ],
+      "b": [
+        18.37696025,
+        0,
+        37.23735407606633
+      ],
+      "lineA": [
+        18.37696025,
+        5.57770099,
+        37.23735407606633
+      ],
+      "lineB": [
+        18.37696025,
+        0,
+        37.23735407606633
+      ],
+      "anchor": [
+        18.37696025,
+        2.788850495,
+        37.31735407606633
+      ],
+      "text": "≈ 5.58 m",
+      "sceneText": "front setback 5.58 m",
+      "planText": "≈ 5.58 m",
+      "priority": 1,
+      "description": "House footprint → front plot edge",
+      "datum": "shortest horizontal wall-footprint to mapped parcel segment",
+      "scope": "site"
+    },
+    {
+      "id": "house-left-boundary",
+      "feature": "house",
+      "kind": "clearance",
+      "value": 3.4034345851325685,
+      "a": [
+        18.78083371,
+        11.91036917,
+        37.610593542938204
+      ],
+      "b": [
+        22.181787050445482,
+        12.040305121103653,
+        37.610593542938204
+      ],
+      "lineA": [
+        18.78083371,
+        11.91036917,
+        37.610593542938204
+      ],
+      "lineB": [
+        22.181787050445482,
+        12.040305121103653,
+        37.610593542938204
+      ],
+      "anchor": [
+        20.48131038022274,
+        11.975337145551826,
+        37.6905935429382
+      ],
+      "text": "≈ 3.40 m",
+      "sceneText": null,
+      "planText": "≈ 3.40 m",
+      "priority": 3,
+      "description": "House footprint → left plot edge",
+      "datum": "shortest horizontal wall-footprint to mapped parcel segment",
+      "scope": "site"
+    },
+    {
+      "id": "house-right-boundary",
+      "feature": "house",
+      "kind": "clearance",
+      "value": 4.275690759750205,
+      "a": [
+        5.38189183,
+        15.61610209,
+        37.04970600061391
+      ],
+      "b": [
+        1.1166869773047368,
+        15.91536625016301,
+        37.04970600061391
+      ],
+      "lineA": [
+        5.38189183,
+        15.61610209,
+        37.04970600061391
+      ],
+      "lineB": [
+        1.1166869773047368,
+        15.91536625016301,
+        37.04970600061391
+      ],
+      "anchor": [
+        3.2492894036523685,
+        15.765734170081505,
+        37.12970600061391
+      ],
+      "text": "≈ 4.28 m",
+      "sceneText": null,
+      "planText": "≈ 4.28 m",
+      "priority": 3,
+      "description": "House footprint → right plot edge",
+      "datum": "shortest horizontal wall-footprint to mapped parcel segment",
+      "scope": "site"
+    },
+    {
+      "id": "house-rear-boundary",
+      "feature": "house",
+      "kind": "clearance",
+      "value": 31.007892307897553,
+      "a": [
+        15.87053148,
+        14.96707343,
+        37.99226512505707
+      ],
+      "b": [
+        18.712954385424595,
+        45.844411679999624,
+        37.99226512505707
+      ],
+      "lineA": [
+        15.87053148,
+        14.96707343,
+        37.99226512505707
+      ],
+      "lineB": [
+        18.712954385424595,
+        45.844411679999624,
+        37.99226512505707
+      ],
+      "anchor": [
+        17.291742932712296,
+        30.40574255499981,
+        38.072265125057065
+      ],
+      "text": "≈ 31.01 m",
+      "sceneText": null,
+      "planText": "≈ 31.01 m",
+      "priority": 3,
+      "description": "House footprint → rear plot edge",
+      "datum": "shortest horizontal wall-footprint to mapped parcel segment",
+      "scope": "site"
+    },
+    {
+      "id": "house-wall-1",
+      "feature": "house",
+      "kind": "wall",
+      "value": 9.198141114491294,
+      "a": [
+        5.38189183,
+        15.61610209,
+        36.79
+      ],
+      "b": [
+        4.98360776,
+        6.42658797,
+        36.79
+      ],
+      "lineA": [
+        5.38189183,
+        15.61610209,
+        36.79
+      ],
+      "lineB": [
+        4.98360776,
+        6.42658797,
+        36.79
+      ],
+      "anchor": [
+        5.182749794999999,
+        11.021345029999999,
+        36.87
+      ],
+      "text": "9.20 m",
+      "sceneText": null,
+      "planText": "9.20 m",
+      "priority": 5,
+      "description": "House mapped wall segment 1",
+      "datum": "actual footprint edge; a mapped footprint can simplify facade recesses",
+      "scope": "site"
+    },
+    {
+      "id": "house-wall-2",
+      "feature": "house",
+      "kind": "wall",
+      "value": 13.420227271779071,
+      "a": [
+        4.98360776,
+        6.42658797,
+        36.79
+      ],
+      "b": [
+        18.37696025,
+        5.57770099,
+        36.79
+      ],
+      "lineA": [
+        4.98360776,
+        6.42658797,
+        36.79
+      ],
+      "lineB": [
+        18.37696025,
+        5.57770099,
+        36.79
+      ],
+      "anchor": [
+        11.680284005,
+        6.00214448,
+        36.87
+      ],
+      "text": "13.42 m",
+      "sceneText": null,
+      "planText": "13.42 m",
+      "priority": 5,
+      "description": "House mapped wall segment 2",
+      "datum": "actual footprint edge; a mapped footprint can simplify facade recesses",
+      "scope": "site"
+    },
+    {
+      "id": "house-wall-3",
+      "feature": "house",
+      "kind": "wall",
+      "value": 6.345533866403745,
+      "a": [
+        18.37696025,
+        5.57770099,
+        36.79
+      ],
+      "b": [
+        18.78083371,
+        11.91036917,
+        36.79
+      ],
+      "lineA": [
+        18.37696025,
+        5.57770099,
+        36.79
+      ],
+      "lineB": [
+        18.78083371,
+        11.91036917,
+        36.79
+      ],
+      "anchor": [
+        18.57889698,
+        8.74403508,
+        36.87
+      ],
+      "text": "6.35 m",
+      "sceneText": null,
+      "planText": "6.35 m",
+      "priority": 5,
+      "description": "House mapped wall segment 3",
+      "datum": "actual footprint edge; a mapped footprint can simplify facade recesses",
+      "scope": "site"
+    },
+    {
+      "id": "house-wall-4",
+      "feature": "house",
+      "kind": "wall",
+      "value": 3.0974182868065077,
+      "a": [
+        18.78083371,
+        11.91036917,
+        36.79
+      ],
+      "b": [
+        15.68414077,
+        11.97739811,
+        36.79
+      ],
+      "lineA": [
+        18.78083371,
+        11.91036917,
+        36.79
+      ],
+      "lineB": [
+        15.68414077,
+        11.97739811,
+        36.79
+      ],
+      "anchor": [
+        17.23248724,
+        11.94388364,
+        36.87
+      ],
+      "text": "3.10 m",
+      "sceneText": null,
+      "planText": "3.10 m",
+      "priority": 5,
+      "description": "House mapped wall segment 4",
+      "datum": "actual footprint edge; a mapped footprint can simplify facade recesses",
+      "scope": "site"
+    },
+    {
+      "id": "house-wall-5",
+      "feature": "house",
+      "kind": "wall",
+      "value": 2.995479930794297,
+      "a": [
+        15.68414077,
+        11.97739811,
+        36.79
+      ],
+      "b": [
+        15.87053148,
+        14.96707343,
+        36.79
+      ],
+      "lineA": [
+        15.68414077,
+        11.97739811,
+        36.79
+      ],
+      "lineB": [
+        15.87053148,
+        14.96707343,
+        36.79
+      ],
+      "anchor": [
+        15.777336125000001,
+        13.47223577,
+        36.87
+      ],
+      "text": "3.00 m",
+      "sceneText": null,
+      "planText": "3.00 m",
+      "priority": 5,
+      "description": "House mapped wall segment 5",
+      "datum": "actual footprint edge; a mapped footprint can simplify facade recesses",
+      "scope": "site"
+    },
+    {
+      "id": "house-wall-6",
+      "feature": "house",
+      "kind": "wall",
+      "value": 10.508701152333408,
+      "a": [
+        15.87053148,
+        14.96707343,
+        36.79
+      ],
+      "b": [
+        5.38189183,
+        15.61610209,
+        36.79
+      ],
+      "lineA": [
+        15.87053148,
+        14.96707343,
+        36.79
+      ],
+      "lineB": [
+        5.38189183,
+        15.61610209,
+        36.79
+      ],
+      "anchor": [
+        10.626211655,
+        15.291587759999999,
+        36.87
+      ],
+      "text": "10.51 m",
+      "sceneText": null,
+      "planText": "10.51 m",
+      "priority": 5,
+      "description": "House mapped wall segment 6",
+      "datum": "actual footprint edge; a mapped footprint can simplify facade recesses",
+      "scope": "site"
+    },
+    {
+      "id": "building-1-width",
+      "feature": "building-1",
+      "kind": "width",
+      "value": 14.667875550764549,
+      "a": [
+        -0.6532143824074226,
+        18.539359825683334,
+        47.85
+      ],
+      "b": [
+        -15.292331330000001,
+        19.45741656,
+        47.85
+      ],
+      "lineA": [
+        -0.6532143824074226,
+        18.539359825683334,
+        47.85
+      ],
+      "lineB": [
+        -15.292331330000001,
+        19.45741656,
+        47.85
+      ],
+      "anchor": [
+        -7.972772856203712,
+        18.998388192841666,
+        47.93
+      ],
+      "text": "14.67 m",
+      "sceneText": "Right neighbour · NE 14.7 × 11.8 m",
+      "planText": "14.67 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B1",
+      "groupLabel": "Right neighbour · NE",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Right neighbour · NE footprint envelope long span"
+    },
+    {
+      "id": "building-1-length",
+      "feature": "building-1",
+      "kind": "length",
+      "value": 11.799063774784768,
+      "a": [
+        -15.292331330000001,
+        19.45741656,
+        47.85
+      ],
+      "b": [
+        -16.03083022982932,
+        7.681486646129543,
+        47.85
+      ],
+      "lineA": [
+        -15.292331330000001,
+        19.45741656,
+        47.85
+      ],
+      "lineB": [
+        -16.03083022982932,
+        7.681486646129543,
+        47.85
+      ],
+      "anchor": [
+        -15.661580779914662,
+        13.56945160306477,
+        47.93
+      ],
+      "text": "11.80 m",
+      "sceneText": null,
+      "planText": "11.80 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B1",
+      "groupLabel": "Right neighbour · NE",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Right neighbour · NE footprint envelope short span"
+    },
+    {
+      "id": "building-1-roof-height",
+      "feature": "building-1",
+      "kind": "height",
+      "value": 11.730000000000004,
+      "a": [
+        -0.7400480235846985,
+        12.681232531529975,
+        35.94
+      ],
+      "b": [
+        -0.7400480235846985,
+        12.681232531529975,
+        47.67
+      ],
+      "lineA": [
+        -0.7400480235846985,
+        12.681232531529975,
+        35.94
+      ],
+      "lineB": [
+        -0.7400480235846985,
+        12.681232531529975,
+        47.67
+      ],
+      "anchor": [
+        -0.7400480235846985,
+        12.681232531529975,
+        47.99
+      ],
+      "text": "11.73 m",
+      "sceneText": "Right neighbour · NE h 11.7 m",
+      "planText": "roof h 11.73 m",
+      "planAnchor": [
+        -0.7400480235846985,
+        12.681232531529975
+      ],
+      "priority": 2,
+      "scope": "context",
+      "groupKey": "B1",
+      "groupLabel": "Right neighbour · NE",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "fixed building base to maximum roof envelope; LiDAR roof envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Right neighbour · NE maximum modeled roof height above building base"
+    },
+    {
+      "id": "building-1-footprint-area",
+      "feature": "building-1",
+      "kind": "area",
+      "value": 164.5235499494829,
+      "unit": "m²",
+      "a": [
+        -8.342022306118372,
+        13.11042323590644,
+        47.870000000000005
+      ],
+      "b": [
+        -8.342022306118372,
+        13.11042323590644,
+        47.870000000000005
+      ],
+      "lineA": [
+        -8.342022306118372,
+        13.11042323590644,
+        47.870000000000005
+      ],
+      "lineB": [
+        -8.342022306118372,
+        13.11042323590644,
+        47.870000000000005
+      ],
+      "anchor": [
+        -8.342022306118372,
+        13.11042323590644,
+        47.870000000000005
+      ],
+      "planAnchor": [
+        -8.342022306118372,
+        13.11042323590644
+      ],
+      "text": "164.52 m²",
+      "planText": "164.52 m²",
+      "sceneText": null,
+      "priority": 5,
+      "scope": "context",
+      "groupKey": "B1",
+      "groupLabel": "Right neighbour · NE",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "polygon area, excluding empty parts of the enclosing rectangle; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Right neighbour · NE actual footprint area"
+    },
+    {
+      "id": "building-1-plot-gap",
+      "feature": "building-1",
+      "kind": "clearance",
+      "value": 1.9057918691929203,
+      "a": [
+        -1.01960284,
+        12.69701558,
+        37.01855999985524
+      ],
+      "b": [
+        0.8815151747143544,
+        12.563625389916929,
+        37.01855999985524
+      ],
+      "lineA": [
+        -1.01960284,
+        12.69701558,
+        37.01855999985524
+      ],
+      "lineB": [
+        0.8815151747143544,
+        12.563625389916929,
+        37.01855999985524
+      ],
+      "anchor": [
+        -0.06904383264282277,
+        12.630320484958464,
+        37.09855999985524
+      ],
+      "text": "≈ 1.91 m",
+      "sceneText": "Right neighbour · NE ↔ plot 1.91 m",
+      "planText": "≈ 1.91 m",
+      "priority": 2,
+      "description": "Right neighbour · NE → nearest plot edge",
+      "datum": "shortest horizontal mapped building-footprint to actual parcel segment; not distance from the viewer",
+      "scope": "context",
+      "groupKey": "BP1"
+    },
+    {
+      "id": "building-1-house-gap",
+      "feature": "building-1",
+      "kind": "clearance",
+      "value": 6.269092774880088,
+      "a": [
+        5.243610113276884,
+        12.425560755105751,
+        37.26672912035995
+      ],
+      "b": [
+        -1.01960284,
+        12.69701558,
+        37.26672912035995
+      ],
+      "lineA": [
+        5.243610113276884,
+        12.425560755105751,
+        37.26672912035995
+      ],
+      "lineB": [
+        -1.01960284,
+        12.69701558,
+        37.26672912035995
+      ],
+      "anchor": [
+        2.112003636638442,
+        12.561288167552876,
+        37.346729120359946
+      ],
+      "text": "≈ 6.27 m",
+      "sceneText": null,
+      "planText": "≈ 6.27 m",
+      "priority": 5,
+      "description": "House → Right neighbour · NE",
+      "datum": "shortest horizontal footprint-to-footprint gap",
+      "scope": "context",
+      "groupKey": "BH1"
+    },
+    {
+      "id": "building-2-width",
+      "feature": "building-2",
+      "kind": "width",
+      "value": 14.386623016951626,
+      "a": [
+        40.67249476897768,
+        16.567346432015604,
+        49.74
+      ],
+      "b": [
+        26.3214294,
+        17.578209730000005,
+        49.74
+      ],
+      "lineA": [
+        40.67249476897768,
+        16.567346432015604,
+        49.74
+      ],
+      "lineB": [
+        26.3214294,
+        17.578209730000005,
+        49.74
+      ],
+      "anchor": [
+        33.49696208448884,
+        17.072778081007804,
+        49.82
+      ],
+      "text": "14.39 m",
+      "sceneText": "Left neighbour · SW 14.4 × 9.6 m",
+      "planText": "14.39 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B2",
+      "groupLabel": "Left neighbour · SW",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Left neighbour · SW footprint envelope long span"
+    },
+    {
+      "id": "building-2-length",
+      "feature": "building-2",
+      "kind": "length",
+      "value": 9.577635533106825,
+      "a": [
+        26.3214294,
+        17.578209730000005,
+        49.74
+      ],
+      "b": [
+        25.648465339533477,
+        8.024246061534917,
+        49.74
+      ],
+      "lineA": [
+        26.3214294,
+        17.578209730000005,
+        49.74
+      ],
+      "lineB": [
+        25.648465339533477,
+        8.024246061534917,
+        49.74
+      ],
+      "anchor": [
+        25.984947369766736,
+        12.801227895767461,
+        49.82
+      ],
+      "text": "9.58 m",
+      "sceneText": null,
+      "planText": "9.58 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B2",
+      "groupLabel": "Left neighbour · SW",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Left neighbour · SW footprint envelope short span"
+    },
+    {
+      "id": "building-2-roof-height",
+      "feature": "building-2",
+      "kind": "height",
+      "value": 12.630000000000003,
+      "a": [
+        25.529052828532972,
+        7.932713911830818,
+        36.93
+      ],
+      "b": [
+        25.529052828532972,
+        7.932713911830818,
+        49.56
+      ],
+      "lineA": [
+        25.529052828532972,
+        7.932713911830818,
+        36.93
+      ],
+      "lineB": [
+        25.529052828532972,
+        7.932713911830818,
+        49.56
+      ],
+      "anchor": [
+        25.529052828532972,
+        7.932713911830818,
+        49.88
+      ],
+      "text": "12.63 m",
+      "sceneText": "Left neighbour · SW h 12.6 m",
+      "planText": "roof h 12.63 m",
+      "planAnchor": [
+        25.529052828532972,
+        7.932713911830818
+      ],
+      "priority": 2,
+      "scope": "context",
+      "groupKey": "B2",
+      "groupLabel": "Left neighbour · SW",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "fixed building base to maximum roof envelope; LiDAR roof envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Left neighbour · SW maximum modeled roof height above building base"
+    },
+    {
+      "id": "building-2-footprint-area",
+      "feature": "building-2",
+      "kind": "area",
+      "value": 124.34214996904493,
+      "unit": "m²",
+      "a": [
+        33.16048005425558,
+        12.29579624677526,
+        49.760000000000005
+      ],
+      "b": [
+        33.16048005425558,
+        12.29579624677526,
+        49.760000000000005
+      ],
+      "lineA": [
+        33.16048005425558,
+        12.29579624677526,
+        49.760000000000005
+      ],
+      "lineB": [
+        33.16048005425558,
+        12.29579624677526,
+        49.760000000000005
+      ],
+      "anchor": [
+        33.16048005425558,
+        12.29579624677526,
+        49.760000000000005
+      ],
+      "planAnchor": [
+        33.16048005425558,
+        12.29579624677526
+      ],
+      "text": "124.34 m²",
+      "planText": "124.34 m²",
+      "sceneText": null,
+      "priority": 5,
+      "scope": "context",
+      "groupKey": "B2",
+      "groupLabel": "Left neighbour · SW",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "polygon area, excluding empty parts of the enclosing rectangle; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Left neighbour · SW actual footprint area"
+    },
+    {
+      "id": "building-2-plot-gap",
+      "feature": "building-2",
+      "kind": "clearance",
+      "value": 3.436211784290237,
+      "a": [
+        25.7721298,
+        8.07168724,
+        37.99689510274315
+      ],
+      "b": [
+        22.338423156331743,
+        7.940499924593453,
+        37.99689510274315
+      ],
+      "lineA": [
+        25.7721298,
+        8.07168724,
+        37.99689510274315
+      ],
+      "lineB": [
+        22.338423156331743,
+        7.940499924593453,
+        37.99689510274315
+      ],
+      "anchor": [
+        24.055276478165872,
+        8.006093582296726,
+        38.07689510274315
+      ],
+      "text": "≈ 3.44 m",
+      "sceneText": "Left neighbour · SW ↔ plot 3.44 m",
+      "planText": "≈ 3.44 m",
+      "priority": 2,
+      "description": "Left neighbour · SW → nearest plot edge",
+      "datum": "shortest horizontal mapped building-footprint to actual parcel segment; not distance from the viewer",
+      "scope": "context",
+      "groupKey": "BP2"
+    },
+    {
+      "id": "building-2-house-gap",
+      "feature": "building-2",
+      "kind": "clearance",
+      "value": 7.2010892117457415,
+      "a": [
+        18.78083371,
+        11.91036917,
+        37.782571727951726
+      ],
+      "b": [
+        25.969931861553796,
+        11.494973451622094,
+        37.782571727951726
+      ],
+      "lineA": [
+        18.78083371,
+        11.91036917,
+        37.782571727951726
+      ],
+      "lineB": [
+        25.969931861553796,
+        11.494973451622094,
+        37.782571727951726
+      ],
+      "anchor": [
+        22.3753827857769,
+        11.702671310811047,
+        37.862571727951725
+      ],
+      "text": "≈ 7.20 m",
+      "sceneText": null,
+      "planText": "≈ 7.20 m",
+      "priority": 5,
+      "description": "House → Left neighbour · SW",
+      "datum": "shortest horizontal footprint-to-footprint gap",
+      "scope": "context",
+      "groupKey": "BH2"
+    },
+    {
+      "id": "building-3-width",
+      "feature": "building-3",
+      "kind": "width",
+      "value": 20.432331550277404,
+      "a": [
+        47.38234353556479,
+        -21.38608152984935,
+        50.39
+      ],
+      "b": [
+        26.95932798442587,
+        -22.00301619283978,
+        50.39
+      ],
+      "lineA": [
+        47.38234353556479,
+        -21.38608152984935,
+        50.39
+      ],
+      "lineB": [
+        26.95932798442587,
+        -22.00301619283978,
+        50.39
+      ],
+      "anchor": [
+        37.17083575999533,
+        -21.694548861344565,
+        50.47
+      ],
+      "text": "20.43 m",
+      "sceneText": "Across Jaśkowa Dolina · S 20.4 × 9.0 m",
+      "planText": "20.43 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B3",
+      "groupLabel": "Across Jaśkowa Dolina · S",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Across Jaśkowa Dolina · S footprint envelope long span"
+    },
+    {
+      "id": "building-3-length",
+      "feature": "building-3",
+      "kind": "length",
+      "value": 8.960346273352577,
+      "a": [
+        26.95932798442587,
+        -22.00301619283978,
+        50.39
+      ],
+      "b": [
+        27.22987705,
+        -30.959277050000004,
+        50.39
+      ],
+      "lineA": [
+        26.95932798442587,
+        -22.00301619283978,
+        50.39
+      ],
+      "lineB": [
+        27.22987705,
+        -30.959277050000004,
+        50.39
+      ],
+      "anchor": [
+        27.094602517212934,
+        -26.481146621419892,
+        50.47
+      ],
+      "text": "8.96 m",
+      "sceneText": null,
+      "planText": "8.96 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B3",
+      "groupLabel": "Across Jaśkowa Dolina · S",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Across Jaśkowa Dolina · S footprint envelope short span"
+    },
+    {
+      "id": "building-3-roof-height",
+      "feature": "building-3",
+      "kind": "height",
+      "value": 12.560000000000002,
+      "a": [
+        26.83681355267333,
+        -21.89293746790943,
+        37.65
+      ],
+      "b": [
+        26.83681355267333,
+        -21.89293746790943,
+        50.21
+      ],
+      "lineA": [
+        26.83681355267333,
+        -21.89293746790943,
+        37.65
+      ],
+      "lineB": [
+        26.83681355267333,
+        -21.89293746790943,
+        50.21
+      ],
+      "anchor": [
+        26.83681355267333,
+        -21.89293746790943,
+        50.53
+      ],
+      "text": "12.56 m",
+      "sceneText": "Across Jaśkowa Dolina · S h 12.6 m",
+      "planText": "roof h 12.56 m",
+      "planAnchor": [
+        26.83681355267333,
+        -21.89293746790943
+      ],
+      "priority": 2,
+      "scope": "context",
+      "groupKey": "B3",
+      "groupLabel": "Across Jaśkowa Dolina · S",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "fixed building base to maximum roof envelope; LiDAR roof envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Across Jaśkowa Dolina · S maximum modeled roof height above building base"
+    },
+    {
+      "id": "building-3-footprint-area",
+      "feature": "building-3",
+      "kind": "area",
+      "value": 177.547100006836,
+      "unit": "m²",
+      "a": [
+        37.3061102927824,
+        -26.172679289924677,
+        50.410000000000004
+      ],
+      "b": [
+        37.3061102927824,
+        -26.172679289924677,
+        50.410000000000004
+      ],
+      "lineA": [
+        37.3061102927824,
+        -26.172679289924677,
+        50.410000000000004
+      ],
+      "lineB": [
+        37.3061102927824,
+        -26.172679289924677,
+        50.410000000000004
+      ],
+      "anchor": [
+        37.3061102927824,
+        -26.172679289924677,
+        50.410000000000004
+      ],
+      "planAnchor": [
+        37.3061102927824,
+        -26.172679289924677
+      ],
+      "text": "177.55 m²",
+      "planText": "177.55 m²",
+      "sceneText": null,
+      "priority": 5,
+      "scope": "context",
+      "groupKey": "B3",
+      "groupLabel": "Across Jaśkowa Dolina · S",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "polygon area, excluding empty parts of the enclosing rectangle; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Across Jaśkowa Dolina · S actual footprint area"
+    },
+    {
+      "id": "building-3-plot-gap",
+      "feature": "building-3",
+      "kind": "clearance",
+      "value": 22.445287841854064,
+      "a": [
+        27.09599404,
+        -21.99888781,
+        37.624672227021726
+      ],
+      "b": [
+        22.64179586,
+        0,
+        37.624672227021726
+      ],
+      "lineA": [
+        27.09599404,
+        -21.99888781,
+        37.624672227021726
+      ],
+      "lineB": [
+        22.64179586,
+        0,
+        37.624672227021726
+      ],
+      "anchor": [
+        24.868894949999998,
+        -10.999443905,
+        37.704672227021724
+      ],
+      "text": "≈ 22.45 m",
+      "sceneText": "Across Jaśkowa Dolina · S ↔ plot 22.45 m",
+      "planText": "≈ 22.45 m",
+      "priority": 2,
+      "description": "Across Jaśkowa Dolina · S → nearest plot edge",
+      "datum": "shortest horizontal mapped building-footprint to actual parcel segment; not distance from the viewer",
+      "scope": "context",
+      "groupKey": "BP3"
+    },
+    {
+      "id": "building-3-house-gap",
+      "feature": "building-3",
+      "kind": "clearance",
+      "value": 28.922133394261344,
+      "a": [
+        18.37696025,
+        5.57770099,
+        37.57719999992522
+      ],
+      "b": [
+        27.09599404,
+        -21.99888781,
+        37.57719999992522
+      ],
+      "lineA": [
+        18.37696025,
+        5.57770099,
+        37.57719999992522
+      ],
+      "lineB": [
+        27.09599404,
+        -21.99888781,
+        37.57719999992522
+      ],
+      "anchor": [
+        22.736477145000002,
+        -8.21059341,
+        37.65719999992522
+      ],
+      "text": "≈ 28.92 m",
+      "sceneText": null,
+      "planText": "≈ 28.92 m",
+      "priority": 5,
+      "description": "House → Across Jaśkowa Dolina · S",
+      "datum": "shortest horizontal footprint-to-footprint gap",
+      "scope": "context",
+      "groupKey": "BH3"
+    },
+    {
+      "id": "building-4-width",
+      "feature": "building-4",
+      "kind": "width",
+      "value": 31.113610608299798,
+      "a": [
+        -37.833346921900834,
+        -52.52574670124763,
+        64.51
+      ],
+      "b": [
+        -39.604517341714896,
+        -21.462589739520745,
+        64.51
+      ],
+      "lineA": [
+        -37.833346921900834,
+        -52.52574670124763,
+        64.51
+      ],
+      "lineB": [
+        -39.604517341714896,
+        -21.462589739520745,
+        64.51
+      ],
+      "anchor": [
+        -38.71893213180786,
+        -36.99416822038418,
+        64.59
+      ],
+      "text": "31.11 m",
+      "sceneText": "Across Jaśkowa Dolina · E 31.1 × 28.6 m",
+      "planText": "31.11 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B4",
+      "groupLabel": "Across Jaśkowa Dolina · E",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Across Jaśkowa Dolina · E footprint envelope long span"
+    },
+    {
+      "id": "building-4-length",
+      "feature": "building-4",
+      "kind": "length",
+      "value": 28.551988733810063,
+      "a": [
+        -39.604517341714896,
+        -21.462589739520745,
+        64.51
+      ],
+      "b": [
+        -11.098828343627092,
+        -19.837241961378314,
+        64.51
+      ],
+      "lineA": [
+        -39.604517341714896,
+        -21.462589739520745,
+        64.51
+      ],
+      "lineB": [
+        -11.098828343627092,
+        -19.837241961378314,
+        64.51
+      ],
+      "anchor": [
+        -25.351672842670993,
+        -20.64991585044953,
+        64.59
+      ],
+      "text": "28.55 m",
+      "sceneText": null,
+      "planText": "28.55 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B4",
+      "groupLabel": "Across Jaśkowa Dolina · E",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Across Jaśkowa Dolina · E footprint envelope short span"
+    },
+    {
+      "id": "building-4-roof-height",
+      "feature": "building-4",
+      "kind": "height",
+      "value": 28.989999999999995,
+      "a": [
+        -13.762952209394376,
+        -19.854934607866934,
+        35.34
+      ],
+      "b": [
+        -13.762952209394376,
+        -19.854934607866934,
+        64.33
+      ],
+      "lineA": [
+        -13.762952209394376,
+        -19.854934607866934,
+        35.34
+      ],
+      "lineB": [
+        -13.762952209394376,
+        -19.854934607866934,
+        64.33
+      ],
+      "anchor": [
+        -13.762952209394376,
+        -19.854934607866934,
+        64.64999999999999
+      ],
+      "text": "28.99 m",
+      "sceneText": "Across Jaśkowa Dolina · E h 29.0 m",
+      "planText": "roof h 28.99 m",
+      "planAnchor": [
+        -13.762952209394376,
+        -19.854934607866934
+      ],
+      "priority": 2,
+      "scope": "context",
+      "groupKey": "B4",
+      "groupLabel": "Across Jaśkowa Dolina · E",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "fixed building base to maximum roof envelope; LiDAR roof envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Across Jaśkowa Dolina · E maximum modeled roof height above building base"
+    },
+    {
+      "id": "building-4-footprint-area",
+      "feature": "building-4",
+      "kind": "area",
+      "value": 696.6519999361581,
+      "unit": "m²",
+      "a": [
+        -24.466087632763962,
+        -36.18149433131297,
+        64.53
+      ],
+      "b": [
+        -24.466087632763962,
+        -36.18149433131297,
+        64.53
+      ],
+      "lineA": [
+        -24.466087632763962,
+        -36.18149433131297,
+        64.53
+      ],
+      "lineB": [
+        -24.466087632763962,
+        -36.18149433131297,
+        64.53
+      ],
+      "anchor": [
+        -24.466087632763962,
+        -36.18149433131297,
+        64.53
+      ],
+      "planAnchor": [
+        -24.466087632763962,
+        -36.18149433131297
+      ],
+      "text": "696.65 m²",
+      "planText": "696.65 m²",
+      "sceneText": null,
+      "priority": 5,
+      "scope": "context",
+      "groupKey": "B4",
+      "groupLabel": "Across Jaśkowa Dolina · E",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "polygon area, excluding empty parts of the enclosing rectangle; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Across Jaśkowa Dolina · E actual footprint area"
+    },
+    {
+      "id": "building-4-plot-gap",
+      "feature": "building-4",
+      "kind": "clearance",
+      "value": 24.438493592971167,
+      "a": [
+        -13.91646402,
+        -20.08910148,
+        36.93914598208561
+      ],
+      "b": [
+        0,
+        0,
+        36.93914598208561
+      ],
+      "lineA": [
+        -13.91646402,
+        -20.08910148,
+        36.93914598208561
+      ],
+      "lineB": [
+        0,
+        0,
+        36.93914598208561
+      ],
+      "anchor": [
+        -6.95823201,
+        -10.04455074,
+        37.01914598208561
+      ],
+      "text": "≈ 24.44 m",
+      "sceneText": "Across Jaśkowa Dolina · E ↔ plot 24.44 m",
+      "planText": "≈ 24.44 m",
+      "priority": 2,
+      "description": "Across Jaśkowa Dolina · E → nearest plot edge",
+      "datum": "shortest horizontal mapped building-footprint to actual parcel segment; not distance from the viewer",
+      "scope": "context",
+      "groupKey": "BP4"
+    },
+    {
+      "id": "building-4-house-gap",
+      "feature": "building-4",
+      "kind": "clearance",
+      "value": 32.56216363047753,
+      "a": [
+        4.98360776,
+        6.42658797,
+        37.108559999648264
+      ],
+      "b": [
+        -13.91646402,
+        -20.08910148,
+        37.108559999648264
+      ],
+      "lineA": [
+        4.98360776,
+        6.42658797,
+        37.108559999648264
+      ],
+      "lineB": [
+        -13.91646402,
+        -20.08910148,
+        37.108559999648264
+      ],
+      "anchor": [
+        -4.46642813,
+        -6.831256755,
+        37.18855999964826
+      ],
+      "text": "≈ 32.56 m",
+      "sceneText": null,
+      "planText": "≈ 32.56 m",
+      "priority": 5,
+      "description": "House → Across Jaśkowa Dolina · E",
+      "datum": "shortest horizontal footprint-to-footprint gap",
+      "scope": "context",
+      "groupKey": "BH4"
+    },
+    {
+      "id": "building-5-width",
+      "feature": "building-5",
+      "kind": "width",
+      "value": 19.119591208399452,
+      "a": [
+        -28.1784553298568,
+        26.45503693856783,
+        52.92
+      ],
+      "b": [
+        -28.195385223502623,
+        7.335453225656955,
+        52.92
+      ],
+      "lineA": [
+        -28.1784553298568,
+        26.45503693856783,
+        52.92
+      ],
+      "lineB": [
+        -28.195385223502623,
+        7.335453225656955,
+        52.92
+      ],
+      "anchor": [
+        -28.18692027667971,
+        16.895245082112393,
+        53
+      ],
+      "text": "19.12 m",
+      "sceneText": "Further right neighbour · NE 19.1 × 14.2 m",
+      "planText": "19.12 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B5",
+      "groupLabel": "Further right neighbour · NE",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Further right neighbour · NE footprint envelope long span"
+    },
+    {
+      "id": "building-5-length",
+      "feature": "building-5",
+      "kind": "length",
+      "value": 14.164077406934574,
+      "a": [
+        -28.195385223502623,
+        7.335453225656955,
+        52.92
+      ],
+      "b": [
+        -42.35945707766783,
+        7.347995142556583,
+        52.92
+      ],
+      "lineA": [
+        -28.195385223502623,
+        7.335453225656955,
+        52.92
+      ],
+      "lineB": [
+        -42.35945707766783,
+        7.347995142556583,
+        52.92
+      ],
+      "anchor": [
+        -35.277421150585226,
+        7.341724184106768,
+        53
+      ],
+      "text": "14.16 m",
+      "sceneText": null,
+      "planText": "14.16 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B5",
+      "groupLabel": "Further right neighbour · NE",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Further right neighbour · NE footprint envelope short span"
+    },
+    {
+      "id": "building-5-roof-height",
+      "feature": "building-5",
+      "kind": "height",
+      "value": 16.800000000000004,
+      "a": [
+        -27.926965833782077,
+        14.158409068710275,
+        35.94
+      ],
+      "b": [
+        -27.926965833782077,
+        14.158409068710275,
+        52.74
+      ],
+      "lineA": [
+        -27.926965833782077,
+        14.158409068710275,
+        35.94
+      ],
+      "lineB": [
+        -27.926965833782077,
+        14.158409068710275,
+        52.74
+      ],
+      "anchor": [
+        -27.926965833782077,
+        14.158409068710275,
+        53.06
+      ],
+      "text": "16.80 m",
+      "sceneText": "Further right neighbour · NE h 16.8 m",
+      "planText": "roof h 16.80 m",
+      "planAnchor": [
+        -27.926965833782077,
+        14.158409068710275
+      ],
+      "priority": 2,
+      "scope": "context",
+      "groupKey": "B5",
+      "groupLabel": "Further right neighbour · NE",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "fixed building base to maximum roof envelope; LiDAR roof envelope; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Further right neighbour · NE maximum modeled roof height above building base"
+    },
+    {
+      "id": "building-5-footprint-area",
+      "feature": "building-5",
+      "kind": "area",
+      "value": 214.04540002591733,
+      "unit": "m²",
+      "a": [
+        -35.268956203762315,
+        16.901516040562207,
+        52.940000000000005
+      ],
+      "b": [
+        -35.268956203762315,
+        16.901516040562207,
+        52.940000000000005
+      ],
+      "lineA": [
+        -35.268956203762315,
+        16.901516040562207,
+        52.940000000000005
+      ],
+      "lineB": [
+        -35.268956203762315,
+        16.901516040562207,
+        52.940000000000005
+      ],
+      "anchor": [
+        -35.268956203762315,
+        16.901516040562207,
+        52.940000000000005
+      ],
+      "planAnchor": [
+        -35.268956203762315,
+        16.901516040562207
+      ],
+      "text": "214.05 m²",
+      "planText": "214.05 m²",
+      "sceneText": null,
+      "priority": 5,
+      "scope": "context",
+      "groupKey": "B5",
+      "groupLabel": "Further right neighbour · NE",
+      "groupType": "building",
+      "source": "2024 GUGiK LiDAR + LoD1 footprint",
+      "heightBasis": "LiDAR roof envelope",
+      "adjusted": false,
+      "datum": "polygon area, excluding empty parts of the enclosing rectangle; 2024 GUGiK LiDAR + LoD1 footprint",
+      "description": "Further right neighbour · NE actual footprint area"
+    },
+    {
+      "id": "building-5-plot-gap",
+      "feature": "building-5",
+      "kind": "clearance",
+      "value": 29.117958637534205,
+      "a": [
+        -28.1892569,
+        14.25640599,
+        37.02882170052151
+      ],
+      "b": [
+        0.857291473074226,
+        12.218381743870445,
+        37.02882170052151
+      ],
+      "lineA": [
+        -28.1892569,
+        14.25640599,
+        37.02882170052151
+      ],
+      "lineB": [
+        0.857291473074226,
+        12.218381743870445,
+        37.02882170052151
+      ],
+      "anchor": [
+        -13.665982713462887,
+        13.237393866935221,
+        37.10882170052151
+      ],
+      "text": "≈ 29.12 m",
+      "sceneText": "Further right neighbour · NE ↔ plot 29.12 m",
+      "planText": "≈ 29.12 m",
+      "priority": 2,
+      "description": "Further right neighbour · NE → nearest plot edge",
+      "datum": "shortest horizontal mapped building-footprint to actual parcel segment; not distance from the viewer",
+      "scope": "context",
+      "groupKey": "BP5"
+    },
+    {
+      "id": "building-5-house-gap",
+      "feature": "building-5",
+      "kind": "clearance",
+      "value": 33.48078662297364,
+      "a": [
+        5.260127882301122,
+        12.806671331984049,
+        37.27656444598259
+      ],
+      "b": [
+        -28.1892569,
+        14.25640599,
+        37.27656444598259
+      ],
+      "lineA": [
+        5.260127882301122,
+        12.806671331984049,
+        37.27656444598259
+      ],
+      "lineB": [
+        -28.1892569,
+        14.25640599,
+        37.27656444598259
+      ],
+      "anchor": [
+        -11.464564508849438,
+        13.531538660992023,
+        37.356564445982585
+      ],
+      "text": "≈ 33.48 m",
+      "sceneText": null,
+      "planText": "≈ 33.48 m",
+      "priority": 5,
+      "description": "House → Further right neighbour · NE",
+      "datum": "shortest horizontal footprint-to-footprint gap",
+      "scope": "context",
+      "groupKey": "BH5"
+    },
+    {
+      "id": "building-100-width",
+      "feature": "building-100",
+      "kind": "width",
+      "value": 15.973650598271558,
+      "a": [
+        52.90029314370318,
+        43.842406533883036,
+        46.089999999999996
+      ],
+      "b": [
+        68.81748528949949,
+        42.50057657838877,
+        46.089999999999996
+      ],
+      "lineA": [
+        52.90029314370318,
+        43.842406533883036,
+        46.089999999999996
+      ],
+      "lineB": [
+        68.81748528949949,
+        42.50057657838877,
+        46.089999999999996
+      ],
+      "anchor": [
+        60.858889216601334,
+        43.171491556135905,
+        46.169999999999995
+      ],
+      "text": "15.97 m",
+      "sceneText": null,
+      "planText": "15.97 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B100",
+      "groupLabel": "Mapped neighbour · WSW · 57 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LoD1 median roof",
+      "description": "Mapped neighbour · WSW · 57 m footprint envelope long span"
+    },
+    {
+      "id": "building-100-length",
+      "feature": "building-100",
+      "kind": "length",
+      "value": 9.082438829455421,
+      "a": [
+        68.81748528949949,
+        42.50057657838877,
+        46.089999999999996
+      ],
+      "b": [
+        68.05453580495109,
+        33.450239392690825,
+        46.089999999999996
+      ],
+      "lineA": [
+        68.81748528949949,
+        42.50057657838877,
+        46.089999999999996
+      ],
+      "lineB": [
+        68.05453580495109,
+        33.450239392690825,
+        46.089999999999996
+      ],
+      "anchor": [
+        68.4360105472253,
+        37.975407985539796,
+        46.169999999999995
+      ],
+      "text": "9.08 m",
+      "sceneText": null,
+      "planText": "9.08 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B100",
+      "groupLabel": "Mapped neighbour · WSW · 57 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LoD1 median roof",
+      "description": "Mapped neighbour · WSW · 57 m footprint envelope short span"
+    },
+    {
+      "id": "building-100-roof-height",
+      "feature": "building-100",
+      "kind": "height",
+      "value": 8.979999999999997,
+      "a": [
+        51.99699138402111,
+        36.2469244438868,
+        36.93
+      ],
+      "b": [
+        51.99699138402111,
+        36.2469244438868,
+        45.91
+      ],
+      "lineA": [
+        51.99699138402111,
+        36.2469244438868,
+        36.93
+      ],
+      "lineB": [
+        51.99699138402111,
+        36.2469244438868,
+        45.91
+      ],
+      "anchor": [
+        51.99699138402111,
+        36.2469244438868,
+        46.23
+      ],
+      "text": "8.98 m",
+      "sceneText": "Building 100 h 9.0 m",
+      "planText": "roof h 8.98 m",
+      "planAnchor": [
+        51.99699138402111,
+        36.2469244438868
+      ],
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B100",
+      "groupLabel": "Mapped neighbour · WSW · 57 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "fixed building base to maximum roof envelope; LoD1 median roof; 2024 GUGiK LoD1 median roof",
+      "description": "Mapped neighbour · WSW · 57 m maximum modeled roof height above building base"
+    },
+    {
+      "id": "building-100-footprint-area",
+      "feature": "building-100",
+      "kind": "area",
+      "value": 127.00074997206843,
+      "unit": "m²",
+      "a": [
+        60.47741447432714,
+        38.646322963286934,
+        46.11
+      ],
+      "b": [
+        60.47741447432714,
+        38.646322963286934,
+        46.11
+      ],
+      "lineA": [
+        60.47741447432714,
+        38.646322963286934,
+        46.11
+      ],
+      "lineB": [
+        60.47741447432714,
+        38.646322963286934,
+        46.11
+      ],
+      "anchor": [
+        60.47741447432714,
+        38.646322963286934,
+        46.11
+      ],
+      "planAnchor": [
+        60.47741447432714,
+        38.646322963286934
+      ],
+      "text": "127.00 m²",
+      "planText": "127.00 m²",
+      "sceneText": null,
+      "priority": 5,
+      "scope": "context",
+      "groupKey": "B100",
+      "groupLabel": "Mapped neighbour · WSW · 57 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "polygon area, excluding empty parts of the enclosing rectangle; 2024 GUGiK LoD1 median roof",
+      "description": "Mapped neighbour · WSW · 57 m actual footprint area"
+    },
+    {
+      "id": "building-100-plot-gap",
+      "feature": "building-100",
+      "kind": "clearance",
+      "value": 30.97484972072054,
+      "a": [
+        52.26641508,
+        36.32315352,
+        38.064799999955575
+      ],
+      "b": [
+        21.31233374139588,
+        35.18906194331791,
+        38.064799999955575
+      ],
+      "lineA": [
+        52.26641508,
+        36.32315352,
+        38.064799999955575
+      ],
+      "lineB": [
+        21.31233374139588,
+        35.18906194331791,
+        38.064799999955575
+      ],
+      "anchor": [
+        36.78937441069794,
+        35.75610773165896,
+        38.14479999995557
+      ],
+      "text": "≈ 30.97 m",
+      "sceneText": null,
+      "planText": "≈ 30.97 m",
+      "priority": 4,
+      "description": "Mapped neighbour · WSW · 57 m → nearest plot edge",
+      "datum": "shortest horizontal mapped building-footprint to actual parcel segment; not distance from the viewer",
+      "scope": "context",
+      "groupKey": "BP100"
+    },
+    {
+      "id": "building-100-house-gap",
+      "feature": "building-100",
+      "kind": "clearance",
+      "value": 41.43993483834761,
+      "a": [
+        18.78083371,
+        11.91036917,
+        38.064799999955575
+      ],
+      "b": [
+        52.26641508,
+        36.32315352,
+        38.064799999955575
+      ],
+      "lineA": [
+        18.78083371,
+        11.91036917,
+        38.064799999955575
+      ],
+      "lineB": [
+        52.26641508,
+        36.32315352,
+        38.064799999955575
+      ],
+      "anchor": [
+        35.523624395,
+        24.116761345,
+        38.14479999995557
+      ],
+      "text": "≈ 41.44 m",
+      "sceneText": null,
+      "planText": "≈ 41.44 m",
+      "priority": 5,
+      "description": "House → Mapped neighbour · WSW · 57 m",
+      "datum": "shortest horizontal footprint-to-footprint gap",
+      "scope": "context",
+      "groupKey": "BH100"
+    },
+    {
+      "id": "building-101-width",
+      "feature": "building-101",
+      "kind": "width",
+      "value": 45.18676234006453,
+      "a": [
+        -10.034895612381426,
+        -46.17300955888156,
+        41.9
+      ],
+      "b": [
+        35.131550090000005,
+        -44.81813931000001,
+        41.9
+      ],
+      "lineA": [
+        -10.034895612381426,
+        -46.17300955888156,
+        41.9
+      ],
+      "lineB": [
+        35.131550090000005,
+        -44.81813931000001,
+        41.9
+      ],
+      "anchor": [
+        12.54832723880929,
+        -45.49557443444078,
+        41.98
+      ],
+      "text": "45.19 m",
+      "sceneText": null,
+      "planText": "45.19 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B101",
+      "groupLabel": "Across Jaśkowa Dolina · SE · 50 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LoD1 median roof",
+      "description": "Across Jaśkowa Dolina · SE · 50 m footprint envelope long span"
+    },
+    {
+      "id": "building-101-length",
+      "feature": "building-101",
+      "kind": "length",
+      "value": 12.53431329180375,
+      "a": [
+        35.131550090000005,
+        -44.81813931000001,
+        41.9
+      ],
+      "b": [
+        34.75572391238143,
+        -32.289461631118456,
+        41.9
+      ],
+      "lineA": [
+        35.131550090000005,
+        -44.81813931000001,
+        41.9
+      ],
+      "lineB": [
+        34.75572391238143,
+        -32.289461631118456,
+        41.9
+      ],
+      "anchor": [
+        34.943637001190716,
+        -38.55380047055923,
+        41.98
+      ],
+      "text": "12.53 m",
+      "sceneText": null,
+      "planText": "12.53 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B101",
+      "groupLabel": "Across Jaśkowa Dolina · SE · 50 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LoD1 median roof",
+      "description": "Across Jaśkowa Dolina · SE · 50 m footprint envelope short span"
+    },
+    {
+      "id": "building-101-roof-height",
+      "feature": "building-101",
+      "kind": "height",
+      "value": 3.75,
+      "a": [
+        18.89119825032982,
+        -32.65148428476791,
+        37.97
+      ],
+      "b": [
+        18.89119825032982,
+        -32.65148428476791,
+        41.72
+      ],
+      "lineA": [
+        18.89119825032982,
+        -32.65148428476791,
+        37.97
+      ],
+      "lineB": [
+        18.89119825032982,
+        -32.65148428476791,
+        41.72
+      ],
+      "anchor": [
+        18.89119825032982,
+        -32.65148428476791,
+        42.04
+      ],
+      "text": "3.75 m",
+      "sceneText": "Building 101 h 3.8 m",
+      "planText": "roof h 3.75 m",
+      "planAnchor": [
+        18.89119825032982,
+        -32.65148428476791
+      ],
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B101",
+      "groupLabel": "Across Jaśkowa Dolina · SE · 50 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "fixed building base to maximum roof envelope; LoD1 median roof; 2024 GUGiK LoD1 median roof",
+      "description": "Across Jaśkowa Dolina · SE · 50 m maximum modeled roof height above building base"
+    },
+    {
+      "id": "building-101-footprint-area",
+      "feature": "building-101",
+      "kind": "area",
+      "value": 475.9000000684606,
+      "unit": "m²",
+      "a": [
+        12.360414150000002,
+        -39.231235595,
+        41.92
+      ],
+      "b": [
+        12.360414150000002,
+        -39.231235595,
+        41.92
+      ],
+      "lineA": [
+        12.360414150000002,
+        -39.231235595,
+        41.92
+      ],
+      "lineB": [
+        12.360414150000002,
+        -39.231235595,
+        41.92
+      ],
+      "anchor": [
+        12.360414150000002,
+        -39.231235595,
+        41.92
+      ],
+      "planAnchor": [
+        12.360414150000002,
+        -39.231235595
+      ],
+      "text": "475.90 m²",
+      "planText": "475.90 m²",
+      "sceneText": null,
+      "priority": 5,
+      "scope": "context",
+      "groupKey": "B101",
+      "groupLabel": "Across Jaśkowa Dolina · SE · 50 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "polygon area, excluding empty parts of the enclosing rectangle; 2024 GUGiK LoD1 median roof",
+      "description": "Across Jaśkowa Dolina · SE · 50 m actual footprint area"
+    },
+    {
+      "id": "building-101-plot-gap",
+      "feature": "building-101",
+      "kind": "clearance",
+      "value": 32.85021228,
+      "a": [
+        18.69394921,
+        -32.85021228,
+        37.85220000019879
+      ],
+      "b": [
+        18.693949210000003,
+        0,
+        37.85220000019879
+      ],
+      "lineA": [
+        18.69394921,
+        -32.85021228,
+        37.85220000019879
+      ],
+      "lineB": [
+        18.693949210000003,
+        0,
+        37.85220000019879
+      ],
+      "anchor": [
+        18.69394921,
+        -16.42510614,
+        37.93220000019879
+      ],
+      "text": "≈ 32.85 m",
+      "sceneText": null,
+      "planText": "≈ 32.85 m",
+      "priority": 4,
+      "description": "Across Jaśkowa Dolina · SE · 50 m → nearest plot edge",
+      "datum": "shortest horizontal mapped building-footprint to actual parcel segment; not distance from the viewer",
+      "scope": "context",
+      "groupKey": "BP101"
+    },
+    {
+      "id": "building-101-house-gap",
+      "feature": "building-101",
+      "kind": "clearance",
+      "value": 38.42922065677893,
+      "a": [
+        18.37696025,
+        5.57770099,
+        37.85220000019879
+      ],
+      "b": [
+        18.69394921,
+        -32.85021228,
+        37.85220000019879
+      ],
+      "lineA": [
+        18.37696025,
+        5.57770099,
+        37.85220000019879
+      ],
+      "lineB": [
+        18.69394921,
+        -32.85021228,
+        37.85220000019879
+      ],
+      "anchor": [
+        18.535454729999998,
+        -13.636255645,
+        37.93220000019879
+      ],
+      "text": "≈ 38.43 m",
+      "sceneText": null,
+      "planText": "≈ 38.43 m",
+      "priority": 5,
+      "description": "House → Across Jaśkowa Dolina · SE · 50 m",
+      "datum": "shortest horizontal footprint-to-footprint gap",
+      "scope": "context",
+      "groupKey": "BH101"
+    },
+    {
+      "id": "building-102-width",
+      "feature": "building-102",
+      "kind": "width",
+      "value": 7.916062602442093,
+      "a": [
+        36.52455538000001,
+        -38.59232721000001,
+        41.32
+      ],
+      "b": [
+        36.21428546402742,
+        -30.682347456231692,
+        41.32
+      ],
+      "lineA": [
+        36.52455538000001,
+        -38.59232721000001,
+        41.32
+      ],
+      "lineB": [
+        36.21428546402742,
+        -30.682347456231692,
+        41.32
+      ],
+      "anchor": [
+        36.36942042201372,
+        -34.63733733311585,
+        41.4
+      ],
+      "text": "7.92 m",
+      "sceneText": null,
+      "planText": "7.92 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B102",
+      "groupLabel": "Across Jaśkowa Dolina · SSE · 53 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LoD1 median roof",
+      "description": "Across Jaśkowa Dolina · SSE · 53 m footprint envelope long span"
+    },
+    {
+      "id": "building-102-length",
+      "feature": "building-102",
+      "kind": "length",
+      "value": 4.650860126799544,
+      "a": [
+        36.21428546402742,
+        -30.682347456231692,
+        41.32
+      ],
+      "b": [
+        40.86157178402742,
+        -30.50005708623169,
+        41.32
+      ],
+      "lineA": [
+        36.21428546402742,
+        -30.682347456231692,
+        41.32
+      ],
+      "lineB": [
+        40.86157178402742,
+        -30.50005708623169,
+        41.32
+      ],
+      "anchor": [
+        38.537928624027415,
+        -30.59120227123169,
+        41.4
+      ],
+      "text": "4.65 m",
+      "sceneText": null,
+      "planText": "4.65 m",
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B102",
+      "groupLabel": "Across Jaśkowa Dolina · SSE · 53 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "minimum-area oriented footprint envelope; 2024 GUGiK LoD1 median roof",
+      "description": "Across Jaśkowa Dolina · SSE · 53 m footprint envelope short span"
+    },
+    {
+      "id": "building-102-roof-height",
+      "feature": "building-102",
+      "kind": "height",
+      "value": 2.9399999999999977,
+      "a": [
+        36.17963494271963,
+        -30.439147044992886,
+        38.2
+      ],
+      "b": [
+        36.17963494271963,
+        -30.439147044992886,
+        41.14
+      ],
+      "lineA": [
+        36.17963494271963,
+        -30.439147044992886,
+        38.2
+      ],
+      "lineB": [
+        36.17963494271963,
+        -30.439147044992886,
+        41.14
+      ],
+      "anchor": [
+        36.17963494271963,
+        -30.439147044992886,
+        41.46
+      ],
+      "text": "2.94 m",
+      "sceneText": "Building 102 h 2.9 m",
+      "planText": "roof h 2.94 m",
+      "planAnchor": [
+        36.17963494271963,
+        -30.439147044992886
+      ],
+      "priority": 4,
+      "scope": "context",
+      "groupKey": "B102",
+      "groupLabel": "Across Jaśkowa Dolina · SSE · 53 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "fixed building base to maximum roof envelope; LoD1 median roof; 2024 GUGiK LoD1 median roof",
+      "description": "Across Jaśkowa Dolina · SSE · 53 m maximum modeled roof height above building base"
+    },
+    {
+      "id": "building-102-footprint-area",
+      "feature": "building-102",
+      "kind": "area",
+      "value": 35.72334996530924,
+      "unit": "m²",
+      "a": [
+        38.693063582013714,
+        -34.54619214811584,
+        41.34
+      ],
+      "b": [
+        38.693063582013714,
+        -34.54619214811584,
+        41.34
+      ],
+      "lineA": [
+        38.693063582013714,
+        -34.54619214811584,
+        41.34
+      ],
+      "lineB": [
+        38.693063582013714,
+        -34.54619214811584,
+        41.34
+      ],
+      "anchor": [
+        38.693063582013714,
+        -34.54619214811584,
+        41.34
+      ],
+      "planAnchor": [
+        38.693063582013714,
+        -34.54619214811584
+      ],
+      "text": "35.72 m²",
+      "planText": "35.72 m²",
+      "sceneText": null,
+      "priority": 5,
+      "scope": "context",
+      "groupKey": "B102",
+      "groupLabel": "Across Jaśkowa Dolina · SSE · 53 m",
+      "groupType": "building",
+      "source": "2024 GUGiK LoD1 median roof",
+      "heightBasis": "LoD1 median roof",
+      "adjusted": false,
+      "datum": "polygon area, excluding empty parts of the enclosing rectangle; 2024 GUGiK LoD1 median roof",
+      "description": "Across Jaśkowa Dolina · SSE · 53 m actual footprint area"
+    },
+    {
+      "id": "building-102-plot-gap",
+      "feature": "building-102",
+      "kind": "clearance",
+      "value": 33.591514013821886,
+      "a": [
+        36.32579197,
+        -30.6779736,
+        37.624672227021726
+      ],
+      "b": [
+        22.64179586,
+        0,
+        37.624672227021726
+      ],
+      "lineA": [
+        36.32579197,
+        -30.6779736,
+        37.624672227021726
+      ],
+      "lineB": [
+        22.64179586,
+        0,
+        37.624672227021726
+      ],
+      "anchor": [
+        29.483793915,
+        -15.3389868,
+        37.704672227021724
+      ],
+      "text": "≈ 33.59 m",
+      "sceneText": null,
+      "planText": "≈ 33.59 m",
+      "priority": 4,
+      "description": "Across Jaśkowa Dolina · SSE · 53 m → nearest plot edge",
+      "datum": "shortest horizontal mapped building-footprint to actual parcel segment; not distance from the viewer",
+      "scope": "context",
+      "groupKey": "BP102"
+    },
+    {
+      "id": "building-102-house-gap",
+      "feature": "building-102",
+      "kind": "clearance",
+      "value": 40.45533957450919,
+      "a": [
+        18.37696025,
+        5.57770099,
+        37.6667114998002
+      ],
+      "b": [
+        36.32579197,
+        -30.6779736,
+        37.6667114998002
+      ],
+      "lineA": [
+        18.37696025,
+        5.57770099,
+        37.6667114998002
+      ],
+      "lineB": [
+        36.32579197,
+        -30.6779736,
+        37.6667114998002
+      ],
+      "anchor": [
+        27.351376109999997,
+        -12.550136305,
+        37.7467114998002
+      ],
+      "text": "≈ 40.46 m",
+      "sceneText": null,
+      "planText": "≈ 40.46 m",
+      "priority": 5,
+      "description": "House → Across Jaśkowa Dolina · SSE · 53 m",
+      "datum": "shortest horizontal footprint-to-footprint gap",
+      "scope": "context",
+      "groupKey": "BH102"
+    }
+  ],
+  "interiors": null,
+  "gardenLayout": {
+    "pool": {
+      "x": 11.2,
+      "y": 31.2,
+      "width": 3.5,
+      "length": 10,
+      "waterDepth": 1.4,
+      "waterOffset": -0.02500000000000001,
+      "freeboard": 0.1,
+      "copingRise": 0.075,
+      "coping": 0.28
+    },
+    "coldPlunge": null,
+    "firepit": null,
+    "levels": {
+      "active": false,
+      "pool": {
+        "groundZ": 37.23599615903854,
+        "waterZ": 37.210996159038544,
+        "bottomZ": 35.810996159038545,
+        "freeboard": 0.1,
+        "copingTopZ": 37.310996159038545,
+        "copingBaseZ": 36.36973217456907,
+        "gradeLowZ": 36.44973217456907,
+        "gradeHighZ": 37.23599615903854,
+        "cover": null
+      },
+      "sauna": null,
+      "firepit": null,
+      "coldPlunge": null
+    },
+    "sunbeds": [
+      [
+        6.8,
+        31
+      ],
+      [
+        8.2,
+        31
+      ]
+    ],
+    "dining": {
+      "x": 14.780000000000001,
+      "y": 26.24,
+      "width": 3.2,
+      "length": 3,
+      "rotation": 0
+    },
+    "diningVisible": true,
+    "furniture": [
+      {
+        "id": "pool-chaise-1",
+        "kind": "lounger",
+        "x": 6.8,
+        "y": 31,
+        "width": 0.78,
+        "length": 2,
+        "back": "north"
+      },
+      {
+        "id": "pool-chaise-2",
+        "kind": "lounger",
+        "x": 8.2,
+        "y": 31.28,
+        "width": 0.78,
+        "length": 2,
+        "back": "north"
+      }
+    ],
+    "restingPads": [],
+    "pathNetwork": null,
+    "terraceLiving": {
+      "items": [
+        {
+          "id": "terrace-right-sofa",
+          "kind": "sofa",
+          "x": 6.16,
+          "y": 16.11610209,
+          "width": 0.88,
+          "length": 2.12,
+          "back": "west"
+        },
+        {
+          "id": "terrace-right-drinks",
+          "kind": "table",
+          "x": 8.08,
+          "y": 16.676102089999997,
+          "width": 0.48,
+          "length": 0.58,
+          "back": "north"
+        },
+        {
+          "id": "terrace-left-sofa",
+          "kind": "sofa",
+          "x": 13.959999999999999,
+          "y": 16.11610209,
+          "width": 0.88,
+          "length": 2.12,
+          "back": "east"
+        },
+        {
+          "id": "terrace-left-drinks",
+          "kind": "table",
+          "x": 12.420000000000002,
+          "y": 16.676102089999997,
+          "width": 0.48,
+          "length": 0.58,
+          "back": "north"
+        }
+      ],
+      "clearances": [
+        {
+          "id": "threshold-route",
+          "x": 6,
+          "y": 15.61610209,
+          "width": 9,
+          "length": 0.44999999999999823
+        },
+        {
+          "id": "garden-edge-route",
+          "x": 6,
+          "y": 18.366102090000002,
+          "width": 9,
+          "length": 0.44999999999999823
+        },
+        {
+          "id": "spa-access",
+          "x": 8.8,
+          "y": 15.516102089999999,
+          "width": 3.4000000000000004,
+          "length": 3.4000000000000004
+        },
+        {
+          "id": "spa-right-route",
+          "x": 8.58,
+          "y": 15.61610209,
+          "width": 0.82,
+          "length": 3.2
+        },
+        {
+          "id": "spa-left-route",
+          "x": 11.600000000000001,
+          "y": 15.61610209,
+          "width": 0.82,
+          "length": 3.2
+        }
+      ],
+      "recipe": "low-lounge",
+      "bays": [
+        {
+          "id": "right",
+          "x": 6.16,
+          "width": 2.42,
+          "back": "west"
+        },
+        {
+          "id": "left",
+          "x": 12.420000000000002,
+          "width": 2.4199999999999986,
+          "back": "east"
+        }
+      ],
+      "centerpiece": true
+    },
+    "grading": null
+  },
+  "boundaryFence": {
+    "enabled": false,
+    "height": 2.2,
+    "style": {
+      "id": "organic-japandi",
+      "label": "Organic Japandi",
+      "pattern": "paired",
+      "material": "wood",
+      "width": 0.065,
+      "pitch": 0.40625,
+      "plinth": 0.36,
+      "pier": 0.26,
+      "pierMaterial": "stone",
+      "infillName": "Walnut pairs and warm stone",
+      "palette": {
+        "surface": "#a49b87",
+        "edge": "#d1c3a9",
+        "wood": "#74604b",
+        "frame": "#49483e",
+        "fabric": "#d7cbb2",
+        "accent": "#8e926e",
+        "light": "#ffcb92",
+        "houseWall": "#c6bda8",
+        "houseRoof": "#696054",
+        "houseFrame": "#625342"
+      },
+      "lightInfill": false,
+      "cap": "flat"
+    },
+    "quantities": {
+      "fenceLength": 0,
+      "postCount": 0,
+      "pedestrianGateWidth": 0,
+      "garageGateWidth": 0,
+      "height": 2.2
+    },
+    "gates": [],
+    "segments": [],
+    "projectedCoverage": null
+  },
+  "cornerPavilion": {
+    "enabled": false,
+    "planning": {
+      "checked": "2026-11-24",
+      "status": "unverified",
+      "parcels": [
+        "226101_1.0034.400",
+        "226101_1.0034.401"
+      ],
+      "currentPlan": "No covering MPZP found in the queried official city layers; obtain a property-specific confirmation and any existing WZ decision.",
+      "draft": {
+        "zone": "649SW",
+        "height": 12,
+        "coveragePercent": 30,
+        "biologicallyActivePercent": 50,
+        "inForce": false
+      },
+      "source": "https://bip.brg.gda.pl/plan-ogolny-miasta-gdanska",
+      "note": "Draft general-plan parameters are not permission for this building. Its use, WZ route, siting, fire separation and neighbouring daylight require project review."
+    },
+    "warnings": []
+  },
+  "privacyStructures": {
+    "footprints": [],
+    "warnings": [],
+    "foliageAssumption": "No opaque pergola foliage"
+  },
+  "basementGarage": null,
+  "terraceCover": {
+    "type": "canopy",
+    "enabled": false,
+    "bounds": {
+      "x0": 6,
+      "x1": 15,
+      "y0": 15.61610209,
+      "y1": 18.81610209,
+      "z": 40.18327059411778,
+      "fasciaBottomZ": 39.88327059411778
+    },
+    "area": 28.8,
+    "deckTopZ": null,
+    "undersideZ": 40.18327059411778,
+    "access": null,
+    "accesses": [],
+    "accessFits": true,
+    "supports": [],
+    "warnings": [],
+    "assumptions": [],
+    "audio": {
+      "enabled": false,
+      "speakers": [],
+      "note": "Select the supported terrace cover to add the outdoor audio zone."
+    }
+  },
+  "costEstimate": {
+    "currency": "PLN",
+    "basisDate": "2026-11-13",
+    "contingencyPercent": 20,
+    "planningEnabled": true,
+    "hedges": {
+      "sides": [
+        {
+          "side": "rear",
+          "height": 3.4,
+          "length": 16.7372323333736,
+          "count": 21,
+          "unit": {
+            "low": 250,
+            "high": 250,
+            "status": "estimate",
+            "source": "published-stock",
+            "stockBandMaximum": 3.5
+          },
+          "plants": {
+            "low": 5250,
+            "high": 5250
+          },
+          "planting": 1575,
+          "status": "estimate"
+        },
+        {
+          "side": "left",
+          "height": 2.5,
+          "length": 44.714228167877266,
+          "count": 56,
+          "unit": {
+            "low": 180,
+            "high": 199,
+            "status": "estimate",
+            "source": "published-stock",
+            "stockBandMaximum": 2.5
+          },
+          "plants": {
+            "low": 10080,
+            "high": 11144
+          },
+          "planting": 4200,
+          "status": "estimate"
+        },
+        {
+          "side": "right",
+          "height": 2.5,
+          "length": 46.33066287927377,
+          "count": 58,
+          "unit": {
+            "low": 180,
+            "high": 199,
+            "status": "estimate",
+            "source": "published-stock",
+            "stockBandMaximum": 2.5
+          },
+          "plants": {
+            "low": 10440,
+            "high": 11542
+          },
+          "planting": 4350,
+          "status": "estimate"
+        },
+        {
+          "side": "front",
+          "height": 1.6,
+          "length": 17.38601692488657,
+          "count": 23,
+          "unit": {
+            "low": 40,
+            "high": 75,
+            "status": "estimate",
+            "source": "published-stock",
+            "stockBandMaximum": 1.6
+          },
+          "plants": {
+            "low": 920,
+            "high": 1725
+          },
+          "planting": 1725,
+          "status": "estimate"
+        }
+      ],
+      "count": 158,
+      "length": 125.16814030541121,
+      "spacing": 0.8,
+      "procurement": true,
+      "fullPerimeter": true,
+      "lines": {
+        "plants": {
+          "low": 26690,
+          "high": 29661
+        },
+        "planting": 11850,
+        "delivery": 1000,
+        "equipment": 0
+      },
+      "baseTotal": {
+        "low": 39540,
+        "high": 42511
+      },
+      "total": {
+        "low": 39540,
+        "high": 51013.2
+      },
+      "knownSubtotal": {
+        "low": 39540,
+        "high": 51013.2
+      },
+      "status": "estimate"
+    },
+    "earthworks": {
+      "rearGrossArea": 594.8323509269666,
+      "excludedArea": 63.80000000000003,
+      "automaticArea": 531.0323509269665,
+      "bedArea": 77.01269606890271,
+      "lengths": {
+        "rear": 16.7372323333736,
+        "left": 44.714228167877266,
+        "right": 46.33066287927377,
+        "front": 17.38601692488657
+      },
+      "frontSegmentLengths": [
+        1,
+        5.6,
+        10.786016924886571
+      ],
+      "frontSideHedgeLength": 30.280395070057583,
+      "fullPerimeter": true,
+      "area": 531.0323509269665,
+      "isAreaOverride": false,
+      "gardenVolume": 0,
+      "bedVolume": 0,
+      "compactedVolume": 0,
+      "bulkFillVolume": 0,
+      "topsoilVolume": 0,
+      "looseFillVolume": 0,
+      "looseTopsoilVolume": 0,
+      "looseVolume": 0,
+      "looseFactor": 1.2,
+      "loads": 0,
+      "fillLoads": 0,
+      "topsoilLoads": 0,
+      "truckCapacity": 10,
+      "lines": {
+        "fillMaterial": 0,
+        "topsoilMaterial": 0,
+        "spreading": 0,
+        "transport": 0,
+        "retaining": 0,
+        "drainage": 0,
+        "access": 0
+      },
+      "baseTotal": {
+        "low": 0,
+        "high": 0
+      },
+      "total": {
+        "low": 0,
+        "high": 0
+      },
+      "status": "none"
+    },
+    "screeningTrees": {
+      "rows": [],
+      "count": 0,
+      "plantsKnown": {
+        "low": 0,
+        "high": 0
+      },
+      "plantQuoteCount": 0,
+      "lines": {
+        "plants": {
+          "low": 0,
+          "high": 0
+        },
+        "planting": 0,
+        "anchoring": 0,
+        "delivery": 0,
+        "equipment": 0,
+        "establishment": 0
+      },
+      "lineStatuses": {
+        "planting": "included-or-not-required",
+        "anchoring": "included-or-not-required",
+        "delivery": "included-or-not-required",
+        "equipment": "included-or-not-required",
+        "establishment": "included-or-not-required"
+      },
+      "serviceRows": [
+        {
+          "id": "planting",
+          "label": "Planting",
+          "applicable": false,
+          "cost": {
+            "low": 0,
+            "high": 0
+          },
+          "basis": "0 trees (0 above 5 m; 0 smaller)",
+          "priceStatus": "included-or-not-required"
+        },
+        {
+          "id": "anchoring",
+          "label": "Anchoring",
+          "applicable": false,
+          "cost": {
+            "low": 0,
+            "high": 0
+          },
+          "basis": "0 trees (0 above 5 m; 0 smaller)",
+          "priceStatus": "included-or-not-required"
+        },
+        {
+          "id": "delivery",
+          "label": "Delivery",
+          "applicable": false,
+          "cost": {
+            "low": 0,
+            "high": 0
+          },
+          "basis": "One order",
+          "priceStatus": "included-or-not-required"
+        },
+        {
+          "id": "equipment",
+          "label": "Crane / unloading",
+          "applicable": false,
+          "cost": {
+            "low": 0,
+            "high": 0
+          },
+          "basis": "One order",
+          "priceStatus": "included-or-not-required"
+        },
+        {
+          "id": "establishment",
+          "label": "Irrigation / establishment",
+          "applicable": false,
+          "cost": {
+            "low": 0,
+            "high": 0
+          },
+          "basis": "One order",
+          "priceStatus": "included-or-not-required"
+        }
+      ],
+      "unquotedServices": [],
+      "deliveryRequired": false,
+      "liftingRequired": false,
+      "allDeliveryIncluded": false,
+      "knownBase": {
+        "low": 0,
+        "high": 0
+      },
+      "knownSubtotal": {
+        "low": 0,
+        "high": 0
+      },
+      "baseTotal": {
+        "low": 0,
+        "high": 0
+      },
+      "total": {
+        "low": 0,
+        "high": 0
+      },
+      "status": "none"
+    },
+    "spa": {
+      "enabled": true,
+      "rows": [
+        {
+          "key": "costSpaPool",
+          "label": "Swimming pool · installed",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 150000,
+            "high": 230000
+          },
+          "basis": "3.5 × 10.0 m water · 35.0 m² · 1 proposed pool",
+          "scope": "Shell, filtration, heating, cover, excavation and disposal, base, coping, delivery, local connections and commissioning. The existing 150,000–230,000 PLN whole-pool planning range is a benchmark, not a quotation or a price scaled to these dimensions. The 8 × 3 m catalog package differs from this proposal. Confirm underground services and service access before fixing the pool position; utility diversion is not priced.",
+          "referenceIds": [
+            "pool"
+          ],
+          "priceStatus": "planning-allowance"
+        },
+        {
+          "key": "costSpaJacuzzi",
+          "label": "Compact jacuzzi · installed",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 75000,
+            "high": 105000
+          },
+          "basis": "2.20 × 2.20 m · factory-style spa concept · seating capacity unverified",
+          "scope": "Factory spa, reinforced support, service access, local connections, delivery and commissioning. The 75,000–105,000 PLN installed range is an existing planning benchmark. The referenced Vienna Life is 2.30 × 2.30 m and is not the specified model for this smaller concept; capacity, shell dimensions and technical access need supplier confirmation. Removable terrace access is in the terrace line.",
+          "referenceIds": [
+            "jacuzzi"
+          ],
+          "priceStatus": "planning-allowance",
+          "referenceLabels": {
+            "jacuzzi": "Wellis Polska · Vienna Life · comparison product, different footprint"
+          }
+        }
+      ],
+      "unquoted": [],
+      "knownBase": {
+        "low": 225000,
+        "high": 335000
+      },
+      "knownSubtotal": {
+        "low": 225000,
+        "high": 402000
+      },
+      "total": {
+        "low": 225000,
+        "high": 402000
+      },
+      "status": "estimate",
+      "planningEnabled": true,
+      "overflow": false,
+      "scopeId": "pool-and-jacuzzi",
+      "scopeLabel": "Pool and jacuzzi · installed scope"
+    },
+    "garden": {
+      "enabled": true,
+      "rows": [
+        {
+          "key": "costGardenTerrace",
+          "label": "Raised terrace, finish and steps",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 31960,
+            "high": 55732
+          },
+          "basis": "24.0 m² net × 1,000–1,700 PLN/m² + 8,000–15,000 steps",
+          "scope": "Raised terrace frame, waterproofing, finish, removable spa service hatches and garden steps. Jacuzzi support is in the spa line; house facade / doors are excluded.",
+          "referenceIds": [],
+          "priceStatus": "planning-allowance"
+        },
+        {
+          "key": "costGardenPaving",
+          "label": "Garden paths and paving",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 6136.425,
+            "high": 10909.2
+          },
+          "basis": "13.6 m² × 450–800 PLN/m²",
+          "scope": "Dining pad plus a 1.15 m path with 90% stone coverage. Finish and local sub-base; excludes pool coping, terrace, access stairs and spa foundations.",
+          "referenceIds": [],
+          "priceStatus": "planning-allowance"
+        },
+        {
+          "key": "costGardenFurniture",
+          "label": "Outdoor furniture",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 22200,
+            "high": 36500
+          },
+          "basis": "1 dining set (6 seats) + 2 loungers + delivery / handling allowance",
+          "scope": "Movable furniture only. The named Cloveris benchmarks advertise free delivery; the generic range reserves 500–1,500 PLN for alternative delivery or placement assistance. Product references are not additional costs.",
+          "referenceIds": [
+            "furniture",
+            "lounger"
+          ],
+          "priceStatus": "planning-allowance"
+        },
+        {
+          "key": "costGardenPlanting",
+          "label": "Ornamental planting",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 15445.063974890298,
+            "high": 30032.068840064465
+          },
+          "basis": "85.8 m² assumed beds × 180–350 PLN/m²",
+          "scope": "Assume 20% of garden left after hedge beds and paving. Ornamental plants, mulch and planting labour; excludes thujas, specimen trees and added bulk topsoil.",
+          "referenceIds": [],
+          "priceStatus": "planning-allowance"
+        },
+        {
+          "key": "costGardenLawn",
+          "label": "Lawn finish",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 13728.94575545804,
+            "high": 25741.773291483823
+          },
+          "basis": "343.2 m² × 40–75 PLN/m²",
+          "scope": "Lawn finish and fine grading on prepared soil. No additional bulk fill or topsoil charged here.",
+          "referenceIds": [],
+          "priceStatus": "planning-allowance"
+        },
+        {
+          "key": "costGardenIrrigation",
+          "label": "Permanent garden irrigation",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 19379.80320226687,
+            "high": 35991.06308992419
+          },
+          "basis": "553.7 m² irrigation basis × 35–65 PLN/m² · includes 17.4 m² front-hedge strip + 30.3 m² front-side hedge strips",
+          "scope": "Permanent distribution, controls and installation for beds, hedges and lawn. Street and front-side hedges use a provisional 1 m planted-strip width for drip irrigation only; no front lawn or fill. Specimen establishment visits / temporary root-ball watering are separate.",
+          "referenceIds": [],
+          "priceStatus": "planning-allowance"
+        },
+        {
+          "key": "costGardenLighting",
+          "label": "Landscape lighting",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 15400,
+            "high": 33000
+          },
+          "basis": "22 fittings: 9 other landscape allowances + 3 route lights + 0 gate lights + 5 garden pendants + 5 hedge lanterns · generic 700–1,500 PLN each installed",
+          "scope": "Existing generic lighting allowance applied to the illustrated fittings, local wiring and simple mounts; no pendant product or support-frame quotation has been received. Replace with a complete installed quote covering the selected shades, posts, foundations and controls. Switching a light off does not remove its installation cost. Spa built-in lights belong to their object lines; the main supply is in shared utilities.",
+          "referenceIds": [],
+          "priceStatus": "planning-allowance"
+        },
+        {
+          "key": "costGardenUtilities",
+          "label": "Shared garden utilities",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 12000,
+            "high": 25000
+          },
+          "basis": "1 shared garden supply / distribution allowance",
+          "scope": "Shared garden electric and water feeds, distribution and drain connections only. Object-level hookups and garden-fill drainage are excluded here to avoid duplication.",
+          "referenceIds": [],
+          "priceStatus": "planning-allowance"
+        },
+        {
+          "key": "costGardenDesign",
+          "label": "Garden design and coordination",
+          "amount": 0,
+          "quoted": false,
+          "cost": {
+            "low": 15000,
+            "high": 30000
+          },
+          "basis": "1 garden design / technical coordination package",
+          "scope": "Garden design, level coordination and structural / services coordination allowances, including the selected full perimeter hedges. House renovation, first-floor balcony, basement garage, new gates / fencing and main utility upgrades are outside these garden allowances.",
+          "referenceIds": [],
+          "priceStatus": "planning-allowance"
+        }
+      ],
+      "unquoted": [],
+      "knownBase": {
+        "low": 151250.23793261521,
+        "high": 282906.10522147245
+      },
+      "knownSubtotal": {
+        "low": 151250.23793261521,
+        "high": 339487.3262657669
+      },
+      "total": {
+        "low": 151250.23793261521,
+        "high": 339487.3262657669
+      },
+      "status": "estimate",
+      "planningEnabled": true,
+      "quantities": {
+        "terraceGross": 28.8,
+        "terraceNet": 23.96,
+        "pavingArea": 13.6365,
+        "pathLength": 3.8999999999999986,
+        "pathSurfaceArea": 4.484999999999998,
+        "pathStoneArea": 4.036499999999998,
+        "additionalHardscape": 11.353600000000007,
+        "ornamentalArea": 85.80591097161276,
+        "lawnArea": 343.223643886451,
+        "irrigatedArea": 553.7086629219106,
+        "frontIrrigationArea": 17.38601692488657,
+        "frontSideIrrigationArea": 30.280395070057583,
+        "garageArea": 0,
+        "canopyArea": 0,
+        "loungers": 2,
+        "diningSets": 1,
+        "lightingFittings": 22,
+        "otherLightingAllowance": 9,
+        "routeFixtureCount": 3,
+        "gateFixtureCount": 0,
+        "gardenPendantCount": 5,
+        "hedgePendantCount": 5
+      }
+    },
+    "privacy": {
+      "enabled": false,
+      "rows": [],
+      "unquoted": [],
+      "knownBase": {
+        "low": 0,
+        "high": 0
+      },
+      "knownSubtotal": {
+        "low": 0,
+        "high": 0
+      },
+      "total": {
+        "low": 0,
+        "high": 0
+      },
+      "status": "none",
+      "planningEnabled": false,
+      "quoteOnly": true
+    },
+    "basementGarage": {
+      "enabled": false,
+      "rows": [],
+      "unquoted": [],
+      "knownBase": {
+        "low": 0,
+        "high": 0
+      },
+      "knownSubtotal": {
+        "low": 0,
+        "high": 0
+      },
+      "total": {
+        "low": 0,
+        "high": 0
+      },
+      "status": "none",
+      "planningEnabled": false,
+      "quoteOnly": true
+    },
+    "boundaryFence": {
+      "enabled": false,
+      "rows": [],
+      "unquoted": [],
+      "knownBase": {
+        "low": 0,
+        "high": 0
+      },
+      "knownSubtotal": {
+        "low": 0,
+        "high": 0
+      },
+      "total": {
+        "low": 0,
+        "high": 0
+      },
+      "status": "none",
+      "planningEnabled": false,
+      "quoteOnly": true,
+      "quantities": {
+        "fenceLength": 0,
+        "postCount": 0,
+        "pedestrianGateWidth": 0,
+        "garageGateWidth": 0,
+        "height": 2.2
+      }
+    },
+    "balcony": {
+      "enabled": false,
+      "rows": [],
+      "unquoted": [],
+      "knownBase": {
+        "low": 0,
+        "high": 0
+      },
+      "knownSubtotal": {
+        "low": 0,
+        "high": 0
+      },
+      "total": {
+        "low": 0,
+        "high": 0
+      },
+      "status": "none",
+      "planningEnabled": false,
+      "quoteOnly": true,
+      "deckArea": 0
+    },
+    "style": {
+      "enabled": true,
+      "rows": [
+        {
+          "key": "costStyleUpgradeQuote",
+          "label": "Selected style · additional upgrade quote",
+          "amount": 0,
+          "quoted": false,
+          "cost": null,
+          "basis": "Organic Japandi · garden and house renovation",
+          "scope": "Additional installed upgrade above the base terrace, paving, furniture, lighting and cover amounts already included. Reconcile the supplier package against those lines to avoid double counting. Include the proposed replacement glazing, enlarged or repositioned openings and structural supports, facade build-up, interior joinery and fittings when house renovation is enabled. Include the selected planted beds, paved routes and resting platforms in the garden upgrade. Reconfirm scope and applicable tax after changing the style or its garden arrangement; zero is unquoted.",
+          "referenceIds": [],
+          "priceStatus": "quote-required"
+        }
+      ],
+      "unquoted": [
+        {
+          "key": "costStyleUpgradeQuote",
+          "label": "Selected style · additional upgrade quote",
+          "amount": 0,
+          "quoted": false,
+          "cost": null,
+          "basis": "Organic Japandi · garden and house renovation",
+          "scope": "Additional installed upgrade above the base terrace, paving, furniture, lighting and cover amounts already included. Reconcile the supplier package against those lines to avoid double counting. Include the proposed replacement glazing, enlarged or repositioned openings and structural supports, facade build-up, interior joinery and fittings when house renovation is enabled. Include the selected planted beds, paved routes and resting platforms in the garden upgrade. Reconfirm scope and applicable tax after changing the style or its garden arrangement; zero is unquoted.",
+          "referenceIds": [],
+          "priceStatus": "quote-required"
+        }
+      ],
+      "knownBase": {
+        "low": 0,
+        "high": 0
+      },
+      "knownSubtotal": {
+        "low": 0,
+        "high": 0
+      },
+      "total": null,
+      "status": "quote-required",
+      "planningEnabled": false,
+      "quoteOnly": true,
+      "styleId": "organic-japandi",
+      "houseFinishPreview": true,
+      "houseRenovationIncluded": true
+    },
+    "total": null,
+    "knownSubtotal": {
+      "low": 415790.2379326152,
+      "high": 792500.5262657669
+    },
+    "status": "quote-required",
+    "notes": [
+      "Potok Jaśkowy is reported to cross this property, but its channel and banks have not been surveyed in this model. Watercourse, crossing, bank, flood-management and associated excavation works are unquoted and excluded. Garden quantities are provisional until the channel and retained trees are surveyed.",
+      "Stock height does not guarantee an opaque hedge. Spacing and crown width must be checked with the nursery.",
+      "Front / street thujas are counted separately on each planted span; proposed pedestrian and vehicle openings are excluded. The street hedge follows original ground, with no front-garden fill or raised-bed charge. New gates, fencing and driveway construction are excluded.",
+      "Left and right thujas extend along the full mapped plot edges. Their front-side sections stay at original grade and add plant supply, planting labour and drip irrigation only; no front-side garden fill or raised beds are charged. Hedge delivery remains one allowance for the whole order.",
+      "The selected design style changes finish and furniture concepts, without a supplier specification or price premium. Style-specific upgrades are unquoted and excluded from the known subtotal. Existing base allowances remain visible.",
+      "The spa scope includes the proposed pool and compact jacuzzi only. Installed ranges are existing planning benchmarks, not supplier quotations. Confirm underground services before fixing pool siting; diversion work is not priced. Jacuzzi seating capacity and service access remain unverified.",
+      "Garden allowances cover the rear garden + full perimeter hedges: terrace, spa programme, planting, site works and selected garage removal / canopy. Property purchase, house renovation, first-floor balcony, basement garage, front driveway, gates / fencing, operating bills and major utility-capacity upgrades are excluded from these garden allowances.",
+      "Hedge/specimen supply, bulk fill, spa foundations and pool coping are counted in their own lines. Terrace finish excludes the jacuzzi footprint. Ordinary paths and lawn receive finish only, with bulk fill accounted separately.",
+      "Planning rates are explicit design assumptions, not surveyed contractor rates. Ranges aim to include applicable tax, but published references retain their own gross/net/unspecified tax labels. No supplier has provided a site-specific offer; replace whole-line allowances with confirmed installed gross quotations."
+    ]
+  },
+  "solar": {
+    "date": "2026-06-21",
+    "requestedMinutes": 1410,
+    "resolvedMinutes": 1410,
+    "utcISO": "2026-06-21T21:30:00.000Z",
+    "timeZone": "Europe/Warsaw",
+    "latitude": 54.37123334283457,
+    "longitude": 18.598201884562393,
+    "timeNote": "",
+    "azimuth": 341.9677309519692,
+    "elevation": -10.422230602350524,
+    "sunriseMinutes": 250.51666666666668,
+    "sunsetMinutes": 1284.3
+  },
+  "sunlight": {
+    "status": "night",
+    "cellSize": 1,
+    "zones": {
+      "garden": {
+        "sunlit": 0,
+        "shaded": 0,
+        "total": 521,
+        "percent": null
+      },
+      "terrace": {
+        "sunlit": 0,
+        "shaded": 0,
+        "total": 33,
+        "percent": null
+      },
+      "jacuzzi": {
+        "sunlit": 0,
+        "shaded": 0,
+        "total": 2,
+        "percent": null
+      },
+      "pool": {
+        "sunlit": 0,
+        "shaded": 0,
+        "total": 40,
+        "percent": null
+      },
+      "front": {
+        "sunlit": 0,
+        "shaded": 0,
+        "total": 222,
+        "percent": null
+      }
+    },
+    "method": "Direct-sun visibility at 1 m outdoor sample centres, using shared resolved neighbouring roof/wall envelopes where supported and mapped LoD1 bodies otherwise, fixed house/garage roof elevations, local terrain, opaque hedges, the proposed canopy and valid enabled screening trees and measured existing canopy envelopes with seasonal crown geometry. Optional pergola members, explicitly assumed dense established foliage and finite spa screens use the same geometry as privacy rays. The selected perimeter fence and gate leaves use their exact open infill and ground-following faces. Water uses matched levels and excavated openings. The spa proposal adds opaque sauna walls/roof with transparent glazing, cold-plunge rim and steps, and a lowered lounge floor with retaining walls, steps and fixed seating. The sauna interior is excluded from outdoor area.",
+    "limitations": "No weather, diffuse/reflected light, glass transmission losses, unmapped vegetation, reconstructed existing stems, decorative planting/movable furniture, separately classified optional unverified high-feature targets, or terrain beyond the supplied DTM. Samples approximate surface area; small spa zones have few samples. Rooftop fixture extents, sparse roof interpolation, missing-roof fallbacks and foliage permeability remain estimates."
+  },
+  "buildingAdjustments": [],
+  "summary": {
+    "observer": {
+      "x": 11,
+      "y": 13.5,
+      "z": 38.68327059411778,
+      "preset": "sofa",
+      "label": "Living room · seated",
+      "eyeHeight": 1.2,
+      "groundZ": 37.483270594117776,
+      "surface": "floor",
+      "defaultLookYaw": 0,
+      "defaultLookPitch": 0
+    },
+    "visible": 775,
+    "total": 2390,
+    "blockedPercent": 67.57322175732217,
+    "worstRequiredHedge": {
+      "rear": 0,
+      "left": 8.295973398079475,
+      "right": 6.976652849670927,
+      "front": 5.489822319122716,
+      "overall": 8.295973398079475
+    }
+  },
+  "note": "A sampled planning model, not a survey, sunlight-hours study or whole-property privacy guarantee.",
+  "siteContext": {
+    "note": "Potok Jaśkowy is reported to cross this property. The matching broker listing does not state number 51, and the channel position, banks and levels have not been georeferenced here. No stream line or bridge is modelled; terrace, pool and route clearance from water remains unverified.",
+    "watercourseStatus": "reported-unlocated",
+    "vegetationClearanceStatus": "survey-required",
+    "proposalVegetationReview": {
+      "poolCanopyProjectionOverlapM2": 8.017,
+      "method": "Plan intersection of proposed pool coping and union of measured aggregate crown ellipses, including their 0.35 m visual padding.",
+      "meaning": "The provisional pool position reduces overlap with observed canopy envelopes. Remaining crown projection is not a surveyed trunk/root zone or permission for tree removal."
+    },
+    "contextParcels": [
+      {
+        "id": "226101_1.0041.492/1",
+        "label": "Separate frontage strip 492/1 · sale/access unverified",
+        "boundary": [
+          [
+            -0.07103502,
+            -2.20526246
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            22.64179586,
+            0
+          ],
+          [
+            22.63918452,
+            -0.71375582
+          ],
+          [
+            18.87429151,
+            -3.24594536
+          ],
+          [
+            -0.07103502,
+            -2.20526246
+          ]
+        ],
+        "area": 59.01398817915833,
+        "sourceUrl": "https://uldk.gugik.gov.pl/?request=GetParcelById&id=226101_1.0041.492/1&result=geom_wkt&srid=2180",
+        "includedInSite": false,
+        "saleScopeVerified": false
+      }
+    ]
+  },
+  "seasonalEffects": {
+    "enabled": false,
+    "date": "2026-06-21",
+    "season": "summer",
+    "dayOfYear": 171,
+    "snow": 0,
+    "spring": 0,
+    "summer": 0,
+    "autumn": 0,
+    "foliageTint": null,
+    "foliageMix": 0,
+    "description": "Date-based seasonal illustration; snow cover and falling flakes are a design scenario, not recorded or forecast weather."
+  },
+  "smartLighting": {
+    "enabled": false,
+    "scene": "warm",
+    "activation": 1,
+    "interiorLevel": 0.7,
+    "interiorStrength": 0,
+    "exteriorStrength": 0,
+    "taskStrength": 0,
+    "colors": [
+      "#ffd8a5",
+      "#ffe6c8",
+      "#f8bf82"
+    ],
+    "phase": 0,
+    "dynamic": false,
+    "sources": [
+      {
+        "role": "Exterior eaves",
+        "product": "Govee Permanent Outdoor Lights Pro",
+        "model": "H706A",
+        "url": "https://eu.govee.com/products/govee-permanent-outdoor-lights-pro",
+        "basis": "RGBICWW segmented colours, tunable white and Matter; eaves-mounted wash inspiration."
+      },
+      {
+        "role": "Interior coves and cabinets",
+        "product": "Govee COB Strip Light 2 Pro",
+        "model": "H1AA5",
+        "url": "https://eu.govee.com/products/govee-cob-strip-light-2-pro",
+        "basis": "Continuous RGBWWIC strip, tunable white and coordinated DreamView scenes."
+      },
+      {
+        "role": "Television bias",
+        "product": "Govee TV Backlight 3 Pro · 75–85 inch",
+        "model": "H66A1",
+        "url": "https://eu.govee.com/pl-pl/products/govee-tv-backlight-3-pro?variant=51761592205496",
+        "basis": "Camera-based RGBWWIC TV backlighting and DreamView coordination; this preview does not sample the TV image."
+      },
+      {
+        "role": "Interior floor accents",
+        "product": "Govee Floor Lamp 3",
+        "model": "H16B0",
+        "url": "https://eu.govee.com/products/govee-floor-lamp-3",
+        "basis": "Colour and tunable-white floor lighting with Matter; slim freestanding accent inspiration."
+      },
+      {
+        "role": "Terrace perimeter",
+        "product": "Govee RGBIC Outdoor Neon Rope Light",
+        "model": "H61A8",
+        "url": "https://eu.govee.com/products/govee-rgbic-outdoor-neon-rope-light",
+        "basis": "Segmented exterior rope inspiration. The rope and controller are IP67; the adapter is indoor-use only. Never used as an underwater pool light."
+      }
+    ],
+    "deviceIntegration": false
+  }
+}

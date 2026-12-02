@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
-import {isGardenLightBoundaryOrderSafe} from './scene-light-boundary.js?v=1.44.0';
+import {isGardenLightBoundaryOrderSafe} from './scene-light-boundary.js?v=1.45.0';
 
 const FLOOR_NAMES=new Set(['basement','ground','first','attic']);
 const BOTANICAL_NAMES=new Set(['pine-needle-pads','pine-branches','conifer-foliage-fans','conifer-branches']);

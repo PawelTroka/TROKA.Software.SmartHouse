@@ -1,0 +1,128 @@
+{
+  "version": "1.45.0",
+  "sourceCommit": "991356805108118a1ff9b72d6a42bf5f7997bd57",
+  "sourceTree": "3f6edd3ca20788e5d7125568b1f83132a1bdde1f",
+  "mergedSourceCommit": "9c82dc11d17da352a05659094927c7a8f4fccba0",
+  "workflowRunId": 46954461825,
+  "workflowURL": "https://github.com/PawelTroka/TROKA.Software.SmartHouse/actions/runs/46954461825",
+  "sourceSuite": "jaskowa-property",
+  "suiteStatus": "passed",
+  "artifactId": 15644453744,
+  "artifactName": "jaskowa-property-evidence",
+  "archiveSha256": "dfa9a8f1789651a74caa8a959271c94472bcc3b2305648935b0fbdc51d6917ea",
+  "capturePolicy": "Images, SVG plan, scene exports and browser report are copied unchanged from the recorded GitHub Actions artifact. Full release status is recorded separately in release-checks.json.",
+  "overviewCamera": [
+    {
+      "name": "jaskowa-dolina-51-current-day",
+      "mode": "orbit",
+      "position": [
+        -3.552713678800501e-15,
+        100,
+        -15
+      ],
+      "lookYaw": 0,
+      "lookPitch": 0,
+      "fov": 48
+    },
+    {
+      "name": "jaskowa-dolina-51-organic-japandi-day",
+      "mode": "orbit",
+      "position": [
+        -3.552713678800501e-15,
+        100,
+        -15
+      ],
+      "lookYaw": 0,
+      "lookPitch": 0,
+      "fov": 48
+    },
+    {
+      "name": "jaskowa-dolina-51-organic-japandi-night",
+      "mode": "orbit",
+      "position": [
+        -3.552713678800501e-15,
+        100,
+        -15
+      ],
+      "lookYaw": 0,
+      "lookPitch": 0,
+      "fov": 48
+    }
+  ],
+  "property": {
+    "id": "jaskowa-dolina-51",
+    "address": "Jaśkowa Dolina 51, Gdańsk Wrzeszcz Górny",
+    "parcel": "226101_1.0041.492/2",
+    "mappedAreaM2": 935.195270987037,
+    "excludedFrontageStrip": {
+      "id": "226101_1.0041.492/1",
+      "areaM2": 59.01398817915833,
+      "includedInSite": false,
+      "saleScopeVerified": false
+    },
+    "canopyAggregates": 206,
+    "watercourseStatus": "reported-unlocated"
+  },
+  "files": [
+    {
+      "path": "images/jaskowa-dolina-51-current-day.png",
+      "bytes": 705367,
+      "sha256": "eb5a5ea940d891caa948a7057c88dbcd09436523098eb63e144177db577c501e"
+    },
+    {
+      "path": "images/jaskowa-dolina-51-organic-japandi-day.png",
+      "bytes": 709056,
+      "sha256": "e1b40903ab5c03af86306b8bc96be5e559ffe2f86cc2968ccb27fb5f8d2e75ac"
+    },
+    {
+      "path": "images/jaskowa-dolina-51-organic-japandi-night.png",
+      "bytes": 256599,
+      "sha256": "327d5c02111c819790cf693e521273efed35a454ff4be0d576303a8e392fddc9"
+    },
+    {
+      "path": "images/jaskowa-dolina-51-plan.svg",
+      "bytes": 123083,
+      "sha256": "492d7b3697c347ed1c074a3dff08b4de79673963470408915a4ff9ce0f81f7c1"
+    },
+    {
+      "path": "reports/browser-report.json",
+      "bytes": 17907,
+      "sha256": "4d63d92c1e483bd0c062c1bb9867af242d485bc86273cecdf0203e8db28c7b9c"
+    },
+    {
+      "path": "reports/jaskowa-dolina-51-canopy-leaf-off.json",
+      "bytes": 143262,
+      "sha256": "793a33f8402bff7f929bbafe66a9dc215cdacfb4eb784ea06cb7b6b51a20f323"
+    },
+    {
+      "path": "reports/jaskowa-dolina-51-canopy-leaf-on.json",
+      "bytes": 143261,
+      "sha256": "46886b60a74babd106f04ce8b4156dbfa158f9792ed4133a5dd5a1542c8e7d6e"
+    },
+    {
+      "path": "reports/jaskowa-dolina-51-current.json",
+      "bytes": 143261,
+      "sha256": "3179ad2f4eae10a340676e2f134996fd54d2725735917e28362162de82b7c982"
+    },
+    {
+      "path": "reports/jaskowa-dolina-51-night.json",
+      "bytes": 160539,
+      "sha256": "65ecbbf6788f82cd6f135769b17f6c5383d780c91c797e8d446bc20529d037db"
+    },
+    {
+      "path": "reports/jaskowa-dolina-51-plan.json",
+      "bytes": 143260,
+      "sha256": "20e13b9f901bd744611185578c3e95bafd448fe8073fbb975dbdaa4296c6402c"
+    },
+    {
+      "path": "reports/jaskowa-dolina-51-renovated.json",
+      "bytes": 160584,
+      "sha256": "f568feffdeded1f3c5f7a2559ec870841eaa45371067ff49eb18703654b46323"
+    },
+    {
+      "path": "reports/jaskowa-dolina-51-shared.json",
+      "bytes": 160560,
+      "sha256": "8bac09fdc70eb742fc0f205475ed348b8250a0c74a33f7fa5ae8fcfa5fb887aa"
+    }
+  ]
+}

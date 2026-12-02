@@ -1,5 +1,5 @@
-import {nightLightingState} from './night-lighting.js?v=1.44.0';
-import {smartLightingState,smartLightScene} from './smart-lighting.js?v=1.44.0';
+import {nightLightingState} from './night-lighting.js?v=1.45.0';
+import {smartLightingState,smartLightScene} from './smart-lighting.js?v=1.45.0';
 
 const $=id=>document.getElementById(id);
 

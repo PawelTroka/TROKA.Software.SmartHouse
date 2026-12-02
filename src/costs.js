@@ -3,19 +3,19 @@
  * and selected perimeter hedges. Price anchors are dated supplier observations; labour,
  * logistics and uncertainty remain visible allowances, not contractor quotes.
  */
-import { hedgeSegments, jacuzziBounds, canopyBounds, terraceGroundReference, terraceCover, privacyStructures, spaLevels } from './geometry.js?v=1.44.0';
-import {PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.44.0';
-import { getTreeType, screeningTreeLabel, TREE_CATALOG_REVIEWED_AT } from './tree-catalog.js?v=1.44.0';
-import { gardenProgram, poolBounds } from './garden-program.js?v=1.44.0';
-import { GARDEN_PLANNING_RATES as RATES, GARDEN_BUDGET_REVIEWED_AT } from './garden-budget-catalog.js?v=1.44.0';
-import { gardenFurniture, terraceStairs } from './layout.js?v=1.44.0';
-import { pendantLightingLayout } from './pendant-layout.js?v=1.44.0';
-import { getDesignStyle } from './design-styles.js?v=1.44.0';
-import { upgradeSingleCarGarage } from './garage-options.js?v=1.44.0';
-import { boundaryFenceLayout } from './boundary-fence.js?v=1.44.0';
-import { pathUnionArea } from './garden-paths.js?v=1.44.0';
-import { retainedSiteBuildings } from './buildings.js?v=1.44.0';
-import { convexFootprintPieces } from './footprint-fit.js?v=1.44.0';
+import { hedgeSegments, jacuzziBounds, canopyBounds, terraceGroundReference, terraceCover, privacyStructures, spaLevels } from './geometry.js?v=1.45.0';
+import {PAVILION_DEFAULTS} from './corner-pavilion.js?v=1.45.0';
+import { getTreeType, screeningTreeLabel, TREE_CATALOG_REVIEWED_AT } from './tree-catalog.js?v=1.45.0';
+import { gardenProgram, poolBounds } from './garden-program.js?v=1.45.0';
+import { GARDEN_PLANNING_RATES as RATES, GARDEN_BUDGET_REVIEWED_AT } from './garden-budget-catalog.js?v=1.45.0';
+import { gardenFurniture, terraceStairs } from './layout.js?v=1.45.0';
+import { pendantLightingLayout } from './pendant-layout.js?v=1.45.0';
+import { getDesignStyle } from './design-styles.js?v=1.45.0';
+import { upgradeSingleCarGarage } from './garage-options.js?v=1.45.0';
+import { boundaryFenceLayout } from './boundary-fence.js?v=1.45.0';
+import { pathUnionArea } from './garden-paths.js?v=1.45.0';
+import { retainedSiteBuildings } from './buildings.js?v=1.45.0';
+import { convexFootprintPieces } from './footprint-fit.js?v=1.45.0';
 
 const field = (label, value, min, max, step, unit, help = '') => ({
   label, value, min, max, step, unit, help, group: 'cost', input: 'number',
@@ -533,6 +533,7 @@ export function estimateScreeningTreeCosts(settings = {}) {
 export function estimateCosts(settings = {}, data) {
   const c = costSettings(settings), q = gardenQuantities(settings, data);
   const notes = [];
+  if(data.site.watercourseStatus==='reported-unlocated')notes.push('Potok Jaśkowy is reported to cross this property, but its channel and banks have not been surveyed in this model. Watercourse, crossing, bank, flood-management and associated excavation works are unquoted and excluded. Garden quantities are provisional until the channel and retained trees are surveyed.');
   const sides = ['rear', 'left', 'right',...(q.frontSegmentLengths.length?['front']:[])].map(side => {
     const suffix = side[0].toUpperCase() + side.slice(1);
     const height = positive(settings[`hedge${suffix}`] ?? (side==='front'?0:2.5)), length = q.lengths[side];

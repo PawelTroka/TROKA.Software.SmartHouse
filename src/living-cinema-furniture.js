@@ -1,4 +1,4 @@
-import {furnishOwnerCinemaFixture} from './owner-living-furniture.js?v=1.44.0';
+import {furnishOwnerCinemaFixture} from './owner-living-furniture.js?v=1.45.0';
 /** Small material-sharing cinema devices. All coordinates stay inside the
  * metric fixture envelopes; the finish palette supplies timber/fabric/metal. */
 export function furnishCinemaFixture(parent,f,tools,m){

@@ -1,14 +1,14 @@
 import * as THREE from '../vendor/three.module.js';
-import {getDesignStyle} from './design-styles.js?v=1.44.0';
-import {getStyleFinish} from './style-finishes.js?v=1.44.0';
-import {createFinishVariantPixels} from './style-texture-variants.js?v=1.44.0';
-import {applyPhotographicSurface} from './material-assets.js?v=1.44.0';
-import {getMaterialForFinish} from './material-catalogue.js?v=1.44.0';
+import {getDesignStyle} from './design-styles.js?v=1.45.0';
+import {getStyleFinish} from './style-finishes.js?v=1.45.0';
+import {createFinishVariantPixels} from './style-texture-variants.js?v=1.45.0';
+import {applyPhotographicSurface} from './material-assets.js?v=1.45.0';
+import {getMaterialForFinish} from './material-catalogue.js?v=1.45.0';
 
 // Finish specifications describe construction, grain and reflectance. They are
 // independent of palette colours and keep the original/current materials intact.
-import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.44.0';
-export {EXTERIOR_SURFACES,getExteriorSurfaceSpec,getBalconyGuardRecipe} from './exterior-recipes.js?v=1.44.0';
+import {getExteriorSurfaceSpec} from './exterior-recipes.js?v=1.45.0';
+export {EXTERIOR_SURFACES,getExteriorSurfaceSpec,getBalconyGuardRecipe} from './exterior-recipes.js?v=1.45.0';
 const woodTypes=new Set(['oak','ash','walnut','teak','cedar','silvered-wood','charred-wood','reclaimed-wood','weatherboard','whitewashed-oak','painted-wood','painted-weatherboard']);
 const fabricTypes=new Set(['linen','washed-linen','woven','boucle','canvas','velvet','vinyl','leather','wool','fine']);
 const metalTypes=new Set(['bronze','brass','anodized','chrome','painted-steel','blackened-steel','zinc','standing-seam']);

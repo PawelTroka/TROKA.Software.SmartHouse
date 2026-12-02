@@ -1,0 +1,1080 @@
+<svg class="diagram-plan-svg" viewBox="0 0 950 461" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;min-height:0;display:block;touch-action:manipulation;" tabindex="0" role="group" aria-roledescription="interactive site plan" aria-label="Mapped site plan for Jaśkowa Dolina 51. Click the plot to place a viewpoint. Arrow keys move the viewpoint by half a metre. Top is Jaśkowa Dolina, bottom is the rear garden toward NW.">
+      <title>Jaśkowa Dolina 51 — mapped plot and proposed garden</title>
+      <desc>Plot approximately 22.64 by 47.26 metres. House begins approximately 5.6 metres from the Jaśkowa Dolina. Proposed terrace, jacuzzi, pool are design assumptions. Green lines show hedge screen planes. Dashed line is one sampled sightline.</desc>
+      <defs><clipPath id="plan-clip"><rect width="950" height="461"></rect></clipPath><marker id="plan-tick" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M4 0V8" stroke="#6c766c"></path></marker></defs>
+      <rect width="950" height="461" fill="#f5f3ec"></rect>
+      <g clip-path="url(#plan-clip)" font-family="Inter,system-ui,sans-serif" font-size="14" fill="#24382e">
+        <polygon points="1606.33,24.28 1608.38,63.11 1295.56,108.96 1138.08,118.20 1135.86,82.81 984.99,95.94 983.84,120.48 949.96,120.92 950.10,99.67 765.82,101.16 748.16,100.95 730.55,100.69 552.44,58.61 525.86,40.74 392.10,48.08 244.44,58.94 245.68,76.86 245.97,93.12 61.44,105.00 45.36,123.66 53.06,-70.69 305.17,-86.53 540.36,-92.79 583.92,-91.67 699.10,-88.21 765.75,-78.16 798.56,-75.06 872.16,-67.72 872.70,-50.10 982.24,-54.56 1086.65,-162.53 1146.42,-154.82 1124.48,-36.96 1142.03,-18.78 1441.52,-54.83 1550.53,-67.97 1557.52,-68.83 1547.63,-83.36 1559.03,-87.08 1587.88,-96.53 1646.74,-115.82 1649.16,-106.50 1664.23,-10.14 1606.33,24.28" fill="#dfdfd6" stroke="#caccc3" stroke-width=".6"></polygon><text x="470.263124780819" y="21.291098968622723" text-anchor="middle" font-size="9" fill="#5f685e">Jaśkowa Dolina</text>
+        <polygon points="284.63,201.03 283.64,184.32 279.87,118.09 353.58,113.36 374.09,111.95 376.56,153.72 385.40,153.30 386.73,194.63 284.63,201.03" fill="#c8a89a" stroke="#a7816f" stroke-width="1.2"></polygon><polygon points="578.44,187.77 574.56,120.64 649.71,114.95 650.28,118.30 674.38,116.56 678.32,160.16 652.93,161.91 654.34,182.42 578.44,187.77" fill="#c8a89a" stroke="#a7816f" stroke-width="1.2"></polygon><polygon points="583.91,-91.67 584.85,-154.93 649.08,-152.95 680.04,-151.90 728.53,-150.33 727.37,-95.01 699.21,-95.88 699.07,-88.19 583.91,-91.67" fill="#c8a89a" stroke="#a7816f" stroke-width="1.2"></polygon><polygon points="162.23,-85.07 167.26,-173.93 118.42,-176.34 121.04,-229.43 134.08,-228.79 135.19,-251.96 139.74,-251.85 141.46,-286.31 145.45,-286.25 146.19,-306.02 305.28,-296.95 303.40,-264.03 324.83,-262.26 321.36,-221.19 301.13,-222.28 295.56,-125.53 294.34,-78.19 162.23,-85.07" fill="#c8a89a" stroke="#a7816f" stroke-width="1.2"></polygon><polygon points="104.65,227.88 104.76,203.01 93.82,203.15 93.55,149.88 104.48,149.44 104.54,125.33 151.07,125.06 154.51,118.94 160.78,115.49 170.51,115.47 176.78,118.86 180.32,124.82 188.26,124.81 187.92,164.21 193.57,164.31 192.90,250.44 150.47,250.48 150.49,227.91 104.65,227.88" fill="#c8a89a" stroke="#a7816f" stroke-width="1.2"></polygon><polygon points="766.14,373.20 765.81,369.81 761.62,320.11 781.33,318.21 780.55,307.63 812.33,305.03 813.61,315.21 873.98,310.33 877.48,360.63 877.70,363.23 766.14,373.20" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="319.09,-173.89 321.36,-221.19 324.83,-262.26 640.64,-252.78 638.64,-209.18 550.30,-212.23 548.62,-178.31 536.29,-178.66 536.31,-182.21 525.32,-182.42 524.59,-168.28 319.09,-173.89" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="649.08,-152.95 650.48,-208.83 683.29,-207.54 680.04,-151.90 649.08,-152.95" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="799.95,223.00 799.76,149.31 920.28,148.85 920.27,222.84 884.32,222.93 884.36,233.56 836.38,233.60 836.39,223.01 799.95,223.00" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="638.64,-209.18 640.64,-252.78 642.43,-310.86 735.22,-308.01 731.68,-206.08 683.29,-207.54 650.48,-208.83 638.64,-209.18" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="72.02,387.55 73.97,324.38 113.27,325.51 111.32,388.49 72.02,387.55" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="872.65,-52.37 869.69,-122.65 875.63,-122.84 879.55,-139.00 896.00,-135.99 893.70,-123.49 954.84,-125.72 955.30,-93.97 980.75,-95.17 982.15,-56.74 872.65,-52.37" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="831.55,-147.71 843.43,-211.31 845.98,-210.78 848.90,-226.53 846.40,-226.91 861.77,-309.06 864.37,-308.68 867.29,-324.53 864.74,-324.96 872.93,-368.91 937.68,-357.09 906.05,-178.50 907.45,-178.32 897.90,-135.60 896.00,-135.99 879.55,-139.00 831.55,-147.71" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="-132.93,537.91 -130.94,486.77 -96.03,488.24 -95.60,454.39 -45.16,456.08 -44.96,450.44 -5.10,452.02 -7.98,529.53 -45.64,528.03 -46.18,541.37 -132.93,537.91" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="955.30,-93.97 954.84,-125.72 954.71,-136.25 1002.03,-137.83 1003.41,-96.15 980.75,-95.17 955.30,-93.97" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="-74.33,316.32 -76.30,295.17 -78.16,274.01 -80.14,251.86 -34.14,247.70 -32.16,269.75 -30.30,290.81 -28.33,311.86 -26.47,333.01 -24.40,355.07 -70.39,359.73 -72.47,337.47 -74.33,316.32" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1022.32,342.31 1018.48,311.28 1002.07,313.36 996.72,275.41 1013.84,273.63 1010.58,247.04 1035.52,244.84 1034.07,231.13 1101.06,223.85 1112.91,332.90 1022.32,342.31" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="-373.00,215.24 -380.32,142.06 -332.87,137.74 -287.67,134.28 -287.33,138.87 -198.84,134.63 -198.23,143.16 -110.47,135.32 -103.99,209.26 -193.01,214.76 -196.76,208.60 -284.02,216.14 -285.58,207.76 -373.00,215.24" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="985.07,-437.35 968.53,-395.48 947.05,-403.55 944.11,-395.84 922.19,-403.15 920.43,-398.35 900.75,-405.53 898.74,-400.17 879.21,-408.01 877.55,-402.90 856.76,-411.97 855.20,-407.27 848.23,-410.75 837.91,-415.57 855.75,-463.29 872.54,-455.28 874.10,-459.79 894.04,-451.26 895.70,-456.37 915.79,-448.29 917.35,-452.99 938.13,-444.72 939.73,-450.37 960.77,-441.45 962.58,-446.81 985.07,-437.35" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1192.12,311.30 1186.47,266.11 1177.10,267.29 1174.27,244.59 1183.60,243.37 1179.87,213.94 1254.83,204.71 1267.14,302.22 1192.12,311.30" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="861.95,-506.72 873.03,-569.62 896.28,-565.26 901.03,-590.41 930.23,-584.95 925.53,-559.75 949.59,-555.20 938.40,-493.00 908.70,-498.36 906.49,-486.66 890.35,-489.47 892.35,-501.27 861.95,-506.72" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1192.74,-51.17 1184.29,-121.70 1297.42,-134.28 1302.10,-92.93 1274.21,-89.76 1277.44,-60.53 1253.35,-57.89 1254.54,-46.52 1228.20,-43.22 1227.01,-54.99 1192.74,-51.17" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1190.05,-201.03 1205.93,-288.83 1286.63,-274.39 1270.45,-186.39 1242.80,-191.51 1240.29,-180.61 1214.69,-185.20 1216.60,-196.20 1190.05,-201.03" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1326.80,358.86 1319.87,303.10 1371.38,307.93 1369.18,326.17 1383.03,327.91 1383.49,324.01 1434.37,330.10 1429.45,371.03 1326.80,358.86" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1217.64,-353.98 1228.31,-412.73 1302.96,-399.19 1300.00,-381.79 1312.35,-379.44 1304.74,-338.19 1217.64,-353.98" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1327.68,-64.58 1319.48,-130.02 1355.09,-134.49 1353.76,-145.12 1381.94,-148.68 1383.22,-138.21 1418.38,-142.63 1426.79,-77.40 1381.85,-71.60 1383.34,-59.33 1365.09,-56.79 1363.50,-68.85 1327.68,-64.58" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1370.09,195.21 1360.80,118.89 1413.62,112.33 1412.98,107.14 1496.92,96.64 1497.56,102.13 1550.98,95.56 1560.38,172.28 1370.09,195.21" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1228.31,-412.73 1239.36,-473.67 1326.66,-457.79 1319.29,-417.89 1306.54,-420.14 1302.96,-399.19 1228.31,-412.73" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1053.70,-628.77 1065.14,-689.92 1089.89,-685.37 1094.03,-705.38 1124.08,-699.88 1120.49,-679.83 1146.34,-675.19 1135.30,-613.54 1053.70,-628.77" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1340.55,-393.10 1361.04,-485.47 1411.05,-474.19 1391.57,-381.62 1340.55,-393.10" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1252.22,-538.88 1262.98,-598.73 1336.68,-585.43 1326.07,-525.84 1252.22,-538.88" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1262.98,-598.73 1273.55,-657.58 1362.39,-642.16 1355.56,-602.41 1343.22,-604.56 1339.43,-585.01 1336.68,-585.43 1262.98,-598.73" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1080.23,-758.39 1082.05,-767.59 1079.70,-768.02 1093.94,-848.92 1149.09,-838.42 1145.71,-818.17 1171.26,-813.53 1160.30,-752.99 1108.50,-762.36 1106.78,-752.96 1080.23,-758.39" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1572.98,381.62 1540.66,379.83 1542.45,341.17 1574.41,342.61 1574.39,345.86 1615.00,347.88 1613.48,383.54 1572.98,381.62" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="-674.59,249.09 -681.61,168.87 -663.50,167.18 -660.39,162.91 -655.15,162.42 -651.63,166.08 -636.01,164.61 -635.30,172.94 -631.71,172.62 -630.01,191.62 -613.54,190.79 -611.64,216.24 -627.85,217.72 -626.21,235.98 -629.65,236.36 -628.89,245.04 -636.07,245.69 -638.78,249.96 -644.12,250.45 -647.89,246.84 -674.59,249.09" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1518.45,-284.67 1491.31,-351.21 1560.89,-378.62 1588.08,-312.24 1518.45,-284.67" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1010.00,-862.78 1016.30,-886.99 1051.95,-880.74 1047.65,-856.24 1010.00,-862.78" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1016.30,-886.99 1022.06,-909.26 1055.76,-903.33 1051.95,-880.74 1016.30,-886.99" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1476.83,-477.31 1458.97,-531.94 1478.20,-538.18 1470.62,-561.29 1516.44,-576.13 1542.67,-491.36 1513.69,-482.34 1514.41,-479.85 1499.17,-475.24 1496.70,-483.81 1476.83,-477.31" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon><polygon points="1287.91,-729.04 1298.27,-787.98 1324.07,-783.29 1327.90,-803.89 1356.25,-798.78 1352.57,-778.13 1378.27,-773.44 1367.81,-714.39 1287.91,-729.04" fill="#deddd5" stroke="#c3c7be" stroke-width="1.2"></polygon>
+        <polygon data-context-parcel="226101_1.0041.492/1" points="392.10,48.08 392.60,63.65 552.46,63.65 552.44,58.61 525.86,40.74 392.10,48.08" fill="#d5b78f" fill-opacity=".3" stroke="#9b7955" stroke-width="1.2" stroke-dasharray="3 3"><title>Separate frontage strip 492/1 · sale/access unverified · separate parcel, excluded from plot area and budget; sale inclusion and access rights unverified</title></polygon>
+        <polygon points="392.60,63.65 552.46,63.65 545.54,244.73 540.37,385.90 416.01,397.35 392.60,63.65" fill="#e3e9da" stroke="#6c766c" stroke-width="1.4" stroke-dasharray="4 3"></polygon>
+        <polygon points="430.60,173.91 427.78,109.03 522.35,103.04 525.20,147.75 503.34,148.22 504.65,169.33 430.60,173.91" fill="#797f78" stroke="#696f69"></polygon>
+        
+    <path d="M476.4920447857878 103.03546344239425 L476.4920447857878 173.91160016082137" stroke="#f2eee5" stroke-width="1.2" opacity=".65"></path>
+    <text x="476.4920447857878" y="124.92301521865512" text-anchor="middle" font-size="11" font-weight="650" fill="#fffdf6">House</text>
+    
+        
+        <rect x="434.9606219158821" y="173.91160016082137" width="63.544505156886395" height="22.593601833559607" fill="#e5dac6" stroke="#c9bda5" stroke-width="1.2"></rect>
+        <rect x="434.9606219158821" y="196.50520199438097" width="63.544505156886395" height="2.9654102406546983" fill="#d2c5ad"></rect>
+        <rect x="458.96632386403917" y="177.44185044731503" width="15.533101260572236" height="15.533101260572224" rx="2" fill="#b5d5cf" stroke="#f8f4e9" stroke-width="2"></rect>
+        
+        <text x="479.4417755257026" y="191.20982656464042" text-anchor="middle" font-size="9" fill="#746c59">Terrace</text>
+        <rect x="471.6752248954165" y="283.94172028375317" width="24.711752005455818" height="70.60500572987377" rx="2" fill="#6faeae" stroke="#eae5d7" stroke-width="3"></rect>
+        <line x1="474.146400095962" y1="288.1780206275456" x2="493.9158017003267" y2="288.1780206275456" stroke="#c7dfd9" stroke-width="2"></line>
+        <text transform="translate(484.03110089814436 319.2442231486901) rotate(-90)" text-anchor="middle" font-size="10" fill="#f5fffb">POOL</text>
+        
+        
+        
+        
+        <line data-hedge-side="left" x1="548.7923294211087" y1="67.18435269304067" x2="544.7147355760299" y2="173.91160016082137" stroke="#4b7151" stroke-width="4.589325372441795" stroke-linecap="square"></line><line data-hedge-side="left" x1="544.7147355760299" y1="173.91160016082137" x2="542.0141689143729" y2="244.59643473544187" stroke="#4b7151" stroke-width="4.589325372441795" stroke-linecap="square"></line><line data-hedge-side="left" x1="542.0141689143729" y1="244.59643473544185" x2="536.9555534635472" y2="382.6671138103068" stroke="#4b7151" stroke-width="4.589325372441795" stroke-linecap="square"></line><line data-hedge-side="rear" x1="536.9555534635472" y1="382.6671138103068" x2="419.2798655963102" y2="393.49978558717" stroke="#4b7151" stroke-width="4.589325372441795" stroke-linecap="square"></line><line data-hedge-side="right" x1="419.2798655963102" y1="393.49978558717" x2="403.8726633251673" y2="173.91160016082137" stroke="#4b7151" stroke-width="4.589325372441795" stroke-linecap="square"></line><line data-hedge-side="right" x1="403.8726633251673" y1="173.91160016082137" x2="396.38424455443186" y2="67.18435269304072" stroke="#4b7151" stroke-width="4.589325372441795" stroke-linecap="square"></line><line data-hedge-side="front" x1="396.38424455443186" y1="67.18435269304072" x2="403.4447451274192" y2="67.18435269304072" stroke="#4b7151" stroke-width="4.589325372441795" stroke-linecap="butt"></line><line data-hedge-side="front" x1="424.6262468463814" y1="67.18435269304072" x2="464.16505005511067" y2="67.1843526930407" stroke="#4b7151" stroke-width="4.589325372441795" stroke-linecap="butt"></line><line data-hedge-side="front" x1="472.63765074269554" y1="67.1843526930407" x2="548.7923294211087" y2="67.18435269304067" stroke="#4b7151" stroke-width="4.589325372441795" stroke-linecap="butt"></line>
+        <line data-front-opening="front-vehicle-opening" x1="403.4447451274192" y1="67.18435269304072" x2="424.6262468463814" y2="67.18435269304072" stroke="#a58d6a" stroke-width="1.2" stroke-dasharray="3 3"><title>Proposed side access opening: 3.00 m · no opaque gate in this model</title></line><line data-front-opening="front-pedestrian-opening" x1="464.16505005511067" y1="67.1843526930407" x2="472.63765074269554" y2="67.1843526930407" stroke="#a58d6a" stroke-width="1.2" stroke-dasharray="3 3"><title>Proposed pedestrian opening: 1.20 m · no opaque gate in this model</title></line>
+        
+        
+        
+        
+        
+        <polygon points="470.26,158.97 487.10,185.92 453.43,185.92" fill="#e3a958" opacity=".18"></polygon>
+        <line x1="470.263124780819" y1="158.97086014187659" x2="578.2702375894607" y2="153.81615106505166" stroke="#3b785a" stroke-width="2" stroke-dasharray="6 5" opacity=".9"></line><circle cx="545.4226029792204" cy="155.3838255993911" r="5" fill="#f5f3ec" stroke="#3b785a" stroke-width="2"></circle>
+        <g data-screening-tree="als-canopy-4737953-7230734">
+      <title>Existing canopy · laser scan 1: 31.8 m tall, 16.9 m crown; leafy crown</title>
+      <g transform="translate(1106.4142264069815 695.738355702669) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.76007684976516" ry="66.53109689926005"></ellipse></g>
+      <circle cx="1106.4142264069815" cy="695.738355702669" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4737979-7230451">
+      <title>Existing canopy · laser scan 2: 31.0 m tall, 12.2 m crown; leafy crown</title>
+      <g transform="translate(1221.472143744384 523.6104122338097) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="42.970206487201175" ry="44.90478364419972"></ellipse></g>
+      <circle cx="1221.472143744384" cy="523.6104122338097" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4737985-7231257">
+      <title>Existing canopy · laser scan 3: 33.7 m tall, 15.8 m crown; leafy crown</title>
+      <g transform="translate(853.9095444152341 889.5349754300264) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.615563013421564" ry="42.52539495110297"></ellipse></g>
+      <circle cx="853.9095444152341" cy="889.5349754300264" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4737987-7230627">
+      <title>Existing canopy · laser scan 4: 34.6 m tall, 13.4 m crown; leafy crown</title>
+      <g transform="translate(1173.6937363669786 590.8969826943794) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="47.22768833271257" ry="53.998708382207454"></ellipse></g>
+      <circle cx="1173.6937363669786" cy="590.8969826943794" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738021-7230394">
+      <title>Existing canopy · laser scan 5: 31.2 m tall, 15.4 m crown; leafy crown</title>
+      <g transform="translate(1237.4147540381894 446.6438954876743) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="54.54236692632748" ry="40.23779276545506"></ellipse></g>
+      <circle cx="1237.4147540381894" cy="446.6438954876743" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738036-7231362">
+      <title>Existing canopy · laser scan 6: 34.8 m tall, 12.2 m crown; leafy crown</title>
+      <g transform="translate(766.5287893239423 923.9902182262049) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.012569490639095" ry="41.33217035426811"></ellipse></g>
+      <circle cx="766.5287893239423" cy="923.9902182262049" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738051-7230676">
+      <title>Existing canopy · laser scan 7: 33.9 m tall, 14.7 m crown; leafy crown</title>
+      <g transform="translate(1081.7518979055367 600.8734700040105) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="51.80995320458137" ry="43.55622803475912"></ellipse></g>
+      <circle cx="1081.7518979055367" cy="600.8734700040105" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738076-7231093">
+      <title>Existing canopy · laser scan 8: 33.8 m tall, 16.9 m crown; leafy crown</title>
+      <g transform="translate(890.850083413104 801.2928392688302) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.74595584861918" ry="54.83184744981997"></ellipse></g>
+      <circle cx="890.850083413104" cy="801.2928392688302" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738096-7230902">
+      <title>Existing canopy · laser scan 9: 30.6 m tall, 16.5 m crown; leafy crown</title>
+      <g transform="translate(992.5636546675602 697.0516088092445) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="58.41152124032457" ry="60.03543637211167"></ellipse></g>
+      <circle cx="992.5636546675602" cy="697.0516088092445" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738098-7230259">
+      <title>Existing canopy · laser scan 10: 27.7 m tall, 8.3 m crown; leafy crown</title>
+      <g transform="translate(1281.1121920844084 373.66656156527677) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="29.202230369875792" ry="44.071644576587204"></ellipse></g>
+      <circle cx="1281.1121920844084" cy="373.66656156527677" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738100-7230612">
+      <title>Existing canopy · laser scan 11: 33.0 m tall, 16.4 m crown; leafy crown</title>
+      <g transform="translate(1120.0480530134203 534.0246505789661) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="58.0020122070913" ry="32.287669120271275"></ellipse></g>
+      <circle cx="1120.0480530134203" cy="534.0246505789661" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738135-7231418">
+      <title>Existing canopy · laser scan 12: 36.3 m tall, 14.3 m crown; leafy crown</title>
+      <g transform="translate(683.0454305489395 929.5821346800109) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.48963959743273" ry="55.12838847388544"></ellipse></g>
+      <circle cx="683.0454305489395" cy="929.5821346800109" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738142-7230555">
+      <title>Existing canopy · laser scan 13: 30.9 m tall, 17.1 m crown; leafy crown</title>
+      <g transform="translate(1125.0398269185223 473.8691856971136) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="60.43082440419895" ry="42.23591442761049"></ellipse></g>
+      <circle cx="1125.0398269185223" cy="473.8691856971136" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738146-7230980">
+      <title>Existing canopy · laser scan 14: 32.5 m tall, 11.2 m crown; leafy crown</title>
+      <g transform="translate(910.9583890449721 702.438770746434) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="39.68707372076205" ry="51.71816669713254"></ellipse></g>
+      <circle cx="910.9583890449721" cy="702.438770746434" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738155-7231227">
+      <title>Existing canopy · laser scan 15: 34.9 m tall, 14.3 m crown; leafy crown</title>
+      <g transform="translate(788.2892520898894 817.1366025546139) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.46845809571377" ry="59.94364986466283"></ellipse></g>
+      <circle cx="788.2892520898894" cy="817.1366025546139" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738161-7231079">
+      <title>Existing canopy · laser scan 16: 33.5 m tall, 15.4 m crown; leafy crown</title>
+      <g transform="translate(835.9335099564082 744.9500446963909) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="54.521185424608525" ry="40.56963629238547"></ellipse></g>
+      <circle cx="835.9335099564082" cy="744.9500446963909" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738169-7230329">
+      <title>Existing canopy · laser scan 17: 23.2 m tall, 12.3 m crown; leafy crown</title>
+      <g transform="translate(1211.4674144324608 369.19020420200275) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.436199525018345" ry="58.545670751211325"></ellipse></g>
+      <circle cx="1211.4674144324608" cy="369.19020420200275" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738170-7231326">
+      <title>Existing canopy · laser scan 18: 34.1 m tall, 17.0 m crown; leafy crown</title>
+      <g transform="translate(714.4858396004524 856.3718042387047) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.964831366381794" ry="44.933025646491664"></ellipse></g>
+      <circle cx="714.4858396004524" cy="856.3718042387047" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738173-7230852">
+      <title>Existing canopy · laser scan 19: 31.9 m tall, 15.8 m crown; leafy crown</title>
+      <g transform="translate(976.5292578663058 606.8042904853199) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.80619652889223" ry="49.29641500059787"></ellipse></g>
+      <circle cx="976.5292578663058" cy="606.8042904853199" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738193-7230704">
+      <title>Existing canopy · laser scan 20: 31.8 m tall, 13.0 m crown; leafy crown</title>
+      <g transform="translate(1018.7934142962083 547.5666906779558) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="45.83676971983405" ry="54.10461589080227"></ellipse></g>
+      <circle cx="1018.7934142962083" cy="547.5666906779558" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738193-7231616">
+      <title>Existing canopy · laser scan 21: 38.7 m tall, 21.0 m crown; leafy crown</title>
+      <g transform="translate(566.6954416066806 967.7794427798725) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="74.00816700605368" ry="37.50537904370895"></ellipse></g>
+      <circle cx="566.6954416066806" cy="967.7794427798725" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738217-7231022">
+      <title>Existing canopy · laser scan 22: 32.2 m tall, 12.2 m crown; leafy crown</title>
+      <g transform="translate(837.4091545761626 675.3052670444434) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.06199299465001" ry="32.88075116840221"></ellipse></g>
+      <circle cx="837.4091545761626" cy="675.3052670444434" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738220-7230519">
+      <title>Existing canopy · laser scan 23: 30.5 m tall, 17.1 m crown; leafy crown</title>
+      <g transform="translate(1110.4810747370225 418.46543770088164) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="60.37434039961506" ry="46.246278753067315"></ellipse></g>
+      <circle cx="1110.4810747370225" cy="418.46543770088164" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738223-7230031">
+      <title>Existing canopy · laser scan 24: 13.4 m tall, 10.7 m crown; leafy crown</title>
+      <g transform="translate(1305.8451255915832 153.65430321041708) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="37.837222570639355" ry="59.92952886351685"></ellipse></g>
+      <circle cx="1305.8451255915832" cy="153.65430321041708" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738244-7230922">
+      <title>Existing canopy · laser scan 25: 32.3 m tall, 11.3 m crown; leafy crown</title>
+      <g transform="translate(883.5212838183431 618.0022443940779) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="39.955372742535566" ry="39.24932268523683"></ellipse></g>
+      <circle cx="883.5212838183431" cy="618.0022443940779" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738247-7231233">
+      <title>Existing canopy · laser scan 26: 35.2 m tall, 14.0 m crown; leafy crown</title>
+      <g transform="translate(736.8182029128114 764.7618093041935) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="49.31053600174384" ry="48.87984546679161"></ellipse></g>
+      <circle cx="736.8182029128114" cy="764.7618093041935" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738256-7231481">
+      <title>Existing canopy · laser scan 27: 35.8 m tall, 15.7 m crown; leafy crown</title>
+      <g transform="translate(601.8002504555737 891.8084566145284) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.5943815117026" ry="60.55791341451273"></ellipse></g>
+      <circle cx="601.8002504555737" cy="891.8084566145284" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738261-7230392">
+      <title>Existing canopy · laser scan 28: 24.6 m tall, 13.9 m crown; leafy crown</title>
+      <g transform="translate(1133.8372106324646 347.5638909469424) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="49.084599983408246" ry="56.20158456097952"></ellipse></g>
+      <circle cx="1133.8372106324646" cy="347.5638909469424" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738263-7230632">
+      <title>Existing canopy · laser scan 29: 31.1 m tall, 13.2 m crown; leafy crown</title>
+      <g transform="translate(1018.6098412813107 462.77007879637745) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="46.69109028916553" ry="33.1137476873108"></ellipse></g>
+      <circle cx="1018.6098412813107" cy="462.77007879637745" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738264-7230717">
+      <title>Existing canopy · laser scan 30: 31.9 m tall, 14.1 m crown; leafy crown</title>
+      <g transform="translate(958.4614369000311 508.70569552423325) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="49.79771054127997" ry="51.29453666275329"></ellipse></g>
+      <circle cx="958.4614369000311" cy="508.70569552423325" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738322-7230872">
+      <title>Existing canopy · laser scan 31: 32.8 m tall, 16.1 m crown; leafy crown</title>
+      <g transform="translate(873.3541629932413 541.4169946788838) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="56.68169859994266" ry="46.98763131323099"></ellipse></g>
+      <circle cx="873.3541629932413" cy="541.4169946788838" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738323-7230999">
+      <title>Existing canopy · laser scan 32: 30.9 m tall, 12.4 m crown; leafy crown</title>
+      <g transform="translate(801.7889291854412 613.0457729918407) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.80334555481368" ry="47.665439368237784"></ellipse></g>
+      <circle cx="801.7889291854412" cy="613.0457729918407" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738325-7231311">
+      <title>Existing canopy · laser scan 33: 33.8 m tall, 12.5 m crown; leafy crown</title>
+      <g transform="translate(646.500279583157 787.1153541182715) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="44.25521759148488" ry="52.88314929167545"></ellipse></g>
+      <circle cx="646.500279583157" cy="787.1153541182715" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738326-7230582">
+      <title>Existing canopy · laser scan 34: 31.4 m tall, 12.2 m crown; leafy crown</title>
+      <g transform="translate(1012.9331988206287 397.1144839681678) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.076113995795986" ry="41.572227373749676"></ellipse></g>
+      <circle cx="1012.9331988206287" cy="397.1144839681678" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738331-7231105">
+      <title>Existing canopy · laser scan 35: 32.6 m tall, 14.2 m crown; leafy crown</title>
+      <g transform="translate(746.4275441926472 673.8437434258351) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.05188856190752" ry="52.53718476359907"></ellipse></g>
+      <circle cx="746.4275441926472" cy="673.8437434258351" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738344-7230165">
+      <title>Existing canopy · laser scan 36: 3.8 m tall, 3.6 m crown; leafy crown</title>
+      <g transform="translate(1208.0995556591458 186.85277690460373) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="12.81480853997209" ry="11.33210341964474"></ellipse></g>
+      <circle cx="1208.0995556591458" cy="186.85277690460373" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738355-7231508">
+      <title>Existing canopy · laser scan 37: 37.4 m tall, 19.1 m crown; leafy crown</title>
+      <g transform="translate(515.8668979817444 870.2456878646249) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="67.42071997145646" ry="60.63557892081559"></ellipse></g>
+      <circle cx="515.8668979817444" cy="870.2456878646249" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738368-7230483">
+      <title>Existing canopy · laser scan 38: 24.6 m tall, 18.8 m crown; leafy crown</title>
+      <g transform="translate(1025.4091033330974 333.90888283878485) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="66.53815739983304" ry="44.95420714821063"></ellipse></g>
+      <circle cx="1025.4091033330974" cy="333.90888283878485" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738371-7231706">
+      <title>Existing canopy · laser scan 39: 42.7 m tall, 19.4 m crown; leafy crown</title>
+      <g transform="translate(438.6250217132625 936.9532972782097) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="68.50097655912353" ry="67.96437851557648"></ellipse></g>
+      <circle cx="438.6250217132625" cy="936.9532972782097" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738378-7231798">
+      <title>Existing canopy · laser scan 40: 40.9 m tall, 14.9 m crown; leafy crown</title>
+      <g transform="translate(375.8783531211237 965.0399685575534) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="52.5230637624531" ry="39.6588317184701"></ellipse></g>
+      <circle cx="375.8783531211237" cy="965.0399685575534" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738388-7231232">
+      <title>Existing canopy · laser scan 41: 32.8 m tall, 15.0 m crown; leafy crown</title>
+      <g transform="translate(657.0274859374811 688.5437056187948) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="53.003177801416236" ry="53.151448313448974"></ellipse></g>
+      <circle cx="657.0274859374811" cy="688.5437056187948" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738398-7230652">
+      <title>Existing canopy · laser scan 42: 31.3 m tall, 13.6 m crown; leafy crown</title>
+      <g transform="translate(924.994664184071 395.7023838535704) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="48.12437190548196" ry="67.87965250870064"></ellipse></g>
+      <circle cx="924.994664184071" cy="395.7023838535704" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738404-7231416">
+      <title>Existing canopy · laser scan 43: 35.3 m tall, 17.1 m crown; leafy crown</title>
+      <g transform="translate(549.679635225781 793.7804666591716) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="60.515550411074805" ry="39.73649722477296"></ellipse></g>
+      <circle cx="549.679635225781" cy="793.7804666591716" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738443-7231034">
+      <title>Existing canopy · laser scan 44: 32.2 m tall, 10.5 m crown; leafy crown</title>
+      <g transform="translate(738.2797265314198 572.8715247315426) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="36.96172049958892" ry="55.8203175300382"></ellipse></g>
+      <circle cx="738.2797265314198" cy="572.8715247315426" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738448-7230772">
+      <title>Existing canopy · laser scan 45: 30.7 m tall, 14.4 m crown; leafy crown</title>
+      <g transform="translate(861.1747995048381 431.78860228210885) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.997995638687826" ry="68.73397307803211"></ellipse></g>
+      <circle cx="861.1747995048381" cy="431.78860228210885" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738449-7230942">
+      <title>Existing canopy · laser scan 46: 32.7 m tall, 18.7 m crown; leafy crown</title>
+      <g transform="translate(763.9799486170939 531.9347424093618) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="66.05098286029691" ry="39.47525870357243"></ellipse></g>
+      <circle cx="763.9799486170939" cy="531.9347424093618" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738474-7231345">
+      <title>Existing canopy · laser scan 47: 33.0 m tall, 14.9 m crown; leafy crown</title>
+      <g transform="translate(556.7966198033523 714.4557427216585) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="52.438337755577244" ry="42.320640434486336"></ellipse></g>
+      <circle cx="556.7966198033523" cy="714.4557427216585" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738486-7230192">
+      <title>Existing canopy · laser scan 48: 25.0 m tall, 26.5 m crown; leafy crown</title>
+      <g transform="translate(1140.0433906361204 172.2587222202388) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="93.6363585989586" ry="73.34447995219287"></ellipse></g>
+      <circle cx="1140.0433906361204" cy="172.2587222202388" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738493-7231083">
+      <title>Existing canopy · laser scan 49: 34.8 m tall, 11.8 m crown; leafy crown</title>
+      <g transform="translate(663.4666624600455 573.6128772917064) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="41.60752987661461" ry="66.90530342962839"></ellipse></g>
+      <circle cx="663.4666624600455" cy="573.6128772917064" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738497-7229867">
+      <title>Existing canopy · laser scan 50: 14.7 m tall, 9.9 m crown; leafy crown</title>
+      <g transform="translate(1292.380750998896 -35.955439677158935) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="34.92123583399557" ry="20.129487133587013"></ellipse></g>
+      <circle cx="1292.380750998896" cy="-35.955439677158935" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738513-7230878">
+      <title>Existing canopy · laser scan 51: 30.4 m tall, 16.1 m crown; leafy crown</title>
+      <g transform="translate(764.9542976961661 459.43752252592736) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="56.66757759879668" ry="36.94053899786996"></ellipse></g>
+      <circle cx="764.9542976961661" cy="459.43752252592736" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738523-7230411">
+      <title>Existing canopy · laser scan 52: 16.5 m tall, 19.2 m crown; leafy crown</title>
+      <g transform="translate(1006.1904207734258 208.500271661383) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="67.72432149609492" ry="46.189794748483415"></ellipse></g>
+      <circle cx="1006.1904207734258" cy="208.500271661383" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738527-7231832">
+      <title>Existing canopy · laser scan 53: 37.4 m tall, 16.1 m crown; leafy crown</title>
+      <g transform="translate(302.2796951483033 919.2949853451682) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="57.01354212687306" ry="69.39059963131993"></ellipse></g>
+      <circle cx="302.2796951483033" cy="919.2949853451682" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738545-7230517">
+      <title>Existing canopy · laser scan 54: 9.7 m tall, 5.8 m crown; leafy crown</title>
+      <g transform="translate(928.4472489642618 259.97838133903394) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="20.651964175988077" ry="14.523449678635034"></ellipse></g>
+      <circle cx="928.4472489642618" cy="259.97838133903394" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738551-7231309">
+      <title>Existing canopy · laser scan 55: 33.5 m tall, 15.8 m crown; leafy crown</title>
+      <g transform="translate(542.4849851419069 652.9446617297924) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.86268053347612" ry="47.67249986881077"></ellipse></g>
+      <circle cx="542.4849851419069" cy="652.9446617297924" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738554-7231662">
+      <title>Existing canopy · laser scan 56: 40.4 m tall, 26.3 m crown; leafy crown</title>
+      <g transform="translate(355.40996196003334 837.795627231175) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="92.83852203421101" ry="67.59723248578115"></ellipse></g>
+      <circle cx="355.40996196003334" cy="837.795627231175" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738572-7231217">
+      <title>Existing canopy · laser scan 57: 34.6 m tall, 17.4 m crown; leafy crown</title>
+      <g transform="translate(573.3676146481537 613.1728620021545) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="61.29220547410341" ry="43.379715520434445"></ellipse></g>
+      <circle cx="573.3676146481537" cy="613.1728620021545" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738581-7231450">
+      <title>Existing canopy · laser scan 58: 33.3 m tall, 11.5 m crown; leafy crown</title>
+      <g transform="translate(466.8105400006282 738.4755656709615) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="40.44254728207169" ry="61.81468251650449"></ellipse></g>
+      <circle cx="466.8105400006282" cy="738.4755656709615" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738590-7229972">
+      <title>Existing canopy · laser scan 59: 11.0 m tall, 12.0 m crown; leafy crown</title>
+      <g transform="translate(1193.6890739896785 -31.210783292111415) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="42.25709592932945" ry="23.073715872522747"></ellipse></g>
+      <circle cx="1193.6890739896785" cy="-31.210783292111415" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738590-7230813">
+      <title>Existing canopy · laser scan 60: 27.7 m tall, 17.0 m crown; leafy crown</title>
+      <g transform="translate(775.3685360413225 385.9871350651397) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.901286861224904" ry="42.07352291443178"></ellipse></g>
+      <circle cx="775.3685360413225" cy="385.9871350651397" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738612-7230891">
+      <title>Existing canopy · laser scan 61: 29.2 m tall, 13.0 m crown; leafy crown</title>
+      <g transform="translate(700.6048954739592 421.26139592778463) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="46.034463735877694" ry="67.04651344108814"></ellipse></g>
+      <circle cx="700.6048954739592" cy="421.26139592778463" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738617-7231513">
+      <title>Existing canopy · laser scan 62: 35.0 m tall, 14.3 m crown; leafy crown</title>
+      <g transform="translate(396.56561979997673 753.3802823805379) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.475518596286754" ry="48.50563893642328"></ellipse></g>
+      <circle cx="396.56561979997673" cy="753.3802823805379" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738622-7230438">
+      <title>Existing canopy · laser scan 63: 3.6 m tall, 3.4 m crown; leafy crown</title>
+      <g transform="translate(938.967394818013 183.7885196559272) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="11.97460897178659" ry="15.631948268594051"></ellipse></g>
+      <circle cx="938.967394818013" cy="183.7885196559272" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738627-7231902">
+      <title>Existing canopy · laser scan 64: 33.3 m tall, 16.3 m crown; leafy crown</title>
+      <g transform="translate(202.69839506688933 902.667506495783) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="57.36656715552244" ry="66.27691887863251"></ellipse></g>
+      <circle cx="202.69839506688933" cy="902.667506495783" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738631-7230658">
+      <title>Existing canopy · laser scan 65: 5.4 m tall, 15.9 m crown; leafy crown</title>
+      <g transform="translate(829.7273299527524 301.1057971766855) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.968588042070934" ry="16.76868886084502"></ellipse></g>
+      <circle cx="829.7273299527524" cy="301.1057971766855" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738642-7231160">
+      <title>Existing canopy · laser scan 66: 36.0 m tall, 14.3 m crown; leafy crown</title>
+      <g transform="translate(577.2367689621508 537.0041818207667) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.5037605985787" ry="38.140824095277814"></ellipse></g>
+      <circle cx="577.2367689621508" cy="537.0041818207667" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738655-7231018">
+      <title>Existing canopy · laser scan 67: 34.2 m tall, 15.3 m crown; leafy crown</title>
+      <g transform="translate(637.1804188268136 464.44341743217547) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="53.864558871320696" ry="61.59580699874188"></ellipse></g>
+      <circle cx="637.1804188268136" cy="464.44341743217547" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738660-7229816">
+      <title>Existing canopy · laser scan 68: 10.8 m tall, 10.1 m crown; leafy crown</title>
+      <g transform="translate(1211.2979624187092 -149.36826038105517) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="35.810858906191974" ry="19.232803560817615"></ellipse></g>
+      <circle cx="1211.2979624187092" cy="-149.36826038105517" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738664-7230382">
+      <title>Existing canopy · laser scan 69: 6.6 m tall, 2.6 m crown; leafy crown</title>
+      <g transform="translate(936.2844046002779 141.19958019966734) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="9.26337675175944" ry="9.192771746029566"></ellipse></g>
+      <circle cx="936.2844046002779" cy="141.19958019966734" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738665-7231379">
+      <title>Existing canopy · laser scan 70: 34.6 m tall, 13.6 m crown; leafy crown</title>
+      <g transform="translate(452.55538934376665 627.5762831710488) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="47.96904089287624" ry="50.87090662837405"></ellipse></g>
+      <circle cx="452.55538934376665" cy="627.5762831710488" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738666-7231463">
+      <title>Existing canopy · laser scan 71: 32.9 m tall, 11.4 m crown; leafy crown</title>
+      <g transform="translate(398.73319347588387 674.980484018086) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="40.30839777118493" ry="32.97253767585105"></ellipse></g>
+      <circle cx="398.73319347588387" cy="674.980484018086" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738668-7229950">
+      <title>Existing canopy · laser scan 72: 8.4 m tall, 5.7 m crown; leafy crown</title>
+      <g transform="translate(1150.1046039526275 -78.39610862138606) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="19.960035119835315" ry="29.209290870448775"></ellipse></g>
+      <circle cx="1150.1046039526275" cy="-78.39610862138606" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738707-7230367">
+      <title>Existing canopy · laser scan 73: 7.1 m tall, 2.9 m crown; leafy crown</title>
+      <g transform="translate(927.4728998851896 111.87026081947778) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="10.096515819371948" ry="10.216544329112734"></ellipse></g>
+      <circle cx="927.4728998851896" cy="111.87026081947778" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738720-7231208">
+      <title>Existing canopy · laser scan 74: 34.2 m tall, 10.9 m crown; leafy crown</title>
+      <g transform="translate(496.69057842551075 543.2456643272876) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="38.35969961304042" ry="51.894679211457216"></ellipse></g>
+      <circle cx="496.69057842551075" cy="543.2456643272876" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738727-7231116">
+      <title>Existing canopy · laser scan 75: 33.7 m tall, 11.0 m crown; leafy crown</title>
+      <g transform="translate(551.4730023713198 472.0405160487099) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="38.981023663463304" ry="42.36300343792426"></ellipse></g>
+      <circle cx="551.4730023713198" cy="472.0405160487099" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738730-7231555">
+      <title>Existing canopy · laser scan 76: 34.0 m tall, 11.9 m crown; leafy crown</title>
+      <g transform="translate(323.89188740221766 705.0229139561474) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="41.86170789724216" ry="62.72548709041986"></ellipse></g>
+      <circle cx="323.89188740221766" cy="705.0229139561474" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738751-7230607">
+      <title>Existing canopy · laser scan 77: 3.3 m tall, 3.1 m crown; leafy crown</title>
+      <g transform="translate(785.3450233509536 211.7622229261032) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="10.936715387557447" ry="11.522736935115399"></ellipse></g>
+      <circle cx="785.3450233509536" cy="211.7622229261032" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738752-7230763">
+      <title>Existing canopy · laser scan 78: 23.1 m tall, 12.8 m crown; leafy crown</title>
+      <g transform="translate(690.3177461391166 314.5278087659345) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="45.243687671703114" ry="40.32957927290389"></ellipse></g>
+      <circle cx="690.3177461391166" cy="314.5278087659345" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738762-7231993">
+      <title>Existing canopy · laser scan 79: 37.8 m tall, 15.9 m crown; leafy crown</title>
+      <g transform="translate(98.4642251078767 886.0329671458247) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="56.29337106842836" ry="49.43762501205761"></ellipse></g>
+      <circle cx="98.4642251078767" cy="886.0329671458247" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738766-7231632">
+      <title>Existing canopy · laser scan 80: 35.9 m tall, 15.6 m crown; leafy crown</title>
+      <g transform="translate(262.0842653862862 732.7777417085607) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.10014647159349" ry="77.28423927191983"></ellipse></g>
+      <circle cx="262.0842653862862" cy="732.7777417085607" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738772-7231427">
+      <title>Existing canopy · laser scan 81: 32.8 m tall, 14.3 m crown; leafy crown</title>
+      <g transform="translate(369.7851411266356 616.251240251977) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.32018758368103" ry="39.00926566575526"></ellipse></g>
+      <circle cx="369.7851411266356" cy="616.251240251977" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738775-7230055">
+      <title>Existing canopy · laser scan 82: 12.3 m tall, 13.9 m crown; leafy crown</title>
+      <g transform="translate(1058.127462988321 -111.05798427202566) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="48.90102696851057" ry="46.098008241034584"></ellipse></g>
+      <circle cx="1058.127462988321" cy="-111.05798427202566" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738787-7229815">
+      <title>Existing canopy · laser scan 83: 16.0 m tall, 14.5 m crown; leafy crown</title>
+      <g transform="translate(1141.4272487484259 -224.52022847993277) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="51.047419142698736" ry="78.77400489282016"></ellipse></g>
+      <circle cx="1141.4272487484259" cy="-224.52022847993277" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738789-7230911">
+      <title>Existing canopy · laser scan 84: 28.7 m tall, 16.6 m crown; leafy crown</title>
+      <g transform="translate(618.4347898055321 347.15438191370913) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="58.58803375464925" ry="56.52636758733694"></ellipse></g>
+      <circle cx="618.4347898055321" cy="347.15438191370913" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738798-7231144">
+      <title>Existing canopy · laser scan 85: 32.2 m tall, 11.6 m crown; leafy crown</title>
+      <g transform="translate(488.8039992854838 451.3673703710028) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="41.070931833067576" ry="42.9560854860552"></ellipse></g>
+      <circle cx="488.8039992854838" cy="451.3673703710028" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738798-7231257">
+      <title>Existing canopy · laser scan 86: 33.0 m tall, 11.4 m crown; leafy crown</title>
+      <g transform="translate(432.47532571419055 520.0236779427321) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="40.24485326602805" ry="55.41080849680493"></ellipse></g>
+      <circle cx="432.47532571419055" cy="520.0236779427321" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738803-7231809">
+      <title>Existing canopy · laser scan 87: 37.8 m tall, 21.1 m crown; leafy crown</title>
+      <g transform="translate(178.09255057002835 791.2528074540422) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="74.43885754100592" ry="64.74479025429424"></ellipse></g>
+      <circle cx="178.09255057002835" cy="791.2528074540422" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738818-7231038">
+      <title>Existing canopy · laser scan 88: 30.9 m tall, 15.9 m crown; leafy crown</title>
+      <g transform="translate(540.2185644579779 382.2238882597374) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="56.025072046654834" ry="50.539063101443645"></ellipse></g>
+      <circle cx="540.2185644579779" cy="382.2238882597374" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738835-7231363">
+      <title>Existing canopy · laser scan 89: 35.1 m tall, 12.2 m crown; leafy crown</title>
+      <g transform="translate(382.3881346494181 545.2579069905889) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.132598000379886" ry="35.88852441249484"></ellipse></g>
+      <circle cx="382.3881346494181" cy="545.2579069905889" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738844-7230741">
+      <title>Existing canopy · laser scan 90: 9.7 m tall, 8.1 m crown; leafy crown</title>
+      <g transform="translate(665.9660796628832 237.08117798083592) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="28.651511325182774" ry="29.216351371021766"></ellipse></g>
+      <circle cx="665.9660796628832" cy="237.08117798083592" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738850-7230649">
+      <title>Existing canopy · laser scan 91: 4.6 m tall, 5.4 m crown; leafy crown</title>
+      <g transform="translate(707.2417660125673 165.51594417303585) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="18.943323037325133" ry="39.36229069440463"></ellipse></g>
+      <circle cx="707.2417660125673" cy="165.51594417303585" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738871-7231483">
+      <title>Existing canopy · laser scan 92: 35.5 m tall, 13.5 m crown; leafy crown</title>
+      <g transform="translate(283.0257100857667 599.3342808790993) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="47.72898387339467" ry="50.54612360201663"></ellipse></g>
+      <circle cx="283.0257100857667" cy="599.3342808790993" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738889-7231964">
+      <title>Existing canopy · laser scan 93: 38.0 m tall, 17.8 m crown; leafy crown</title>
+      <g transform="translate(42.06494653085355 825.9198652674102) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="62.718426589846864" ry="50.42609509227585"></ellipse></g>
+      <circle cx="42.06494653085355" cy="825.9198652674102" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738892-7231405">
+      <title>Existing canopy · laser scan 94: 35.3 m tall, 11.3 m crown; leafy crown</title>
+      <g transform="translate(304.9132618620276 542.0312582287338) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="39.96949374368154" ry="36.00855292223562"></ellipse></g>
+      <circle cx="304.9132618620276" cy="542.0312582287338" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738900-7231638">
+      <title>Existing canopy · laser scan 95: 36.1 m tall, 17.2 m crown; leafy crown</title>
+      <g transform="translate(198.07376719158262 660.6900308583596) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="60.663820923107544" ry="59.67535084288931"></ellipse></g>
+      <circle cx="198.07376719158262" cy="660.6900308583596" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738905-7231334">
+      <title>Existing canopy · laser scan 96: 34.5 m tall, 11.2 m crown; leafy crown</title>
+      <g transform="translate(353.38359829558595 485.1236236104555) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="39.595287213313206" ry="40.202490262590125"></ellipse></g>
+      <circle cx="353.38359829558595" cy="485.1236236104555" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738911-7231228">
+      <title>Existing canopy · laser scan 97: 29.5 m tall, 17.1 m crown; leafy crown</title>
+      <g transform="translate(386.82918950982713 426.4367428477844) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="60.204888385863356" ry="59.29408381194799"></ellipse></g>
+      <circle cx="386.82918950982713" cy="426.4367428477844" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738918-7231136">
+      <title>Existing canopy · laser scan 98: 30.6 m tall, 15.9 m crown; leafy crown</title>
+      <g transform="translate(428.77562341394514 384.40558293679055) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="56.06037454951978" ry="53.71628835928796"></ellipse></g>
+      <circle cx="428.77562341394514" cy="384.40558293679055" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738923-7231801">
+      <title>Existing canopy · laser scan 99: 36.2 m tall, 13.4 m crown; leafy crown</title>
+      <g transform="translate(121.06488744200931 718.649680062013) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="47.17826482870166" ry="64.8224557605971"></ellipse></g>
+      <circle cx="121.06488744200931" cy="718.649680062013" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738927-7230570">
+      <title>Existing canopy · laser scan 100: 5.8 m tall, 8.1 m crown; leafy crown</title>
+      <g transform="translate(712.0499669027718 98.34234172163396) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="28.43263580742017" ry="23.483224905756018"></ellipse></g>
+      <circle cx="712.0499669027718" cy="98.34234172163396" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738929-7229927">
+      <title>Existing canopy · laser scan 101: 19.5 m tall, 21.5 m crown; leafy crown</title>
+      <g transform="translate(1024.8936867912694 -228.24817278247014) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="75.78035264987352" ry="76.20398268425275"></ellipse></g>
+      <circle cx="1024.8936867912694" cy="-228.24817278247014" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738944-7230910">
+      <title>Existing canopy · laser scan 102: 23.1 m tall, 17.4 m crown; leafy crown</title>
+      <g transform="translate(544.8855553367225 276.7894332033169) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="61.44753648670914" ry="56.68875910051565"></ellipse></g>
+      <circle cx="544.8855553367225" cy="276.7894332033169" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738952-7230061">
+      <title>Existing canopy · laser scan 103: 11.4 m tall, 13.8 m crown; leafy crown</title>
+      <g transform="translate(973.9592356577384 -205.1462149076554) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="48.58330444272614" ry="64.69536675028334"></ellipse></g>
+      <circle cx="973.9592356577384" cy="-205.1462149076554" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738961-7230294">
+      <title>Existing canopy · laser scan 104: 14.8 m tall, 11.7 m crown; leafy crown</title>
+      <g transform="translate(820.5698607095878 -65.7366310940197) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="41.2827468502572" ry="27.99488477189495"></ellipse></g>
+      <circle cx="820.5698607095878" cy="-65.7366310940197" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738973-7231864">
+      <title>Existing canopy · laser scan 105: 35.7 m tall, 12.6 m crown; leafy crown</title>
+      <g transform="translate(37.80040418476915 723.5567279602392) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="44.42466960523657" ry="54.28112840512695"></ellipse></g>
+      <circle cx="37.80040418476915" cy="723.5567279602392" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738990-7231362">
+      <title>Existing canopy · laser scan 106: 34.1 m tall, 20.7 m crown; leafy crown</title>
+      <g transform="translate(261.29348932211155 441.19318904532804) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="73.14678593614921" ry="74.09995351350251"></ellipse></g>
+      <circle cx="261.29348932211155" cy="441.19318904532804" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4738998-7231510">
+      <title>Existing canopy · laser scan 107: 35.0 m tall, 18.8 m crown; leafy crown</title>
+      <g transform="translate(198.7939382500273 517.1288727078072) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="66.32634238264342" ry="79.28942143464825"></ellipse></g>
+      <circle cx="198.7939382500273" cy="517.1288727078072" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739006-7231616">
+      <title>Existing canopy · laser scan 108: 34.6 m tall, 13.7 m crown; leafy crown</title>
+      <g transform="translate(158.63381099087513 583.5328805967536) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="48.44915493183938" ry="62.84551560016064"></ellipse></g>
+      <circle cx="158.63381099087513" cy="583.5328805967536" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739009-7231956">
+      <title>Existing canopy · laser scan 109: 33.6 m tall, 13.7 m crown; leafy crown</title>
+      <g transform="translate(-21.18301760196738 744.4487491557088) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="48.37148942553652" ry="78.24446734984612"></ellipse></g>
+      <circle cx="-21.18301760196738" cy="744.4487491557088" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739036-7230845">
+      <title>Existing canopy · laser scan 110: 8.1 m tall, 15.6 m crown; leafy crown</title>
+      <g transform="translate(530.100867136887 166.59620076070294) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.18487247846934" ry="58.842211775276795"></ellipse></g>
+      <circle cx="530.100867136887" cy="166.59620076070294" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739037-7230973">
+      <title>Existing canopy · laser scan 111: 5.6 m tall, 6.4 m crown; leafy crown</title>
+      <g transform="translate(459.1710783806558 250.48906856893893) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="22.593601833559607" ry="19.19044055737969"></ellipse></g>
+      <circle cx="459.1710783806558" cy="250.48906856893893" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739040-7230569">
+      <title>Existing canopy · laser scan 112: 17.0 m tall, 10.1 m crown; leafy crown</title>
+      <g transform="translate(645.5965355098144 58.20339596420072) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="35.803798405618984" ry="51.60519868796474"></ellipse></g>
+      <circle cx="645.5965355098144" cy="58.20339596420072" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739045-7231079">
+      <title>Existing canopy · laser scan 113: 27.6 m tall, 18.3 m crown; leafy crown</title>
+      <g transform="translate(407.2199151646147 315.7069123616234) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="64.74479025429424" ry="52.86902829052948"></ellipse></g>
+      <circle cx="407.2199151646147" cy="315.7069123616234" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739069-7229742">
+      <title>Existing canopy · laser scan 114: 24.0 m tall, 26.3 m crown; leafy crown</title>
+      <g transform="translate(1062.4131868361242 -373.1296445401711) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="93.0150345485357" ry="72.25716286395281"></ellipse></g>
+      <circle cx="1062.4131868361242" cy="-373.1296445401711" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739081-7230272">
+      <title>Existing canopy · laser scan 115: 12.6 m tall, 8.9 m crown; leafy crown</title>
+      <g transform="translate(779.2447508558926 -110.6484752387924) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="31.320380541772003" ry="44.0222210725763"></ellipse></g>
+      <circle cx="779.2447508558926" cy="-110.6484752387924" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739092-7231672">
+      <title>Existing canopy · laser scan 116: 33.4 m tall, 13.9 m crown; leafy crown</title>
+      <g transform="translate(83.79956541778193 559.6542676589103) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="49.00693447710538" ry="75.15902859945062"></ellipse></g>
+      <circle cx="83.79956541778193" cy="559.6542676589103" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739099-7231750">
+      <title>Existing canopy · laser scan 117: 33.9 m tall, 24.4 m crown; leafy crown</title>
+      <g transform="translate(12.67208264550709 610.6381422964521) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="86.10986498815404" ry="60.96036194717301"></ellipse></g>
+      <circle cx="12.67208264550709" cy="610.6381422964521" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739107-7230972">
+      <title>Existing canopy · laser scan 118: 5.7 m tall, 7.2 m crown; leafy crown</title>
+      <g transform="translate(423.282553968161 217.1776268655845) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="25.48840706848443" ry="32.37945562772011"></ellipse></g>
+      <circle cx="423.282553968161" cy="217.1776268655845" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739109-7231170">
+      <title>Existing canopy · laser scan 119: 4.3 m tall, 2.9 m crown; leafy crown</title>
+      <g transform="translate(328.0505222397072 311.1670104931925) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="10.28008883426962" ry="9.545796774678934"></ellipse></g>
+      <circle cx="328.0505222397072" cy="311.1670104931925" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739119-7230661">
+      <title>Existing canopy · laser scan 120: 20.4 m tall, 18.6 m crown; leafy crown</title>
+      <g transform="translate(553.1957645111287 57.257288887420415) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="65.48614281445792" ry="58.00907270766428"></ellipse></g>
+      <circle cx="553.1957645111287" cy="57.257288887420415" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739127-7229883">
+      <title>Existing canopy · laser scan 121: 3.0 m tall, 3.7 m crown; leafy crown</title>
+      <g transform="translate(953.9850795367571 -342.55061655856275) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="12.899534546847937" ry="12.595933022209481"></ellipse></g>
+      <circle cx="953.9850795367571" cy="-342.55061655856275" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739137-7232054">
+      <title>Existing canopy · laser scan 122: 39.2 m tall, 14.3 m crown; leafy crown</title>
+      <g transform="translate(-113.13191656398197 728.8450428894067) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.334308584827006" ry="52.04294972348996"></ellipse></g>
+      <circle cx="-113.13191656398197" cy="728.8450428894067" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739157-7231021">
+      <title>Existing canopy · laser scan 123: 6.1 m tall, 5.5 m crown; leafy crown</title>
+      <g transform="translate(381.8303551041521 217.0081748518328) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="19.59288909003997" ry="24.11866995732488"></ellipse></g>
+      <circle cx="381.8303551041521" cy="217.0081748518328" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739186-7230151">
+      <title>Existing canopy · laser scan 124: 17.9 m tall, 10.6 m crown; leafy crown</title>
+      <g transform="translate(794.8696386239137 -232.46329162454356) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="37.57598404943882" ry="37.025265004745805"></ellipse></g>
+      <circle cx="794.8696386239137" cy="-232.46329162454356" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739222-7231226">
+      <title>Existing canopy · laser scan 125: 7.3 m tall, 12.0 m crown; leafy crown</title>
+      <g transform="translate(258.0950825625483 291.6870894123203) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="42.377124439070236" ry="45.71674121009326"></ellipse></g>
+      <circle cx="258.0950825625483" cy="291.6870894123203" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739234-7230914">
+      <title>Existing canopy · laser scan 126: 6.5 m tall, 7.2 m crown; leafy crown</title>
+      <g transform="translate(385.4876944009595 89.29077998706416) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="25.53783057249534" ry="43.11847699923391"></ellipse></g>
+      <circle cx="385.4876944009595" cy="89.29077998706416" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739235-7230087">
+      <title>Existing canopy · laser scan 127: 17.1 m tall, 12.8 m crown; leafy crown</title>
+      <g transform="translate(806.6112510767916 -310.2488264371455) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="45.095417159670376" ry="49.479988015495536"></ellipse></g>
+      <circle cx="806.6112510767916" cy="-310.2488264371455" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739250-7232010">
+      <title>Existing canopy · laser scan 128: 37.8 m tall, 19.1 m crown; leafy crown</title>
+      <g transform="translate(-126.9351951841723 634.9333247681017) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="67.54780898177023" ry="78.30801185500299"></ellipse></g>
+      <circle cx="-126.9351951841723" cy="634.9333247681017" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739289-7231572">
+      <title>Existing canopy · laser scan 129: 19.5 m tall, 27.0 m crown; leafy crown</title>
+      <g transform="translate(35.689314513445936 421.72032846502884) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="95.31675773532959" ry="65.02014977664075"></ellipse></g>
+      <circle cx="35.689314513445936" cy="421.72032846502884" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739295-7231494">
+      <title>Existing canopy · laser scan 130: 19.8 m tall, 27.3 m crown; leafy crown</title>
+      <g transform="translate(102.12862490525714 411.1083961038288) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="96.52410333331042" ry="54.33761240971085"></ellipse></g>
+      <circle cx="102.12862490525714" cy="411.1083961038288" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739302-7230617">
+      <title>Existing canopy · laser scan 131: 16.6 m tall, 12.2 m crown; leafy crown</title>
+      <g transform="translate(514.39125336199 -60.709554686052684) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.06199299465001" ry="60.68500242482651"></ellipse></g>
+      <circle cx="514.39125336199" cy="-60.709554686052684" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739307-7231140">
+      <title>Existing canopy · laser scan 132: 21.7 m tall, 9.1 m crown; leafy crown</title>
+      <g transform="translate(255.49681835168894 204.40518132905032) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="32.25236661740634" ry="43.91631356398148"></ellipse></g>
+      <circle cx="255.49681835168894" cy="204.40518132905032" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739325-7229910">
+      <title>Existing canopy · laser scan 133: 21.9 m tall, 19.1 m crown; leafy crown</title>
+      <g transform="translate(831.8949036286594 -432.58611986529786) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="67.25832845827775" ry="74.35413153413008"></ellipse></g>
+      <circle cx="831.8949036286594" cy="-432.58611986529786" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739328-7232045">
+      <title>Existing canopy · laser scan 134: 36.5 m tall, 12.3 m crown; leafy crown</title>
+      <g transform="translate(-204.18413195322717 621.1794696519222) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.24556600954768" ry="55.53789750711871"></ellipse></g>
+      <circle cx="-204.18413195322717" cy="621.1794696519222" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739340-7230949">
+      <title>Existing canopy · laser scan 135: 17.6 m tall, 9.1 m crown; leafy crown</title>
+      <g transform="translate(310.3569078038009 85.32277866504523) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="32.09703560480062" ry="21.845188772822944"></ellipse></g>
+      <circle cx="310.3569078038009" cy="85.32277866504523" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739345-7230673">
+      <title>Existing canopy · laser scan 136: 13.4 m tall, 9.9 m crown; leafy crown</title>
+      <g transform="translate(449.96418563348027 -53.119516570091264) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="34.93535683514154" ry="51.499291179369926"></ellipse></g>
+      <circle cx="449.96418563348027" cy="-53.119516570091264" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739355-7230079">
+      <title>Existing canopy · laser scan 137: 20.3 m tall, 20.2 m crown; leafy crown</title>
+      <g transform="translate(738.3926945405876 -392.2212380895289) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="71.19102727743173" ry="48.20909791235781"></ellipse></g>
+      <circle cx="738.3926945405876" cy="-392.2212380895289" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739388-7230744">
+      <title>Existing canopy · laser scan 138: 14.3 m tall, 13.8 m crown; leafy crown</title>
+      <g transform="translate(383.32012072505245 -44.49864537047364) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="48.78099845876979" ry="59.71065334575425"></ellipse></g>
+      <circle cx="383.32012072505245" cy="-44.49864537047364" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739426-7231033">
+      <title>Existing canopy · laser scan 139: 20.2 m tall, 14.3 m crown; leafy crown</title>
+      <g transform="translate(229.4082687345006 82.73157495475888) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.440216093421824" ry="39.51056120643736"></ellipse></g>
+      <circle cx="229.4082687345006" cy="82.73157495475888" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739436-7231380">
+      <title>Existing canopy · laser scan 140: 16.9 m tall, 9.4 m crown; leafy crown</title>
+      <g transform="translate(57.84516531148034 251.5269621531681) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="33.043142681580925" ry="39.63058971617815"></ellipse></g>
+      <circle cx="57.84516531148034" cy="251.5269621531681" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739455-7230234">
+      <title>Existing canopy · laser scan 141: 26.1 m tall, 16.5 m crown; leafy crown</title>
+      <g transform="translate(611.790858766351 -350.8890677352609) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="58.404460739751585" ry="58.510368248346396"></ellipse></g>
+      <circle cx="611.790858766351" cy="-350.8890677352609" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739462-7232023">
+      <title>Existing canopy · laser scan 142: 31.4 m tall, 18.4 m crown; leafy crown</title>
+      <g transform="translate(-261.0282220663486 538.4657054393751) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="64.9354237697649" ry="68.46567405625859"></ellipse></g>
+      <circle cx="-261.0282220663486" cy="538.4657054393751" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739482-7231874">
+      <title>Existing canopy · laser scan 143: 26.4 m tall, 27.8 m crown; leafy crown</title>
+      <g transform="translate(-211.27993502907952 479.80000617842296) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="98.1127159622326" ry="82.45958619191957"></ellipse></g>
+      <circle cx="-211.27993502907952" cy="479.80000617842296" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739502-7229887">
+      <title>Existing canopy · laser scan 144: 25.9 m tall, 16.4 m crown; leafy crown</title>
+      <g transform="translate(765.01078170075 -500.2821993591008) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="57.98789120594532" ry="57.182994140624764"></ellipse></g>
+      <circle cx="765.01078170075" cy="-500.2821993591008" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739507-7231421">
+      <title>Existing canopy · laser scan 145: 20.4 m tall, 13.2 m crown; leafy crown</title>
+      <g transform="translate(-11.368921805514958 251.48459914973017) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="46.73345329260344" ry="34.85063082826569"></ellipse></g>
+      <circle cx="-11.368921805514958" cy="251.48459914973017" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739515-7229774">
+      <title>Existing canopy · laser scan 146: 24.2 m tall, 11.4 m crown; leafy crown</title>
+      <g transform="translate(815.6416313096424 -601.1696920465174) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="40.1036432545683" ry="60.64969992196156"></ellipse></g>
+      <circle cx="815.6416313096424" cy="-601.1696920465174" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739517-7230870">
+      <title>Existing canopy · laser scan 147: 16.2 m tall, 17.3 m crown; leafy crown</title>
+      <g transform="translate(276.59359406377524 -40.12113501522148) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="60.932119944881066" ry="58.206766723707936"></ellipse></g>
+      <circle cx="276.59359406377524" cy="-40.12113501522148" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739526-7231160">
+      <title>Existing canopy · laser scan 148: 5.9 m tall, 18.5 m crown; leafy crown</title>
+      <g transform="translate(113.04415879109564 123.97901930215113) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="65.41553780872805" ry="38.37382061418639"></ellipse></g>
+      <circle cx="113.04415879109564" cy="123.97901930215113" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739529-7231598">
+      <title>Existing canopy · laser scan 149: 22.7 m tall, 16.8 m crown; leafy crown</title>
+      <g transform="translate(-80.03935037839017 337.9121866636687) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.287023311375" ry="89.11057773167369"></ellipse></g>
+      <circle cx="-80.03935037839017" cy="337.9121866636687" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739552-7230021">
+      <title>Existing canopy · laser scan 150: 28.8 m tall, 14.5 m crown; leafy crown</title>
+      <g transform="translate(689.2445500520225 -472.31555658949776) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="51.12508464900159" ry="71.34635829003744"></ellipse></g>
+      <circle cx="689.2445500520225" cy="-472.31555658949776" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739555-7230374">
+      <title>Existing canopy · laser scan 151: 27.1 m tall, 15.4 m crown; leafy crown</title>
+      <g transform="translate(502.3884023879116 -329.12860496931376) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="54.21052339939708" ry="35.38016837123975"></ellipse></g>
+      <circle cx="502.3884023879116" cy="-329.12860496931376" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739563-7231379">
+      <title>Existing canopy · laser scan 152: 21.3 m tall, 17.7 m crown; leafy crown</title>
+      <g transform="translate(0.7751391800233591 180.43478188375818) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="62.46424856921932" ry="46.37336776338109"></ellipse></g>
+      <circle cx="0.7751391800233591" cy="180.43478188375818" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739572-7229844">
+      <title>Existing canopy · laser scan 153: 25.8 m tall, 12.2 m crown; leafy crown</title>
+      <g transform="translate(738.9645950869997 -592.6970913589325) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.23144500840171" ry="49.18344699143007"></ellipse></g>
+      <circle cx="738.9645950869997" cy="-592.6970913589325" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739573-7231683">
+      <title>Existing canopy · laser scan 154: 21.9 m tall, 21.5 m crown; leafy crown</title>
+      <g transform="translate(-178.0461588320279 359.8350409427945) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="75.95686516419819" ry="72.5960668914562"></ellipse></g>
+      <circle cx="-178.0461588320279" cy="359.8350409427945" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739611-7230233">
+      <title>Existing canopy · laser scan 155: 29.9 m tall, 16.9 m crown; leafy crown</title>
+      <g transform="translate(547.7168160664905 -410.4585110695554) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.703592845181255" ry="60.50142940992884"></ellipse></g>
+      <circle cx="547.7168160664905" cy="-410.4585110695554" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739623-7230918">
+      <title>Existing canopy · laser scan 156: 14.0 m tall, 11.8 m crown; leafy crown</title>
+      <g transform="translate(195.7861650059347 -44.74576289052821) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="41.819344893804235" ry="34.306972284145665"></ellipse></g>
+      <circle cx="195.7861650059347" cy="-44.74576289052821" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739624-7230091">
+      <title>Existing canopy · laser scan 157: 28.8 m tall, 13.2 m crown; leafy crown</title>
+      <g transform="translate(594.8174153888892 -475.3939348393202) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="46.72639279203046" ry="65.95919635284808"></ellipse></g>
+      <circle cx="594.8174153888892" cy="-475.3939348393202" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739648-7231364">
+      <title>Existing canopy · laser scan 158: 24.0 m tall, 13.8 m crown; leafy crown</title>
+      <g transform="translate(-43.649530425213186 155.07346382558754) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="48.58330444272614" ry="36.77108698411826"></ellipse></g>
+      <circle cx="-43.649530425213186" cy="155.07346382558754" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739655-7230459">
+      <title>Existing canopy · laser scan 159: 31.8 m tall, 17.9 m crown; leafy crown</title>
+      <g transform="translate(384.64749483277404 -304.932269505686) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="63.19148012823702" ry="48.20203741178482"></ellipse></g>
+      <circle cx="384.64749483277404" cy="-304.932269505686" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739686-7229914">
+      <title>Existing canopy · laser scan 160: 27.4 m tall, 14.6 m crown; leafy crown</title>
+      <g transform="translate(656.7521264151346 -614.4857961271715) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="51.66874319312162" ry="71.23339028086964"></ellipse></g>
+      <circle cx="656.7521264151346" cy="-614.4857961271715" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739687-7231010">
+      <title>Existing canopy · laser scan 161: 16.6 m tall, 12.8 m crown; leafy crown</title>
+      <g transform="translate(111.81563169139582 -42.15455918024186) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="45.16602216540025" ry="51.689924694840585"></ellipse></g>
+      <circle cx="111.81563169139582" cy="-42.15455918024186" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739697-7230373">
+      <title>Existing canopy · laser scan 162: 30.8 m tall, 13.5 m crown; leafy crown</title>
+      <g transform="translate(431.18325410933386 -376.06681277853386) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="47.52422935677803" ry="40.18836926144415"></ellipse></g>
+      <circle cx="431.18325410933386" cy="-376.06681277853386" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739697-7231314">
+      <title>Existing canopy · laser scan 163: 19.3 m tall, 16.1 m crown; leafy crown</title>
+      <g transform="translate(-60.284069775171474 81.08647832125283) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="56.80878761025643" ry="40.654362299261315"></ellipse></g>
+      <circle cx="-60.284069775171474" cy="81.08647832125283" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739699-7229758">
+      <title>Existing canopy · laser scan 164: 24.0 m tall, 21.8 m crown; leafy crown</title>
+      <g transform="translate(711.3792193483379 -673.1444348875507) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="77.00887974957332" ry="40.03303824883842"></ellipse></g>
+      <circle cx="711.3792193483379" cy="-673.1444348875507" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739701-7230083">
+      <title>Existing canopy · laser scan 165: 27.9 m tall, 15.6 m crown; leafy crown</title>
+      <g transform="translate(569.1313143043612 -515.3140050789909) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.10014647159349" ry="43.725680048510824"></ellipse></g>
+      <circle cx="569.1313143043612" cy="-515.3140050789909" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739738-7230274">
+      <title>Existing canopy · laser scan 166: 29.9 m tall, 12.4 m crown; leafy crown</title>
+      <g transform="translate(470.1783987739431 -455.77986424756136) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="43.87395056054356" ry="54.28818890569994"></ellipse></g>
+      <circle cx="470.1783987739431" cy="-455.77986424756136" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739744-7231879">
+      <title>Existing canopy · laser scan 167: 22.3 m tall, 18.9 m crown; leafy crown</title>
+      <g transform="translate(-316.7708740900839 350.88232621624644) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="66.73585141587668" ry="102.83619084556113"></ellipse></g>
+      <circle cx="-316.7708740900839" cy="350.88232621624644" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739757-7230012">
+      <title>Existing canopy · laser scan 168: 29.9 m tall, 12.8 m crown; leafy crown</title>
+      <g transform="translate(574.7302912587402 -608.3784631315375) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="45.01775165336752" ry="55.220174981334274"></ellipse></g>
+      <circle cx="574.7302912587402" cy="-608.3784631315375" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739779-7230104">
+      <title>Existing canopy · laser scan 169: 26.3 m tall, 11.9 m crown; leafy crown</title>
+      <g transform="translate(505.48090163888 -545.1163779975706) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="41.88994989953411" ry="55.74971252430833"></ellipse></g>
+      <circle cx="505.48090163888" cy="-545.1163779975706" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739782-7230401">
+      <title>Existing canopy · laser scan 170: 30.4 m tall, 14.8 m crown; leafy crown</title>
+      <g transform="translate(349.2673264615343 -391.5716720368141) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="52.3536117487014" ry="49.430564511484626"></ellipse></g>
+      <circle cx="349.2673264615343" cy="-391.5716720368141" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739795-7230330">
+      <title>Existing canopy · laser scan 171: 29.1 m tall, 10.2 m crown; leafy crown</title>
+      <g transform="translate(393.8755690816686 -459.14066252030335) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="35.987371420516666" ry="49.66356103039321"></ellipse></g>
+      <circle cx="393.8755690816686" cy="-459.14066252030335" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739808-7231073">
+      <title>Existing canopy · laser scan 172: 21.6 m tall, 15.7 m crown; leafy crown</title>
+      <g transform="translate(13.462858709681655 -70.53071098307811) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.25547748419921" ry="47.813709880270515"></ellipse></g>
+      <circle cx="13.462858709681655" cy="-70.53071098307811" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739819-7231504">
+      <title>Existing canopy · laser scan 173: 9.4 m tall, 6.4 m crown; leafy crown</title>
+      <g transform="translate(-186.2928235012772 117.50454027672171) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="22.522996827829733" ry="20.249515643327797"></ellipse></g>
+      <circle cx="-186.2928235012772" cy="117.50454027672171" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739842-7230938">
+      <title>Existing canopy · laser scan 174: 22.3 m tall, 12.9 m crown; leafy crown</title>
+      <g transform="translate(78.97018302585855 -200.13325950083436) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="45.52610769462261" ry="81.79589913805877"></ellipse></g>
+      <circle cx="78.97018302585855" cy="-200.13325950083436" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739847-7230563">
+      <title>Existing canopy · laser scan 175: 31.5 m tall, 22.5 m crown; leafy crown</title>
+      <g transform="translate(245.0119750008027 -362.6871641927228) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="79.43769194668097" ry="62.7043055887009"></ellipse></g>
+      <circle cx="245.0119750008027" cy="-362.6871641927228" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739847-7231532">
+      <title>Existing canopy · laser scan 176: 7.9 m tall, 6.4 m crown; leafy crown</title>
+      <g transform="translate(-235.67396450875083 119.32614942455245) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="22.643025337570517" ry="13.605584604146676"></ellipse></g>
+      <circle cx="-235.67396450875083" cy="119.32614942455245" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739878-7230018">
+      <title>Existing canopy · laser scan 177: 25.7 m tall, 22.9 m crown; leafy crown</title>
+      <g transform="translate(486.17043257175953 -664.2482041655866) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="80.89215506471638" ry="63.883409184389784"></ellipse></g>
+      <circle cx="486.17043257175953" cy="-664.2482041655866" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739879-7231044">
+      <title>Existing canopy · laser scan 178: 21.9 m tall, 15.1 m crown; leafy crown</title>
+      <g transform="translate(-11.870217346197023 -120.51199453925577) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="53.29265832490872" ry="36.4110014548959"></ellipse></g>
+      <circle cx="-11.870217346197023" cy="-120.51199453925577" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739880-7230344">
+      <title>Existing canopy · laser scan 179: 29.6 m tall, 16.6 m crown; leafy crown</title>
+      <g transform="translate(337.56807701209425 -479.72908219113447) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="58.750425267827964" ry="50.03776756076154"></ellipse></g>
+      <circle cx="337.56807701209425" cy="-479.72908219113447" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739886-7230181">
+      <title>Existing canopy · laser scan 180: 29.5 m tall, 11.5 m crown; leafy crown</title>
+      <g transform="translate(432.0446351792383 -583.1089315808157) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="40.449607782644684" ry="75.56853763268388"></ellipse></g>
+      <circle cx="432.0446351792383" cy="-583.1089315808157" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739919-7229905">
+      <title>Existing canopy · laser scan 181: 24.7 m tall, 27.4 m crown; leafy crown</title>
+      <g transform="translate(538.1992612941035 -698.0609414096232) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="96.75709985221901" ry="34.702360316232955"></ellipse></g>
+      <circle cx="538.1992612941035" cy="-698.0609414096232" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739923-7231241">
+      <title>Existing canopy · laser scan 182: 19.5 m tall, 28.2 m crown; leafy crown</title>
+      <g transform="translate(-149.0275014770499 -50.04819882084173) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="99.57423958084098" ry="46.64166678515461"></ellipse></g>
+      <circle cx="-149.0275014770499" cy="-50.04819882084173" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739935-7230987">
+      <title>Existing canopy · laser scan 183: 22.5 m tall, 16.7 m crown; leafy crown</title>
+      <g transform="translate(-7.245589470890309 -202.08901815955187) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.1246317981963" ry="48.272642417514696"></ellipse></g>
+      <circle cx="-7.245589470890309" cy="-202.08901815955187" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739950-7230230">
+      <title>Existing canopy · laser scan 184: 28.5 m tall, 11.6 m crown; leafy crown</title>
+      <g transform="translate(365.1675737519019 -585.4530177710475) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="40.81675381244003" ry="63.07145161849623"></ellipse></g>
+      <circle cx="365.1675737519019" cy="-585.4530177710475" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739972-7230350">
+      <title>Existing canopy · laser scan 185: 31.3 m tall, 16.0 m crown; leafy crown</title>
+      <g transform="translate(285.0026502462032 -522.2544771422374) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="56.51930708676396" ry="64.0387401969955"></ellipse></g>
+      <circle cx="285.0026502462032" cy="-522.2544771422374" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4739981-7230541">
+      <title>Existing canopy · laser scan 186: 32.6 m tall, 16.8 m crown; leafy crown</title>
+      <g transform="translate(219.27645041226373 -438.7711183672347) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.343507315958895" ry="63.67159416720017"></ellipse></g>
+      <circle cx="219.27645041226373" cy="-438.7711183672347" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740024-7230625">
+      <title>Existing canopy · laser scan 187: 33.5 m tall, 15.1 m crown; leafy crown</title>
+      <g transform="translate(128.4642920425001 -370.0018427863377) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="53.412686834649506" ry="83.20799925265624"></ellipse></g>
+      <circle cx="128.4642920425001" cy="-370.0018427863377" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740028-7231163">
+      <title>Existing canopy · laser scan 188: 23.5 m tall, 15.3 m crown; leafy crown</title>
+      <g transform="translate(-120.1359331323855 -166.48997427054954) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="54.09049488965629" ry="54.24582590226201"></ellipse></g>
+      <circle cx="-120.1359331323855" cy="-166.48997427054954" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740035-7230229">
+      <title>Existing canopy · laser scan 189: 24.9 m tall, 24.0 m crown; leafy crown</title>
+      <g transform="translate(322.11970175839787 -650.1483845213309) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="84.88839838902723" ry="73.09030193156532"></ellipse></g>
+      <circle cx="322.11970175839787" cy="-650.1483845213309" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740076-7231014">
+      <title>Existing canopy · laser scan 190: 27.0 m tall, 20.8 m crown; leafy crown</title>
+      <g transform="translate(-97.50702879596099 -233.85421023742208) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="73.49275046422561" ry="52.67133427448583"></ellipse></g>
+      <circle cx="-97.50702879596099" cy="-233.85421023742208" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740089-7230816">
+      <title>Existing canopy · laser scan 191: 32.2 m tall, 21.4 m crown; leafy crown</title>
+      <g transform="translate(35.61870950771606 -339.06978977608) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="75.3990856189322" ry="69.46826513762281"></ellipse></g>
+      <circle cx="35.61870950771606" cy="-339.06978977608" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740102-7231516">
+      <title>Existing canopy · laser scan 192: 6.7 m tall, 5.4 m crown; leafy crown</title>
+      <g transform="translate(-340.9460280519927 -2.121520931403424) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="19.197501057952678" ry="16.4439058344876"></ellipse></g>
+      <circle cx="-340.9460280519927" cy="-2.121520931403424" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740111-7230936">
+      <title>Existing canopy · laser scan 193: 27.8 m tall, 16.9 m crown; leafy crown</title>
+      <g transform="translate(-64.6262776275587 -299.26974804615014) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.6259273388784" ry="44.481153609820474"></ellipse></g>
+      <circle cx="-64.6262776275587" cy="-299.26974804615014" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740114-7231247">
+      <title>Existing canopy · laser scan 194: 24.3 m tall, 14.3 m crown; leafy crown</title>
+      <g transform="translate(-221.1928778335539 -132.63487402307507) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.34842958597299" ry="97.90090094504296"></ellipse></g>
+      <circle cx="-221.1928778335539" cy="-132.63487402307507" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740115-7230575">
+      <title>Existing canopy · laser scan 195: 33.2 m tall, 16.8 m crown; leafy crown</title>
+      <g transform="translate(112.19689872233715 -484.5584645830578) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.37880981882384" ry="44.19873358690098"></ellipse></g>
+      <circle cx="112.19689872233715" cy="-484.5584645830578" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740135-7230441">
+      <title>Existing canopy · laser scan 196: 31.7 m tall, 15.8 m crown; leafy crown</title>
+      <g transform="translate(187.82192035960495 -560.9177782799163) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="55.86268053347612" ry="60.564973915085716"></ellipse></g>
+      <circle cx="187.82192035960495" cy="-560.9177782799163" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740152-7230695">
+      <title>Existing canopy · laser scan 197: 33.7 m tall, 18.2 m crown; leafy crown</title>
+      <g transform="translate(21.335316848562627 -451.94601243642916) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="64.08816370100642" ry="66.70760941358473"></ellipse></g>
+      <circle cx="21.335316848562627" cy="-451.94601243642916" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740192-7231352">
+      <title>Existing canopy · laser scan 198: 22.1 m tall, 14.9 m crown; leafy crown</title>
+      <g transform="translate(-302.39569492348164 -113.4444334656954) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="52.51600326188011" ry="104.07883894640692"></ellipse></g>
+      <circle cx="-302.39569492348164" cy="-113.4444334656954" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740203-7230900">
+      <title>Existing canopy · laser scan 199: 30.9 m tall, 14.3 m crown; leafy crown</title>
+      <g transform="translate(-86.16786487574319 -377.1753113684929) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="50.41903459170286" ry="60.713244427118454"></ellipse></g>
+      <circle cx="-86.16786487574319" cy="-377.1753113684929" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740214-7230504">
+      <title>Existing canopy · laser scan 200: 33.8 m tall, 16.9 m crown; leafy crown</title>
+      <g transform="translate(76.72494384364859 -572.5605437247725) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="59.640048340024364" ry="55.2625379847722"></ellipse></g>
+      <circle cx="76.72494384364859" cy="-572.5605437247725" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740241-7230390">
+      <title>Existing canopy · laser scan 201: 29.1 m tall, 21.4 m crown; leafy crown</title>
+      <g transform="translate(163.56204039082033 -647.0770667720813) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="75.4555696235161" ry="49.09872098455422"></ellipse></g>
+      <circle cx="163.56204039082033" cy="-647.0770667720813" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740260-7231027">
+      <title>Existing canopy · laser scan 202: 31.6 m tall, 14.9 m crown; leafy crown</title>
+      <g transform="translate(-178.66042238187788 -306.9727541712794) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="52.43127725500426" ry="66.91236393020138"></ellipse></g>
+      <circle cx="-178.66042238187788" cy="-306.9727541712794" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740304-7231125">
+      <title>Existing canopy · laser scan 203: 31.1 m tall, 16.3 m crown; leafy crown</title>
+      <g transform="translate(-248.44641004528512 -283.04471772942514) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="57.641926677868945" ry="68.64218657058328"></ellipse></g>
+      <circle cx="-248.44641004528512" cy="-283.04471772942514" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740309-7230934">
+      <title>Existing canopy · laser scan 204: 29.3 m tall, 14.9 m crown; leafy crown</title>
+      <g transform="translate(-166.51636139633945 -397.7284285364591) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="52.67839477505882" ry="40.40018427863377"></ellipse></g>
+      <circle cx="-166.51636139633945" cy="-397.7284285364591" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740343-7230686">
+      <title>Existing canopy · laser scan 205: 31.9 m tall, 17.7 m crown; leafy crown</title>
+      <g transform="translate(-37.24565640551367 -527.7899095914596) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="62.35128056005152" ry="63.586868160324315"></ellipse></g>
+      <circle cx="-37.24565640551367" cy="-527.7899095914596" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g><g data-screening-tree="als-canopy-4740351-7230849">
+      <title>Existing canopy · laser scan 206: 30.9 m tall, 15.5 m crown; leafy crown</title>
+      <g transform="translate(-116.00554029718785 -463.1369058446142) rotate(0)" fill="#41694d" fill-opacity="0.07" stroke="#41694d" stroke-width="1.4"><ellipse rx="54.718879440652174" ry="43.30911051470457"></ellipse></g>
+      <circle cx="-116.00554029718785" cy="-463.1369058446142" r="2.6" fill="#6d5940" stroke="#fffdf4" stroke-width="1"></circle>
+      
+    </g>
+        
+        <circle cx="470.263124780819" cy="158.97086014187659" r="6" fill="#e3a958" stroke="#fffdf5" stroke-width="2"></circle>
+        <circle cx="470.263124780819" cy="158.97086014187659" r="2" fill="#24382e"></circle>
+        <text x="479.263124780819" y="161.97086014187659" font-size="9" fill="#24382e">View</text>
+        <text x="472.52882479945447" y="39.6484004583899" text-anchor="middle" font-size="9" fill="#5f685e">Jaśkowa Dolina · SE</text>
+        <text x="472.52882479945447" y="413.5850489113239" text-anchor="middle" font-size="9" fill="#5f685e">REAR GARDEN / NW ↓</text>
+        <text x="410.954919967725" y="240.9418893906108" text-anchor="middle" font-size="9" fill="#31513a">RIGHT · NE</text><text x="534.1027296311838" y="240.9418893906108" text-anchor="middle" font-size="9" fill="#31513a">LEFT · SW</text>
+        <g aria-label="True north"><circle cx="916" cy="48" r="23" fill="#fffdf5" fill-opacity=".94" stroke="#d6dbd0"></circle><line x1="916" y1="48" x2="903.3006735297112" y2="60.75645355108623" stroke="#24382e" stroke-width="2"></line><text x="894.1289377456136" y="72.96944778242629" text-anchor="middle" font-size="11" font-weight="700">N</text></g>
+        <path d="M38 423v6h35.30250286493688v-6" fill="none" stroke="#24382e" stroke-width="2"></path>
+        <text x="55.65125143246844" y="419" text-anchor="middle" font-size="11">5 m</text>
+      </g>
+    </svg>
