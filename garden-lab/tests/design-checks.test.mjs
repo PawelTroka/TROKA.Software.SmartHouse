@@ -43,11 +43,11 @@ test('entire edges crossing a concave cadastral notch are counted with all footp
 });
 
 test('fresh garden envelopes are contained and the retained garage exposes its structural conflict',()=>{
-  // The new distances were independently checked with Shapely against every
-  // exported feature ring and the parcel boundary; pool coping is nearest in
-  // both cases. Keep the three established numeric fixtures unchanged.
+  // The added-property distances were independently checked with Shapely
+  // against every exported feature ring and the parcel boundary. Jaśkowa's
+  // terrace is nearest; retain all five previously published numeric fixtures.
   const expected={'sternicza-11':1.03967,'korzeniowskiego-40':.84501,'nadmorska-17':.85196,
-    'orla-1':3.1419903876283835,'emilii-plater-43':1.3541839303260175};
+    'orla-1':3.1419903876283835,'emilii-plater-43':1.3541839303260175,'jaskowa-dolina-51':4.6683086425624385};
   for(const {id,data,s} of sites){
     const report=evaluateDesignChecks(s,data);
     const expectedConflicts=s.siteId==='sternicza-11'?['garage-existing-structure']:[];

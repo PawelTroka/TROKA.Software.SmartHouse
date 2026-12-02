@@ -1,10 +1,10 @@
-import {TREE_CATALOG, getTreeType, screeningTreeLabel} from './tree-catalog.js?v=1.44.0';
-import {createScreeningTree, screeningTreeVolumes, suggestTreePosition, TREE_LIMITS} from './screening-trees.js?v=1.44.0';
-import {screeningTreeUnitPrice} from './costs.js?v=1.44.0';
-import {analyzeFacadeVisibility} from './facade-visibility.js?v=1.44.0';
-import {surroundingBuildings,buildingViewLabel,isAcrossStreet,defaultViewBuilding,gazeAtBuilding} from './neighborhood.js?v=1.44.0';
-import {replaceTreeSpecies,applyTreeEdit,treeTaxLabel} from './tree-selection.js?v=1.44.0';
-import {PRIORITY_BOUNDARY_PINE_TREE_POSITIONS} from './summer-garden.js?v=1.44.0';
+import {TREE_CATALOG, getTreeType, screeningTreeLabel} from './tree-catalog.js?v=1.45.0';
+import {createScreeningTree, screeningTreeVolumes, suggestTreePosition, TREE_LIMITS} from './screening-trees.js?v=1.45.0';
+import {screeningTreeUnitPrice} from './costs.js?v=1.45.0';
+import {analyzeFacadeVisibility} from './facade-visibility.js?v=1.45.0';
+import {surroundingBuildings,buildingViewLabel,isAcrossStreet,defaultViewBuilding,gazeAtBuilding} from './neighborhood.js?v=1.45.0';
+import {replaceTreeSpecies,applyTreeEdit,treeTaxLabel} from './tree-selection.js?v=1.45.0';
+import {PRIORITY_BOUNDARY_PINE_TREE_POSITIONS} from './summer-garden.js?v=1.45.0';
 
 const treeLabel = screeningTreeLabel;
 const money = value => `${Math.round(value).toLocaleString('en-GB')} PLN`;

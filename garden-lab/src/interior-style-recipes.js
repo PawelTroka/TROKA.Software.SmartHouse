@@ -1,6 +1,6 @@
 // Physical interior renovation choices. These are construction/furniture
 // archetypes, not paint aliases. Every choice stays inside the measured plan.
-import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.44.0';
+import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.45.0';
 const recipe=(id,seating,chair,table,bed,cabinet,wall,ceiling,pendant,floor,wetFloor,wallSurface,upholstery,features)=>Object.freeze({
   id,seating,chair,table,bed,cabinet,wall,ceiling,pendant,floor,wetFloor,wallSurface,upholstery,features:Object.freeze(features),
 });

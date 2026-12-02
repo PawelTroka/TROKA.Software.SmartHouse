@@ -1,5 +1,6 @@
-import {getBuildingTargets} from './buildings.js?v=1.44.0';
-import {getScreeningLayouts} from './screening-layouts.js?v=1.44.0';
+import {getBuildingTargets} from './buildings.js?v=1.45.0';
+import {getScreeningLayouts} from './screening-layouts.js?v=1.45.0';
+import {existingCanopyRecords} from './existing-vegetation.js?v=1.45.0';
 
 export const DEFAULT_SITE_ID = 'sternicza-11';
 export const SITE_OPTIONS = Object.freeze([
@@ -8,6 +9,7 @@ export const SITE_OPTIONS = Object.freeze([
   Object.freeze({id:'nadmorska-17',label:'Nadmorska 17',address:'Nadmorska 17, Gdańsk Jelitkowo',streetLabel:'NADMORSKA',dataPath:'data/nadmorska-17.json'}),
   Object.freeze({id:'orla-1',label:'Orla 1',address:'Orla 1, Gdańsk Brzeźno',streetLabel:'ORLA',dataPath:'data/orla-1.json'}),
   Object.freeze({id:'emilii-plater-43',label:'Emilii Plater 43',address:'Emilii Plater 43, Gdańsk Brzeźno',streetLabel:'EMILII PLATER',dataPath:'data/emilii-plater-43.json'}),
+  Object.freeze({id:'jaskowa-dolina-51',label:'Jaśkowa Dolina 51',address:'Jaśkowa Dolina 51, Gdańsk Wrzeszcz',streetLabel:'JAŚKOWA DOLINA',dataPath:'data/jaskowa-dolina-51.json'}),
 ]);
 const known = id => SITE_OPTIONS.some(site=>site.id===id);
 const finite = (value,fallback) => Number.isFinite(value)?value:fallback;
@@ -59,7 +61,7 @@ export function getSiteProfile(siteId=DEFAULT_SITE_ID,data) {
   const rear=site.rearMidpoint||(houseBounds?[(houseBounds.minX+houseBounds.maxX)/2,houseBounds.maxY]:legacy?[9.6091676564,18.0150830369]:[NaN,NaN]);
   const terrace=site.terrace;
   const screeningLayouts=getScreeningLayouts(option.id,'summer'),startingLayout=screeningLayouts.find(layout=>layout.id==='default');
-  const defaultHedges=site.defaultHedges||{};
+  const defaultHedges=site.defaultHedges||{},hasMeasuredCanopy=existingCanopyRecords(data).length>0;
   const defaults=legacy?{hedgeFront:4,...startingLayout?.settings,screeningTrees:startingLayout?.trees||Object.freeze([]),
     firstFloorRise:3.05,atticRise:5.75,garageSlabThickness:.30,basementGarageEnabled:true,terraceWidth:8.5,
     terraceDepth:4,canopyEnabled:true,canopyHeight:3,canopyDepth:4,jacuzziOverflow:true,terraceCoverType:'canopy'}:{garageSpaces:1,garageRampWidth:3.2,
@@ -68,6 +70,7 @@ export function getSiteProfile(siteId=DEFAULT_SITE_ID,data) {
     hedgeFront:hasFrontHedge?finite(defaultHedges.front,4):0,hedgeFullPerimeter:hasFullPerimeterHedges,
     gardenRaise:finite(site.defaultGardenRaise,korzeniowskiego?.5:0),removeGarage:true,
     costUsePlanningAllowances:option.id==='nadmorska-17'||site.gardenBudgetScope==='pool-and-jacuzzi',
+    existingVegetation:hasMeasuredCanopy,existingCanopyAnalysis:hasMeasuredCanopy,
   };
   const fieldOverrides={
     ...(!legacy?{garageSpaces:{min:1},terraceWidth:{min:finite(site.terrace?.width,8.5),max:finite(site.terrace?.width,8.5),value:finite(site.terrace?.width,8.5)}}:{}),

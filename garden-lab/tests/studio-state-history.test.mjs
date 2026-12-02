@@ -13,7 +13,7 @@ const models=SITE_OPTIONS.map(site=>{
   return {data,model:createStateModel(getSiteProfile(site.id,data))};
 });
 
-test('all style recipes, house scope and quality survive shared links on all three properties',()=>{
+test('all style recipes, house scope and quality survive shared links on every registered property',()=>{
   assert.equal(STATE_VERSION,39);
   for(const {model} of models)for(const style of DESIGN_STYLES){
     const original=model.sanitizeState({...changePresentationSettings(model.DEFAULTS,{designStyle:style.id}),
@@ -25,8 +25,11 @@ test('all style recipes, house scope and quality survive shared links on all thr
 
 test('old links keep their design and adopt neutral presentation without a renovation premium',()=>{
   for(const {model} of models){
-    const old=model.decodeState(`v=23&site=${model.DEFAULTS.siteId}&terraceDepth=3.8&hedgeRear=3&designStyle=party-club&sceneMotion=true&renderQuality=high`);
-    assert.equal(old.terraceDepth,3.8);assert.equal(old.hedgeRear,3);
+    // Keep the five published 3.8 m fixtures. Jaśkowa has a 3.6 m physical
+    // ceiling, so use an in-range custom value for its migration round-trip.
+    const terraceDepth=model.DEFAULTS.siteId==='jaskowa-dolina-51'?3.4:3.8;
+    const old=model.decodeState(`v=23&site=${model.DEFAULTS.siteId}&terraceDepth=${terraceDepth}&hedgeRear=3&designStyle=party-club&sceneMotion=true&renderQuality=high`);
+    assert.equal(old.terraceDepth,terraceDepth);assert.equal(old.hedgeRear,3);
     assert.equal(old.designStyle,'current');assert.equal(old.styleHouseFinish,false);
     assert.equal(old.renderQuality,'auto');assert.equal(old.sceneMotion,false);
     assert.equal(old.costStyleUpgradeQuote,0);

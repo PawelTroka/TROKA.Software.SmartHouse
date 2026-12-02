@@ -2,7 +2,7 @@
  * below a continuous deck/apron into a dry side cassette. Only their exposed
  * portion inside the basin aperture is rendered or treated as walking support.
  * The final lift seats the closed leaves flush with the basin rim. */
-import {footprintFit,overlapArea} from './footprint-fit.js?v=1.44.0';
+import {footprintFit,overlapArea} from './footprint-fit.js?v=1.45.0';
 const finite=(v,fallback)=>Number.isFinite(v)?v:fallback;
 const clamp=v=>Math.max(0,Math.min(1,finite(v,0)));
 const ring=r=>[[r.x,r.y],[r.x+r.width,r.y],[r.x+r.width,r.y+r.length],[r.x,r.y+r.length]];

@@ -1,0 +1,138 @@
+{
+  "property": "Jaśkowa Dolina 51, Gdańsk",
+  "acquired": "2026-12-02",
+  "watercourses": [],
+  "geometryStatus": "reported-crossing-axis-unverified",
+  "limitation": "Potok Jaśkowy is reported to cross the property. Its channel position, width, banks and crossing have not been georeferenced here. No stream axis or bridge is modelled; pool and terrace locations remain design options pending verification of the stream and existing vegetation.",
+  "primaryListing": {
+    "url": "https://ogloszenia.trojmiasto.pl/nieruchomosci-sprzedam-rynek-wtorny/dom-wolnostojacy-gdansk-wrzeszcz-ogl66136834.html",
+    "publisher": "MARGO / Trojmiasto.pl",
+    "offerId": "MO04283",
+    "listingId": "66136834",
+    "updated": "2026-11-23",
+    "retrieval": "Indexed web search result; direct page fetch returned HTTP403. Address number is not present in the retrieved listing text; street, house/floor and parcel dimensions match the user-provided property description, so listing claims remain reported context.",
+    "reportedStreamCrossing": true,
+    "streamPhrase": "przez posesję przepływa Potok Jaśkowy",
+    "reportedParcelAreaM2": 990,
+    "reportedPlotDimensionsM": {
+      "frontage": 23,
+      "depth": 45,
+      "rear": 18
+    },
+    "reportedFloorAreaM2": {
+      "total": 250,
+      "usable": 118
+    },
+    "reportedAdjoiningForest": true,
+    "spatialGeometryProvided": false
+  },
+  "officialNamedWatercourse": {
+    "url": "https://www.gdmel.pl/potoki-i-rowy/lista-potokow-i-rowow",
+    "publisher": "Gdańskie Wody",
+    "name": "Potok Jaśkowy",
+    "totalLengthKm": 2.05,
+    "lengthWithinGdanskKm": 2.05,
+    "receiver": "Potok Królewski",
+    "limitation": "Confirms named watercourse and receiver, not its position on this parcel."
+  },
+  "spatialCoverageChecks": [
+    {
+      "source": "GUGiK BDOT10k county Gdańsk, schema2021",
+      "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/22/2261_GML.zip",
+      "archiveSha256": "e8aa3bc24a74ac339d0d6182fc01486ab04420f2f26974f9ee1557084fcfa0f8",
+      "pointEPSG2180": [
+        473915.84,
+        723081.22
+      ],
+      "radiusM": 200,
+      "featuresWithinRadius": {
+        "OT_SWRS_L": 0,
+        "OT_SWRM_L": 0,
+        "OT_SWKN_L": 0
+      },
+      "nearestFeatureDistanceM": {
+        "OT_SWRS_L": 884.619,
+        "OT_SWRM_L": 1314.742,
+        "OT_SWKN_L": 3699.957
+      },
+      "result": "No mapped stream/canal/ditch features within200m; this absence is not evidence that the reported stream does not exist."
+    },
+    {
+      "source": "Wody Polskie public INSPIRE HY service",
+      "url": "https://wody.isok.gov.pl/wss/INSPIRE/INSPIRE_HY_10k_2019_WFS",
+      "documentedAt": "https://isok.gov.pl/inspire.html",
+      "result": "Capabilities were public. GetFeature for hy-n:WatercourseLink and hy-p:Watercourse redirected to an Oracle Access Management sign-in page. Requests stopped, no geometry acquired."
+    },
+    {
+      "source": "Gdańsk official public IIP WMS",
+      "url": "https://ewid-wms.gdansk.gda.pl/iip/ows",
+      "documentedAt": "https://ckan.multimediagdansk.pl/api/3/action/package_show?id=mapa-zasadnicza",
+      "result": "Capabilities contain cadastral land-use/building/utility layers, no explicit natural watercourse layer. Focused uzytki/opisy_uzytkow/dzialki/budynki render inspected: forest land-use Ls directly to rear, but no stream channel axis identifiable."
+    },
+    {
+      "source": "GUGiK high-resolution orthophoto",
+      "url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution",
+      "bboxEPSG2180": [
+        473850,
+        723040,
+        473950,
+        723140
+      ],
+      "imagePixels": [
+        1400,
+        1400
+      ],
+      "result": "Visually inspected. Heavy rear-garden and forest canopy obscures the ground; no defensible stream trace digitized. Imagery source date not established by this request."
+    }
+  ],
+  "forest": {
+    "geometryFile": "bdot-jaskowa-context.json",
+    "sourceClass": "OT_PTLZ_A",
+    "featureVersion": "2024-08-12T12:00:00",
+    "nearestPolygonLocalId": "26BC7444-78D0-FAF6-E053-CA2BA8C0FAE4",
+    "nearestPolygonAttributes": {
+      "kind": "las",
+      "type": "mieszany"
+    },
+    "representation": "BDOT woodland polygon as land-cover context; classified LiDAR canopy envelopes handled separately by the data builder.",
+    "limitations": "Do not infer precise tree trunks/species, ownership, protected-area boundary or permitted vegetation removal from these sources."
+  },
+  "files": [
+    {
+      "file": "OT_SWRS_L.xml",
+      "sha256": "87c755df63e4835a68b8dad3eab12b601ff33bb380fa03d816acedee8195d003"
+    },
+    {
+      "file": "OT_SWRM_L.xml",
+      "sha256": "422dc9304d1fe43232b7fcd1934b74e9b9806c3231bad421bef27f0f08fabe10"
+    },
+    {
+      "file": "OT_SWKN_L.xml",
+      "sha256": "08b4a197d051547502a810ac1f459d8e53b190d4b37a7310e99d36ed3308ecda"
+    },
+    {
+      "file": "OT_PTLZ_A.xml",
+      "sha256": "03999f8da04b657679a4086a127656df42ef647623f1fa78086d1376f714400a"
+    },
+    {
+      "file": "bdot-jaskowa-context.json",
+      "sha256": "ed3f9643d8694d6dd4a9ef09ed887e29ccf541eaec1dad310c40f4b79c70c3b0"
+    },
+    {
+      "file": "gdansk-wms-capabilities.xml",
+      "sha256": "386c853cd2d973ac650680b475e4c3ccd20589aaca2a896d6def0888ad25bb5d"
+    },
+    {
+      "file": "gdansk-landuse-map.png",
+      "sha256": "fe403cb792561d6cc313fdcd975fcef9698de8d6f8c83fad705d4b87f6d4f563"
+    },
+    {
+      "file": "isok-hydro-capabilities.xml",
+      "sha256": "a1ae800a1e3f3fc4d160a2d422cd3a01848d84aea4c89d95cfb238cdb10d59df"
+    },
+    {
+      "file": "jaskowa-orthophoto.png",
+      "sha256": "ca0bbea7677aaaa30ae7dd0937df2f65ad466c37b6536044a1eab937da4aca19"
+    }
+  ]
+}

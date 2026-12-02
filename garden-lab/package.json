@@ -1,9 +1,9 @@
 {
   "name": "brzezno-garden-lab",
-  "version": "1.44.0",
+  "version": "1.45.0",
   "private": true,
   "type": "module",
-  "description": "Mapped garden privacy, sunlight and budget comparisons for five Gdańsk properties, including Orla 1 and Emilii Plater 43",
+  "description": "Mapped garden privacy, sunlight and budget comparisons for six Gda\u0144sk properties, including Ja\u015bkowa Dolina 51 and its wooded hillside context",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs"
