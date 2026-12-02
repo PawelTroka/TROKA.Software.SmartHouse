@@ -20,7 +20,7 @@ const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'u
 const sourceTree=execFileSync('git',['rev-parse','HEAD^{tree}'],{cwd:root,encoding:'utf8'}).trim();
 const started=Date.now(),deadline=started+900000;
 const remaining=(cap=120000)=>{assert.ok(Date.now()<deadline,'Jaśkowa property acceptance exceeded fifteen minutes');return Math.max(1,Math.min(cap,deadline-Date.now()));};
-const report={version,sourceCommit,sourceTree,status:'running',startedAt:new Date().toISOString(),checks:[],properties:[],screenshots:[],sceneCaptures:[],errors:[],consoleErrors:[],failedRequests:[]};
+const report={version,sourceCommit,sourceTree,status:'running',startedAt:new Date().toISOString(),checks:[],properties:[],screenshots:[],sceneCaptures:[],overviewViews:[],errors:[],consoleErrors:[],failedRequests:[]};
 await mkdir(output,{recursive:true});
 const save=()=>writeFile(path.join(output,'browser-report.json'),JSON.stringify({...report,elapsedMs:Date.now()-started},null,2)+'\n');
 const check=async label=>{report.checks.push(label);console.log('JASKOWA_PROPERTY_CHECK '+label);await save();};
@@ -56,6 +56,12 @@ async function exported(name){
 }
 async function capture(name){
   await ready();const captureDeadline=Date.now()+remaining();
+  const view=JSON.parse((await diagnostics()).cameraView),authored=site.data.site.overviewCamera;
+  assert.ok(authored,'Jaśkowa must define its unobstructed overview');
+  const [x,y,z]=authored.position,expected=[x,z,y];
+  assert.equal(view.mode,'orbit');assert.equal(view.fov,48);assert.equal(view.position.length,3);
+  for(let i=0;i<3;i++)assert.ok(Math.abs(view.position[i]-expected[i])<1e-6,'The captured public camera must use the authored overview');
+  report.overviewViews.push({name,...view});
   await page.waitForFunction(()=>{const toast=document.getElementById('toast');return !toast.classList.contains('visible')&&Number(getComputedStyle(toast).opacity)===0;},null,{timeout:Math.max(1,captureDeadline-Date.now())});
   const file=name+'.png',buffer=await captureSceneScreenshot(page,'#scene-host canvas',
     {path:path.join(output,file),type:'png',animations:'disabled',scale:'css'},

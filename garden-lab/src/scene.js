@@ -70,6 +70,7 @@ import {contextBuildingEnvelope} from './context-building-envelope.js?v=1.45.0';
 import {createContextRoofFeatures} from './scene-context-roof.js?v=1.45.0';
 import {projectContextGroundUVs} from './context-ground.js?v=1.45.0';
 import {excludedContextParcels,contextParcelOutline} from './site-context.js?v=1.45.0';
+import {overviewCamera} from './overview-camera.js?v=1.45.0';
 import { nightLightingState, isWindowLit } from './night-lighting.js?v=1.45.0';
 import { createGardenNightLighting } from './scene-night-lights.js?v=1.45.0';
 import { boundaryFenceLayout, BOUNDARY_GEOMETRY_KEYS } from './boundary-fence.js?v=1.45.0';
@@ -1832,8 +1833,8 @@ export function createScene(container, data, callbacks = {}) {
       const cx=plotCentre[0],cy=(data.site.rearMidpoint[1]+plot.maxY)/2,z=data.site.floorReference.z;
       camera.fov=36;camera.near=.1;camera.position.copy(point(cx,cy+.001,z+Math.max(plot.maxY-plot.minY,plot.maxX-plot.minX)*2.1));controls.target.copy(point(cx,cy,z));camera.lookAt(controls.target);controls.minDistance=15;controls.maxPolarAngle=.001;controls.minPolarAngle=.0001;controls.update();
     }else{
-      const cy=data.site.rearMidpoint[1]+(plot.maxY-data.site.rearMidpoint[1])*.3,cx=plotCentre[0],span=plot.maxY-plot.minY,z=data.site.floorReference.z;
-      camera.fov=48;camera.near=.1;camera.position.copy(point(cx+span*.5,cy+span*.6,z+span*.8));controls.target.copy(point(cx,cy,z+1.5));controls.minDistance=3;controls.minPolarAngle=.08;controls.maxPolarAngle=Math.PI*.49;camera.lookAt(controls.target);controls.update();
+      const view=overviewCamera(data);
+      camera.fov=view.fov;camera.near=.1;camera.position.copy(point(...view.position));controls.target.copy(point(...view.target));controls.minDistance=3;controls.minPolarAngle=.08;controls.maxPolarAngle=Math.PI*.49;camera.lookAt(controls.target);controls.update();
     }
     camera.updateProjectionMatrix();requestRender();
   }

@@ -43,6 +43,8 @@ The reproducible reduction uses occupied 1 m cells, a 7-cell local-maximum filte
 
 The controls show the measured canopy by default and can independently exclude it from shade/privacy analysis, hide it, or compare leaf-on and leaf-off conditions. Unknown species follow the existing May–October foliage assumption unless the user selects an override. Leaf-off crowns receive no opaque-foliage credit. Reconstructed trunks receive no numerical trunk-screening credit. All observed groups remain present, including on-plot groups, and they never become planting purchases.
 
+The opening 3D camera uses an elevated street-side view because the previous general-purpose camera position fell inside the forest canopy. The authored view sits outside every measured crown and keeps representative roof and pool rays clear. This changes the presentation camera only: the measured trees and selected privacy-analysis observer remain unchanged. The other five properties retain their previous opening camera poses.
+
 The nearest BDOT woodland polygon, `26BC7444-78D0-FAF6-E053-CA2BA8C0FAE4`, is labelled mixed forest and supports the wooded rear context. It does not establish individual species, trunk positions, root protection areas, ownership, a protected-area boundary or removal permissions.
 
 Source: [GUGiK BDOT10k Gdańsk county](https://opendata.geoportal.gov.pl/bdot10k/schemat2021/22/2261_GML.zip), woodland feature version 12 August 2024, plus the classified LiDAR cited above.
