@@ -124,5 +124,15 @@
       "bytes": 160560,
       "sha256": "8bac09fdc70eb742fc0f205475ed348b8250a0c74a33f7fa5ae8fcfa5fb887aa"
     }
+  ],
+  "derivedAssets": [
+    {
+      "path": "images/jaskowa-dolina-51-plan-display.svg",
+      "bytes": 123118,
+      "sha256": "bc0fa28a0cd8625bdef1f3fd49a9a7f569c97597a8ba935cb13a0167e0716e5a",
+      "sourcePath": "images/jaskowa-dolina-51-plan.svg",
+      "sourceSha256": "492d7b3697c347ed1c074a3dff08b4de79673963470408915a4ff9ce0f81f7c1",
+      "transformation": "Insert xmlns=\"http://www.w3.org/2000/svg\" on the root svg element for standalone image rendering. No other bytes, coordinates, geometry or styles changed."
+    }
   ]
 }
