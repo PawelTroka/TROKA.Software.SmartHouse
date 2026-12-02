@@ -1,0 +1,1684 @@
+<?xml version='1.0' encoding="UTF-8" standalone="no" ?>
+<WMS_Capabilities version="1.3.0"  xmlns="http://www.opengis.net/wms"   xmlns:sld="http://www.opengis.net/sld"   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"   xmlns:ms="http://mapserver.gis.umn.edu/mapserver"   xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd  http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/sld_capabilities.xsd  http://mapserver.gis.umn.edu/mapserver https://ewid-wms.gdansk.gda.pl/iip/ows?service=WMS&amp;version=1.3.0&amp;request=GetSchemaExtension">
+
+<!-- MapServer version 7.6.4 OUTPUT=PNG OUTPUT=JPEG SUPPORTS=PROJ SUPPORTS=AGG SUPPORTS=FREETYPE SUPPORTS=CAIRO SUPPORTS=ICONV SUPPORTS=XMP SUPPORTS=WMS_SERVER SUPPORTS=WMS_CLIENT SUPPORTS=WFS_SERVER SUPPORTS=WFS_CLIENT SUPPORTS=WCS_SERVER SUPPORTS=SOS_SERVER SUPPORTS=THREADS SUPPORTS=GEOS SUPPORTS=POINT_Z_M SUPPORTS=PBF INPUT=JPEG INPUT=POSTGIS INPUT=ORACLESPATIAL INPUT=OGR INPUT=GDAL INPUT=SHAPEFILE -->
+
+<Service>
+  <Name>WMS</Name>
+  <Title>WMS/WFS IIP przeznaczony do użytku publicznego zgodnie z ustawą o IIP udostępniany przez URZÄ„D MIEJSKI W GDAĹSKU</Title>
+  <Abstract></Abstract>
+  <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?"/>
+  <ContactInformation>
+  <ContactElectronicMailAddress>wg@gdansk.gda.pl</ContactElectronicMailAddress>
+  </ContactInformation>
+  <Fees>O widoczności warstw i atrybutów w usłudze wyświetlania WMS i pobierania WFS decyduje to jakie dane są dostępne bez opłat zgodnie z Ustawą &quot;Prawo geodezyjne i kartograficzne&quot; art.40a ust.2 pkt.1</Fees>
+  <AccessConstraints></AccessConstraints>
+  <MaxWidth>4096</MaxWidth>
+  <MaxHeight>4096</MaxHeight>
+</Service>
+
+<Capability>
+  <Request>
+    <GetCapabilities>
+      <Format>text/xml</Format>
+      <DCPType>
+        <HTTP>
+          <Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?"/></Get>
+          <Post><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?"/></Post>
+        </HTTP>
+      </DCPType>
+    </GetCapabilities>
+    <GetMap>
+      <Format>image/png</Format>
+      <DCPType>
+        <HTTP>
+          <Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?"/></Get>
+          <Post><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?"/></Post>
+        </HTTP>
+      </DCPType>
+    </GetMap>
+    <GetFeatureInfo>
+      <Format>text/xml</Format>
+      <Format>text/plain</Format>
+      <Format>text/html</Format>
+      <Format>application/vnd.ogc.gml</Format>
+      <DCPType>
+        <HTTP>
+          <Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?"/></Get>
+          <Post><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?"/></Post>
+        </HTTP>
+      </DCPType>
+    </GetFeatureInfo>
+  </Request>
+  <Exception>
+    <Format>XML</Format>
+    <Format>INIMAGE</Format>
+    <Format>BLANK</Format>
+  </Exception>
+  <sld:UserDefinedSymbolization SupportSLD="1" UserLayer="0" UserStyle="1" RemoteWFS="0" InlineFeature="0" RemoteWCS="0"/>
+  <Layer queryable="1">
+<!-- WARNING: The layer name 'WMS/WFS IIP' might contain spaces or invalid characters or may start with a number. This could lead to potential problems. -->
+    <Name>WMS/WFS IIP</Name>
+    <Title>WMS/WFS IIP przeznaczony do użytku publicznego zgodnie z ustawą o IIP udostępniany przez URZÄ„D MIEJSKI W GDAĹSKU</Title>
+    <Abstract></Abstract>
+    <CRS>EPSG:2177</CRS>
+    <CRS>EPSG:2180</CRS>
+    <CRS>EPSG:4326</CRS>
+    <EX_GeographicBoundingBox>
+        <westBoundLongitude>18.428</westBoundLongitude>
+        <eastBoundLongitude>19.0738</eastBoundLongitude>
+        <southBoundLatitude>54.2405</southBoundLatitude>
+        <northBoundLatitude>54.617</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox CRS="EPSG:2177"
+                minx="6.01274e+06" miny="6.5279e+06" maxx="6.05421e+06" maxy="6.56937e+06" />
+    <BoundingBox CRS="EPSG:2180"
+                minx="708478" miny="462739" maxx="750503" maxy="504764" />
+    <BoundingBox CRS="EPSG:4326"
+                minx="54.2405" miny="18.428" maxx="54.617" maxy="19.0738" />
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>dzialki</Name>
+        <Title>Działki</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.6 działki ewidencyjne, rozumiane jako ciągłe obszary gruntu, znajdującego się w granicach jednego obrębu ewidencyjnego, jednorodne pod względem prawnym, wydzielone z otoczenia za pomocą linii granicznych</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=dzialki"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>25000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>numery_dzialek</Name>
+        <Title>Numery działek</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.6 działki ewidencyjne, rozumiane jako ciągłe obszary gruntu, znajdującego się w granicach jednego obrębu ewidencyjnego, jednorodne pod względem prawnym, wydzielone z otoczenia za pomocą linii granicznych</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=numery_dzialek"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>budynki</Name>
+        <Title>Budynki</Title>
+        <Abstract>trzecia grupa tematyczna, pkt.2 budynki, rozumiane jako informacje o lokalizacji przestrzennej budynków</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=budynki"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>25000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>opisy_budynkow</Name>
+        <Title>Opisy budynków</Title>
+        <Abstract>trzecia grupa tematyczna, pkt.2 budynki, rozumiane jako informacje o lokalizacji przestrzennej budynków</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=opisy_budynkow"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>2000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>uzytki</Name>
+        <Title>Użytki gruntowe</Title>
+        <Abstract>druga grupa tematyczna, pkt.2 użytkowanie ziemi, rozumiane jako fizyczne i biologiczne użytkowanie powierzchni ziemi, włączając w to powierzchnie naturalne i sztuczne, obszary rolnicze, lasy, tereny podmokłe, akweny</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=uzytki"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>25000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>opisy_uzytkow</Name>
+        <Title>Oznaczenie użytków</Title>
+        <Abstract>druga grupa tematyczna, pkt.2 użytkowanie ziemi, rozumiane jako fizyczne i biologiczne użytkowanie powierzchni ziemi, włączając w to powierzchnie naturalne i sztuczne, obszary rolnicze, lasy, tereny podmokłe, akweny</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=opisy_uzytkow"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>kontury_klasyfikacyjne</Name>
+        <Title>Kontury klasyfikacyjne</Title>
+        <Abstract>trzecia grupa tematyczna, pkt.3 gleba, rozumiana jako gleby i podglebie charakteryzowane na podstawie głębokości, tekstury, struktury i zawartości cząstek oraz materiału organicznego, kamienistości, erozji, a w odpowiednich przypadkach na podstawie przeciętnego nachylenia oraz przewidywanej zdolności zatrzymywania wody</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=kontury_klasyfikacyjne"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>25000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>opisy_konturow_klasyfikacyjnych</Name>
+        <Title>Oznaczenie konturu</Title>
+        <Abstract>trzecia grupa tematyczna, pkt.3 gleba, rozumiana jako gleby i podglebie charakteryzowane na podstawie głębokości, tekstury, struktury i zawartości cząstek oraz materiału organicznego, kamienistości, erozji, a w odpowiednich przypadkach na podstawie przeciętnego nachylenia oraz przewidywanej zdolności zatrzymywania wody</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=opisy_konturow_klasyfikacyjnych"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>obreby_granice</Name>
+        <Title>Granice jednostek administracyjnych</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.4 jednostki administracyjne, rozumiane jako jednostki zasadniczego trójstopniowego podziału terytorialnego państwa</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=obreby_granice"/>
+        </MetadataURL>
+        <MaxScaleDenominator>500000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>obreby_nazwy</Name>
+        <Title>Oznaczenia jednostek administracyjnych</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.4 jednostki administracyjne, rozumiane jako jednostki zasadniczego trójstopniowego podziału terytorialnego państwa</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=obreby_nazwy"/>
+        </MetadataURL>
+        <MaxScaleDenominator>250000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>Osnowa_pozioma</Name>
+        <Title>Osnowa pozioma</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.1 systemy odniesienia za pomocą współrzędnych, rozumiane jako systemy do jednoznacznego przestrzennego odnoszenia informacji przestrzennej za pomocą współrzędnych x, y, z lub za pomocą szerokości i długości geograficznej oraz wysokości na podstawie geodezyjnego poziomego i pionowego układu odniesienia</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=Osnowa_pozioma"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>200000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>Osnowa_pozioma_etykiety</Name>
+        <Title>Etykiety osnowy poziomej</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.1 systemy odniesienia za pomocą współrzędnych, rozumiane jako systemy do jednoznacznego przestrzennego odnoszenia informacji przestrzennej za pomocą współrzędnych x, y, z lub za pomocą szerokości i długości geograficznej oraz wysokości na podstawie geodezyjnego poziomego i pionowego układu odniesienia</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=Osnowa_pozioma_etykiety"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>200000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>Osnowa_wysokosciowa</Name>
+        <Title>Osnowa wysokościowa</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.1 systemy odniesienia za pomocą współrzędnych, rozumiane jako systemy do jednoznacznego przestrzennego odnoszenia informacji przestrzennej za pomocą współrzędnych x, y, z lub za pomocą szerokości i długości geograficznej oraz wysokości na podstawie geodezyjnego poziomego i pionowego układu odniesienia</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=Osnowa_wysokosciowa"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>200000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>Osnowa_wysokosciowa_etykiety</Name>
+        <Title>Etykiety osnowy wysokościowej</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.1 systemy odniesienia za pomocą współrzędnych, rozumiane jako systemy do jednoznacznego przestrzennego odnoszenia informacji przestrzennej za pomocą współrzędnych x, y, z lub za pomocą szerokości i długości geograficznej oraz wysokości na podstawie geodezyjnego poziomego i pionowego układu odniesienia</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=Osnowa_wysokosciowa_etykiety"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>200000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>miejscowosci</Name>
+        <Title>Miejscowości</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.5 adresy, rozumiane jako informacje o lokalizacji nieruchomości na podstawie danych adresowych, zazwyczaj nazwy miejscowości, nazwy ulicy, numeru budynku i kodu pocztowego</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=miejscowosci"/>
+        </MetadataURL>
+        <MinScaleDenominator>25000</MinScaleDenominator>
+        <MaxScaleDenominator>250000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>ulice</Name>
+        <Title>Ulice</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.5 adresy, rozumiane jako informacje o lokalizacji nieruchomości na podstawie danych adresowych, zazwyczaj nazwy miejscowości, nazwy ulicy, numeru budynku i kodu pocztowego</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=ulice"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>50000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>place</Name>
+        <Title>Place</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.5 adresy, rozumiane jako informacje o lokalizacji nieruchomości na podstawie danych adresowych, zazwyczaj nazwy miejscowości, nazwy ulicy, numeru budynku i kodu pocztowego</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=place"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>50000</MaxScaleDenominator>
+    </Layer>
+    <Layer queryable="1" opaque="0" cascaded="0">
+        <Name>punkty_adresowe</Name>
+        <Title>Punkty adresowe</Title>
+        <Abstract>pierwsza grupa tematyczna, pkt.5 adresy, rozumiane jako informacje o lokalizacji nieruchomości na podstawie danych adresowych, zazwyczaj nazwy miejscowości, nazwy ulicy, numeru budynku i kodu pocztowego</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=punkty_adresowe"/>
+        </MetadataURL>
+        <MinScaleDenominator>10</MinScaleDenominator>
+        <MaxScaleDenominator>12500</MaxScaleDenominator>
+    </Layer>
+    <Layer>
+      <Name>siec_wodociagowa</Name>
+      <Title>Sieć wodociągowa</Title>
+      <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+    <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL width="33" height="5">
+          <Format>image/png</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=siec_wodociagowa&amp;format=image/png&amp;STYLE=default"/>
+       </LegendURL>
+    </Style>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_wodociagowa_lin</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_wodociagowa_lin</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_wodociagowa_lin"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_wodociagowa_pkt</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_wodociagowa_pkt</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_wodociagowa_pkt"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_wodociagowa_poly</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_wodociagowa_poly</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_wodociagowa_poly"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_wodociagowa_txt</Name>
+        <Title>Urządzenia opisy</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_wodociagowa_txt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_wodociagowa_odn</Name>
+        <Title>Urządzenia odnośniki opisów</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_wodociagowa_odn"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+    </Layer>
+    <Layer>
+      <Name>siec_kanalizacyjna</Name>
+      <Title>Sieć kanalizacyjna</Title>
+      <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+    <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL width="33" height="5">
+          <Format>image/png</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=siec_kanalizacyjna&amp;format=image/png&amp;STYLE=default"/>
+       </LegendURL>
+    </Style>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_kanalizacyjna_lin</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_kanalizacyjna_lin</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_kanalizacyjna_lin"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_kanalizacyjna_pkt</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_kanalizacyjna_pkt</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_kanalizacyjna_pkt"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_kanalizacyjna_poly</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_kanalizacyjna_poly</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_kanalizacyjna_poly"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_kanalizacyjna_txt</Name>
+        <Title>Urządzenia opisy</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_kanalizacyjna_txt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_kanalizacyjna_odn</Name>
+        <Title>Urządzenia odnośniki opisów</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_kanalizacyjna_odn"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+    </Layer>
+    <Layer>
+      <Name>siec_gazowa</Name>
+      <Title>Sieć gazowa</Title>
+      <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+    <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL width="33" height="5">
+          <Format>image/png</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=siec_gazowa&amp;format=image/png&amp;STYLE=default"/>
+       </LegendURL>
+    </Style>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_gazowa_lin</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_gazowa_lin</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_gazowa_lin"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_gazowa_pkt</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_gazowa_pkt</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_gazowa_pkt"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_gazowa_poly</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_gazowa_poly</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_gazowa_poly"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_gazowa_txt</Name>
+        <Title>Urządzenia opisy</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_gazowa_txt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_gazowa_odn</Name>
+        <Title>Urządzenia odnośniki opisów</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_gazowa_odn"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+    </Layer>
+    <Layer>
+      <Name>siec_cieplownicza</Name>
+      <Title>Sieć ciepłownicza</Title>
+      <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+    <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL width="33" height="5">
+          <Format>image/png</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=siec_cieplownicza&amp;format=image/png&amp;STYLE=default"/>
+       </LegendURL>
+    </Style>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_cieplownicza_lin</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_cieplownicza_lin</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_cieplownicza_lin"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_cieplownicza_pkt</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_cieplownicza_pkt</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_cieplownicza_pkt"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_cieplownicza_poly</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_cieplownicza_poly</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_cieplownicza_poly"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_cieplownicza_txt</Name>
+        <Title>Urządzenia opisy</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_cieplownicza_txt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_cieplownicza_odn</Name>
+        <Title>Urządzenia odnośniki opisów</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_cieplownicza_odn"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+    </Layer>
+    <Layer>
+      <Name>siec_elektroenergetyczna</Name>
+      <Title>Sieć elektroenergetyczna</Title>
+      <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+    <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL width="33" height="5">
+          <Format>image/png</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=siec_elektroenergetyczna&amp;format=image/png&amp;STYLE=default"/>
+       </LegendURL>
+    </Style>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_elektroenergetyczna_lin</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_elektroenergetyczna_lin</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_elektroenergetyczna_lin"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_elektroenergetyczna_pkt</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_elektroenergetyczna_pkt</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_elektroenergetyczna_pkt"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_elektroenergetyczna_poly</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_elektroenergetyczna_poly</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_elektroenergetyczna_poly"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_elektroenergetyczna_txt</Name>
+        <Title>Urządzenia opisy</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_elektroenergetyczna_txt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_elektroenergetyczna_odn</Name>
+        <Title>Urządzenia odnośniki opisów</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_elektroenergetyczna_odn"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+    </Layer>
+    <Layer>
+      <Name>siec_telekomunikacyjna</Name>
+      <Title>Sieć telekomunikacyjna</Title>
+      <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+    <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL width="33" height="5">
+          <Format>image/png</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=siec_telekomunikacyjna&amp;format=image/png&amp;STYLE=default"/>
+       </LegendURL>
+    </Style>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_telekomunikacyjna_lin</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_telekomunikacyjna_lin</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_telekomunikacyjna_lin"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_telekomunikacyjna_pkt</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_telekomunikacyjna_pkt</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_telekomunikacyjna_pkt"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_telekomunikacyjna_poly</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_telekomunikacyjna_poly</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_telekomunikacyjna_poly"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_telekomunikacyjna_txt</Name>
+        <Title>Urządzenia opisy</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_telekomunikacyjna_txt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_telekomunikacyjna_odn</Name>
+        <Title>Urządzenia odnośniki opisów</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_telekomunikacyjna_odn"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+    </Layer>
+    <Layer>
+      <Name>siec_specjalna</Name>
+      <Title>Sieć specjalna</Title>
+      <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+    <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL width="33" height="5">
+          <Format>image/png</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=siec_specjalna&amp;format=image/png&amp;STYLE=default"/>
+       </LegendURL>
+    </Style>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_specjalna_lin</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_specjalna_lin</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_specjalna_lin"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_specjalna_pkt</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_specjalna_pkt</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_specjalna_pkt"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_specjalna_poly</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_specjalna_poly</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_specjalna_poly"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_specjalna_txt</Name>
+        <Title>Urządzenia opisy</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_specjalna_txt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_specjalna_odn</Name>
+        <Title>Urządzenia odnośniki opisów</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_specjalna_odn"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+    </Layer>
+    <Layer>
+      <Name>siec_niezidentyfikowana</Name>
+      <Title>Sieć niezidentyfikowana</Title>
+      <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+    <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL width="33" height="5">
+          <Format>image/png</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=siec_niezidentyfikowana&amp;format=image/png&amp;STYLE=default"/>
+       </LegendURL>
+    </Style>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_niezidentyfikowana_lin</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_niezidentyfikowana_lin</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_niezidentyfikowana_lin"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_niezidentyfikowana_pkt</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_niezidentyfikowana_pkt</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_niezidentyfikowana_pkt"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_niezidentyfikowana_poly</Name>
+<!-- WARNING: Mandatory metadata '..._title' was missing in this context. -->
+        <Title>siec_niezidentyfikowana_poly</Title>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_niezidentyfikowana_poly"/>
+        </MetadataURL>
+        <MinScaleDenominator>2</MinScaleDenominator>
+        <MaxScaleDenominator>15000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_niezidentyfikowana_txt</Name>
+        <Title>Urządzenia opisy</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_niezidentyfikowana_txt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>siec_niezidentyfikowana_odn</Name>
+        <Title>Urządzenia odnośniki opisów</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=siec_niezidentyfikowana_odn"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+    </Layer>
+    <Layer>
+      <Name>urzadzenia</Name>
+      <Title>Urządzenia towarzyszące</Title>
+      <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+    <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL width="33" height="5">
+          <Format>image/png</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=urzadzenia&amp;format=image/png&amp;STYLE=default"/>
+       </LegendURL>
+    </Style>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>urzadzenia_pkt</Name>
+        <Title>Urządzenia punktowe</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=urzadzenia_pkt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>urzadzenia_lin</Name>
+        <Title>Urządzenia liniowe</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=urzadzenia_lin"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>urzadzenia_txt</Name>
+        <Title>Urządzenia opisy</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=urzadzenia_txt"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="0" opaque="0" cascaded="0">
+        <Name>urzadzenia_odn</Name>
+        <Title>Urządzenia odnośniki opisów</Title>
+        <Abstract>usługi użyteczności publicznej i służby państwowe, rozumiane jako instalacje użyteczności publicznej, takie jak: kanalizacja, gospodarowanie odpadami, dostawa energii i dostawa wody, administracyjne i społeczne służby państwowe lub samorządowe, takie jak: obiekty administracji publicznej, obiekty obrony cywilnej kraju, szkoły, szpitale</Abstract>
+        <CRS>EPSG:2177</CRS>
+        <EX_GeographicBoundingBox>
+            <westBoundLongitude>18.4284</westBoundLongitude>
+            <eastBoundLongitude>19.073</eastBoundLongitude>
+            <southBoundLatitude>54.2719</southBoundLatitude>
+            <northBoundLatitude>54.5855</northBoundLatitude>
+        </EX_GeographicBoundingBox>
+        <BoundingBox CRS="EPSG:2177"
+                    minx="6.01625e+06" miny="6.5279e+06" maxx="6.05071e+06" maxy="6.56937e+06" />
+        <BoundingBox CRS="EPSG:2180"
+                    minx="711976" miny="462789" maxx="747005" maxy="504714" />
+        <BoundingBox CRS="EPSG:4326"
+                    minx="54.2719" miny="18.4284" maxx="54.5855" maxy="19.073" />
+        <MetadataURL type="TC211">
+          <Format>text/xml</Format>
+          <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:type="simple" xlink:href="https://ewid-wms.gdansk.gda.pl/iip/ows?request=GetMetadata&amp;layer=urzadzenia_odn"/>
+        </MetadataURL>
+        <MinScaleDenominator>1</MinScaleDenominator>
+        <MaxScaleDenominator>5000</MaxScaleDenominator>
+      </Layer>
+    </Layer>
+  </Layer>
+</Capability>
+</WMS_Capabilities>

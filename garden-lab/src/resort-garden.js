@@ -1,9 +1,9 @@
 /** Movable furnishings and decorative light compositions. These are design
  * proposals, never replacements for surveyed geometry or screening volumes. */
-import {canopySupportBounds} from './geometry.js?v=1.44.0';
-import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.44.0';
-import {jacuzziCoverLayout} from './spa-covers.js?v=1.44.0';
-import {terraceLivingLayout} from './terrace-living.js?v=1.44.0';
+import {canopySupportBounds} from './geometry.js?v=1.45.0';
+import {ADDITIONAL_STYLE_DEFINITIONS} from './additional-style-definitions.js?v=1.45.0';
+import {jacuzziCoverLayout} from './spa-covers.js?v=1.45.0';
+import {terraceLivingLayout} from './terrace-living.js?v=1.45.0';
 const recipe=(terrace,garden,diningTurn,shift,hedgeCount,pendantCount,treeCount,light,plant)=>Object.freeze({
   terrace,garden,diningTurn,shift:Object.freeze(shift),hedgeCount,pendantCount,treeCount,
   light:Object.freeze(light),plant,

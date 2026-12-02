@@ -11,23 +11,24 @@ import {
   spaLevels,
   saunaOpaqueFaces,
   privacyStructures,
-} from './geometry.js?v=1.44.0';
-import {neighborhoodBounds} from './neighborhood.js?v=1.44.0';
-import {gazeDirection} from './orientation.js?v=1.44.0';
-import {localSunDirection} from './solar.js?v=1.44.0';
-import {getSiteProfile} from './sites.js?v=1.44.0';
-import {screeningTreeVolumes} from './screening-trees.js?v=1.44.0';
-import {existingCanopyVolumes} from './existing-vegetation.js?v=1.44.0';
-import {treePlanMarkup, treeSectionMarkup, crownSliceInterval} from './tree-drawing.js?v=1.44.0';
-import {gardenProgram, poolBounds} from './garden-program.js?v=1.44.0';
-import {terraceStairs,gardenFurniture} from './layout.js?v=1.44.0';
-import {resortTerraceLayout} from './resort-garden.js?v=1.44.0';
-import {getDesignStyle} from './design-styles.js?v=1.44.0';
-import {gardenDimensions, dimensionsForScope, nearbyDimensionBuildings, dimensionPlanMarkup, dimensionScheduleMarkup, formatDimension} from './dimensions.js?v=1.44.0';
+} from './geometry.js?v=1.45.0';
+import {neighborhoodBounds} from './neighborhood.js?v=1.45.0';
+import {gazeDirection} from './orientation.js?v=1.45.0';
+import {localSunDirection} from './solar.js?v=1.45.0';
+import {getSiteProfile} from './sites.js?v=1.45.0';
+import {screeningTreeVolumes} from './screening-trees.js?v=1.45.0';
+import {existingCanopyVolumes} from './existing-vegetation.js?v=1.45.0';
+import {treePlanMarkup, treeSectionMarkup, crownSliceInterval} from './tree-drawing.js?v=1.45.0';
+import {gardenProgram, poolBounds} from './garden-program.js?v=1.45.0';
+import {terraceStairs,gardenFurniture} from './layout.js?v=1.45.0';
+import {resortTerraceLayout} from './resort-garden.js?v=1.45.0';
+import {getDesignStyle} from './design-styles.js?v=1.45.0';
+import {gardenDimensions, dimensionsForScope, nearbyDimensionBuildings, dimensionPlanMarkup, dimensionScheduleMarkup, formatDimension} from './dimensions.js?v=1.45.0';
 
-import {garagePlanFrame} from './garage-ramp.js?v=1.44.0';
-import {boundaryFenceLayout,boundaryPlanMarkup} from './boundary-fence.js?v=1.44.0';
-import {jacuzziCoverLayout} from './spa-covers.js?v=1.44.0';
+import {garagePlanFrame} from './garage-ramp.js?v=1.45.0';
+import {boundaryFenceLayout,boundaryPlanMarkup} from './boundary-fence.js?v=1.45.0';
+import {jacuzziCoverLayout} from './spa-covers.js?v=1.45.0';
+import {excludedContextParcels} from './site-context.js?v=1.45.0';
 
 const C = {
   paper: '#f5f3ec', ink: '#24382e', muted: '#6c766c', line: '#d6dbd0',
@@ -255,6 +256,7 @@ export function renderPlan(container, data, settings, observer, analysis, onPick
   const access=[...front.openings,...boundaryAccessLayout(settings,data)];
   const frontOpenings=access.map(g=>`<line data-front-opening="${g.id}" x1="${X(g.a[0])}" y1="${Y(g.a[1])}" x2="${X(g.b[0])}" y2="${Y(g.b[1])}" stroke="#a58d6a" stroke-width="1.2" stroke-dasharray="3 3"><title>${esc(g.label)}: ${fmt(g.width,2)} m · no opaque gate in this model</title></line>`).join('');
   const mappedRoads=data.neighborhood?.roads?.filter(r=>r.footprint?.length>=3)||[];
+  const contextParcels=excludedContextParcels(data).map(parcel=>`<polygon data-context-parcel="${esc(parcel.id)}" points="${polys(parcel.boundary)}" fill="#d5b78f" fill-opacity=".3" stroke="#9b7955" stroke-width="1.2" stroke-dasharray="3 3"><title>${esc(parcel.label||parcel.id)} · separate parcel, excluded from plot area and budget; sale inclusion and access rights unverified</title></polygon>`).join('');
   const roadMarkup=mappedRoads.map(road=>`<polygon points="${polys(road.footprint)}" fill="#dfdfd6" stroke="#caccc3" stroke-width=".6"/>${road.labelPosition?label(road.label,...road.labelPosition,'font-size="9" fill="#5f685e"'):''}`).join('');
   const detail = scope !== 'context';
   const compact = scale < 10;
@@ -296,6 +298,7 @@ export function renderPlan(container, data, settings, observer, analysis, onPick
       <g clip-path="url(#plan-clip)" font-family="Inter,system-ui,sans-serif" font-size="14" fill="${C.ink}">
         ${mappedRoads.length?roadMarkup:rect(l.bounds.minX - 5, plot.minY - 6, l.bounds.maxX - l.bounds.minX + 10, 5.8, `fill="#dfdfd6"`)}
         ${nearby}
+        ${contextParcels}
         <polygon points="${polys(site.boundary)}" fill="${C.land}" stroke="${C.muted}" stroke-width="1.4" stroke-dasharray="4 3"/>
         <polygon points="${polys(site.house.footprint)}" fill="${C.roof}" stroke="#696f69"/>
         ${roofDetail}

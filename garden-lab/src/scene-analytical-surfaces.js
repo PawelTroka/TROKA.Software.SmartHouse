@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
-import {isGardenLightBoundaryOrderSafe} from './scene-light-boundary.js?v=1.44.0';
+import {isGardenLightBoundaryOrderSafe} from './scene-light-boundary.js?v=1.45.0';
 
 function noOutputSurface(mesh){
   if(mesh.constructor!==THREE.Mesh||mesh.userData.analyticalEnvelope!==true||mesh.children.length||

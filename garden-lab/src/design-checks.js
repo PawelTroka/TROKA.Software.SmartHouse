@@ -1,12 +1,12 @@
-import {closestBoundary} from './dimensions.js?v=1.44.0';
-import {footprintFit, overlapArea} from './footprint-fit.js?v=1.44.0';
-import {gardenProgram} from './garden-program.js?v=1.44.0';
-import {garageLayout} from './garage-ramp.js?v=1.44.0';
-import {gardenGroundAt, jacuzziBounds, privacyStructures, spaLevels, terraceCover, terraceGroundReference, terrainAt} from './geometry.js?v=1.44.0';
-import {rectCorners, terraceStairs, gardenFurniture} from './layout.js?v=1.44.0';
-import {poolCoverParkingCheck} from './spa-covers.js?v=1.44.0';
-import {gardenGradingSummary} from './garden-grading.js?v=1.44.0';
-import {retainedSiteBuildings} from './buildings.js?v=1.44.0';
+import {closestBoundary} from './dimensions.js?v=1.45.0';
+import {footprintFit, overlapArea} from './footprint-fit.js?v=1.45.0';
+import {gardenProgram} from './garden-program.js?v=1.45.0';
+import {garageLayout} from './garage-ramp.js?v=1.45.0';
+import {gardenGroundAt, jacuzziBounds, privacyStructures, spaLevels, terraceCover, terraceGroundReference, terrainAt} from './geometry.js?v=1.45.0';
+import {rectCorners, terraceStairs, gardenFurniture} from './layout.js?v=1.45.0';
+import {poolCoverParkingCheck} from './spa-covers.js?v=1.45.0';
+import {gardenGradingSummary} from './garden-grading.js?v=1.45.0';
+import {retainedSiteBuildings} from './buildings.js?v=1.45.0';
 
 const boxRing = b => [[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]];
 const areaLabel = v => v < .01 ? 'less than 0.01 m²' : `${v.toFixed(2)} m²`;
@@ -58,6 +58,14 @@ export function evaluateDesignChecks(settings,data) {
   const depth=settings.terraceDepth??site.terrace.depth,stairs=terraceStairs(site.terrace,depth,ref.drop,settings,data);
   const cover=terraceCover(settings,data),structures=privacyStructures(settings,data);
   const items=siteFeatures(settings,data,program,stairs,tub,cover,structures);
+  if(site.watercourseStatus==='reported-unlocated')add('watercourse-survey','verify','Locate the reported stream before fixing the garden layout',
+    'Potok Jaśkowy is reported to cross the property. Its channel alignment and banks are unverified, so the mapped-boundary checks cannot establish clearance from the stream.',
+    'Survey the channel, banks, existing crossings and trees before setting pool, terrace, earthwork or access positions. No bridge or channel alteration is assumed.',
+    'Property listing reports the crossing; available mapping and the tree-covered orthophoto do not locate the channel reliably.');
+  if(site.vegetationClearanceStatus==='survey-required')add('existing-tree-survey','verify','Survey existing trees before excavation',
+    'Measured canopy groups on and around this plot remain in the model. Crown centres do not locate trunks or root protection areas; the proposed pool remains beneath part of the sampled crown projection.',
+    'Locate stems and roots, assess tree condition and resolve excavation clearance before fixing the pool, terrace or paths. No tree removal is assumed.',
+    'Classified LiDAR crown envelopes and a provisional plan-footprint comparison; no field tree survey.');
   const boundaryItems=[...items];
   if(site.terrace.thresholdDepth>0){
     boundaryItems.push({id:'threshold',label:'Threshold connector',rings:[rectCorners({...site.terrace,y:site.terrace.y-site.terrace.thresholdDepth,length:site.terrace.thresholdDepth})]});

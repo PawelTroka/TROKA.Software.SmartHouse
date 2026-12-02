@@ -1,9 +1,9 @@
 import * as THREE from '../vendor/three.module.js';
-import {toWorld} from './orientation.js?v=1.44.0';
-import {existingCanopyRecords, existingFoliageActive} from './existing-vegetation.js?v=1.44.0';
-import {pointInPolygon} from './geometry.js?v=1.44.0';
-import {indexExactFoliageGeometry} from './foliage-vertex-index.js?v=1.44.0';
-import {seasonalState} from './seasonal-effects.js?v=1.44.0';
+import {toWorld} from './orientation.js?v=1.45.0';
+import {existingCanopyRecords, existingFoliageActive} from './existing-vegetation.js?v=1.45.0';
+import {pointInPolygon} from './geometry.js?v=1.45.0';
+import {indexExactFoliageGeometry} from './foliage-vertex-index.js?v=1.45.0';
+import {seasonalState} from './seasonal-effects.js?v=1.45.0';
 
 const TAU = Math.PI * 2;
 function randomFor(id) {

@@ -1,10 +1,22 @@
 # Gdańsk · Garden Lab
 
-An interactive, browser-only garden privacy and sunlight simulator for **Sternicza 11, Konrada Korzeniowskiego 40, Orla 1 and Emilii Plater 43 in Brzeźno, and Nadmorska 17 in Jelitkowo**. Each property uses its own mapped plot, house, neighbourhood, terrain, proposals and saved scenarios.
+An interactive, browser-only garden privacy and sunlight simulator for **Sternicza 11, Konrada Korzeniowskiego 40, Orla 1 and Emilii Plater 43 in Brzeźno, Nadmorska 17 in Jelitkowo, and Jaśkowa Dolina 51 in Wrzeszcz**. Each property uses its own mapped plot, house, neighbourhood, terrain, proposals and saved scenarios.
 
-**[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.44.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.44.0)**
+**[Open Jaśkowa Dolina 51](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=jaskowa-dolina-51&v=1.45.0)**
 
-[Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.44.0) · [Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.44.0) · [Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.44.0)
+**[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.45.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.45.0)**
+
+[Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.45.0) · [Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.45.0) · [Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.45.0)
+
+## Jaśkowa Dolina and its wooded hillside · 1.45.0
+
+The sixth property has an exact official address match, its own 935.20 m² mapped parcel, a retained house footprint, forty surrounding building volumes, 1 m terrain and classified laser-scan roof detail. Its rear garden faces NW toward rising forest terrain. Two hundred and six measured canopy groups support an optional seasonal shade and privacy comparison; these groups are not a tree census or surveyed trunk locations.
+
+The 59.01 m² frontage strip is shown separately and excluded from the selected plot and garden quantities. Ownership, sale inclusion and access across it remain unverified. A fitted 9 × 3.2 m terrace, 10 × 3.5 m pool and compact jacuzzi provide an initial exterior concept with independent saved designs, A/B comparisons and share links.
+
+Potok Jaśkowy is reported to cross the property, but the available evidence does not establish a channel alignment. The model displays that uncertainty and retains all observed canopy groups. Pool, terrace and route positions remain provisional until the stream and existing trees are surveyed; watercourse, crossing and bank works are unquoted and excluded from the garden budget. No detailed interior plan is available for this property.
+
+See [source evidence, proposal limits and validation](docs/jaskowa-dolina-1.45.md). State schema 39 remains compatible. The existing forty CI jobs retain their checks and thresholds; a dedicated Jaśkowa browser suite adds the sixth-property coverage.
 
 ## Two more Brzeźno properties · 1.44.0
 
