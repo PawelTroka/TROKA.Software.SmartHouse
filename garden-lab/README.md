@@ -2,13 +2,19 @@
 
 An interactive, browser-only garden privacy and sunlight simulator for **Sternicza 11, Konrada Korzeniowskiego 40, Orla 1 and Emilii Plater 43 in Brzeźno, Nadmorska 17 in Jelitkowo, Jaśkowa Dolina 51 in Wrzeszcz and Kaszubska 2A in Kamienny Potok, Sopot**. Each property uses its own mapped plot, house, neighbourhood, terrain, proposals and saved scenarios.
 
-**[Open Kaszubska 2A](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=kaszubska-2a&v=1.46.0)**
+## Coastal gardens and transport noise · 1.47.0
 
-**[Open Jaśkowa Dolina 51](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=jaskowa-dolina-51&v=1.46.0)**
+[Compare the three gardens](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=kaszubska-2a&v=1.47.0&compare=coast&trees=works) · [Explore SKM and mainline tracks in 3D](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=kaszubska-2a&v=1.47.0&rail=1) · [Methods and limits](docs/coastal-1.47.md)
 
-**[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.46.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.46.0)**
+Compare hourly sunlight, privacy and garden area at Kaszubska 2A, Orla 1 and Emilii Plater 43. The Brzeźno sites now include measured canopy groups, tram tracks and city noise bands. The Sopot view distinguishes line 202 from SKM line 250 and shows relative geometric spreading.
 
-[Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.46.0) · [Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.46.0) · [Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.46.0)
+**[Open Kaszubska 2A](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=kaszubska-2a&v=1.47.0)**
+
+**[Open Jaśkowa Dolina 51](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=jaskowa-dolina-51&v=1.47.0)**
+
+**[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.47.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.47.0)**
+
+[Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.47.0) · [Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.47.0) · [Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.47.0)
 
 ## Kaszubska 2A in Sopot · 1.46.0
 

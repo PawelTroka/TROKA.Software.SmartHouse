@@ -10,12 +10,13 @@
 
 Interactive garden, privacy and sunlight simulator for seven properties in Gdańsk and Sopot, with independent mapped plots, houses, neighbourhoods and saved designs. Sternicza 11 also includes furnished interiors, original and renovated floor plans and detailed basement-garage proposals.
 
-- **[Open the latest Garden Lab](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.46.0)**
-- **[Open Kaszubska 2A](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=kaszubska-2a&v=1.46.0)** · [Sopot parcel, data sources and design limits](garden-lab/docs/kaszubska-2a-1.46.md)
-- **[Open Jaśkowa Dolina 51](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=jaskowa-dolina-51&v=1.46.0)** · [Mapped plot, forest and stream evidence](garden-lab/docs/jaskowa-dolina-1.45.md)
-- **[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.46.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.46.0)** · [Mapped parcels and proposal details](garden-lab/docs/brzezno-properties-1.44.md)
-- **[Open Coastal with the two-car garage](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.46.0#v=39&site=sternicza-11&designStyle=coastal&basementGarageEnabled=true)**
-- **[Open the Sternicza interior studio](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.46.0#v=39&site=sternicza-11&designStyle=coastal&basementGarageEnabled=true&mode=plan&interiorEnabled=true&interiorView=dollhouse)** · [Coastal and garage update](garden-lab/docs/coastal-garage-1.28.md) · [Drawing review](garden-lab/docs/interior-plan-review-1.26.0.md)
+- [Compare the three gardens](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=kaszubska-2a&v=1.47.0&compare=coast&trees=works) · [Explore SKM and mainline tracks in 3D](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=kaszubska-2a&v=1.47.0&rail=1) · [Methods and limits](garden-lab/docs/coastal-1.47.md)
+- **[Open the latest Garden Lab](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.47.0)**
+- **[Open Kaszubska 2A](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=kaszubska-2a&v=1.47.0)** · [Sopot parcel, data sources and design limits](garden-lab/docs/kaszubska-2a-1.46.md)
+- **[Open Jaśkowa Dolina 51](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=jaskowa-dolina-51&v=1.47.0)** · [Mapped plot, forest and stream evidence](garden-lab/docs/jaskowa-dolina-1.45.md)
+- **[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.47.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.47.0)** · [Mapped parcels and proposal details](garden-lab/docs/brzezno-properties-1.44.md)
+- **[Open Coastal with the two-car garage](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.47.0#v=39&site=sternicza-11&designStyle=coastal&basementGarageEnabled=true)**
+- **[Open the Sternicza interior studio](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.47.0#v=39&site=sternicza-11&designStyle=coastal&basementGarageEnabled=true&mode=plan&interiorEnabled=true&interiorView=dollhouse)** · [Coastal and garage update](garden-lab/docs/coastal-garage-1.28.md) · [Drawing review](garden-lab/docs/interior-plan-review-1.26.0.md)
 - [Selected cinema, eight-place sofa, extendable dining, storage, garden usability and seasons](garden-lab/docs/living-seasons-1.43.md)
 - [Terrace, metal fence, boundary pines and custom finishes](garden-lab/docs/outdoor-living-1.42.md)
 - [Aligned pool sunbeds, garden seating and bathroom privacy](garden-lab/docs/garden-bathroom-privacy-1.41.md)

@@ -1,4 +1,4 @@
-import {nightLightingState} from './night-lighting.js?v=1.46.0';
+import {nightLightingState} from './night-lighting.js?v=1.47.0';
 
 /** Visual lighting proposal. These settings never connect to a real device,
  * microphone, television or Govee account. Intensities are renderer parameters,

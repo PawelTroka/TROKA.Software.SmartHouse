@@ -1,5 +1,5 @@
-import {containsPoint,ringBounds,wallPanels} from './interior-geometry.js?v=1.46.0';
-import {atticHeadroomAt} from './interior-plan.js?v=1.46.0';
+import {containsPoint,ringBounds,wallPanels} from './interior-geometry.js?v=1.47.0';
+import {atticHeadroomAt} from './interior-plan.js?v=1.47.0';
 
 const RADIUS=.16;
 function distanceToSegment(x,z,a,b) {
