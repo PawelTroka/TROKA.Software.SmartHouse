@@ -23,6 +23,7 @@ export function siteContextSummary(data){
     watercourseStatus:data?.site?.watercourseStatus||null,
     vegetationClearanceStatus:data?.site?.vegetationClearanceStatus||null,
     proposalVegetationReview:data?.site?.proposalVegetationReview||null,
+    ...(data?.site?.gardenTraces?{gardenTraces:data.site.gardenTraces}:{}),
     contextParcels:excludedContextParcels(data).map(({id,label,boundary,area,sourceUrl,saleScopeVerified})=>
       ({id,label,boundary,area,sourceUrl,includedInSite:false,saleScopeVerified:saleScopeVerified===true})),
   };

@@ -1,6 +1,6 @@
-import {getBuildingTargets} from './buildings.js?v=1.45.0';
-import {getScreeningLayouts} from './screening-layouts.js?v=1.45.0';
-import {existingCanopyRecords} from './existing-vegetation.js?v=1.45.0';
+import {getBuildingTargets} from './buildings.js?v=1.46.0';
+import {getScreeningLayouts} from './screening-layouts.js?v=1.46.0';
+import {existingCanopyRecords} from './existing-vegetation.js?v=1.46.0';
 
 export const DEFAULT_SITE_ID = 'sternicza-11';
 export const SITE_OPTIONS = Object.freeze([
@@ -10,6 +10,7 @@ export const SITE_OPTIONS = Object.freeze([
   Object.freeze({id:'orla-1',label:'Orla 1',address:'Orla 1, Gdańsk Brzeźno',streetLabel:'ORLA',dataPath:'data/orla-1.json'}),
   Object.freeze({id:'emilii-plater-43',label:'Emilii Plater 43',address:'Emilii Plater 43, Gdańsk Brzeźno',streetLabel:'EMILII PLATER',dataPath:'data/emilii-plater-43.json'}),
   Object.freeze({id:'jaskowa-dolina-51',label:'Jaśkowa Dolina 51',address:'Jaśkowa Dolina 51, Gdańsk Wrzeszcz',streetLabel:'JAŚKOWA DOLINA',dataPath:'data/jaskowa-dolina-51.json'}),
+  Object.freeze({id:'kaszubska-2a',label:'Kaszubska 2A',address:'Kaszubska 2A, Sopot Kamienny Potok',streetLabel:'KASZUBSKA',dataPath:'data/kaszubska-2a.json'}),
 ]);
 const known = id => SITE_OPTIONS.some(site=>site.id===id);
 const finite = (value,fallback) => Number.isFinite(value)?value:fallback;

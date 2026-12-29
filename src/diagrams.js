@@ -11,24 +11,24 @@ import {
   spaLevels,
   saunaOpaqueFaces,
   privacyStructures,
-} from './geometry.js?v=1.45.0';
-import {neighborhoodBounds} from './neighborhood.js?v=1.45.0';
-import {gazeDirection} from './orientation.js?v=1.45.0';
-import {localSunDirection} from './solar.js?v=1.45.0';
-import {getSiteProfile} from './sites.js?v=1.45.0';
-import {screeningTreeVolumes} from './screening-trees.js?v=1.45.0';
-import {existingCanopyVolumes} from './existing-vegetation.js?v=1.45.0';
-import {treePlanMarkup, treeSectionMarkup, crownSliceInterval} from './tree-drawing.js?v=1.45.0';
-import {gardenProgram, poolBounds} from './garden-program.js?v=1.45.0';
-import {terraceStairs,gardenFurniture} from './layout.js?v=1.45.0';
-import {resortTerraceLayout} from './resort-garden.js?v=1.45.0';
-import {getDesignStyle} from './design-styles.js?v=1.45.0';
-import {gardenDimensions, dimensionsForScope, nearbyDimensionBuildings, dimensionPlanMarkup, dimensionScheduleMarkup, formatDimension} from './dimensions.js?v=1.45.0';
+} from './geometry.js?v=1.46.0';
+import {neighborhoodBounds} from './neighborhood.js?v=1.46.0';
+import {gazeDirection} from './orientation.js?v=1.46.0';
+import {localSunDirection} from './solar.js?v=1.46.0';
+import {getSiteProfile} from './sites.js?v=1.46.0';
+import {screeningTreeVolumes} from './screening-trees.js?v=1.46.0';
+import {existingCanopyVolumes} from './existing-vegetation.js?v=1.46.0';
+import {treePlanMarkup, treeSectionMarkup, crownSliceInterval} from './tree-drawing.js?v=1.46.0';
+import {gardenProgram, poolBounds} from './garden-program.js?v=1.46.0';
+import {terraceStairs,gardenFurniture} from './layout.js?v=1.46.0';
+import {resortTerraceLayout} from './resort-garden.js?v=1.46.0';
+import {getDesignStyle} from './design-styles.js?v=1.46.0';
+import {gardenDimensions, dimensionsForScope, nearbyDimensionBuildings, dimensionPlanMarkup, dimensionScheduleMarkup, formatDimension} from './dimensions.js?v=1.46.0';
 
-import {garagePlanFrame} from './garage-ramp.js?v=1.45.0';
-import {boundaryFenceLayout,boundaryPlanMarkup} from './boundary-fence.js?v=1.45.0';
-import {jacuzziCoverLayout} from './spa-covers.js?v=1.45.0';
-import {excludedContextParcels} from './site-context.js?v=1.45.0';
+import {garagePlanFrame} from './garage-ramp.js?v=1.46.0';
+import {boundaryFenceLayout,boundaryPlanMarkup} from './boundary-fence.js?v=1.46.0';
+import {jacuzziCoverLayout} from './spa-covers.js?v=1.46.0';
+import {excludedContextParcels} from './site-context.js?v=1.46.0';
 
 const C = {
   paper: '#f5f3ec', ink: '#24382e', muted: '#6c766c', line: '#d6dbd0',
@@ -287,6 +287,16 @@ export function renderPlan(container, data, settings, observer, analysis, onPick
   const sideY = scope==='detail'?rearY-.65:rearY + Math.max(1.5, (plot.maxY - rearY) * .3);
   const scalebar = detail ? 5 : 20;
   const dimensionRecords=measured?dimensionsForScope(gardenDimensions(settings,data),scope):[];
+  // Orthophoto traces are reference marks only. They have no surveyed height.
+  const traces=site.gardenTraces;
+  const gardenTraces=traces?[['pond','Pond','#45858c'],['gazebo','Gazebo','#956a3d']].map(([key,name,color])=>{
+    const points=traces[key];
+    if(!points?.length)return '';
+    const center=points.slice(1).reduce(([x,y],[u,v])=>[x+u,y+v],[0,0]).map(v=>v/(points.length-1));
+    return `<g data-garden-trace="${key}"><title>${name} · ${esc(traces.source)}</title>
+      <polygon points="${polys(points)}" fill="${color}" fill-opacity=".18" stroke="${color}" stroke-width="1.4" stroke-dasharray="4 3"/>
+      ${detail&&!measured?label('≈ '+name,...center,'font-size="10"'):''}</g>`;
+  }).join(''):'';
   const objectDimensions=dimensionPlanMarkup(dimensionRecords,{X,Y,scale,keyed:true,numericKeys:true,viewport:{width:W,height:H}});
   const xScale = 38, yScale = H - 32;
   const svg = `
@@ -311,6 +321,7 @@ export function renderPlan(container, data, settings, observer, analysis, onPick
         ${pool ? rect(pool.x, pool.y, pool.width, pool.length, `rx="2" fill="${C.water}" stroke="#eae5d7" stroke-width="${detail ? 3 : 1.5}"`) : ''}
         ${detail && pool ? `<line x1="${X(pool.x + .35)}" y1="${Y(pool.y + .6)}" x2="${X(pool.x + pool.width - .35)}" y2="${Y(pool.y + .6)}" stroke="#c7dfd9" stroke-width="2"/>` : ''}
         ${detail && pool&&!measured ? `<text transform="translate(${X(pool.x + pool.width / 2)} ${Y(pool.y + pool.length / 2)}) rotate(-90)" text-anchor="middle" font-size="${compact ? 10 : 12}" fill="#f5fffb">POOL</text>` : ''}
+        ${gardenTraces}
         ${gardenPathPlanMarkup(data,settings,{X,Y,scale})}
         ${spaPlanMarkup(program,{X,Y,scale,labels:detail&&!measured})}
         ${spaCoverPlanMarkup(settings,data,{X,Y,scale})}

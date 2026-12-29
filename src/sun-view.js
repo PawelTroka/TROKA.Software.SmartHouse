@@ -1,28 +1,28 @@
-import {hedgeSegments,canopyBounds,jacuzziBounds,privacyStructures,terraceCover} from './geometry.js?v=1.45.0';
-import {boundaryFenceLayout,boundaryPlanMarkup} from './boundary-fence.js?v=1.45.0';
-import {formatSolarTime,localSunDirection} from './solar.js?v=1.45.0';
-import {getSiteProfile} from './sites.js?v=1.45.0';
-import {screeningTreeVolumes} from './screening-trees.js?v=1.45.0';
-import {existingCanopyVolumes} from './existing-vegetation.js?v=1.45.0';
-import {treePlanMarkup} from './tree-drawing.js?v=1.45.0';
-import {gardenProgram, poolBounds} from './garden-program.js?v=1.45.0';
-import {spaPlanMarkup,spaCoverPlanMarkup,privacyPlanMarkup,terraceCoverPlanMarkup,gardenPathPlanMarkup} from './diagrams.js?v=1.45.0';
-import {gardenDimensions,dimensionsForScope,nearbyDimensionBuildings,dimensionPlanMarkup,dimensionScheduleMarkup} from './dimensions.js?v=1.45.0';
+import {hedgeSegments,canopyBounds,jacuzziBounds,privacyStructures,terraceCover} from './geometry.js?v=1.46.0';
+import {boundaryFenceLayout,boundaryPlanMarkup} from './boundary-fence.js?v=1.46.0';
+import {formatSolarTime,localSunDirection} from './solar.js?v=1.46.0';
+import {getSiteProfile} from './sites.js?v=1.46.0';
+import {screeningTreeVolumes} from './screening-trees.js?v=1.46.0';
+import {existingCanopyVolumes} from './existing-vegetation.js?v=1.46.0';
+import {treePlanMarkup} from './tree-drawing.js?v=1.46.0';
+import {gardenProgram, poolBounds} from './garden-program.js?v=1.46.0';
+import {spaPlanMarkup,spaCoverPlanMarkup,privacyPlanMarkup,terraceCoverPlanMarkup,gardenPathPlanMarkup} from './diagrams.js?v=1.46.0';
+import {gardenDimensions,dimensionsForScope,nearbyDimensionBuildings,dimensionPlanMarkup,dimensionScheduleMarkup} from './dimensions.js?v=1.46.0';
 
 const $=id=>document.getElementById(id);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const colors={sun:'#e8c775',shade:'#789184',night:'#708091',disabled:'#dce2d6'};
 export function compassPoint(azimuth){return ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(azimuth/22.5)%16];}
 
-export function renderSunReadouts(sun,shade,settings){
+export function renderSunReadouts(sun,shade,settings,city='Gdańsk'){
   $('sun-date').value=settings.sunDate;
   $('sun-time').value=formatSolarTime(settings.sunMinutes);
   $('sun-minutes').value=settings.sunMinutes;
-  $('sun-minutes').setAttribute('aria-valuetext',`${formatSolarTime(settings.sunMinutes)} Gdańsk local time`);
+  $('sun-minutes').setAttribute('aria-valuetext',`${formatSolarTime(settings.sunMinutes)} ${city} local time`);
   $('sun-minutes').style.setProperty('--progress',`${settings.sunMinutes/1439*100}%`);
   $('sun-enabled').checked=settings.sunEnabled;
   $('sun-path-visible').checked=settings.sunPathVisible;
-  $('sun-timezone').textContent=`Gdańsk local time · ${sun.timezoneLabel}`;
+  $('sun-timezone').textContent=`${city} local time · ${sun.timezoneLabel}`;
   $('sun-time-note').textContent=sun.timeNote||'';
   $('sun-time-note').hidden=!sun.timeNote;
   $('sun-clock-label').textContent=`${formatSolarTime(sun.resolvedMinutes)} · ${sun.isDaylight?'Sun above horizon':'Sun below horizon'}`;
