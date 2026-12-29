@@ -25,9 +25,9 @@ test('all style recipes, house scope and quality survive shared links on every r
 
 test('old links keep their design and adopt neutral presentation without a renovation premium',()=>{
   for(const {model} of models){
-    // Keep the five published 3.8 m fixtures. Jaśkowa has a 3.6 m physical
-    // ceiling, so use an in-range custom value for its migration round-trip.
-    const terraceDepth=model.DEFAULTS.siteId==='jaskowa-dolina-51'?3.4:3.8;
+    // Keep the five published 3.8 m fixtures. Jaśkowa and Kaszubska
+    // both cap the terrace at 3.6 m, so exercise a custom depth within range.
+    const terraceDepth=['jaskowa-dolina-51','kaszubska-2a'].includes(model.DEFAULTS.siteId)?3.4:3.8;
     const old=model.decodeState(`v=23&site=${model.DEFAULTS.siteId}&terraceDepth=${terraceDepth}&hedgeRear=3&designStyle=party-club&sceneMotion=true&renderQuality=high`);
     assert.equal(old.terraceDepth,terraceDepth);assert.equal(old.hedgeRear,3);
     assert.equal(old.designStyle,'current');assert.equal(old.styleHouseFinish,false);

@@ -188,7 +188,7 @@ test('Orla retains its unknown-use outbuilding in fit checks and excludes its fo
   for(const file of ['site-data.json','korzeniowskiego-40.json','nadmorska-17.json'])assert.deepEqual(retainedSiteBuildings(readSite(file)),[]);
 });
 
-test('Brzeźno shares and saved comparisons stay isolated across all six properties',()=>{
+test('Brzeźno shares and saved comparisons stay isolated across all registered properties',()=>{
   for(const {id,model,settings} of sources){
     const customized=model.sanitizeState({...settings,hedgeRear:3.1,designStyle:'organic-japandi'}),share=model.encodeState(customized);
     assert.equal(resolveSiteId('?site=sternicza-11','#'+share),id);assert.deepEqual(model.decodeState(share),customized);

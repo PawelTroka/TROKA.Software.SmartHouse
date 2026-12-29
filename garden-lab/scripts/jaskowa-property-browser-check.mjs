@@ -15,7 +15,8 @@ const output=path.join(root,'test-results','jaskowa-property');
 const version=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;
 const site={id:'jaskowa-dolina-51',label:'Jaśkowa Dolina 51',style:'organic-japandi',hedge:3.4};
 const reference={id:'orla-1',label:'Orla 1',style:'current',hedge:2.6};
-for(const property of [site,reference])property.data=JSON.parse(await readFile(path.join(root,'data',property.id+'.json'),'utf8'));
+const sopot={id:'kaszubska-2a',label:'Kaszubska 2A'};
+for(const property of [site,reference,sopot])property.data=JSON.parse(await readFile(path.join(root,'data',property.id+'.json'),'utf8'));
 const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const sourceTree=execFileSync('git',['rev-parse','HEAD^{tree}'],{cwd:root,encoding:'utf8'}).trim();
 const started=Date.now(),deadline=started+900000;
@@ -134,12 +135,12 @@ try{
   page.on('requestfailed',request=>report.failedRequests.push({url:request.url(),error:request.failure()?.errorText}));
   await page.goto(base+'/?site='+site.id,{waitUntil:'domcontentloaded',timeout:remaining()});await ready();
   const available=await q('#site-select option').evaluateAll(options=>options.map(option=>({id:option.value,label:option.textContent})));
-  assert.deepEqual(available,[{id:'sternicza-11',label:'Sternicza 11'},{id:'korzeniowskiego-40',label:'Korzeniowskiego 40'},{id:'nadmorska-17',label:'Nadmorska 17'},{id:'orla-1',label:'Orla 1'},{id:'emilii-plater-43',label:'Emilii Plater 43'},{id:site.id,label:site.label}]);
+  assert.deepEqual(available,[{id:'sternicza-11',label:'Sternicza 11'},{id:'korzeniowskiego-40',label:'Korzeniowskiego 40'},{id:'nadmorska-17',label:'Nadmorska 17'},{id:'orla-1',label:'Orla 1'},{id:'emilii-plater-43',label:'Emilii Plater 43'},{id:site.id,label:site.label},{id:'kaszubska-2a',label:'Kaszubska 2A'}]);
   assert.equal(await q('#property-name').innerText(),site.label.toUpperCase());
   assert.equal(await q('#site-context-note').isVisible(),true);assert.equal(await q('#site-context-note').innerText(),site.data.site.contextNote);
   assert.equal(await q('#compare').isDisabled(),true);
   assert.equal(await q('#interior-open').isVisible(),false);assert.equal(await q('#interior-entry').isVisible(),false);assert.equal(await q('#interior-host').isVisible(),false);
-  await check('All six distinct properties are available and Jaśkowa exposes only its documented exterior scope');
+  await check('All seven distinct properties are available and Jaśkowa exposes only its documented exterior scope');
 
   await select('#renderQuality','eco');await setChecked('#sceneMotion',false);await setChecked('#showDimensions',false);await style('current');
   const date=await reveal('#sun-date');await date.fill('2026-06-21',{timeout:remaining()});await date.press('Tab');
@@ -212,6 +213,19 @@ try{
   await page.goto(base+'/?site='+reference.id+shared.hash,{waitUntil:'domcontentloaded',timeout:remaining()});await ready(site.style);
   const preferred=await exported();verifyDesign(preferred,site);assert.equal(await q('#site-select').inputValue(),site.id);assert.equal(preferred.settings.hedgeRear,site.hedge);
   await check('Independent Jaśkowa and Orla designs and comparisons restore after switching; the explicit shared property wins over another query');
+
+  await changeProperty(sopot.id);
+  const exterior=await exported();verifyDesign(exterior,sopot);
+  assert.equal(await q('#location-label').innerText(),'Sopot · Kamienny Potok');
+  assert.equal(await q('#compare').isDisabled(),true);
+  assert.equal(await q('#interior-open').isVisible(),false);
+  assert.equal(await q('#gdansk-planning').getAttribute('hidden')!==null,true);
+  assert.deepEqual(exterior.siteContext.gardenTraces,sopot.data.site.gardenTraces);
+  assert.equal(exterior.existingNature.count,29);
+  await q('[data-mode="plan"]').click({timeout:remaining()});
+  await q('[data-garden-trace="pond"]').waitFor({state:'attached',timeout:remaining()});
+  assert.equal(await q('[data-garden-trace="gazebo"]').count(),1);
+  await check('Kaszubska opens with Sopot geometry, an independent design, plan traces and site-specific planning guidance');
 
   report.properties.push({id:site.id,label:site.label,parcels:site.data.site.parcels,area:site.data.site.area,style:site.style,styleDifference,nightDifference,sharedURL:shared.href,diagnostics:await diagnostics()});
   assert.deepEqual(report.errors,[],'No browser runtime errors are acceptable');

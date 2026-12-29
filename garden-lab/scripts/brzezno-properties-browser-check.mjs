@@ -103,7 +103,7 @@ try{
   page.on('requestfailed',request=>report.failedRequests.push({url:request.url(),error:request.failure()?.errorText}));
   await page.goto(base+'/?site='+sites[0].id,{waitUntil:'domcontentloaded',timeout:remaining()});await ready();
   const available=await q('#site-select option').evaluateAll(options=>options.map(option=>option.value));
-  assert.deepEqual(available,['sternicza-11','korzeniowskiego-40','nadmorska-17',...sites.map(site=>site.id),'jaskowa-dolina-51']);
+  assert.deepEqual(available,['sternicza-11','korzeniowskiego-40','nadmorska-17',...sites.map(site=>site.id),'jaskowa-dolina-51','kaszubska-2a']);
   await check('Property selector exposes all six independent plots');
 
   for(const [index,site] of sites.entries()){

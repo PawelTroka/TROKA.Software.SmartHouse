@@ -1,9 +1,9 @@
 {
   "name": "brzezno-garden-lab",
-  "version": "1.45.0",
+  "version": "1.46.0",
   "private": true,
   "type": "module",
-  "description": "Mapped garden privacy, sunlight and budget comparisons for six Gda\u0144sk properties, including Ja\u015bkowa Dolina 51 and its wooded hillside context",
+  "description": "Garden privacy, sunlight and cost comparisons for seven properties in Gdańsk and Sopot, including Kaszubska 2A.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs"

@@ -1,12 +1,18 @@
-# Gdańsk · Garden Lab
+# Gdańsk and Sopot · Garden Lab
 
-An interactive, browser-only garden privacy and sunlight simulator for **Sternicza 11, Konrada Korzeniowskiego 40, Orla 1 and Emilii Plater 43 in Brzeźno, Nadmorska 17 in Jelitkowo, and Jaśkowa Dolina 51 in Wrzeszcz**. Each property uses its own mapped plot, house, neighbourhood, terrain, proposals and saved scenarios.
+An interactive, browser-only garden privacy and sunlight simulator for **Sternicza 11, Konrada Korzeniowskiego 40, Orla 1 and Emilii Plater 43 in Brzeźno, Nadmorska 17 in Jelitkowo, Jaśkowa Dolina 51 in Wrzeszcz and Kaszubska 2A in Kamienny Potok, Sopot**. Each property uses its own mapped plot, house, neighbourhood, terrain, proposals and saved scenarios.
 
-**[Open Jaśkowa Dolina 51](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=jaskowa-dolina-51&v=1.45.0)**
+**[Open Kaszubska 2A](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=kaszubska-2a&v=1.46.0)**
 
-**[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.45.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.45.0)**
+**[Open Jaśkowa Dolina 51](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=jaskowa-dolina-51&v=1.46.0)**
 
-[Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.45.0) · [Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.45.0) · [Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.45.0)
+**[Open Orla 1](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=orla-1&v=1.46.0)** · **[Open Emilii Plater 43](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=emilii-plater-43&v=1.46.0)**
+
+[Sternicza 11](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=sternicza-11&v=1.46.0) · [Korzeniowskiego 40](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=korzeniowskiego-40&v=1.46.0) · [Nadmorska 17](https://paweltroka.github.io/TROKA.Software.SmartHouse/?site=nadmorska-17&v=1.46.0)
+
+## Kaszubska 2A in Sopot · 1.46.0
+
+The seventh property uses parcel 187 (668.42 m²) and separates the unverified extra land in the 821 m² listing. Compare sunlight and privacy with and without the 29 measured canopy groups. The plan shows approximate pond and gazebo outlines alongside an adjustable terrace, compact spa and pool. See [survey evidence and design limits](docs/kaszubska-2a-1.46.md). Existing share links and saved designs retain schema 39.
 
 ## Jaśkowa Dolina and its wooded hillside · 1.45.0
 

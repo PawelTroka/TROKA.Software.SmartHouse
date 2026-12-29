@@ -1,52 +1,52 @@
-import {createStateModel,STATE_VERSION} from './state.js?v=1.45.0';
-import {createModelFullscreen} from './model-fullscreen.js?v=1.45.0';
-import {SITE_OPTIONS,DEFAULT_SITE_ID,resolveSiteId,getSiteProfile} from './sites.js?v=1.45.0';
-import {COST_FIELDS,COST_DEFAULTS,estimateCosts} from './costs.js?v=1.45.0';
-import {buildingFields,getBuildingTargets,buildingAssumptions,applyBuildingOverrides} from './buildings.js?v=1.45.0';
-import {renderBudget,renderPriceSources,renderTreePriceSources,renderGardenPriceSources} from './budget-view.js?v=1.45.0';
-import {createTreeControls} from './tree-controls.js?v=1.45.0';
-import {createPrivacyControls} from './privacy-controls.js?v=1.45.0';
-import {createPavilionControls} from './pavilion-controls.js?v=1.45.0';
-import {createGarageControls} from './garage-controls.js?v=1.45.0';
-import {observerForPreset,analyzeVisibility,terraceGroundReference,spaLayoutWarnings,jacuzziBounds,frontHedgeLayout,boundaryAccessLayout,hedgeSegments,privacyStructures,terraceCover,spaLevels,terrainAt,gardenGroundAt} from './geometry.js?v=1.45.0';
-import {gardenGradingSummary} from './garden-grading.js?v=1.45.0';
-import {entranceAccessLayout} from './entrance-access.js?v=1.45.0';
-import {garageLayout} from './garage-ramp.js?v=1.45.0';
-import {sectionalGarageDoorLayout} from './garage-door.js?v=1.45.0';
-import {seasonalState} from './seasonal-effects.js?v=1.45.0';
-import {smartLightingState,SMART_LIGHT_SOURCES} from './smart-lighting.js?v=1.45.0';
-import {renderPlan,renderSection} from './diagrams.js?v=1.45.0';
-import {sunForSettings,sanitizeSolarDate} from './solar.js?v=1.45.0';
-import {analyzeSunlight} from './shade.js?v=1.45.0';
-import {renderSunReadouts,renderSunMap} from './sun-view.js?v=1.45.0';
-import {gardenProgram,poolBounds} from './garden-program.js?v=1.45.0';
-import {gardenFurniture,terraceStairs} from './layout.js?v=1.45.0';
-import {renderGardenLayoutWarning} from './garden-warnings.js?v=1.45.0';
-import {boundaryFenceLayout} from './boundary-fence.js?v=1.45.0';
-import {getScreeningLayouts} from './screening-layouts.js?v=1.45.0';
-import {PICTURED_TREES,matchesPicturedTrees,applyPicturedTrees,matchesExcelsaTrees,applyExcelsaTrees} from './reference-planting.js?v=1.45.0';
-import {gardenDimensions} from './dimensions.js?v=1.45.0';
-import {interiorDimensions} from './interior-dimensions.js?v=1.45.0';
-import {UPPER_FLOOR_PRESETS,upperFloorPreset} from './viewpoints.js?v=1.45.0';
-import {houseAppearanceLayout} from './house-appearance.js?v=1.45.0';
-import {houseRenovationSummary} from './house-renovation.js?v=1.45.0';
-import {renderNightReadouts} from './night-view.js?v=1.45.0';
-import {getDesignStyle} from './design-styles.js?v=1.45.0';
-import {createStudioControls} from './studio-controls.js?v=1.45.0';
-import {getRenovationArchitecture} from './renovation-architecture.js?v=1.45.0';
-import {createDesignHistory} from './design-history.js?v=1.45.0';
-import {evaluateDesignChecks} from './design-checks.js?v=1.45.0';
-import {renderDesignReview} from './design-review.js?v=1.45.0';
-import {changePresentationSettings} from './studio-state.js?v=1.45.0';
-import {applyPlanExterior,planRegistrationSummary} from './plan-exterior.js?v=1.45.0';
-import {getInteriorPlan,INTERIOR_SOURCES,INTERIOR_DIMENSIONS,INTERIOR_CHANGES} from './interior-plan.js?v=1.45.0';
-import {getHouseFloorPlan} from './house-model.js?v=1.45.0';
-import {existingVegetationSummary} from './existing-vegetation.js?v=1.45.0';
-import {siteContextSummary} from './site-context.js?v=1.45.0';
-import {mountSeaView} from './sea-view.js?v=1.45.0';
-import {resortTerraceLayout} from './resort-garden.js?v=1.45.0';
-import {terraceAudioLayout} from './terrace-living.js?v=1.45.0';
-import {fillCinemaOptions,syncCinemaControls,renderKitchenSchedule} from './home-fitout-controls.js?v=1.45.0';
+import {createStateModel,STATE_VERSION} from './state.js?v=1.46.0';
+import {createModelFullscreen} from './model-fullscreen.js?v=1.46.0';
+import {SITE_OPTIONS,DEFAULT_SITE_ID,resolveSiteId,getSiteProfile} from './sites.js?v=1.46.0';
+import {COST_FIELDS,COST_DEFAULTS,estimateCosts} from './costs.js?v=1.46.0';
+import {buildingFields,getBuildingTargets,buildingAssumptions,applyBuildingOverrides} from './buildings.js?v=1.46.0';
+import {renderBudget,renderPriceSources,renderTreePriceSources,renderGardenPriceSources} from './budget-view.js?v=1.46.0';
+import {createTreeControls} from './tree-controls.js?v=1.46.0';
+import {createPrivacyControls} from './privacy-controls.js?v=1.46.0';
+import {createPavilionControls} from './pavilion-controls.js?v=1.46.0';
+import {createGarageControls} from './garage-controls.js?v=1.46.0';
+import {observerForPreset,analyzeVisibility,terraceGroundReference,spaLayoutWarnings,jacuzziBounds,frontHedgeLayout,boundaryAccessLayout,hedgeSegments,privacyStructures,terraceCover,spaLevels,terrainAt,gardenGroundAt} from './geometry.js?v=1.46.0';
+import {gardenGradingSummary} from './garden-grading.js?v=1.46.0';
+import {entranceAccessLayout} from './entrance-access.js?v=1.46.0';
+import {garageLayout} from './garage-ramp.js?v=1.46.0';
+import {sectionalGarageDoorLayout} from './garage-door.js?v=1.46.0';
+import {seasonalState} from './seasonal-effects.js?v=1.46.0';
+import {smartLightingState,SMART_LIGHT_SOURCES} from './smart-lighting.js?v=1.46.0';
+import {renderPlan,renderSection} from './diagrams.js?v=1.46.0';
+import {sunForSettings,sanitizeSolarDate} from './solar.js?v=1.46.0';
+import {analyzeSunlight} from './shade.js?v=1.46.0';
+import {renderSunReadouts,renderSunMap} from './sun-view.js?v=1.46.0';
+import {gardenProgram,poolBounds} from './garden-program.js?v=1.46.0';
+import {gardenFurniture,terraceStairs} from './layout.js?v=1.46.0';
+import {renderGardenLayoutWarning} from './garden-warnings.js?v=1.46.0';
+import {boundaryFenceLayout} from './boundary-fence.js?v=1.46.0';
+import {getScreeningLayouts} from './screening-layouts.js?v=1.46.0';
+import {PICTURED_TREES,matchesPicturedTrees,applyPicturedTrees,matchesExcelsaTrees,applyExcelsaTrees} from './reference-planting.js?v=1.46.0';
+import {gardenDimensions} from './dimensions.js?v=1.46.0';
+import {interiorDimensions} from './interior-dimensions.js?v=1.46.0';
+import {UPPER_FLOOR_PRESETS,upperFloorPreset} from './viewpoints.js?v=1.46.0';
+import {houseAppearanceLayout} from './house-appearance.js?v=1.46.0';
+import {houseRenovationSummary} from './house-renovation.js?v=1.46.0';
+import {renderNightReadouts} from './night-view.js?v=1.46.0';
+import {getDesignStyle} from './design-styles.js?v=1.46.0';
+import {createStudioControls} from './studio-controls.js?v=1.46.0';
+import {getRenovationArchitecture} from './renovation-architecture.js?v=1.46.0';
+import {createDesignHistory} from './design-history.js?v=1.46.0';
+import {evaluateDesignChecks} from './design-checks.js?v=1.46.0';
+import {renderDesignReview} from './design-review.js?v=1.46.0';
+import {changePresentationSettings} from './studio-state.js?v=1.46.0';
+import {applyPlanExterior,planRegistrationSummary} from './plan-exterior.js?v=1.46.0';
+import {getInteriorPlan,INTERIOR_SOURCES,INTERIOR_DIMENSIONS,INTERIOR_CHANGES} from './interior-plan.js?v=1.46.0';
+import {getHouseFloorPlan} from './house-model.js?v=1.46.0';
+import {existingVegetationSummary} from './existing-vegetation.js?v=1.46.0';
+import {siteContextSummary} from './site-context.js?v=1.46.0';
+import {mountSeaView} from './sea-view.js?v=1.46.0';
+import {resortTerraceLayout} from './resort-garden.js?v=1.46.0';
+import {terraceAudioLayout} from './terrace-living.js?v=1.46.0';
+import {fillCinemaOptions,syncCinemaControls,renderKitchenSchedule} from './home-fitout-controls.js?v=1.46.0';
 
 const $=id=>document.getElementById(id);
 const terraceLivingSummary=(s,d)=>resortTerraceLayout(d,s,jacuzziBounds(s,d),terraceStairs({...d.site.terrace,y:d.site.rearMidpoint[1]},s.terraceDepth,terraceGroundReference(s,d).drop,s,d));
@@ -195,7 +195,9 @@ function renderSiteDetails(){
   document.querySelector('meta[name="description"]').content=`Explore privacy, garden levels, seasonal sunlight and costs at ${profile.address}.`;
   document.documentElement.dataset.site=profile.id;
   $('property-name').textContent=profile.label.toUpperCase();
-  $('location-label').textContent=site.district?`Gdańsk · ${site.district}`:profile.id==='nadmorska-17'?'Gdańsk · Jelitkowo':'Gdańsk · Brzeźno';
+  $('sopot-planning').hidden=site.city!=='Sopot';
+  $('gdansk-planning').hidden=site.city==='Sopot';
+  $('location-label').textContent=site.district?`${site.city||"Gdańsk"} · ${site.district}`:profile.id==='nadmorska-17'?'Gdańsk · Jelitkowo':'Gdańsk · Brzeźno';
   const areaNote=site.areaNote||(site.advertisedArea&&Math.abs(site.advertisedArea-site.area)>.01
     ?`Mapped parcel ${fmt(site.area,2)} m²; advertised ${fmt(site.advertisedArea,0)} m². Confirm the parcels and boundary included in the sale.`:'');
   $('site-evidence-note').hidden=!areaNote;
@@ -231,6 +233,7 @@ function renderSiteDetails(){
       ${Number.isFinite(site.frontSetback)?`<li>The mapped house starts approximately ${fmt(site.frontSetback,2)} m from the ${esc(site.planTopLabel||'street-side parcel boundary')}. This is a mapped footprint distance.</li>`:''}
       <li>Main house${profile.hasGarage?' and detached garage':''}, ${baseData.buildings.length} surrounding building volumes and a ${fmt(baseData.terrain.cellSize,0)} m terrain grid. ${roofCount?`${roofCount.toLocaleString()} reduced roof points provide selected roof detail.`:'Roofs use the available building model heights.'}</li></ul>
     ${site.contextNote?`<h3>Site context to verify</h3><p>${esc(site.contextNote)}</p><p>${esc(site.areaNote||'')}</p>`:''}
+    ${site.gardenTraces?`<h3>How to read this proposal</h3><p>${esc(site.gardenTraces.source)}. The dashed blue and brown shapes on the plan mark the pond and gazebo. Their heights and depths are unknown.</p><ul>${site.designNotes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul>`:''}
     <h3>Design assumptions</h3><p>${esc(site.floorHeightNote||`The initial living floor is assumed +${fmt(DEFAULTS.floorHeight,1)} m above the original near-house garden reference. It is editable and is not a measured floor survey.`)} The ${fmt(t.width,1)} m terrace, ${fmt(pool.width,1)} × ${fmt(pool.length,1)} m pool, jacuzzi, glazing, furniture and finishes illustrate a renovation proposal.</p>
     <p>The house and terrace floor stay fixed when the garden rises. Hedges in the rear garden move with added soil only when that option is enabled; front and front-side thujas stay on existing ground. The fresh starting design uses ${fmt(DEFAULTS.hedgeRear,1)} m hedges and ${DEFAULTS.gardenRaise>0?`+${fmt(DEFAULTS.gardenRaise,1)} m garden fill`:'the original mapped garden ground'}${profile.screeningLayouts.length?', with the selected screening-tree layout. This is a design starting point; compare each viewpoint. Named planting layouts restore compatible hedge, fill, terrace and garage settings while retaining your floor level, viewpoint, date, supplier quotes and building adjustments':''}. Saved designs and older shared links retain their own trees. Terrain retains its mapped slope under a uniform addition; fill does not create a level slab. Available terrace and canopy controls are fitted to this property's proposal.</p>
     <h3>How screening is calculated</h3><p>Rays run from the selected eye position to sampled facade and roof points on ${BUILDING_TARGETS.length} target buildings. Finite hedge spans with clear front access openings, added screening-tree crowns, enabled existing canopy envelopes, the terrace canopy, finite pergola members and spa screens, and approximate surrounding building volumes can intercept them. Bare pergola lattice gaps stay open. Its optional dense foliage is an ideal established-planting comparison on two faces, not immediate screening or a seasonal growth prediction. The same finite structures are used in the plan, 3D view and sun calculations. Tree crowns have a finite width, depth and clear stem below them; they are not full-height walls. The percentage is the share of sampled points blocked from one observer, not visual-field area or a whole-garden guarantee. Target buildings are considered regardless of camera direction. The separate building inspector checks a dense façade grid for any mapped surrounding building, including those across the street, without moving the eye.</p>
@@ -574,7 +577,7 @@ function updateSun(refreshMap=true){
   sun=sunForSettings(settings,data);
   shade=analyzeSunlight(settings,data,sun);
   scene?.updateSun(sun,settings);
-  renderSunReadouts(sun,shade,settings);
+  renderSunReadouts(sun,shade,settings,baseData.site.city);
   renderNightReadouts(sun,settings);
   if(refreshMap&&settings.mode==='sun')renderSunMap($('sun-host'),data,settings,sun,shade);
   $('viewport').dataset.sunElevation=String(sun.elevation);
@@ -683,7 +686,7 @@ async function syncInteriorWorkspace(){
   $('interior-open').setAttribute('aria-expanded',String(enabled));
   if(!enabled){interiorWorkspace?.setVisible(false);return;}
   if(!interiorWorkspace){
-    if(!interiorWorkspacePromise)interiorWorkspacePromise=import('./interior-workspace.js?v=1.45.0').then(({createInteriorWorkspace})=>{
+    if(!interiorWorkspacePromise)interiorWorkspacePromise=import('./interior-workspace.js?v=1.46.0').then(({createInteriorWorkspace})=>{
       interiorWorkspace=createInteriorWorkspace($('interior-host'),{settings,onChange:changeInterior,onWalk:beginWalk,onClose:()=>changeInterior({interiorEnabled:false}),onStatus:toast,getData:()=>data,getExteriorContext:(floor,view)=>scene?.createInteriorContext?.(floor,view),getContextKey:()=>scene?.getInteriorContextKey?.()||''});
       modelFullscreen.register($('interior-host'),{button:$('interior-host').querySelector('[data-iw="fullscreen"]')});
       return interiorWorkspace;
@@ -848,7 +851,7 @@ $('jump-solar-noon').addEventListener('click',()=>{if(sun)changeSun({sunMinutes:
 $('preview-night').addEventListener('click',()=>{
   if(!['orbit','eye'].includes(settings.mode))settings.mode='eye';
   changeSun({sunEnabled:true,sunMinutes:23*60+30});showMode();
-  toast('Night preview · 23:30 Gdańsk time on the selected date');
+  toast(`Night preview · 23:30 ${baseData.site.city||'Gdańsk'} time on the selected date`);
 });
 $('preview-day').addEventListener('click',()=>{changeSun({sunEnabled:true,sunMinutes:sun?Math.round(sun.noonMinutes):12*60});});
 for(const key of ['nightGardenLights','nightWindowLights','nightPendantLights','nightHedgeLights'])$(key).addEventListener('change',e=>changeSun({[key]:e.target.checked}));
@@ -993,7 +996,7 @@ try{
   fetch(new URL('../data/tree-sources.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Tree price sources unavailable');return r.json();}).then(renderTreePriceSources).catch(()=>{$('tree-price-date').textContent='Supplier references are available in each tree preset.';});
   fetch(new URL('../data/garden-budget-sources.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Garden price sources unavailable');return r.json();}).then(renderGardenPriceSources).catch(()=>{$('garden-price-date').textContent='Garden supplier references and estimate assumptions are documented in the repository.';});
   try{
-    const {createScene}=await import('./scene.js?v=1.45.0');
+    const {createScene}=await import('./scene.js?v=1.46.0');
     scene=createScene($('scene-host'),data,{onPerformanceInfo:stats=>studioControls?.performanceInfo(stats),onWalkState:updateWalkStatus,onExitWalk:()=>{settings.mode='orbit';syncControls();showMode(true);persist();},onPick:moveObserver,onCameraChange:angles=>{if(angles){if(Number.isFinite(angles.lookYaw))settings.lookYaw=angles.lookYaw;if(Number.isFinite(angles.lookPitch))settings.lookPitch=angles.lookPitch;syncLookDirections();}}});
     if(scene.rendererType==='svg'){$('sun-renderer-note').hidden=false;$('sun-renderer-note').textContent='This browser uses the lightweight 3D view. Night surface lighting and cast shadows need WebGL; simplified glowing windows and fixture markers remain available. Open Sun & shade for calculated shadows.';}
     if(scene.available===false){settings.mode='plan';toast('3D is unavailable in this browser. Plan and sightline views still work.');}
