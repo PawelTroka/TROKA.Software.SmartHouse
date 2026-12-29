@@ -1,6 +1,6 @@
-import {getBuildingTargets} from './buildings.js?v=1.46.0';
-import {getScreeningLayouts} from './screening-layouts.js?v=1.46.0';
-import {existingCanopyRecords} from './existing-vegetation.js?v=1.46.0';
+import {getBuildingTargets} from './buildings.js?v=1.47.0';
+import {getScreeningLayouts} from './screening-layouts.js?v=1.47.0';
+import {existingCanopyRecords} from './existing-vegetation.js?v=1.47.0';
 
 export const DEFAULT_SITE_ID = 'sternicza-11';
 export const SITE_OPTIONS = Object.freeze([
